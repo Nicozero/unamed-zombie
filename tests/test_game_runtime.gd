@@ -162,6 +162,10 @@ func _run_runtime_check() -> void:
         push_error("Level 2 rescue mission did not load the extracted COM2 ZERO 1 map and its source landmarks.")
         quit(1)
         return
+    if absf(game.player.global_position.y - (-12.668945)) > 0.01:
+        push_error("COM2 ZERO 1 player spawn did not preserve the source lower-floor elevation.")
+        quit(1)
+        return
     if game.rescue_npc.position.distance_to(Vector3(-1.8678164, 0.15625, -20.907072)) > 0.01 or game.extraction_marker.position.distance_to(Vector3(-0.5183904, 1.55625, 3.750616)) > 0.01:
         push_error("COM2 ZERO 1 survivor or extraction marker did not use its source transform.")
         quit(1)
