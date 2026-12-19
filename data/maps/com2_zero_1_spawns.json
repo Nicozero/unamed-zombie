@@ -1,0 +1,33 @@
+{
+  "source_scene": "Assets/Scene/Scenes/COM2_ZERO_1.unity",
+  "coordinate_note": "Unity Transform anchors extracted from COM2_ZERO_1.unity. Scene_Config staging offset of +10000 Y is omitted. The lower arena floor is at Y=-12.8; the survivor route and graveyard platform are at Y=0.",
+  "arena_center": [-40.0, -12.8, 0.0],
+  "arena_size": [105.0, 0.0, 50.0],
+  "player_spawn": [3.6581078, -12.668945, -4.304314],
+  "rescue_spawn": [-1.8678164, 0.15625, -20.907072],
+  "rescue_home": [-0.5183904, 0.15625, 3.750616],
+  "grave_spawns": [[-5.4390926, 0.0, 0.0]],
+  "nest_spawns": [
+    [-62.199097, -12.65332, 0.4961603],
+    [-40.152767, -12.65332, 0.23370409],
+    [-85.82998, -12.65332, -0.19644296],
+    [-60.233765, -12.65332, -5.67518],
+    [-80.18166, -12.65332, 6.808392],
+    [-15.550936, -12.65332, 0.83320904]
+  ],
+  "props": [
+    {"name":"Clough_close_B_01_A","position":[0.0,-12.77225,-9.144499]},
+    {"name":"Clough_close_B_01_B","position":[-80.22716,-12.772461,10.981798]},
+    {"name":"Clough_close_B_01_C","position":[0.0,-12.772461,10.981798]},
+    {"name":"Clough_close_C_01","position":[9.944484,-12.77225,0.9296875]},
+    {"name":"Clough_open_A_01","position":[-9.994378,-12.772461,0.9296875]},
+    {"name":"Partition_wall_A_01_A","position":[-60.143402,-12.772461,-8.632616]},
+    {"name":"Partition_wall_A_01_B","position":[-89.69585,-12.772461,0.9157917]},
+    {"name":"Wood_Box_A","position":[-59.09,-12.77832,-5.63]},
+    {"name":"Wood_Box_B","position":[-6.89,-12.77832,8.08]},
+    {"name":"Wood_Box_C","position":[-79.84,-12.77832,7.55]},
+    {"name":"water_02_01","position":[3.6644104,0.04062358,2.9685597]},
+    {"name":"water_02_02","position":[-7.2656746,0.05,-5.9813957]},
+    {"name":"Sewage_hinge_A_01","position":[0.0,-12.772246,0.9296875]}
+  ]
+}
