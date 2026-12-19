@@ -15,6 +15,7 @@ const Com2Normal2MapBuilder = preload("res://scripts/com2_normal_2_map_builder.g
 const Com2Normal3MapBuilder = preload("res://scripts/com2_normal_3_map_builder.gd")
 const LabBossMapBuilder = preload("res://scripts/lab_boss_map_builder.gd")
 const Com2EasyVariantMapBuilder = preload("res://scripts/com2_easy_variant_map_builder.gd")
+const LabArenaMapBuilder = preload("res://scripts/lab_arena_map_builder.gd")
 var map_spawns_path := DEFAULT_MAP_SPAWNS_PATH
 const MapBuilder = preload("res://scripts/com2_easy_1_map_builder.gd")
 const CampaignDirectorScript = preload("res://scripts/campaign_director.gd")
@@ -164,6 +165,8 @@ func _load_map_spawns() -> void:
 		map_spawns_path = "res://data/maps/com2_hard_1_spawns.json"
 	elif standalone_map_name.begins_with("kill"):
 		map_spawns_path = "res://data/maps/com2_kill_%s_spawns.json" % standalone_map_name.trim_prefix("kill")
+	elif standalone_map_name.begins_with("lab"):
+		map_spawns_path = "res://data/maps/%s_spawns.json" % standalone_map_name
 	_load_map_data(map_spawns_path)
 
 func _load_map_data(path: String) -> void:
@@ -226,6 +229,8 @@ func _build_selected_map(parent: Node3D) -> void:
 		LabBossMapBuilder.build(parent, map_spawns)
 	elif active_map_scene.ends_with("/COM2_EASY_2.unity") or active_map_scene.ends_with("/COM2_EASY_3.unity") or active_map_scene.ends_with("/COM2_HARD_1.unity") or active_map_scene.contains("/COM2_KILL_"):
 		Com2EasyVariantMapBuilder.build(parent, map_spawns)
+	elif active_map_scene.contains("/Lab_"):
+		LabArenaMapBuilder.build(parent, map_spawns)
 	else:
 		MapBuilder.build(parent, map_spawns)
 
@@ -243,6 +248,9 @@ func _select_standalone_map(map_name: String) -> bool:
 			standalone_map_name = "hard1"
 		"kill1", "kill2", "kill3", "kill4", "kill5", "kill6":
 			map_path = "res://data/maps/com2_kill_%s_spawns.json" % map_name.to_lower().trim_prefix("kill")
+			standalone_map_name = map_name.to_lower()
+		"labdefend1", "labdefend2", "labkill1", "labkill2", "labkill3":
+			map_path = "res://data/maps/%s_spawns.json" % map_name.to_lower().replace("labdefend", "lab_defend_").replace("labkill", "lab_kill_")
 			standalone_map_name = map_name.to_lower()
 		_:
 			return false
