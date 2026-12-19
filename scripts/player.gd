@@ -112,7 +112,7 @@ func apply_avatar_progression(levels: Dictionary) -> void:
 	if not hp_cfgs.is_empty():
 		var hp_cfg: Dictionary = hp_cfgs[0]
 		var level_value := float(avatar_hp_level)
-		max_health = maxf(1.0, hp_base + (float(hp_cfg.get("ParaA", 0.0)) * level_value * level_value + float(hp_cfg.get("ParaB", 0.0)) * level_value + float(hp_cfg.get("ParaC", 0.0))) * hp_ratio)
+		max_health = maxf(1.0, (hp_base + (float(hp_cfg.get("ParaA", 0.0)) * level_value * level_value + float(hp_cfg.get("ParaB", 0.0)) * level_value + float(hp_cfg.get("ParaC", 0.0))) * hp_ratio) / 5.0)
 	else:
 		max_health = hp_base
 	var damage_base := float(damage_stats.get("base", 10.0))
@@ -403,7 +403,7 @@ func reload() -> void:
 func take_damage(amount: float) -> void:
     if is_dead:
         return
-    var armor_reduction := clampf(avatar_armor * 0.005, 0.0, 0.35)
+    var armor_reduction := clampf(avatar_armor / 100.0, 0.0, 0.95)
     health = maxf(0.0, health - amount * (1.0 - armor_reduction))
     if health <= 0.0:
         is_dead = true
