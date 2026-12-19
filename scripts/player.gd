@@ -148,8 +148,14 @@ func configure_skill(config: Dictionary, level: int = 1) -> void:
 	skill_level = clampi(level, 1, int(skill_config.get("maxLevel", 20)))
 	skill_cooldown = 0.0
 
-func add_reserve_ammo(amount: int) -> void:
-    reserve_ammo += maxi(0, amount)
+func can_add_reserve_ammo(amount: int) -> bool:
+    return amount > 0 and ammo + reserve_ammo + amount <= 19999
+
+func add_reserve_ammo(amount: int) -> bool:
+    if not can_add_reserve_ammo(amount):
+        return false
+    reserve_ammo += amount
+    return true
 
 func equip_weapon(config: Dictionary) -> void:
     setup_weapon(config)
