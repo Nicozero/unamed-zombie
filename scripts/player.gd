@@ -18,6 +18,8 @@ var ammo := 30
 var reserve_ammo := 150
 var is_reloading := false
 var is_dead := false
+var avatar_reload_ratio := 1.0
+var rpg_shoot_lock_remaining := 0.0
 var gravity := 18.0
 var pitch := -0.12
 var fire_cooldown := 0.0
@@ -216,6 +218,7 @@ func configure_avatar(config: Dictionary) -> void:
 	if config.is_empty():
 		return
 	avatar_config = config.duplicate(true)
+	avatar_reload_ratio = maxf(0.01, float(config.get("reloadRatio", 1.0)))
 	avatar_skill_name = str(config.get("firstSkill", ""))
 	var stats: Dictionary = config.get("stats", {})
 	var hp_stats: Dictionary = stats.get("hp", {})
@@ -384,6 +387,7 @@ func _physics_process(delta: float) -> void:
     if is_dead:
         return
     fire_cooldown = maxf(0.0, fire_cooldown - delta)
+    rpg_shoot_lock_remaining = maxf(0.0, rpg_shoot_lock_remaining - delta)
     _recover_weapon_sight(delta)
     skill_cooldown = maxf(0.0, skill_cooldown - delta)
     _update_combo(delta)
@@ -414,6 +418,8 @@ func fire() -> void:
         return
     ammo -= 1
     fire_cooldown = fire_interval
+    if weapon_type.to_lower() == "rocketlauncher" or current_weapon_id.to_lower() == "rpg":
+        rpg_shoot_lock_remaining = 1.0
     var hit_any := false
     var weapon_type_lower := weapon_type.to_lower()
     var direction: Vector3 = -camera.global_transform.basis.z
@@ -585,11 +591,21 @@ func _transfer_reload_ammo() -> int:
     reserve_ammo -= loaded
     return loaded
 
+func can_start_reload() -> bool:
+    if is_dead or is_reloading or ammo >= magazine_size or reserve_ammo <= 0:
+        return false
+    if (weapon_type.to_lower() == "rocketlauncher" or current_weapon_id.to_lower() == "rpg") and rpg_shoot_lock_remaining > 0.0:
+        return false
+    return true
+
+func get_reload_animation_duration() -> float:
+    return reload_seconds / maxf(0.01, avatar_reload_ratio)
+
 func reload() -> void:
-    if is_reloading or _transfer_reload_ammo() <= 0:
+    if not can_start_reload() or _transfer_reload_ammo() <= 0:
         return
     is_reloading = true
-    await get_tree().create_timer(reload_seconds * 0.85).timeout
+    await get_tree().create_timer(get_reload_animation_duration() * 0.85).timeout
     if not is_inside_tree():
         return
     is_reloading = false
