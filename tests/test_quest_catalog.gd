@@ -2,6 +2,7 @@ extends SceneTree
 
 const QuestCatalog = preload("res://scripts/quest_catalog.gd")
 const CampaignDirectorScript = preload("res://scripts/campaign_director.gd")
+const WeaponCatalog = preload("res://scripts/weapon_catalog.gd")
 
 func _initialize() -> void:
 	QuestCatalog.load_all()
@@ -17,6 +18,16 @@ func _initialize() -> void:
 	var next_quest := QuestCatalog.get_next_quest(3)
 	if next_quest.get("level", 0) != 6 or next_quest.get("boss", "") != "Haoke_A":
 		failures.append("Quest progression after level 3 should unlock Haoke_A at level 6.")
+	WeaponCatalog.load_all()
+	for level in QuestCatalog.quests.keys():
+		var mission: Dictionary = QuestCatalog.get_quest(int(level))
+		var reward_weapon := str(mission.get("weapon", ""))
+		if not reward_weapon.is_empty() and not WeaponCatalog.weapon_configs.has(reward_weapon):
+			failures.append("Campaign level %d references missing weapon reward %s." % [int(level), reward_weapon])
+		if int(mission.get("mode", 0)) == 5 and str(mission.get("boss", "")).is_empty():
+			failures.append("Campaign boss mission at level %d has no configured boss." % int(level))
+		if int(mission.get("mode", 0)) == 4 and str(mission.get("avatar", "")).is_empty():
+			failures.append("Campaign rescue mission at level %d has no rescue character." % int(level))
 	var director: CampaignDirector = CampaignDirectorScript.new()
 	var rescue_quest := director.begin_for_wave(2)
 	if rescue_quest.is_empty() or not director.is_rescue_mission():
