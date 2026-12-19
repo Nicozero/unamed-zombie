@@ -53,6 +53,22 @@ func _run_checks() -> void:
         failures.append("A charmed Boomer explosion must damage nearby enemy zombies.")
     if not is_equal_approx(distant_enemy.health, distant_health_before):
         failures.append("A charmed Boomer explosion must not damage enemies outside its configured radius.")
+    var nearby_charmed_enemy = load("res://scripts/zombie.gd").new()
+    nearby_charmed_enemy.setup("Zombie", EnemyCatalog.get_enemy_config("Zombie"), 55.0, 9.0, 12.0, false)
+    nearby_charmed_enemy.is_charmed = true
+    nearby_charmed_enemy.add_to_group("zombies")
+    root.add_child(nearby_charmed_enemy)
+    nearby_charmed_enemy.global_position = Vector3(1.5, 0.0, 0.0)
+    var nearby_charmed_health_before := nearby_charmed_enemy.health
+    var charmed_attacker = load("res://scripts/zombie.gd").new()
+    charmed_attacker.setup("Boomer", EnemyCatalog.get_enemy_config("Boomer"), 55.0, 9.0, 17.0, false)
+    charmed_attacker.is_charmed = true
+    root.add_child(charmed_attacker)
+    charmed_attacker.global_position = Vector3.ZERO
+    charmed_attacker._explode()
+    if nearby_charmed_enemy.health >= nearby_charmed_health_before:
+        failures.append("A charmed Boomer must also damage nearby enchanted zombies, matching Enemy_Enchant_Set.")
+    nearby_charmed_enemy.queue_free()
     nearby_enemy.queue_free()
     distant_enemy.queue_free()
 
