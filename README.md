@@ -47,6 +47,14 @@ A native Godot reimplementation of the Unity project [COM-Zombies-2-Overhauled](
 ## Run
 Open this repository in Godot 4.7.2 and run `res://scenes/main.tscn`.
 
+The imported Daily Challenge data can be played as a standalone single-challenge run from a terminal:
+
+```sh
+godot --path . -- --mode=daily --daily-level=1
+```
+
+Choose a level from 1 to 26 with `--daily-level`. This mode loads that source-configured daily wave and ends when its enemies are defeated; it is a first-pass standalone mode, not the original daily rotation, reward or online-service flow.
+
 ## Headless data check
 Run from a terminal with Godot 4.7.2 installed:
 
