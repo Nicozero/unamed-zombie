@@ -286,7 +286,7 @@ static func get_side_finish_reward(day_level: int) -> int:
 	return result
 
 static func get_daily_finish_reward(day_level: int, crazy_daily: bool = false) -> int:
-	var ratio_key := "daily_b" if crazy_daily else "daily_a"
+	var ratio_key := "daily_a" if crazy_daily else "daily_b"
 	var ratio := float(mission_finish_reward_ratios.get(ratio_key, 10.0 if crazy_daily else 2.0))
 	return int(ratio * get_side_standard_reward_total(day_level))
 
