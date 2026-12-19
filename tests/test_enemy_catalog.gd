@@ -69,6 +69,17 @@ func _run_checks() -> void:
     charmed_target.take_damage(100.0, false)
     if charmed_death_events.size() != 1 or int(charmed_death_events[0][0]) != int(12.0 * float(EnemyCatalog.get_enemy_config("Zombie").get("reward_ratio", 1.0))) or bool(charmed_death_events[0][1]):
         failures.append("A zombie killed by another zombie must not award player cash or kill credit.")
+    for phase_boss_type in ["FatCook", "Halloween"]:
+        var phase_boss = load("res://scripts/zombie.gd").new()
+        phase_boss.setup(phase_boss_type, EnemyCatalog.get_enemy_config(phase_boss_type), 55.0, 9.0, 10.0, true)
+        root.add_child(phase_boss)
+        var phase_summons: Array = []
+        phase_boss.summon_minions_requested.connect(func(minion_type: String, count: int, origin: Vector3): phase_summons.append([minion_type, count, origin]))
+        phase_boss.take_damage(phase_boss.max_health * 0.6)
+        if not phase_summons.is_empty():
+            failures.append("%s must not summon minions directly from the half-HP phase transition." % phase_boss_type)
+        phase_boss.queue_free()
+
     if not EnemyCatalog.normal_waves.has(1):
         failures.append("Normal mission wave 1 missing.")
     else:
