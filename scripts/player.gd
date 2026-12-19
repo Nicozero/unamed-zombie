@@ -25,6 +25,10 @@ var weapon_damage := 34.0
 var fire_interval := 0.105
 var weapon_range := 70.0
 var weapon_config: Dictionary = {}
+var avatar_config: Dictionary = {}
+var avatar_skill_name := "Whirlwind"
+var avatar_damage_multiplier := 1.0
+var avatar_armor := 0.0
 var weapon_inventory: Dictionary = {}
 var camera: Camera3D
 var pivot: Node3D
@@ -58,8 +62,26 @@ func setup_weapon(config: Dictionary) -> void:
     fire_interval = maxf(0.05, float(config.get("fire_interval", fire_interval)))
     var configured_range := float(config.get("range", 0.0))
     weapon_range = configured_range if configured_range > 0.0 else 70.0
-    weapon_damage = 34.0 * float(config.get("damage_ratio", 1.0))
+    weapon_damage = 34.0 * float(config.get("damage_ratio", 1.0)) * avatar_damage_multiplier
     _rebuild_weapon_visual()
+
+func configure_avatar(config: Dictionary) -> void:
+	if config.is_empty():
+		return
+	avatar_config = config.duplicate(true)
+	avatar_skill_name = str(config.get("firstSkill", ""))
+	var stats: Dictionary = config.get("stats", {})
+	var hp_stats: Dictionary = stats.get("hp", {})
+	var speed_stats: Dictionary = stats.get("speed", {})
+	var damage_stats: Dictionary = stats.get("damage", {})
+	var armor_stats: Dictionary = stats.get("armor", {})
+	var source_hp := float(hp_stats.get("base", 500.0))
+	max_health = maxf(1.0, source_hp / 5.0)
+	health = max_health
+	move_speed = float(speed_stats.get("base", move_speed))
+	avatar_damage_multiplier = maxf(0.1, float(damage_stats.get("base", 10.0)) / 10.0)
+	avatar_armor = maxf(0.0, float(armor_stats.get("base", 0.0)))
+	weapon_damage = 34.0 * float(weapon_config.get("damage_ratio", 1.0)) * avatar_damage_multiplier
 
 func add_reserve_ammo(amount: int) -> void:
     reserve_ammo += maxi(0, amount)
@@ -327,7 +349,8 @@ func reload() -> void:
 func take_damage(amount: float) -> void:
     if is_dead:
         return
-    health = maxf(0.0, health - amount)
+    var armor_reduction := clampf(avatar_armor * 0.005, 0.0, 0.35)
+	health = maxf(0.0, health - amount * (1.0 - armor_reduction))
     if health <= 0.0:
         is_dead = true
         died.emit()
