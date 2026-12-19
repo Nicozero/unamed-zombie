@@ -46,6 +46,14 @@ func _run_checks() -> void:
 		failures.append("Skill upgrade price progression is not increasing.")
 	if AvatarCatalogScript.get_skill_upgrade_price(grenade, int(grenade.get("maxLevel", 20))) != 0:
 		failures.append("Maximum-level skill should not have an upgrade price.")
+	var human_hp_price := AvatarCatalogScript.get_avatar_upgrade_price(human, "hp", 1)
+	var human_damage_price := AvatarCatalogScript.get_avatar_upgrade_price(human, "damage", 1)
+	if human_hp_price != 1 or human_damage_price != 0:
+		failures.append("Avatar HP/damage upgrade prices do not match source parameter ratios.")
+	if not is_equal_approx(AvatarCatalogScript.get_avatar_stat_value(human, "damage", 60), float(human.get("stats", {}).get("damage", {}).get("max", 0.0))):
+		failures.append("Avatar damage quadratic progression does not reach source maximum.")
+	if AvatarCatalogScript.get_avatar_upgrade_price(human, "armor", 60) != 0:
+		failures.append("Maximum-level avatar armor should not have an upgrade price.")
 	if failures.is_empty():
 		print("AvatarCatalog checks passed: %d avatars, %d skills, combo and XP curves." % [AvatarCatalogScript.avatar_configs.size(), AvatarCatalogScript.skill_configs.size()])
 		quit(0)
