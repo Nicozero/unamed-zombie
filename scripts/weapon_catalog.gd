@@ -39,6 +39,10 @@ static func load_all() -> void:
 					"explode_range": 0.0,
 					"frozen_time": 0.0,
 					"upgrade_price_ratio": _number(parser, "upPriceRatio", 1.0),
+					"upgrade_currency_type": int(_number(parser, "UpgradeCurrencyType", 1.0)),
+					"damage_price_ratio": _number(parser, "upDamagePriceRatio", 1.0),
+					"frequency_price_ratio": _number(parser, "upFrequencyPriceRatio", 1.0),
+					"clip_price_ratio": _number(parser, "upClipPriceRatio", 1.0),
 					"combo_base": _number(parser, "ComboBase", 0.0)
 				}
 			elif not active_name.is_empty():
@@ -125,3 +129,23 @@ static func get_weapon_damage_per_shot(config: Dictionary, damage_level: int = 1
 	var standard_dps := get_standard_weapon_dps(level)
 	var frequency_at_damage_level := get_weapon_frequency(config, level)
 	return standard_dps * frequency_at_damage_level * float(config.get("damage_ratio", 1.0))
+
+
+static func get_weapon_upgrade_price(config: Dictionary, track: String, current_level: int) -> int:
+	var max_level := maxi(1, int(config.get("max_level", 1)))
+	if current_level >= max_level or current_level < 1:
+		return 0
+	var next_level := current_level + 1
+	var curve_name := "StandardWeaponVoucher" if int(config.get("upgrade_currency_type", 1)) == 2 else "StandardWeaponPrice"
+	var ratio_key := "damage_price_ratio"
+	match track.to_lower():
+		"frequency":
+			ratio_key = "frequency_price_ratio"
+		"clip":
+			ratio_key = "clip_price_ratio"
+		"damage":
+			ratio_key = "damage_price_ratio"
+		_:
+			return 0
+	var base_price := get_standard_weapon_value(curve_name, next_level)
+	return int(base_price * float(config.get("upgrade_price_ratio", 1.0)) * float(config.get(ratio_key, 1.0)))
