@@ -63,7 +63,7 @@ func _ready() -> void:
     root.add_child(objective_label)
 
     var help := Label.new()
-    help.text = "WASD move • Mouse aim • LMB fire • F skill • U skill • L avatar level • H HP • J damage • K armor • R reload • B buy weapon • 1-9 equip • V ammo • O weapon damage • P fire rate • C magazine • E rescue/extract • ESC cursor"
+    help.text = "WASD move • Mouse aim • LMB fire • F skill • U skill • L avatar level • H HP • J damage • K armor • R reload • B buy weapon • 1-9 equip • V shop ammo • N battle ammo • O weapon damage • P fire rate • C magazine • E rescue/extract • ESC cursor"
     help.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
     help.position.y = -34
     help.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
