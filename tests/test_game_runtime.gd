@@ -151,6 +151,24 @@ func _run_runtime_check() -> void:
         push_error("Wrestler wind attack did not load its source cooldown.")
         quit(1)
         return
+    var enchanted_target = ZombieScript.new()
+    enchanted_target.setup("Zombie", EnemyCatalog.get_enemy_config("Zombie"), 55.0, 9.0, 10.0, false)
+    enchanted_target.is_charmed = true
+    enchanted_target.add_to_group("zombies")
+    root.add_child(enchanted_target)
+    enchanted_target.global_position = Vector3(101.5, 0.0, 100.0)
+    var enchanted_health_before: float = enchanted_target.health
+    var normal_boomer = ZombieScript.new()
+    normal_boomer.setup("Boomer", EnemyCatalog.get_enemy_config("Boomer"), 55.0, 9.0, 10.0, false)
+    root.add_child(normal_boomer)
+    normal_boomer.global_position = Vector3(100.0, 0.0, 100.0)
+    normal_boomer._explode()
+    if not (enchanted_target.health < enchanted_health_before):
+        push_error("Normal Boomer must damage enchanted enemies in the source Enemy_Enchant_Set.")
+        quit(1)
+        return
+    enchanted_target.queue_free()
+
     boss_probe.free()
     halloween_probe.free()
     haoke_probe.free()
