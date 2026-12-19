@@ -7,6 +7,7 @@ var damage := 120.0
 var blast_radius := 4.0
 var lifetime := 5.0
 var owner_rid := RID()
+var homing_target: Node3D
 var blast_color := Color(1.0, 0.42, 0.12)
 
 func configure(direction: Vector3, base_damage: float, radius: float, speed: float, source_rid: RID, color: Color) -> void:
@@ -34,6 +35,10 @@ func _process(delta: float) -> void:
 	if lifetime <= 0.0:
 		explode_at(global_position)
 		return
+	if is_instance_valid(homing_target):
+		var target_point: Vector3 = homing_target.global_position + Vector3.UP * 0.8
+		var desired_direction := (target_point - global_position).normalized()
+		travel_direction = travel_direction.slerp(desired_direction, clampf(delta * 2.5, 0.0, 1.0)).normalized()
 	var next_position := global_position + travel_direction * travel_speed * delta
 	var query := PhysicsRayQueryParameters3D.create(global_position, next_position)
 	query.exclude = [owner_rid]
