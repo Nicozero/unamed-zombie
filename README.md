@@ -9,7 +9,8 @@ This repository contains the first native Godot migration slice for the Unity pr
 
 ## Current playable migration slice
 - Third-person character movement and camera look
-- Hitscan rifle with magazine, reserve ammo and reload
+- Source-derived weapon catalog scaffold (MP5, Winchester 1200, M16, XM-1014, AK-47, Gatling and FN2000) in `scripts/weapon_catalog.gd`
+- Hitscan rifle foundation with magazine, reserve ammo and reload
 - Zombie chase/attack AI and damage/death handling
 - Wave spawning, kill tracking and basic HUD
 - Greybox arena generated at runtime (no imported Unity binaries)
