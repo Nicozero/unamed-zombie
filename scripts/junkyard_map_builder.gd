@@ -11,7 +11,9 @@ static func build(parent: Node3D, data: Dictionary) -> void:
 	var center := _point(data.get("arena_center", [-2.0, 0.0, 5.0]))
 	var size := _point(data.get("arena_size", [82.0, 0.0, 82.0]))
 	_build_bounds(parent, center, size)
-	_build_grave(parent, _point(data.get("grave_spawns", []), Vector3(-13.64, 0.0, -2.21)))
+	var graves: Array = data.get("grave_spawns", [])
+	var grave_position := _point(graves[0], Vector3(-13.64, 0.0, -2.21)) if not graves.is_empty() else Vector3(-13.64, 0.0, -2.21)
+	_build_grave(parent, grave_position)
 	_build_nests(parent, data.get("nest_spawns", []))
 	_build_props(parent, data.get("props", []))
 
