@@ -6,18 +6,21 @@ const CONCRETE_COLOR := Color(0.29, 0.30, 0.28)
 const GRAVE_COLOR := Color(0.31, 0.30, 0.28)
 const NEST_COLOR := Color(0.10, 0.24, 0.18)
 const GLOW_COLOR := Color(0.16, 0.72, 0.38)
+const SEWER_COLOR := Color(0.12, 0.15, 0.15)
+const PIPE_COLOR := Color(0.25, 0.29, 0.29)
+const METAL_COLOR := Color(0.22, 0.25, 0.27)
 
 static func build(parent: Node3D, map_data: Dictionary) -> void:
 	_build_perimeter(parent)
 	_build_grave(parent, _point(map_data.get("grave_spawns", []), 0, Vector3(39.7, 0.0, -13.9)))
 	_build_nests(parent, map_data.get("nest_spawns", []))
-	_build_cover(parent)
+	_build_source_landmarks(parent)
 
 static func _build_perimeter(parent: Node3D) -> void:
-	_add_box(parent, "NorthBoundary", Vector3(-10.0, 1.2, -58.0), Vector3(120.0, 2.4, 1.0), WALL_COLOR)
-	_add_box(parent, "SouthBoundary", Vector3(-10.0, 1.2, 42.0), Vector3(120.0, 2.4, 1.0), WALL_COLOR)
-	_add_box(parent, "WestBoundary", Vector3(-70.0, 1.2, -8.0), Vector3(1.0, 2.4, 100.0), WALL_COLOR)
-	_add_box(parent, "EastBoundary", Vector3(50.0, 1.2, -8.0), Vector3(1.0, 2.4, 100.0), WALL_COLOR)
+	_add_box(parent, "NorthBoundary", Vector3(5.0, 1.3, -48.0), Vector3(76.0, 2.6, 1.0), WALL_COLOR)
+	_add_box(parent, "SouthBoundary", Vector3(5.0, 1.3, 12.0), Vector3(76.0, 2.6, 1.0), WALL_COLOR)
+	_add_box(parent, "WestBoundary", Vector3(-33.0, 1.3, -18.0), Vector3(1.0, 2.6, 61.0), WALL_COLOR)
+	_add_box(parent, "EastBoundary", Vector3(43.0, 1.3, -18.0), Vector3(1.0, 2.6, 61.0), WALL_COLOR)
 
 static func _build_grave(parent: Node3D, point: Vector3) -> void:
 	_add_box(parent, "GraveBase", point + Vector3(0.0, 0.12, 0.0), Vector3(2.8, 0.24, 1.7), GRAVE_COLOR)
@@ -59,21 +62,78 @@ static func _build_nests(parent: Node3D, points: Array) -> void:
 		core.material_override = core_material
 		root.add_child(core)
 
-static func _build_cover(parent: Node3D) -> void:
-	var placements := [
-		[Vector3(-15.0, 0.8, -12.0), Vector3(4.0, 1.6, 1.5)],
-		[Vector3(12.0, 0.8, -12.0), Vector3(4.0, 1.6, 1.5)],
-		[Vector3(-12.0, 0.8, -32.0), Vector3(1.6, 1.6, 5.0)],
-		[Vector3(9.0, 0.8, -32.0), Vector3(1.6, 1.6, 5.0)],
-		[Vector3(-29.0, 0.8, -22.0), Vector3(5.0, 1.6, 1.5)],
-		[Vector3(28.0, 0.8, -29.0), Vector3(5.0, 1.6, 1.5)],
-		[Vector3(-29.0, 0.8, -43.0), Vector3(1.5, 1.6, 5.0)],
-		[Vector3(29.0, 0.8, -43.0), Vector3(1.5, 1.6, 5.0)]
+static func _build_source_landmarks(parent: Node3D) -> void:
+	# Source anchors are extracted from COM2_EASY_1.unity. Dimensions are collision/visual approximations.
+	var walls := [
+		["WallCluster_NorthEast", Vector3(17.88, 1.25, -37.70), Vector3(8.0, 2.5, 0.65), PI],
+		["WallCluster_NorthWest", Vector3(-17.64, 1.25, -38.05), Vector3(8.0, 2.5, 0.65), PI],
+		["WallCluster_CentreEast", Vector3(17.43, 1.25, -22.20), Vector3(7.0, 2.5, 0.65), PI],
+		["WallCluster_SouthWest", Vector3(-18.08, 1.25, -2.54), Vector3(8.0, 2.5, 0.65), PI]
 	]
-	for index in range(placements.size()):
-		var item: Array = placements[index]
-		_add_box(parent, "ConcreteCover_%02d" % (index + 1), item[0], item[1], CONCRETE_COLOR)
+	for item in walls:
+		_add_rotated_box(parent, str(item[0]), item[1], item[2], WALL_COLOR, float(item[3]))
+	_add_rotated_box(parent, "SewageChannel_North", Vector3(0.27, 0.10, -40.45), Vector3(15.0, 0.20, 2.0), SEWER_COLOR, PI * 0.5)
+	_add_rotated_box(parent, "SewageChannel_Centre", Vector3(-20.03, 0.10, -20.50), Vector3(13.0, 0.20, 2.0), SEWER_COLOR, PI * 0.5)
+	_add_rotated_box(parent, "SewageChannel_East", Vector3(0.30, 0.10, -17.98), Vector3(2.0, 0.20, 13.0), SEWER_COLOR, 0.0)
+	_add_rotated_box(parent, "PartitionDoor_North", Vector3(0.27, 1.1, -40.45), Vector3(3.8, 2.2, 0.45), METAL_COLOR, PI * 0.5)
+	_add_rotated_box(parent, "PartitionDoor_West", Vector3(-17.64, 1.1, -38.05), Vector3(3.8, 2.2, 0.45), METAL_COLOR, PI * 0.5)
+	_add_rotated_box(parent, "PartitionDoor_East", Vector3(17.43, 1.1, -22.20), Vector3(3.8, 2.2, 0.45), METAL_COLOR, PI * 0.5)
+	_add_rotated_box(parent, "CloughBlock_South", Vector3(0.0, 0.7, -9.87), Vector3(5.0, 1.4, 1.2), CONCRETE_COLOR, 0.0)
+	_add_rotated_box(parent, "CloughBlock_West", Vector3(-10.07, 0.7, 0.0), Vector3(4.0, 1.4, 1.2), CONCRETE_COLOR, 0.0)
+	_add_rotated_box(parent, "CloughBlock_East", Vector3(10.05, 0.7, 0.0), Vector3(4.0, 1.4, 1.2), CONCRETE_COLOR, 0.0)
+	_add_rotated_box(parent, "WoodBox_Source", Vector3(-20.82, 0.65, -42.41), Vector3(1.3, 1.3, 1.3), GRAVE_COLOR, -2.715)
+	_add_rotated_box(parent, "ConcreteObstacle_A", Vector3(-20.36, 0.6, -15.95), Vector3(2.4, 1.2, 2.4), CONCRETE_COLOR, PI * 0.5)
+	_add_rotated_box(parent, "ConcreteObstacle_B", Vector3(8.8, 0.6, -19.81), Vector3(2.4, 1.2, 2.4), CONCRETE_COLOR, 0.0)
+	_add_pipe(parent, "WaterPipe_Source_A", Vector3(-7.27, 0.55, -5.98), 0.42, 4.0, PIPE_COLOR, 1.676)
+	_add_pipe(parent, "WaterPipe_Source_B", Vector3(3.66, 0.55, 2.97), 0.35, 3.2, PIPE_COLOR, PI)
 
+static func _add_rotated_box(parent: Node3D, node_name: String, position: Vector3, dimensions: Vector3, color: Color, yaw: float) -> void:
+	var body := StaticBody3D.new()
+	body.name = node_name
+	body.position = position
+	body.rotation.y = yaw
+	var visual := MeshInstance3D.new()
+	var mesh := BoxMesh.new()
+	mesh.size = dimensions
+	visual.mesh = mesh
+	var material := StandardMaterial3D.new()
+	material.albedo_color = color
+	material.roughness = 0.95
+	visual.material_override = material
+	body.add_child(visual)
+	var collider := CollisionShape3D.new()
+	var shape := BoxShape3D.new()
+	shape.size = dimensions
+	collider.shape = shape
+	body.add_child(collider)
+	parent.add_child(body)
+
+static func _add_pipe(parent: Node3D, node_name: String, position: Vector3, radius: float, length: float, color: Color, yaw: float) -> void:
+	var body := StaticBody3D.new()
+	body.name = node_name
+	body.position = position
+	body.rotation.y = yaw
+	var visual := MeshInstance3D.new()
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = radius
+	mesh.bottom_radius = radius
+	mesh.height = length
+	visual.mesh = mesh
+	visual.rotation.z = PI * 0.5
+	var material := StandardMaterial3D.new()
+	material.albedo_color = color
+	material.metallic = 0.45
+	material.roughness = 0.65
+	visual.material_override = material
+	body.add_child(visual)
+	var collider := CollisionShape3D.new()
+	var shape := CapsuleShape3D.new()
+	shape.radius = radius
+	shape.height = length
+	collider.shape = shape
+	collider.rotation.z = PI * 0.5
+	body.add_child(collider)
+	parent.add_child(body)
 static func _add_box(parent: Node3D, node_name: String, position: Vector3, dimensions: Vector3, color: Color) -> void:
 	var body := StaticBody3D.new()
 	body.name = node_name
