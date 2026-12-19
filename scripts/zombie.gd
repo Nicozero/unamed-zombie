@@ -214,7 +214,7 @@ func _trigger_boss_phase() -> void:
 	if enemy_type in ["FatCook", "FatCook_E"]:
 		var minion_type := "BoomerTimer_E" if enemy_type.ends_with("_E") else "BoomerTimer"
 		var minion_count := 12 if enemy_type.ends_with("_E") else 8
-		summon_minions_requested.emit(minion_type, minion_count, global_position)
+		summon_minions_requested.emit(minion_type, minion_count, global_position if is_inside_tree() else position)
 	elif enemy_type in ["Halloween", "Halloween_E"]:
 		var minion_type := "HalloweenSub_E" if enemy_type.ends_with("_E") else "HalloweenSub"
 		var minion_count := 3 if enemy_type.ends_with("_E") else 2
