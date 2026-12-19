@@ -118,18 +118,23 @@ func apply_freeze(duration: float) -> void:
 	_freeze_timer = maxf(_freeze_timer, duration)
 	move_speed = 0.0
 
+func _update_freeze(delta: float) -> bool:
+	if _freeze_timer <= 0.0:
+		return false
+	_freeze_timer = maxf(0.0, _freeze_timer - delta)
+	if _freeze_timer <= 0.0:
+		move_speed = _pre_freeze_speed
+		_pre_freeze_speed = 0.0
+		return false
+	velocity = Vector3.ZERO
+	return true
+
 func _physics_process(delta: float) -> void:
 	if is_dead or not is_instance_valid(target):
 		return
-	if _freeze_timer > 0.0:
-		_freeze_timer = maxf(0.0, _freeze_timer - delta)
-		if _freeze_timer <= 0.0:
-			move_speed = _pre_freeze_speed
-			_pre_freeze_speed = 0.0
-		else:
-			velocity = Vector3.ZERO
-			move_and_slide()
-			return
+	if _update_freeze(delta):
+		move_and_slide()
+		return
 	attack_timer = maxf(0.0, attack_timer - delta)
 	if is_boss:
 		_boss_skill_timer = maxf(0.0, _boss_skill_timer - delta)
