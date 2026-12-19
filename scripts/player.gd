@@ -29,6 +29,10 @@ var avatar_config: Dictionary = {}
 var avatar_skill_name := "Whirlwind"
 var avatar_damage_multiplier := 1.0
 var avatar_armor := 0.0
+var skill_config: Dictionary = {}
+var skill_cooldown := 0.0
+var skill_level := 1
+var active_whirlwind := false
 var weapon_inventory: Dictionary = {}
 var camera: Camera3D
 var pivot: Node3D
@@ -82,6 +86,10 @@ func configure_avatar(config: Dictionary) -> void:
 	avatar_damage_multiplier = maxf(0.1, float(damage_stats.get("base", 10.0)) / 10.0)
 	avatar_armor = maxf(0.0, float(armor_stats.get("base", 0.0)))
 	weapon_damage = 34.0 * float(weapon_config.get("damage_ratio", 1.0)) * avatar_damage_multiplier
+
+func configure_skill(config: Dictionary) -> void:
+	skill_config = config.duplicate(true)
+	skill_cooldown = 0.0
 
 func add_reserve_ammo(amount: int) -> void:
     reserve_ammo += maxi(0, amount)
@@ -181,6 +189,9 @@ func _physics_process(delta: float) -> void:
     if is_dead:
         return
     fire_cooldown = maxf(0.0, fire_cooldown - delta)
+    skill_cooldown = maxf(0.0, skill_cooldown - delta)
+    if Input.is_action_just_pressed("skill"):
+        use_skill()
     var input_2d := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
     var direction := (transform.basis * Vector3(input_2d.x, 0, input_2d.y)).normalized()
     velocity.x = direction.x * move_speed
@@ -355,3 +366,162 @@ func take_damage(amount: float) -> void:
         is_dead = true
         died.emit()
         Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+
+func use_skill() -> void:
+	if is_dead or skill_config.is_empty() or skill_cooldown > 0.0:
+		return
+	var skill_name := str(skill_config.get("name", avatar_skill_name))
+	var stats: Dictionary = skill_config.get("stats", {})
+	var cooldown_stats: Dictionary = stats.get("cdtime", {})
+	var cooldown := _skill_stat(cooldown_stats, "base", 10.0)
+	skill_cooldown = maxf(0.1, cooldown)
+	match skill_name:
+		"Whirlwind":
+			_start_whirlwind(stats)
+		"Grenade":
+			_throw_skill_grenade(stats)
+		"BaseballRobot":
+			_deploy_pitcher(stats)
+		"Scarecrow":
+			_deploy_scarecrow(stats)
+		"Enchant":
+			_charm_nearest_zombie(stats)
+		_:
+			skill_cooldown = 0.0
+
+func _skill_stat(stats: Dictionary, key: String, fallback: float) -> float:
+	return float(stats.get(key, fallback))
+
+func _start_whirlwind(stats: Dictionary) -> void:
+	if active_whirlwind:
+		return
+	active_whirlwind = true
+	var duration := _skill_stat(stats.get("lifetime", {}), "base", 4.0)
+	var frequency := maxf(0.1, _skill_stat(stats.get("frequency", {}), "base", 0.5))
+	var damage := _skill_stat(stats.get("damage", {}), "base", 90.0) * avatar_damage_multiplier
+	var radius := _skill_stat(stats.get("range", {}), "base", 5.0)
+	_run_whirlwind(duration, frequency, damage, radius)
+
+func _run_whirlwind(duration: float, frequency: float, damage: float, radius: float) -> void:
+	var elapsed := 0.0
+	while elapsed < duration and is_inside_tree() and not is_dead:
+		_damage_enemies_in_radius(global_position, radius, damage)
+		var pulse := minf(frequency, duration - elapsed)
+		await get_tree().create_timer(pulse).timeout
+		elapsed += pulse
+	active_whirlwind = false
+
+func _throw_skill_grenade(stats: Dictionary) -> void:
+	var damage := _skill_stat(stats.get("damage", {}), "base", 21.0) * avatar_damage_multiplier
+	var radius := _skill_stat(stats.get("range", {}), "base", 3.0)
+	var origin := camera.global_position + (-camera.global_transform.basis.z) * 1.0
+	var marker := MeshInstance3D.new()
+	var mesh := SphereMesh.new()
+	mesh.radius = 0.18
+	mesh.height = 0.36
+	marker.mesh = mesh
+	var material := StandardMaterial3D.new()
+	material.albedo_color = Color(0.18, 0.32, 0.12)
+	marker.material_override = material
+	get_tree().current_scene.add_child(marker)
+	marker.global_position = origin
+	var direction := -camera.global_transform.basis.z
+	var destination := global_position + direction * minf(7.0, radius + 3.0) + Vector3.UP * 0.2
+	var tween := create_tween()
+	tween.tween_property(marker, "global_position", destination, 0.55)
+	await tween.finished
+	if is_instance_valid(marker):
+		marker.queue_free()
+	_damage_enemies_in_radius(destination, radius, damage)
+
+func _deploy_pitcher(stats: Dictionary) -> void:
+	var duration := _skill_stat(stats.get("lifetime", {}), "base", 12.0)
+	var frequency := maxf(0.1, _skill_stat(stats.get("frequency", {}), "base", 0.2))
+	var damage := _skill_stat(stats.get("damage", {}), "base", 60.0) * avatar_damage_multiplier
+	var radius := _skill_stat(stats.get("range", {}), "base", 30.0)
+	var turret := Node3D.new()
+	turret.name = "RoboPitcher"
+	get_tree().current_scene.add_child(turret)
+	turret.global_position = global_position + (-global_transform.basis.z) * 1.8
+	var base := MeshInstance3D.new()
+	var base_mesh := CylinderMesh.new()
+	base_mesh.top_radius = 0.42
+	base_mesh.bottom_radius = 0.5
+	base_mesh.height = 0.75
+	base.mesh = base_mesh
+	base.position.y = 0.38
+	var base_mat := StandardMaterial3D.new()
+	base_mat.albedo_color = Color(0.18, 0.25, 0.32)
+	base.material_override = base_mat
+	turret.add_child(base)
+	var head := MeshInstance3D.new()
+	var head_mesh := SphereMesh.new()
+	head_mesh.radius = 0.32
+	head_mesh.height = 0.55
+	head.mesh = head_mesh
+	head.position.y = 0.95
+	head.material_override = base_mat
+	turret.add_child(head)
+	_run_pitcher(turret, duration, frequency, damage, radius)
+
+func _run_pitcher(turret: Node3D, duration: float, frequency: float, damage: float, radius: float) -> void:
+	var elapsed := 0.0
+	while elapsed < duration and is_instance_valid(turret) and is_inside_tree():
+		var target_enemy: Node3D
+		var best_distance := radius
+		for enemy in get_tree().get_nodes_in_group("zombies"):
+			if not is_instance_valid(enemy) or enemy.is_dead:
+				continue
+			var distance := turret.global_position.distance_to(enemy.global_position)
+			if distance < best_distance:
+				best_distance = distance
+				target_enemy = enemy
+		if is_instance_valid(target_enemy):
+			var from := turret.global_position + Vector3.UP * 1.0
+			var to := target_enemy.global_position + Vector3.UP * 0.8
+			var query := PhysicsRayQueryParameters3D.create(from, to)
+			query.exclude = [get_rid()]
+			var hit := get_world_3d().direct_space_state.intersect_ray(query)
+			if hit.is_empty() or hit.get("collider") == target_enemy:
+				target_enemy.take_damage(damage)
+		var pulse := minf(frequency, duration - elapsed)
+		await get_tree().create_timer(pulse).timeout
+		elapsed += pulse
+	if is_instance_valid(turret):
+		turret.queue_free()
+
+func _deploy_scarecrow(stats: Dictionary) -> void:
+	var health_value := _skill_stat(stats.get("hp", {}), "base", 300.0)
+	var duration := _skill_stat(stats.get("frequency", {}), "base", 5.0)
+	var decoy_script = load("res://scripts/skill_decoy.gd")
+	var decoy = decoy_script.new()
+	get_tree().current_scene.add_child(decoy)
+	decoy.global_position = global_position + (-global_transform.basis.z) * 4.0
+	decoy.setup(health_value, duration)
+	for enemy in get_tree().get_nodes_in_group("zombies"):
+		if is_instance_valid(enemy) and enemy.global_position.distance_to(decoy.global_position) <= _skill_stat(stats.get("range", {}), "base", 10.0):
+			enemy.apply_taunt(decoy, duration)
+
+func _charm_nearest_zombie(stats: Dictionary) -> void:
+	var radius := _skill_stat(stats.get("range", {}), "base", 0.0)
+	if radius <= 0.0:
+		radius = 20.0
+	var nearest: Node3D
+	var best_distance := radius
+	for enemy in get_tree().get_nodes_in_group("zombies"):
+		if not is_instance_valid(enemy) or enemy.is_dead or enemy.is_charmed:
+			continue
+		var distance := global_position.distance_to(enemy.global_position)
+		if distance < best_distance:
+			best_distance = distance
+			nearest = enemy
+	if is_instance_valid(nearest):
+		nearest.charm_for_duration(10.0)
+
+func _damage_enemies_in_radius(center: Vector3, radius: float, damage: float) -> void:
+	for enemy in get_tree().get_nodes_in_group("zombies"):
+		if not is_instance_valid(enemy) or enemy.is_dead:
+			continue
+		if center.distance_to(enemy.global_position) <= radius:
+			enemy.take_damage(damage)
