@@ -6,6 +6,7 @@ const HudScript = preload("res://scripts/hud.gd")
 const EnemyCatalog = preload("res://scripts/enemy_catalog.gd")
 const WeaponCatalog = preload("res://scripts/weapon_catalog.gd")
 const SideQuestCatalogScript = preload("res://scripts/side_quest_catalog.gd")
+const AvatarCatalogScript = preload("res://scripts/avatar_catalog.gd")
 const DEFAULT_MAP_SPAWNS_PATH := "res://data/maps/com2_easy_1_spawns.json"
 const JunkyardMapBuilder = preload("res://scripts/junkyard_map_builder.gd")
 const DepotMapBuilder = preload("res://scripts/depot_map_builder.gd")
@@ -58,6 +59,7 @@ var saved_progress: Dictionary = {}
 var save_timer := 0.0
 var daily_challenge_mode := false
 var daily_challenge_level := 1
+var selected_avatar_name := "Human"
 var side_quest_mode := false
 var side_quest_level := 1
 var side_quest_use_spare := false
@@ -72,6 +74,7 @@ func _ready() -> void:
 	WeaponCatalog.load_all()
 	QuestCatalog.load_all()
 	SideQuestCatalogScript.load_all()
+	AvatarCatalogScript.load_all()
 	saved_progress = SaveManagerScript.load_progress()
 	cash = int(saved_progress.get("cash", 0))
 	kills = int(saved_progress.get("kills", 0))
@@ -104,6 +107,7 @@ func _ready() -> void:
 		saved_weapon_id = "MP5"
 	player.current_weapon_id = ""
 	player.setup_weapon(WeaponCatalog.get_weapon(saved_weapon_id))
+	player.configure_avatar(AvatarCatalogScript.get_avatar(selected_avatar_name))
 	player.health = clampf(float(saved_progress.get("health", player.max_health)), 1.0, player.max_health)
 	player.died.connect(_on_player_died)
 	hud = HudScript.new()
@@ -116,7 +120,13 @@ func _ready() -> void:
 
 func _parse_game_mode_arguments() -> void:
 	for argument in OS.get_cmdline_user_args():
-		if argument == "--mode=daily":
+		if argument.begins_with("--avatar="):
+			var requested_avatar := argument.trim_prefix("--avatar=")
+			if AvatarCatalogScript.avatar_configs.has(requested_avatar):
+				selected_avatar_name = requested_avatar
+			else:
+				push_warning("Unknown avatar %s; using Human." % requested_avatar)
+		elif argument == "--mode=daily":
 			daily_challenge_mode = true
 		elif argument.begins_with("--daily-level="):
 			daily_challenge_level = clampi(int(argument.trim_prefix("--daily-level=")), 1, 26)
