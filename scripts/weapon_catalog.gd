@@ -24,6 +24,7 @@ static func load_all() -> void:
 					"damage_ratio": _number(parser, "dmgRatio", 1.0),
 					"initial_bullets": int(_number(parser, "initBullet", 90.0)),
 					"buy_bullets": int(_number(parser, "buyBulletCount", 90.0)),
+					"bullet_shop_price": int(_number(parser, "bulletShopPrice", 250.0)),
 					"max_level": int(_number(parser, "maxLevel", 1.0)),
 					"unlock_day": int(_number(parser, "unlockDay", 0.0)),
 					"fire_interval": 0.15,
