@@ -15,6 +15,10 @@ func _run_checks() -> void:
     else:
         if int(mp5.get("magazine_size", 0)) != 150:
             failures.append("MP5 magazine capacity does not match source config.")
+        if int(mp5.get("price", -1)) != 0 or int(mp5.get("bullet_shop_price", 0)) != 250:
+            failures.append("MP5 weapon and ammo shop prices do not match source config.")
+        if mp5.get("display_name", "") != "MP5":
+            failures.append("MP5 display name was not imported.")
         if int(mp5.get("initial_bullets", 0)) != 200:
             failures.append("MP5 starting ammunition does not match source config.")
         if not is_equal_approx(float(mp5.get("fire_interval", 0.0)), 0.13):
