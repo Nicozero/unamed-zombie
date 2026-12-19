@@ -187,6 +187,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		_upgrade_weapon("clip")
 	elif event.keycode == KEY_X:
 		_upgrade_weapon("range")
+	elif event.keycode == KEY_Z:
+		_upgrade_weapon("stretch")
 	elif event.keycode == KEY_E:
 		_try_extract()
 	elif event.keycode >= KEY_1 and event.keycode <= KEY_9:
