@@ -274,6 +274,10 @@ func _explode() -> void:
 				explosion_targets.append(enemy)
 	else:
 		explosion_targets = get_tree().get_nodes_in_group("player")
+		# Unity's normal Boomer also hits Enemy_Enchant_Set, not only players.
+		for enemy in get_tree().get_nodes_in_group("zombies"):
+			if enemy != self and is_instance_valid(enemy) and not enemy.is_dead and enemy.is_charmed:
+				explosion_targets.append(enemy)
 	for victim in explosion_targets:
 		if not is_instance_valid(victim) or not victim.has_method("take_damage"):
 			continue
