@@ -52,6 +52,8 @@ func setup(type_name: String, config: Dictionary, standard_hp: float, standard_d
 	is_boss = boss
 	_boss_config_extra = config.get("extra", {}).duplicate(true)
 	var extra: Dictionary = config.get("extra", {})
+	if enemy_type.begins_with("Boomer") and randi_range(0, 99) % 2 == 1:
+		move_speed *= float(extra.get("speedUpRatio", 1.0))
 	explode_range = float(extra.get("explodeRange", 3.0))
 	if enemy_type.begins_with("Clown"):
 		attack_range = maxf(attack_range, float(extra.get("specailAttackRange", attack_range)))
