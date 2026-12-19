@@ -300,6 +300,13 @@ func _run_runtime_check() -> void:
         quit(1)
         return
 
+    game.wave = 19
+    game._start_next_wave()
+    if game.wave != 20 or not game.campaign.is_boss_mission() or game.campaign.get_boss_to_spawn() != "Halloween" or not game.active_map_scene.ends_with("/Junkyard.unity") or game.map_root.get_node_or_null("JunkyardNest_17") == null:
+        push_error("Campaign level 20 did not reuse the Junkyard map for its Halloween boss encounter.")
+        quit(1)
+        return
+
     game.wave = 24
     game._start_next_wave()
     if game.wave != 25 or not game.campaign.is_boss_mission() or not game.active_map_scene.ends_with("/Lab_Boss_02.unity") or game.map_root.get_node_or_null("LabBossNest_10") == null or game.map_root.get_node_or_null("LabBossSpawnAnchor") == null:
