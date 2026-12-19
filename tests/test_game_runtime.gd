@@ -135,9 +135,7 @@ func _run_runtime_check() -> void:
         push_error("IceGun freeze effect did not stop zombie movement for the source duration.")
         quit(1)
         return
-    ice_probe.target = game.player
-    ice_probe._physics_process(3.0)
-    if not is_equal_approx(ice_probe.move_speed, unfrozen_speed):
+    if ice_probe._update_freeze(3.0) or not is_equal_approx(ice_probe.move_speed, unfrozen_speed):
         push_error("Frozen zombie did not recover its original movement speed.")
         quit(1)
         return
