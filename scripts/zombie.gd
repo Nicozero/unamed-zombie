@@ -39,7 +39,7 @@ var charm_timer := 0.0
 var taunt_timer := 0.0
 var _original_target: Node3D
 
-func setup(type_name: String, config: Dictionary, standard_hp: float, standard_dps: float, boss: bool = false) -> void:
+func setup(type_name: String, config: Dictionary, standard_hp: float, standard_dps: float, standard_reward: float = 10.0, boss: bool = false) -> void:
 	enemy_type = type_name
 	max_health = maxf(1.0, standard_hp * float(config.get("hp_ratio", 1.0)))
 	health = max_health
@@ -48,13 +48,12 @@ func setup(type_name: String, config: Dictionary, standard_hp: float, standard_d
 	attack_range = float(config.get("attack_range", 1.2))
 	view_range = float(config.get("view_range", 20.0))
 	attack_interval = maxf(0.25, float(config.get("attack_frequency", 1.6)))
-	reward_value = int(standard_dps * 2.0 * float(config.get("reward_ratio", 1.0)))
+	reward_value = int(standard_reward * float(config.get("reward_ratio", 1.0)))
 	is_boss = boss
 	if is_boss:
 		max_health *= 12.0
 		health = max_health
 		attack_damage *= 1.5
-		reward_value *= 15
 		move_speed *= 0.82
 	_boss_config_extra = config.get("extra", {}).duplicate(true)
 	var extra: Dictionary = config.get("extra", {})
