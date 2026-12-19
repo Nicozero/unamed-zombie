@@ -125,7 +125,7 @@ static func _load_campaign_boss_waves() -> void:
 			elif node_name == "enemy" and current_level > 0:
 				current_groups.append({
 					"type": parser.get_named_attribute_value_safe("type"),
-						"count": maxi(1, int(parser.get_named_attribute_value_safe("count"))),
+					"count": maxi(1, int(parser.get_named_attribute_value_safe("count"))),
 					"spawn": parser.get_named_attribute_value_safe("spawn")
 				})
 		elif parser.get_node_type() == XMLParser.NODE_ELEMENT_END and parser.get_node_name() == "WaveBoss":
