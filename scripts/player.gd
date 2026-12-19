@@ -189,12 +189,13 @@ func fire() -> void:
         var blast_radius := 4.0
         var projectile_speed := 20.0
         var projectile_color := Color(1.0, 0.38, 0.12)
+        var source_blast_radius := float(weapon_config.get("explode_range", 0.0))
+        if source_blast_radius > 0.0:
+            blast_radius = source_blast_radius
         if weapon_type_lower == "rpg":
             projectile_damage = weapon_damage * 4.0
-            blast_radius = 5.5
         elif weapon_type_lower == "ioncannon":
             projectile_damage = weapon_damage * 4.5
-            blast_radius = 6.0
             projectile_speed = 28.0
             projectile_color = Color(0.25, 0.75, 1.0)
         var projectile = ProjectileScript.new()
@@ -218,6 +219,8 @@ func fire() -> void:
             var collider = hit.get("collider")
             if collider and collider.has_method("take_damage"):
                 collider.take_damage(damage_per_pellet)
+                if weapon_type.to_lower() == "icegun" and collider.has_method("apply_freeze"):
+                    collider.apply_freeze(float(weapon_config.get("frozen_time", 2.5)))
 
 func reload() -> void:
     if is_reloading or ammo >= magazine_size or reserve_ammo <= 0:
