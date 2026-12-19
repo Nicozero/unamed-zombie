@@ -1,0 +1,263 @@
+{
+  "source_scene": "Assets/Scene/Scenes/Lab_Boss_02.unity",
+  "coordinate_note": "Unity Transform anchors extracted from Lab_Boss_02.unity; the Scene_Config +10000 Y staging offset is omitted. The lab floor is at approximately Y=-4.9.",
+  "arena_center": [
+    40,
+    -4.9,
+    -30
+  ],
+  "arena_size": [
+    130,
+    0,
+    110
+  ],
+  "player_spawn": [
+    41.17826,
+    -4.777344,
+    -69.7078
+  ],
+  "boss_spawn": [
+    40.937197,
+    -4.775391,
+    -9.210968
+  ],
+  "grave_spawns": [],
+  "nest_spawns": [
+    [
+      48.497406,
+      -4.808594,
+      -30.299103
+    ],
+    [
+      58.1334,
+      -4.808594,
+      -0.46854347
+    ],
+    [
+      28.097801,
+      -4.808594,
+      5.169553
+    ],
+    [
+      14.203533,
+      -4.808594,
+      6.6052027
+    ],
+    [
+      70.53718,
+      -4.808594,
+      4.2469435
+    ],
+    [
+      13.643812,
+      -4.808594,
+      -3.1338174
+    ],
+    [
+      34.222153,
+      -4.808594,
+      -32.263584
+    ],
+    [
+      31.890703,
+      -4.808594,
+      6.1575603
+    ],
+    [
+      71.56229,
+      -4.808594,
+      -6.824199
+    ],
+    [
+      45.72962,
+      -4.808594,
+      -13.17996
+    ]
+  ],
+  "props": [
+    {
+      "name": "LabDoor_A_WestNorth",
+      "position": [
+        0,
+        -4.948242,
+        20.000332
+      ]
+    },
+    {
+      "name": "LabDoor_A_EastNorth",
+      "position": [
+        101.925,
+        -4.948242,
+        0.145724
+      ]
+    },
+    {
+      "name": "LabDoor_A_EastCentre",
+      "position": [
+        81.96153,
+        -4.948242,
+        -19.820564
+      ]
+    },
+    {
+      "name": "LabDoor_A_EastSouth",
+      "position": [
+        41.073463,
+        -4.935547,
+        -80.395134
+      ]
+    },
+    {
+      "name": "LabDoor_A_MidEast",
+      "position": [
+        60.961178,
+        -4.948242,
+        -40.2816
+      ]
+    },
+    {
+      "name": "LabDoor_A_WestCentre",
+      "position": [
+        -0.027849,
+        -4.948242,
+        -19.962782
+      ]
+    },
+    {
+      "name": "LabDoor_A_MidSouth",
+      "position": [
+        21.037813,
+        -4.948242,
+        -40.162075
+      ]
+    },
+    {
+      "name": "LabDoor_A_NorthEast",
+      "position": [
+        81.89552,
+        -4.948242,
+        20.13353
+      ]
+    },
+    {
+      "name": "LabDoor_E_Centre",
+      "position": [
+        41.068535,
+        -4.912109,
+        -20.009785
+      ]
+    },
+    {
+      "name": "LabDoor_E_South",
+      "position": [
+        41.068535,
+        -4.912109,
+        -60.16423
+      ]
+    },
+    {
+      "name": "LabDoor_E_West",
+      "position": [
+        20.489037,
+        -4.928711,
+        0
+      ]
+    },
+    {
+      "name": "LabCrate_A",
+      "position": [
+        40.937371,
+        -2.938191,
+        -4.004881
+      ]
+    },
+    {
+      "name": "LabCrate_B",
+      "position": [
+        33.33304,
+        -4.949,
+        -25.240086
+      ]
+    },
+    {
+      "name": "LabCrate_C",
+      "position": [
+        -9.359852,
+        -4.949,
+        -16.202042
+      ]
+    },
+    {
+      "name": "LabCrate_D",
+      "position": [
+        55.809242,
+        -4.949,
+        9.12828
+      ]
+    },
+    {
+      "name": "LabCrate_E",
+      "position": [
+        88.9884,
+        -4.949,
+        15.074231
+      ]
+    },
+    {
+      "name": "LabPlant_A",
+      "position": [
+        29.02255,
+        -3.573781,
+        -28.152022
+      ]
+    },
+    {
+      "name": "LabPlant_B",
+      "position": [
+        28.980583,
+        -3.573781,
+        12.126179
+      ]
+    },
+    {
+      "name": "LabPlant_C",
+      "position": [
+        52.941189,
+        -3.573781,
+        12.126179
+      ]
+    },
+    {
+      "name": "LabPlant_D",
+      "position": [
+        93.9123,
+        -3.573781,
+        12.149599
+      ]
+    },
+    {
+      "name": "LabPlant_E",
+      "position": [
+        -12.040588,
+        -3.573781,
+        11.983443
+      ]
+    },
+    {
+      "name": "LabPlant_F",
+      "position": [
+        52.983156,
+        -3.573781,
+        -28.152022
+      ]
+    },
+    {
+      "name": "LabPlant_G",
+      "position": [
+        69.951694,
+        -3.573781,
+        12.149599
+      ]
+    }
+  ]
+}
