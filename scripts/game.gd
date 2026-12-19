@@ -34,8 +34,11 @@ var rescue_npc: Node3D
 var wave_cleared := false
 var saved_progress: Dictionary = {}
 var save_timer := 0.0
+var daily_challenge_mode := false
+var daily_challenge_level := 1
 
 func _ready() -> void:
+	_parse_game_mode_arguments()
 	EnemyCatalog.load_all()
 	WeaponCatalog.load_all()
 	QuestCatalog.load_all()
@@ -74,7 +77,17 @@ func _ready() -> void:
 	hud = HudScript.new()
 	add_child(hud)
 	_start_next_wave()
+	if daily_challenge_mode and is_instance_valid(hud):
+		hud.update_objective("DAILY CHALLENGE %02d / 26" % daily_challenge_level)
 	_save_progress()
+
+
+func _parse_game_mode_arguments() -> void:
+	for argument in OS.get_cmdline_user_args():
+		if argument == "--mode=daily":
+			daily_challenge_mode = true
+		elif argument.begins_with("--daily-level="):
+			daily_challenge_level = clampi(int(argument.trim_prefix("--daily-level=")), 1, 26)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not event is InputEventKey or not event.pressed or event.echo or game_over:
@@ -178,18 +191,26 @@ func _build_world() -> void:
 func _start_next_wave() -> void:
 	wave += 1
 	wave_cleared = false
-	spawn_plan = EnemyCatalog.get_wave(wave)
-	var quest := campaign.begin_for_wave(wave)
-	var boss_groups := EnemyCatalog.get_endless_boss_wave(wave)
 	bosses_remaining = 0
-	for boss_group in boss_groups:
-		var marked_group: Dictionary = boss_group.duplicate(true)
-		marked_group["boss"] = true
-		bosses_remaining += int(marked_group.get("count", 1))
-		spawn_plan.append(marked_group)
-	if not quest.is_empty() and campaign.is_boss_mission():
-		spawn_plan.append({"type": campaign.get_boss_to_spawn(), "count": 1, "spawn": "grave", "boss": true})
-		bosses_remaining += 1
+	if daily_challenge_mode:
+		spawn_plan = EnemyCatalog.get_daily_wave(daily_challenge_level)
+		if spawn_plan.is_empty():
+			game_over = true
+			if is_instance_valid(hud):
+				hud.show_message("DAILY CHALLENGE DATA UNAVAILABLE")
+			return
+	else:
+		spawn_plan = EnemyCatalog.get_wave(wave)
+		var quest := campaign.begin_for_wave(wave)
+		var boss_groups := EnemyCatalog.get_endless_boss_wave(wave)
+		for boss_group in boss_groups:
+			var marked_group: Dictionary = boss_group.duplicate(true)
+			marked_group["boss"] = true
+			bosses_remaining += int(marked_group.get("count", 1))
+			spawn_plan.append(marked_group)
+		if not quest.is_empty() and campaign.is_boss_mission():
+			spawn_plan.append({"type": campaign.get_boss_to_spawn(), "count": 1, "spawn": "grave", "boss": true})
+			bosses_remaining += 1
 	spawn_group_index = 0
 	spawn_group_remaining = 0
 	spawn_timer = 0.25
@@ -259,7 +280,13 @@ func _on_zombie_died(reward: int) -> void:
 	cash += reward
 	alive_zombies = maxi(0, alive_zombies - 1)
 	if alive_zombies == 0 and spawn_group_index >= spawn_plan.size() and spawn_group_remaining <= 0:
-		if campaign != null and campaign.is_rescue_mission():
+		if daily_challenge_mode:
+			game_over = true
+			_save_progress()
+			if is_instance_valid(hud):
+				hud.update_objective("DAILY CHALLENGE COMPLETE")
+				hud.show_message("DAILY CHALLENGE CLEARED!")
+		elif campaign != null and campaign.is_rescue_mission():
 			wave_cleared = true
 			if campaign.rescue_person_found:
 				campaign.on_wave_cleared()
