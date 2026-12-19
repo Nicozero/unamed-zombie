@@ -4,6 +4,7 @@ class_name SurvivorPlayer
 const ProjectileScript = preload("res://scripts/explosive_projectile.gd")
 const AvatarCatalogScript = preload("res://scripts/avatar_catalog.gd")
 const ComboProgressionScript = preload("res://scripts/combo_progression.gd")
+const WeaponCatalogScript = preload("res://scripts/weapon_catalog.gd")
 
 signal died
 
