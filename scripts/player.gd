@@ -110,7 +110,8 @@ func _current_weapon_save_data() -> Dictionary:
 		"reserve": reserve_ammo,
 		"damage_level": weapon_damage_level,
 		"frequency_level": weapon_frequency_level,
-		"clip_level": weapon_clip_level
+		"clip_level": weapon_clip_level,
+		"range_level": weapon_range_level
 	}
 
 func get_weapon_upgrade_price(track: String) -> int:
@@ -119,6 +120,8 @@ func get_weapon_upgrade_price(track: String) -> int:
 		level = weapon_frequency_level
 	elif track == "clip":
 		level = weapon_clip_level
+	elif track == "range":
+		level = weapon_range_level
 	elif track != "damage":
 		return 0
 	return WeaponCatalogScript.get_weapon_upgrade_price(weapon_config, track, level)
@@ -138,6 +141,10 @@ func apply_weapon_upgrade(track: String) -> bool:
 			if weapon_clip_level >= max_level:
 				return false
 			weapon_clip_level += 1
+		"range":
+			if weapon_range_level >= max_level:
+				return false
+			weapon_range_level += 1
 		_:
 			return false
 	if track == "clip":
@@ -147,6 +154,12 @@ func apply_weapon_upgrade(track: String) -> bool:
 	elif track == "frequency":
 		base_fire_interval = maxf(0.05, WeaponCatalogScript.get_weapon_frequency(weapon_config, weapon_frequency_level))
 		fire_interval = maxf(0.05, base_fire_interval / combo_rate_ratio)
+	elif track == "range":
+		var range_base := float(weapon_config.get("range", 0.0))
+		var range_max := float(weapon_config.get("range_max", range_base))
+		weapon_range = range_base + float(weapon_range_level - 1) * (range_max - range_base) / float(maxi(1, max_level - 1))
+		if weapon_range <= 0.0:
+			weapon_range = 70.0
 	elif track == "damage":
 		base_weapon_damage = WeaponCatalogScript.get_weapon_damage_per_shot(weapon_config, weapon_damage_level) * avatar_damage_multiplier
 		weapon_damage = base_weapon_damage * combo_damage_ratio
