@@ -40,6 +40,7 @@ var wave := 0
 var kills := 0
 var cash := 0
 var vouchers := 0
+var crystals := 0
 var owned_weapons: Array[String] = ["MP5"]
 var alive_zombies := 0
 var spawn_plan: Array = []
@@ -84,6 +85,7 @@ func _ready() -> void:
 	saved_progress = SaveManagerScript.load_progress()
 	cash = int(saved_progress.get("cash", 0))
 	vouchers = int(saved_progress.get("vouchers", 0))
+	crystals = int(saved_progress.get("crystals", 0))
 	saved_skill_levels = saved_progress.get("skill_levels", {}).duplicate(true) if saved_progress.get("skill_levels", {}) is Dictionary else {}
 	saved_avatar_progress = saved_progress.get("avatar_progress", {}).duplicate(true) if saved_progress.get("avatar_progress", {}) is Dictionary else {}
 	if not skill_level_was_overridden:
@@ -174,7 +176,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.keycode == KEY_L:
 		_upgrade_avatar_level()
 	elif event.keycode == KEY_V:
-		_buy_ammo()
+		_buy_ammo(false)
+	elif event.keycode == KEY_N:
+		_buy_ammo(true)
 	elif event.keycode == KEY_O:
 		_upgrade_weapon("damage")
 	elif event.keycode == KEY_P:
@@ -755,26 +759,49 @@ func _upgrade_weapon(track: String) -> void:
 	if is_instance_valid(hud):
 		hud.show_message("%s UPGRADED — %d %s" % [track.to_upper(), price, "CASH" if currency_type == 1 else "VOUCHERS"])
 
-func _buy_ammo() -> void:
+func _buy_ammo(battle_purchase: bool = false) -> void:
 	if not is_instance_valid(player):
 		return
-	var price := int(player.weapon_config.get("bullet_shop_price", 250))
-	var amount := int(player.weapon_config.get("buy_bullets", 90))
+	var config: Dictionary = player.weapon_config
+	var price := int(config.get("bullet_battle_price", 450)) if battle_purchase else int(config.get("bullet_shop_price", 250))
+	var amount := int(float(config.get("buy_bullets", 90)) * float(config.get("battle_bullet_count_ratio", 1.0))) if battle_purchase else int(config.get("buy_bullets", 90))
+	var currency_type := int(config.get("bullet_battle_currency_type", 1)) if battle_purchase else int(config.get("bullet_shop_currency_type", 1))
 	if amount <= 0:
-		amount = 90
-	if not player.can_add_reserve_ammo(amount):
+		return
+	if not battle_purchase and not player.can_add_reserve_ammo(amount):
 		if is_instance_valid(hud):
 			hud.show_message("AMMO INVENTORY FULL")
 		return
-	if cash < price:
+	var currency_name := "CASH"
+	var balance := cash
+	if currency_type == 2:
+		currency_name = "VOUCHERS"
+		balance = vouchers
+	elif currency_type == 3:
+		currency_name = "CRYSTALS"
+		balance = crystals
+	elif currency_type != 1:
 		if is_instance_valid(hud):
-			hud.show_message("NEED $%d FOR AMMO" % price)
+			hud.show_message("UNSUPPORTED AMMO CURRENCY")
 		return
-	cash -= price
-	player.add_reserve_ammo(amount)
+	if balance < price:
+		if is_instance_valid(hud):
+			hud.show_message("NEED %d %s FOR AMMO" % [price, currency_name])
+		return
+	if battle_purchase:
+		player.add_battle_reserve_ammo(amount)
+	else:
+		player.add_reserve_ammo(amount)
+	if currency_type == 1:
+		cash -= price
+	elif currency_type == 2:
+		vouchers -= price
+	else:
+		crystals -= price
 	_save_progress()
 	if is_instance_valid(hud):
 		hud.show_message("+%d AMMO" % amount)
+
 
 func _on_player_died() -> void:
 	game_over = true
@@ -987,6 +1014,7 @@ func _save_progress() -> void:
 		"kills": kills,
 		"cash": cash,
 		"vouchers": vouchers,
+		"crystals": crystals,
 		"owned_weapons": owned_weapons.duplicate(),
 		"current_weapon": player.current_weapon_id,
 		"health": player.health,
