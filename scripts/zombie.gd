@@ -33,6 +33,7 @@ var _boss_wind_timer := 0.0
 var _boss_config_extra: Dictionary = {}
 var _freeze_timer := 0.0
 var _pre_freeze_speed := 0.0
+var _body_material: StandardMaterial3D
 
 func setup(type_name: String, config: Dictionary, standard_hp: float, standard_dps: float, boss: bool = false) -> void:
 	enemy_type = type_name
@@ -80,10 +81,10 @@ func _build_body() -> void:
 	mesh.height = 1.7
 	visual.mesh = mesh
 	visual.position.y = 0.88
-	var material := StandardMaterial3D.new()
-	material.albedo_color = Color(0.72, 0.24, 0.12) if is_boss else _body_color()
-	material.roughness = 0.95
-	visual.material_override = material
+	_body_material = StandardMaterial3D.new()
+	_body_material.albedo_color = Color(0.72, 0.24, 0.12) if is_boss else _body_color()
+	_body_material.roughness = 0.95
+	visual.material_override = _body_material
 	if is_boss:
 		visual.scale = Vector3(1.65, 1.55, 1.65)
 	add_child(visual)
@@ -94,7 +95,7 @@ func _build_body() -> void:
 	head_mesh.height = 0.5
 	head.mesh = head_mesh
 	head.position = Vector3(0, 1.82, 0)
-	head.material_override = material
+	head.material_override = _body_material
 	add_child(head)
 
 func _body_color() -> Color:
@@ -117,6 +118,10 @@ func apply_freeze(duration: float) -> void:
 		_pre_freeze_speed = move_speed
 	_freeze_timer = maxf(_freeze_timer, duration)
 	move_speed = 0.0
+	if is_instance_valid(_body_material):
+		_body_material.albedo_color = Color(0.35, 0.78, 0.95)
+		_body_material.emission_enabled = true
+		_body_material.emission = Color(0.12, 0.55, 0.9)
 
 func _update_freeze(delta: float) -> bool:
 	if _freeze_timer <= 0.0:
@@ -125,6 +130,9 @@ func _update_freeze(delta: float) -> bool:
 	if _freeze_timer <= 0.0:
 		move_speed = _pre_freeze_speed
 		_pre_freeze_speed = 0.0
+		if is_instance_valid(_body_material):
+			_body_material.albedo_color = Color(0.72, 0.24, 0.12) if is_boss else _body_color()
+			_body_material.emission_enabled = false
 		return false
 	velocity = Vector3.ZERO
 	return true
