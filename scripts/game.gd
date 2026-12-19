@@ -212,10 +212,12 @@ func _equip_weapon(weapon_id: String) -> void:
 
 func _buy_next_weapon() -> void:
 	var candidates: Array = []
+	print("SHOP DEBUG cash=", cash, " wave=", wave, " weapon_count=", WeaponCatalog.weapon_configs.size())
 	for weapon_id in WeaponCatalog.weapon_configs.keys():
 		if owned_weapons.has(weapon_id):
 			continue
 		var config: Dictionary = WeaponCatalog.get_weapon(str(weapon_id))
+		print("SHOP ITEM ", weapon_id, " price=", config.get("price", -1), " unlock=", config.get("unlock_day", -1))
 		if int(config.get("unlock_day", 0)) <= wave and int(config.get("price", 0)) > 0:
 			candidates.append({"id": str(weapon_id), "config": config})
 	candidates.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
