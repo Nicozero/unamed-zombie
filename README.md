@@ -16,7 +16,7 @@ A native Godot reimplementation of the Unity project [COM-Zombies-2-Overhauled](
 - Held automatic fire, hitscan and special weapon attacks, magazine management and reload
 - Enemy archetypes driven by the original `EnemyCfg.txt` tuning values, with raycast-based obstacle steering during pursuit
 - Zombie, nurse, boomer and clown attack patterns (melee, ranged spit/throw, and suicide explosion)
-- Original normal mission and campaign boss-wave compositions from `EnemyWaveNormalCfg.txt` and `EnemyWaveBossCfg.txt`, including endless fallback entries
+- Original normal mission and campaign boss-wave and daily challenge compositions from `EnemyWaveNormalCfg.txt`, `EnemyWaveBossCfg.txt` and `EnemyWaveDailyCfg.txt`, including endless fallback entries
 - Weapon shop imports source prices, display names, unlock days, magazine sizes, damage ratios, fire intervals and ammunition prices
 - Cash rewards from kills; buy eligible weapons with B, equip owned weapons with 1–9, and buy reserve ammo with V
 - MP5 magazine capacity, starting ammunition and fire interval are initialized from the original `WeaponCfg.txt`
@@ -58,7 +58,7 @@ godot --headless --path . --script res://tests/test_game_runtime.gd
 ```
 
 ## Porting status
-This remains an incremental reimplementation, not a feature-complete recreation of every Unity mode. Enemy, normal-wave, campaign boss-wave, endless boss-wave, weapon and main-quest configuration is imported; core endless-wave combat, first-pass boss abilities, rescue/boss campaign objectives, weapon purchases/rewards and persistent progress are implemented. The current campaign flow reuses the COM2 Easy 1 gameplay map; the distinct Unity scenes named by the source quest configuration are not yet converted. Rescue interaction and several boss abilities are functional first-pass approximations, not exact reproductions of the Unity mission controllers and animation timelines.
+This remains an incremental reimplementation, not a feature-complete recreation of every Unity mode. Enemy, normal-wave, campaign boss-wave, daily challenge, endless boss-wave, weapon and main-quest configuration is imported; core endless-wave combat, first-pass boss abilities, rescue/boss campaign objectives, weapon purchases/rewards and persistent progress are implemented. The current campaign flow reuses the COM2 Easy 1 gameplay map; the distinct Unity scenes named by the source quest configuration are not yet converted. Rescue interaction and several boss abilities are functional first-pass approximations, not exact reproductions of the Unity mission controllers and animation timelines.
 
 ## Conversion notes
 Unity `.asset`, `.prefab`, `.unity`, `.anim` and `.mat` files are not directly loadable in Godot. Gameplay behavior is being reimplemented in GDScript; scene geometry, models, textures, animation and audio require separate conversion or replacement. The current map structures, survivor and weapon models use procedural placeholder meshes. Original character models, source map meshes, animation clips, textures, effects and audio have not yet been converted.
