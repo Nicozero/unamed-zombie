@@ -7,14 +7,13 @@ A native Godot reimplementation of the Unity project [COM-Zombies-2-Overhauled](
 - GDScript
 - 3D desktop gameplay prototype (keyboard and mouse)
 - Original enemy, normal-wave and weapon tuning XML are preserved under `data/` and parsed at runtime
-- COM2 Easy 1 player/grave/nest spawn markers are extracted from the original Unity scene
 - COM2 Easy 1 spawn anchors are extracted from the Unity scene hierarchy, including player, grave, ten nests and rescue NPC/home markers
 - Procedural map landmarks follow source transform positions for wall clusters, sewer channels, partition doors, obstacles and pipes; their dimensions remain approximations rather than imported Unity mesh bounds
 
 ## Current gameplay foundation
 - Third-person over-the-shoulder camera with mouse look
 - WASD movement and jump
-- Held automatic fire, hitscan weapon, magazine and reload
+- Held automatic fire, hitscan and special weapon attacks, magazine management and reload
 - Enemy archetypes driven by the original `EnemyCfg.txt` tuning values, with raycast-based obstacle steering during pursuit
 - Zombie, nurse, boomer and clown attack patterns (melee, ranged spit/throw, and suicide explosion)
 - Original normal mission wave compositions from `EnemyWaveNormalCfg.txt`, including endless fallback entries
@@ -42,8 +41,8 @@ A native Godot reimplementation of the Unity project [COM-Zombies-2-Overhauled](
 | Buy next eligible weapon | B |
 | Equip owned weapon slots | 1–9 |
 | Buy reserve ammunition | V |
-| Release mouse | Escape; click to recapture
-Rescue / extract | E |
+| Release mouse | Escape; click to recapture |
+| Rescue / extract | E |
 
 ## Run
 Open this repository in Godot 4.7.2 and run `res://scenes/main.tscn`.
