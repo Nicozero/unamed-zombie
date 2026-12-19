@@ -9,6 +9,7 @@ const DEFAULT_MAP_SPAWNS_PATH := "res://data/maps/com2_easy_1_spawns.json"
 const JunkyardMapBuilder = preload("res://scripts/junkyard_map_builder.gd")
 const DepotMapBuilder = preload("res://scripts/depot_map_builder.gd")
 const ChurchMapBuilder = preload("res://scripts/church_map_builder.gd")
+const Com2Zero1MapBuilder = preload("res://scripts/com2_zero_1_map_builder.gd")
 var map_spawns_path := DEFAULT_MAP_SPAWNS_PATH
 const MapBuilder = preload("res://scripts/com2_easy_1_map_builder.gd")
 const CampaignDirectorScript = preload("res://scripts/campaign_director.gd")
@@ -197,6 +198,8 @@ func _build_selected_map(parent: Node3D) -> void:
 		DepotMapBuilder.build(parent, map_spawns)
 	elif active_map_scene.ends_with("/Church.unity"):
 		ChurchMapBuilder.build(parent, map_spawns)
+	elif active_map_scene.ends_with("/COM2_ZERO_1.unity"):
+		Com2Zero1MapBuilder.build(parent, map_spawns)
 	else:
 		MapBuilder.build(parent, map_spawns)
 
@@ -210,6 +213,8 @@ func _ensure_map_for_quest(quest: Dictionary) -> void:
 			map_path = "res://data/maps/depot_spawns.json"
 		"Church":
 			map_path = "res://data/maps/church_spawns.json"
+		"COM2_ZERO_1":
+			map_path = "res://data/maps/com2_zero_1_spawns.json"
 		_:
 			return
 	if active_map_scene.ends_with("/" + scene_name + ".unity"):
