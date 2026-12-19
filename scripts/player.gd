@@ -471,7 +471,7 @@ func _run_pitcher(turret: Node3D, duration: float, frequency: float, damage: flo
 		var target_enemy: Node3D
 		var best_distance := radius
 		for enemy in get_tree().get_nodes_in_group("zombies"):
-			if not is_instance_valid(enemy) or enemy.is_dead:
+			if not is_instance_valid(enemy) or enemy.is_dead or enemy.is_charmed:
 				continue
 			var distance := turret.global_position.distance_to(enemy.global_position)
 			if distance < best_distance:
@@ -521,7 +521,7 @@ func _charm_nearest_zombie(stats: Dictionary) -> void:
 
 func _damage_enemies_in_radius(center: Vector3, radius: float, damage: float) -> void:
 	for enemy in get_tree().get_nodes_in_group("zombies"):
-		if not is_instance_valid(enemy) or enemy.is_dead:
+		if not is_instance_valid(enemy) or enemy.is_dead or enemy.is_charmed:
 			continue
 		if center.distance_to(enemy.global_position) <= radius:
 			enemy.take_damage(damage)
