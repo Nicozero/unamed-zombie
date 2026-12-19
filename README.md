@@ -39,7 +39,9 @@ A native Godot reimplementation of the Unity project [COM-Zombies-2-Overhauled](
 | Look | Mouse |
 | Fire | Hold left mouse button |
 | Avatar skill | F (uses the selected character's configured skill and cooldown) |
-| Upgrade avatar skill | U (spends cash; saves level per character) | |
+| Upgrade avatar skill | U (spends cash; saves level per character) |
+| Upgrade avatar level | L (also raises HP and damage levels) |
+| Upgrade HP / damage / armor | H / J / K (cash-funded, per-character) |
 | Reload | R |
 | Jump | Space |
 | Buy next eligible weapon | B |
@@ -49,7 +51,7 @@ A native Godot reimplementation of the Unity project [COM-Zombies-2-Overhauled](
 | Rescue / extract | E |
 
 ## Run
-Open this repository in Godot 4.7.2 and run `res://scenes/main.tscn`. Choose one of the five imported character stat profiles at launch with `--avatar=Human`, `--avatar=Mike`, `--avatar=Cowboy`, `--avatar=Swat` or `--avatar=Doctor`. The runtime applies imported base HP, movement speed, damage and a provisional armor reduction. Press F to activate the selected character's implemented first-pass skill; press U to buy skill levels using an estimated curve based on the imported upgrade parameters. Skill levels are saved per avatar. The original upgrade formula/UI, exact combat timings, animations, VFX and audio are not fully reproduced.
+Open this repository in Godot 4.7.2 and run `res://scenes/main.tscn`. Choose one of the five imported character stat profiles at launch with `--avatar=Human`, `--avatar=Mike`, `--avatar=Cowboy`, `--avatar=Swat` or `--avatar=Doctor`. The runtime applies imported avatar progression curves. Press L to purchase an avatar level (raising HP and damage levels as in the source logic); H, J and K purchase HP, damage and armor levels independently. U upgrades the character skill, and F activates it. Avatar and skill levels are saved per character. HP, damage, armor and avatar-level prices use formulas from the source AvatarData.cs; skill pricing remains an inferred curve. Original animations, VFX and audio are not fully reproduced.
 
 The imported Daily Challenge data can be played as a standalone single-challenge run from a terminal:
 
