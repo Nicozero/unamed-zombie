@@ -29,6 +29,7 @@ var base_weapon_damage := 1.56
 var weapon_damage_level := 1
 var weapon_frequency_level := 1
 var weapon_clip_level := 1
+var weapon_range_level := 1
 var base_fire_interval := 0.105
 var fire_interval := 0.105
 var combo_value := 0.0
@@ -75,6 +76,7 @@ func setup_weapon(config: Dictionary) -> void:
         weapon_damage_level = clampi(int(saved.get("damage_level", 1)), 1, maxi(1, int(config.get("max_level", 1))))
         weapon_frequency_level = clampi(int(saved.get("frequency_level", 1)), 1, maxi(1, int(config.get("max_level", 1))))
         weapon_clip_level = clampi(int(saved.get("clip_level", 1)), 1, maxi(1, int(config.get("max_level", 1))))
+        weapon_range_level = clampi(int(saved.get("range_level", 1)), 1, maxi(1, int(config.get("max_level", 1))))
         ammo = int(saved.get("ammo", magazine_size))
         reserve_ammo = int(saved.get("reserve", 0))
     else:
@@ -84,6 +86,7 @@ func setup_weapon(config: Dictionary) -> void:
         weapon_damage_level = 1
         weapon_frequency_level = 1
         weapon_clip_level = 1
+        weapon_range_level = 1
         weapon_inventory[next_weapon_id] = _current_weapon_save_data()
     var clip_conf_base := int(config.get("magazine_size", magazine_size))
     var clip_conf_max := int(config.get("magazine_max", clip_conf_base))
@@ -92,8 +95,11 @@ func setup_weapon(config: Dictionary) -> void:
     ammo = mini(ammo, magazine_size)
     base_fire_interval = maxf(0.05, WeaponCatalogScript.get_weapon_frequency(config, weapon_frequency_level))
     fire_interval = maxf(0.05, base_fire_interval / combo_rate_ratio)
-    var configured_range := float(config.get("range", 0.0))
-    weapon_range = configured_range if configured_range > 0.0 else 70.0
+    var range_base := float(config.get("range", 0.0))
+    var range_max := float(config.get("range_max", range_base))
+    weapon_range = range_base + float(weapon_range_level - 1) * (range_max - range_base) / float(maxi(1, max_level - 1))
+    if weapon_range <= 0.0:
+        weapon_range = 70.0
     base_weapon_damage = WeaponCatalogScript.get_weapon_damage_per_shot(config, weapon_damage_level) * avatar_damage_multiplier
     weapon_damage = base_weapon_damage * combo_damage_ratio
     _rebuild_weapon_visual()
