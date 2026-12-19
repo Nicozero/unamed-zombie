@@ -8,6 +8,7 @@ A native Godot reimplementation of the Unity project [COM-Zombies-2-Overhauled](
 - 3D desktop gameplay prototype (keyboard and mouse)
 - Original enemy, normal-wave and weapon tuning XML are preserved under `data/` and parsed at runtime
 - COM2 Easy 1 player/grave/nest spawn markers are extracted from the original Unity scene
+- Procedural COM2 Easy 1 landmarks now render the grave, all ten nest markers, perimeter collision walls and additional concrete cover (geometry is a clearly marked placeholder reconstruction, not imported Unity meshes)
 
 ## Current gameplay foundation
 - Third-person over-the-shoulder camera with mouse look
@@ -42,7 +43,7 @@ godot --headless --path . --script res://tests/test_game_runtime.gd
 ```
 
 ## Porting status
-This is an incremental port, not a claim that every Unity feature has already been recreated. The source contains hundreds of gameplay scripts and Unity scenes. The current branch establishes the runtime foundation and converts enemy, normal-wave and weapon tuning data, plus spawn markers for the COM2 Easy 1 scene. Next work includes weapon selection/upgrades and ammo pickups, player state/animation logic, mission objectives, boss-specific mechanics, full map geometry reconstruction, UI/progression, audio and asset migration.
+This is an incremental port, not a claim that every Unity feature has already been recreated. The source contains hundreds of gameplay scripts and Unity scenes. The current branch establishes the runtime foundation and converts enemy, normal-wave and weapon tuning data, plus spawn markers for the COM2 Easy 1 scene. Next work includes weapon selection/upgrades and ammo pickups, player state/animation logic, mission objectives, boss-specific mechanics, accurate source-mesh map reconstruction, UI/progression, audio and asset migration.
 
 ## Conversion notes
 Unity `.asset`, `.prefab`, `.unity`, `.anim` and `.mat` files are not directly loadable in Godot. Gameplay behavior is being reimplemented in GDScript; scene geometry, models, textures, animation and audio require separate conversion or replacement. The current arena and characters use procedural placeholder meshes.
