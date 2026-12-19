@@ -31,6 +31,31 @@ func _run_checks() -> void:
     root.add_child(boomer)
     if not (is_equal_approx(boomer.move_speed, 4.0) or is_equal_approx(boomer.move_speed, 5.2)):
         failures.append("Boomer movement must use its configured walkSpeed and optional 1.3x run variant.")
+    var charmed_boomer = load("res://scripts/zombie.gd").new()
+    charmed_boomer.setup("Boomer", EnemyCatalog.get_enemy_config("Boomer"), 55.0, 9.0, 17.0, false)
+    charmed_boomer.is_charmed = true
+    root.add_child(charmed_boomer)
+    charmed_boomer.global_position = Vector3.ZERO
+    var nearby_enemy = load("res://scripts/zombie.gd").new()
+    nearby_enemy.setup("Zombie", EnemyCatalog.get_enemy_config("Zombie"), 55.0, 9.0, 12.0, false)
+    nearby_enemy.add_to_group("zombies")
+    root.add_child(nearby_enemy)
+    nearby_enemy.global_position = Vector3(1.0, 0.0, 0.0)
+    var distant_enemy = load("res://scripts/zombie.gd").new()
+    distant_enemy.setup("Zombie", EnemyCatalog.get_enemy_config("Zombie"), 55.0, 9.0, 12.0, false)
+    distant_enemy.add_to_group("zombies")
+    root.add_child(distant_enemy)
+    distant_enemy.global_position = Vector3(10.0, 0.0, 0.0)
+    var nearby_health_before := nearby_enemy.health
+    var distant_health_before := distant_enemy.health
+    charmed_boomer._explode()
+    if nearby_enemy.health >= nearby_health_before:
+        failures.append("A charmed Boomer explosion must damage nearby enemy zombies.")
+    if not is_equal_approx(distant_enemy.health, distant_health_before):
+        failures.append("A charmed Boomer explosion must not damage enemies outside its configured radius.")
+    nearby_enemy.queue_free()
+    distant_enemy.queue_free()
+
     var boomer_death_events: Array = []
     boomer.died.connect(func(reward: int, counts_as_player_kill: bool): boomer_death_events.append([reward, counts_as_player_kill]))
     boomer._explode()
