@@ -453,6 +453,15 @@ func _run_runtime_check() -> void:
             push_error(expected_scene + " player spawn is not finite.")
             quit(1)
             return
+        var expected_lab_spawn := Vector3(game.map_spawns["player_spawn"][0], game.map_spawns["player_spawn"][1], game.map_spawns["player_spawn"][2])
+        if game.player.global_position.distance_to(expected_lab_spawn) > 0.02:
+            push_error(expected_scene + " player did not use its extracted spawn transform.")
+            quit(1)
+            return
+        if absf(game.map_spawns["arena_center"][1] - expected_lab_spawn.y) > 0.02:
+            push_error(expected_scene + " floor elevation does not align with the source player spawn.")
+            quit(1)
+            return
 
     game.player.take_damage(100000.0)
     if not game.game_over:
