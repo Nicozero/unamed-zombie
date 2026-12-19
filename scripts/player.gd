@@ -40,7 +40,8 @@ func setup_weapon(config: Dictionary) -> void:
     ammo = mini(magazine_size, total_bullets)
     reserve_ammo = maxi(0, total_bullets - ammo)
     fire_interval = maxf(0.05, float(config.get("fire_interval", fire_interval)))
-    weapon_range = maxf(70.0, float(config.get("range", weapon_range)))
+    var configured_range := float(config.get("range", 0.0))
+    weapon_range = configured_range if configured_range > 0.0 else 70.0
     weapon_damage = 34.0 * float(config.get("damage_ratio", 1.0))
 
 func add_reserve_ammo(amount: int) -> void:
@@ -119,16 +120,22 @@ func fire() -> void:
         return
     ammo -= 1
     fire_cooldown = fire_interval
-    var from := camera.global_position
-    var to := from + (-camera.global_transform.basis.z * weapon_range)
-    var query := PhysicsRayQueryParameters3D.create(from, to)
-    query.exclude = [get_rid()]
-    query.collision_mask = 1
-    var hit := get_world_3d().direct_space_state.intersect_ray(query)
-    if not hit.is_empty():
-        var collider = hit.get("collider")
-        if collider and collider.has_method("take_damage"):
-            collider.take_damage(weapon_damage)
+    var pellet_count := 8 if weapon_type.to_lower() == "shotgun" else 1
+    var damage_per_pellet := weapon_damage / float(pellet_count)
+    for pellet in range(pellet_count):
+        var spread_x := randf_range(-0.045, 0.045) if pellet_count > 1 else 0.0
+        var spread_y := randf_range(-0.045, 0.045) if pellet_count > 1 else 0.0
+        var direction := (-camera.global_transform.basis.z + camera.global_transform.basis.x * spread_x + camera.global_transform.basis.y * spread_y).normalized()
+        var from := camera.global_position
+        var to := from + direction * weapon_range
+        var query := PhysicsRayQueryParameters3D.create(from, to)
+        query.exclude = [get_rid()]
+        query.collision_mask = 1
+        var hit := get_world_3d().direct_space_state.intersect_ray(query)
+        if not hit.is_empty():
+            var collider = hit.get("collider")
+            if collider and collider.has_method("take_damage"):
+                collider.take_damage(damage_per_pellet)
 
 func reload() -> void:
     if is_reloading or ammo >= magazine_size or reserve_ammo <= 0:
