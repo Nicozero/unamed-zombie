@@ -28,6 +28,7 @@ func _run_checks() -> void:
     boss.free()
     var boomer = load("res://scripts/zombie.gd").new()
     boomer.setup("Boomer", EnemyCatalog.get_enemy_config("Boomer"), 55.0, 9.0, 17.0, false)
+    root.add_child(boomer)
     if not (is_equal_approx(boomer.move_speed, 4.0) or is_equal_approx(boomer.move_speed, 5.2)):
         failures.append("Boomer movement must use its configured walkSpeed and optional 1.3x run variant.")
     var boomer_death_events: Array = []
@@ -35,15 +36,14 @@ func _run_checks() -> void:
     boomer._explode()
     if boomer_death_events.size() != 1 or int(boomer_death_events[0][0]) != 0 or bool(boomer_death_events[0][1]):
         failures.append("Boomer self-destruction must not grant a player-kill reward.")
-    boomer.free()
     var charmed_target = load("res://scripts/zombie.gd").new()
     charmed_target.setup("Zombie", EnemyCatalog.get_enemy_config("Zombie"), 55.0, 9.0, 12.0, false)
+    root.add_child(charmed_target)
     var charmed_death_events: Array = []
     charmed_target.died.connect(func(reward: int, counts_as_player_kill: bool): charmed_death_events.append([reward, counts_as_player_kill]))
     charmed_target.take_damage(100.0, false)
     if charmed_death_events.size() != 1 or int(charmed_death_events[0][0]) != int(12.0 * float(EnemyCatalog.get_enemy_config("Zombie").get("reward_ratio", 1.0))) or bool(charmed_death_events[0][1]):
         failures.append("A zombie killed by another zombie must not award player cash or kill credit.")
-    charmed_target.free()
     if not EnemyCatalog.normal_waves.has(1):
         failures.append("Normal mission wave 1 missing.")
     else:
