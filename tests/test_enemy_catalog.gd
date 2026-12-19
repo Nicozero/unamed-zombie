@@ -48,6 +48,23 @@ func _run_checks() -> void:
     var second_boss_wave: Array = EnemyCatalog.get_endless_boss_wave(60)
     if second_boss_wave.size() != 2 or second_boss_wave[0].get("type", "") != "Haoke_A" or second_boss_wave[1].get("type", "") != "Wrestler":
         failures.append("Endless day 60 boss composition differs from source config.")
+    if not is_equal_approx(float(EnemyCatalog.mission_finish_reward_ratios.get("side", 0.0)), 3.5):
+        failures.append("MissionFinishReward side ratio was not imported.")
+    if not is_equal_approx(float(EnemyCatalog.mission_finish_reward_ratios.get("daily_a", 0.0)), 2.0) or not is_equal_approx(float(EnemyCatalog.mission_finish_reward_ratios.get("daily_b", 0.0)), 10.0):
+        failures.append("MissionFinishReward daily ratios were not imported.")
+    var side_total := EnemyCatalog.get_side_standard_reward_total(1)
+    if EnemyCatalog.get_side_finish_reward(1) != int(3.5 * side_total / 1.5):
+        failures.append("Side mission completion cash does not match source base formula.")
+    if EnemyCatalog.get_side_finish_reward(36) != int(EnemyCatalog.get_side_standard_reward_total(36)) * 2:
+        failures.append("Side mission completion cash day-36 multiplier differs from source.")
+    if EnemyCatalog.get_side_finish_reward(56) != int(EnemyCatalog.get_side_standard_reward_total(56)) * 3:
+        failures.append("Side mission completion cash day-56 multiplier differs from source.")
+    if EnemyCatalog.get_side_finish_reward(86) != int(EnemyCatalog.get_side_standard_reward_total(86)) * 4:
+        failures.append("Side mission completion cash day-86 multiplier differs from source.")
+    if EnemyCatalog.get_daily_finish_reward(1, false) != int(2.0 * side_total):
+        failures.append("Ordinary daily completion cash does not match source MissionFinishReward ratioDailyA.")
+    if EnemyCatalog.get_daily_finish_reward(1, true) != int(10.0 * side_total):
+        failures.append("Crazy daily completion cash does not match source MissionFinishReward ratioDailyB.")
 
     if failures.is_empty():
         print("EnemyCatalog checks passed: %d enemy configs, %d normal waves, %d endless patterns, %d boss milestones, %d campaign boss waves and %d daily waves." % [
