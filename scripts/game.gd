@@ -116,7 +116,7 @@ func _process(delta: float) -> void:
 			intermission = 4.0
 			_start_next_wave()
 	if is_instance_valid(rescue_npc) and campaign != null and campaign.rescue_person_found and is_instance_valid(player):
-		var follow_point := player.global_position - player.global_transform.basis.z * 1.8
+		var follow_point: Vector3 = player.global_position - player.global_transform.basis.z * 1.8
 		rescue_npc.global_position = rescue_npc.global_position.move_toward(follow_point, delta * 4.0)
 	if is_instance_valid(hud) and is_instance_valid(player):
 		hud.update_status(wave, kills, alive_zombies, player.health, player.ammo, player.reserve_ammo, player.weapon_name, cash, owned_weapons.size())
