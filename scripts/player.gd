@@ -361,7 +361,7 @@ func take_damage(amount: float) -> void:
     if is_dead:
         return
     var armor_reduction := clampf(avatar_armor * 0.005, 0.0, 0.35)
-	health = maxf(0.0, health - amount * (1.0 - armor_reduction))
+    health = maxf(0.0, health - amount * (1.0 - armor_reduction))
     if health <= 0.0:
         is_dead = true
         died.emit()
