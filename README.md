@@ -15,7 +15,7 @@ A native Godot reimplementation of the Unity project [COM-Zombies-2-Overhauled](
 - Third-person over-the-shoulder camera with mouse look
 - WASD movement and jump
 - Held automatic fire, hitscan weapon, magazine and reload
-- Enemy archetypes driven by the original `EnemyCfg.txt` tuning values
+- Enemy archetypes driven by the original `EnemyCfg.txt` tuning values, with raycast-based obstacle steering during pursuit
 - Zombie, nurse, boomer and clown attack patterns (melee, ranged spit/throw, and suicide explosion)
 - Original normal mission wave compositions from `EnemyWaveNormalCfg.txt`, including endless fallback entries
 - Weapon shop imports source prices, display names, unlock days, magazine sizes, damage ratios, fire intervals and ammunition prices
