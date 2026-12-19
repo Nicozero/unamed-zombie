@@ -42,6 +42,11 @@ static func load_all() -> void:
 					"range": 0.0,
 					"range_max": 0.0,
 					"stretch_max": 0.0,
+					"stretch_max_max": 0.0,
+					"stretch_price_ratio": _number(parser, "upStretchPriceRatio", 1.0),
+					"stretch_range": _number(parser, "stretchRange", 0.0),
+					"stretch_range_run": _number(parser, "stretchRangeRun", 0.0),
+					"recoil": _number(parser, "Recoil", 0.0),
 					"explode_range": 0.0,
 					"frozen_time": 0.0,
 					"extra_base": _number(parser, "base", 0.0),
@@ -68,6 +73,7 @@ static func load_all() -> void:
 					weapon_configs[active_name]["range_max"] = _number(parser, "max", weapon_configs[active_name]["range"])
 				elif node_name == "stretchMaxRange":
 					weapon_configs[active_name]["stretch_max"] = _number(parser, "base", 0.0)
+					weapon_configs[active_name]["stretch_max_max"] = _number(parser, "max", weapon_configs[active_name]["stretch_max"])
 				elif node_name == "Ex":
 					weapon_configs[active_name]["explode_range"] = _number(parser, "explodeRange", 0.0)
 					weapon_configs[active_name]["frozen_time"] = _number(parser, "frozenTime", 0.0)
@@ -171,6 +177,8 @@ static func get_weapon_upgrade_price(config: Dictionary, track: String, current_
 			ratio_key = "clip_price_ratio"
 		"range":
 			ratio_key = "range_price_ratio"
+		"stretch":
+			ratio_key = "stretch_price_ratio"
 		"damage":
 			ratio_key = "damage_price_ratio"
 		_:
