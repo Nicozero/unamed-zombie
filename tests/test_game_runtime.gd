@@ -66,7 +66,7 @@ func _run_runtime_check() -> void:
     var boss_probe = ZombieScript.new()
     boss_probe.setup("FatCook", EnemyCatalog.get_enemy_config("FatCook"), 55.0, 9.0, true)
     var summon_events: Array = []
-    boss_probe.summon_minions_requested.connect(func(minion_type: String, count: int): summon_events.append([minion_type, count]))
+    boss_probe.summon_minions_requested.connect(func(minion_type: String, count: int, _origin: Vector3): summon_events.append([minion_type, count]))
     boss_probe.take_damage(boss_probe.max_health * 0.51)
     if summon_events.size() != 1 or summon_events[0] != ["BoomerTimer", 8]:
         push_error("FatCook half-health phase did not request the source eight BoomerTimer minions.")
