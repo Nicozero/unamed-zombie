@@ -77,6 +77,8 @@ func _physics_process(delta: float) -> void:
         velocity.y -= gravity * delta
     elif Input.is_action_just_pressed("jump"):
         velocity.y = 5.0
+    else:
+        velocity.y = 0.0
     move_and_slide()
     if Input.is_action_pressed("fire"):
         fire()
