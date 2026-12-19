@@ -32,6 +32,7 @@ static func load_all() -> void:
 					"max_level": int(_number(parser, "maxLevel", 1.0)),
 					"unlock_day": int(_number(parser, "unlockDay", 0.0)),
 					"fire_interval": 0.15,
+					"frequency_max": 0.15,
 					"magazine_size": 30,
 					"range": 0.0,
 					"stretch_max": 0.0,
@@ -43,6 +44,7 @@ static func load_all() -> void:
 			elif not active_name.is_empty():
 				if node_name == "Frequency":
 					weapon_configs[active_name]["fire_interval"] = _number(parser, "base", 0.15)
+					weapon_configs[active_name]["frequency_max"] = _number(parser, "max", weapon_configs[active_name]["fire_interval"])
 				elif node_name == "Clip":
 					weapon_configs[active_name]["magazine_size"] = int(_number(parser, "base", 30.0))
 				elif node_name == "Range":
@@ -109,3 +111,17 @@ static func get_standard_weapon_price(level: int) -> float:
 
 static func get_standard_weapon_voucher_price(level: int) -> float:
 	return get_standard_weapon_value("StandardWeaponVoucher", level)
+
+
+static func get_weapon_frequency(config: Dictionary, level: int) -> float:
+	var max_level := maxi(1, int(config.get("max_level", 1)))
+	var base_frequency := float(config.get("fire_interval", 0.15))
+	var max_frequency := float(config.get("frequency_max", base_frequency))
+	var clamped_level := clampi(level, 1, max_level)
+	return base_frequency + float(clamped_level - 1) * (max_frequency - base_frequency) / float(maxi(1, max_level - 1))
+
+static func get_weapon_damage_per_shot(config: Dictionary, damage_level: int = 1) -> float:
+	var level := maxi(1, damage_level)
+	var standard_dps := get_standard_weapon_dps(level)
+	var frequency_at_damage_level := get_weapon_frequency(config, level)
+	return standard_dps * frequency_at_damage_level * float(config.get("damage_ratio", 1.0))
