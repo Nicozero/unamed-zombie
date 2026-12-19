@@ -29,8 +29,7 @@ static func load_all() -> void:
 					"unlock_day": int(_number(parser, "unlockDay", 0.0)),
 					"fire_interval": 0.15,
 					"magazine_size": 30,
-					"range": 70.0,
-					"unlock_day": int(_number(parser, "unlockDay", 0.0)),
+					"range": 0.0,
 					"stretch_max": 0.0
 				}
 			elif not active_name.is_empty():
@@ -39,7 +38,7 @@ static func load_all() -> void:
 				elif node_name == "Clip":
 					weapon_configs[active_name]["magazine_size"] = int(_number(parser, "base", 30.0))
 				elif node_name == "Range":
-					weapon_configs[active_name]["range"] = maxf(70.0, _number(parser, "base", 70.0))
+					weapon_configs[active_name]["range"] = _number(parser, "base", 0.0)
 				elif node_name == "stretchMaxRange":
 					weapon_configs[active_name]["stretch_max"] = _number(parser, "base", 0.0)
 		elif parser.get_node_type() == XMLParser.NODE_ELEMENT_END and parser.get_node_name() == "Weapon":
