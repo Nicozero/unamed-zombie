@@ -240,25 +240,17 @@ static func get_standard_enemy_count(day_level: int) -> float:
 	return float(selected.base) + float(selected.para) * float(day_level - int(selected.level))
 
 static func get_main_finish_reward(day_level: int) -> int:
-	var selected: Dictionary = {}
-	for key in main_difficulty.keys():
-		if day_level >= int(key) and (selected.is_empty() or int(key) > int(selected.get("level", 0))):
-			selected = main_difficulty[key].duplicate(true)
-			selected["level"] = int(key)
-	return int(selected.get("finish_reward", 0.0))
+	var difficulty: Dictionary = main_difficulty.get(day_level, {})
+	return int(difficulty.get("finish_reward", 0.0))
 
 static func get_main_standard_reward(day_level: int) -> float:
-	var selected: Dictionary = {}
-	for key in main_difficulty.keys():
-		if day_level >= int(key) and (selected.is_empty() or int(key) > int(selected.get("level", 0))):
-			selected = main_difficulty[key].duplicate(true)
-			selected["level"] = int(key)
-	if selected.is_empty():
+	var difficulty: Dictionary = main_difficulty.get(day_level, {})
+	if difficulty.is_empty():
 		return 0.0
 	var enemy_count := get_standard_enemy_count(day_level)
 	if enemy_count <= 0.0:
 		return 0.0
-	return float(selected.get("reward", 0.0)) / enemy_count * float(mission_reward_ratios.get("side", 1.0))
+	return float(difficulty.get("reward", 0.0)) / enemy_count * float(mission_reward_ratios.get("side", 1.0))
 
 static func get_side_standard_reward(day_level: int) -> float:
 	var level := maxf(1.0, float(day_level))
