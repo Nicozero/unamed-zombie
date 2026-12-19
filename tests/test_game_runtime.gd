@@ -75,6 +75,13 @@ func _run_runtime_check() -> void:
         quit(1)
         return
 
+    game.owned_weapons.erase("M16")
+    game._on_campaign_completed({"weapon": "M16"}, 0)
+    if not game.owned_weapons.has("M16"):
+        push_error("Campaign mission completion did not unlock its configured weapon reward.")
+        quit(1)
+        return
+
     var boss_probe = ZombieScript.new()
     boss_probe.setup("FatCook", EnemyCatalog.get_enemy_config("FatCook"), 55.0, 9.0, true)
     var summon_events: Array = []
