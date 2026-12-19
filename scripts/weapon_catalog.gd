@@ -40,6 +40,7 @@ static func load_all() -> void:
 					"magazine_size": 30,
 					"magazine_max": 30,
 					"range": 0.0,
+					"range_max": 0.0,
 					"stretch_max": 0.0,
 					"explode_range": 0.0,
 					"frozen_time": 0.0,
@@ -52,6 +53,7 @@ static func load_all() -> void:
 					"damage_price_ratio": _number(parser, "upDamagePriceRatio", 1.0),
 					"frequency_price_ratio": _number(parser, "upFrequencyPriceRatio", 1.0),
 					"clip_price_ratio": _number(parser, "upClipPriceRatio", 1.0),
+					"range_price_ratio": _number(parser, "upRangePriceRatio", 1.0),
 					"combo_base": _number(parser, "ComboBase", 0.0)
 				}
 			elif not active_name.is_empty():
@@ -63,6 +65,7 @@ static func load_all() -> void:
 					weapon_configs[active_name]["magazine_max"] = int(_number(parser, "max", weapon_configs[active_name]["magazine_size"]))
 				elif node_name == "Range":
 					weapon_configs[active_name]["range"] = _number(parser, "base", 0.0)
+					weapon_configs[active_name]["range_max"] = _number(parser, "max", weapon_configs[active_name]["range"])
 				elif node_name == "stretchMaxRange":
 					weapon_configs[active_name]["stretch_max"] = _number(parser, "base", 0.0)
 				elif node_name == "Ex":
@@ -166,6 +169,8 @@ static func get_weapon_upgrade_price(config: Dictionary, track: String, current_
 			ratio_key = "frequency_price_ratio"
 		"clip":
 			ratio_key = "clip_price_ratio"
+		"range":
+			ratio_key = "range_price_ratio"
 		"damage":
 			ratio_key = "damage_price_ratio"
 		_:
