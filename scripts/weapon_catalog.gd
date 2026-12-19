@@ -32,9 +32,9 @@ static func load_all() -> void:
 					"magazine_size": 30,
 					"range": 0.0,
 					"stretch_max": 0.0,
-                    "explode_range": 0.0,
-                    "frozen_time": 0.0,
-                    "upgrade_price_ratio": _number(parser, "upPriceRatio", 1.0)
+					"explode_range": 0.0,
+					"frozen_time": 0.0,
+					"upgrade_price_ratio": _number(parser, "upPriceRatio", 1.0)
 				}
 			elif not active_name.is_empty():
 				if node_name == "Frequency":
@@ -45,6 +45,9 @@ static func load_all() -> void:
 					weapon_configs[active_name]["range"] = _number(parser, "base", 0.0)
 				elif node_name == "stretchMaxRange":
 					weapon_configs[active_name]["stretch_max"] = _number(parser, "base", 0.0)
+				elif node_name == "Ex":
+					weapon_configs[active_name]["explode_range"] = _number(parser, "explodeRange", 0.0)
+					weapon_configs[active_name]["frozen_time"] = _number(parser, "frozenTime", 0.0)
 		elif parser.get_node_type() == XMLParser.NODE_ELEMENT_END and parser.get_node_name() == "Weapon":
 			active_name = ""
 
