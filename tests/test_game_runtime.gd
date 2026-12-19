@@ -211,6 +211,31 @@ func _run_runtime_check() -> void:
         quit(1)
         return
 
+    game.wave = 8
+    game._start_next_wave()
+    if game.wave != 9 or not game.active_map_scene.ends_with("/COM2_NORMAL_1.unity") or game.map_root.get_node_or_null("Com2Normal1Nest_06") == null or game.map_root.get_node_or_null("Normal1SewerRamp") == null:
+        push_error("Campaign level 9 did not load the extracted COM2 NORMAL 1 rescue map.")
+        quit(1)
+        return
+    if absf(game.player.global_position.y - 0.11328125) > 0.01 or game.rescue_npc.position.distance_to(Vector3(-1.8678164, 0.15625, -20.907072)) > 0.01:
+        push_error("COM2 NORMAL 1 player or survivor did not use its source transform.")
+        quit(1)
+        return
+    game.player.global_position = game.rescue_npc.global_position
+    game._try_extract()
+    if not game.campaign.rescue_person_found:
+        push_error("COM2 NORMAL 1 survivor interaction did not complete.")
+        quit(1)
+        return
+    game.wave_cleared = true
+    game.campaign.on_wave_cleared()
+    game.player.global_position = game.extraction_marker.global_position
+    game._try_extract()
+    if not game.campaign.completed_levels.has(9):
+        push_error("COM2 NORMAL 1 extraction did not complete campaign level 9.")
+        quit(1)
+        return
+
     game.wave = 11
     game._start_next_wave()
     if game.wave != 12 or not game.active_map_scene.ends_with("/Church.unity"):
