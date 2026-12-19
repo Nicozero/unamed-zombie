@@ -16,6 +16,13 @@ const Com2Normal3MapBuilder = preload("res://scripts/com2_normal_3_map_builder.g
 const LabBossMapBuilder = preload("res://scripts/lab_boss_map_builder.gd")
 const Com2EasyVariantMapBuilder = preload("res://scripts/com2_easy_variant_map_builder.gd")
 const LabArenaMapBuilder = preload("res://scripts/lab_arena_map_builder.gd")
+const LAB_STANDALONE_MAPS := {
+	"labdefend1": "res://data/maps/lab_defend_01_spawns.json",
+	"labdefend2": "res://data/maps/lab_defend_02_spawns.json",
+	"labkill1": "res://data/maps/lab_kill_01_spawns.json",
+	"labkill2": "res://data/maps/lab_kill_02_spawns.json",
+	"labkill3": "res://data/maps/lab_kill_03_spawns.json"
+}
 var map_spawns_path := DEFAULT_MAP_SPAWNS_PATH
 const MapBuilder = preload("res://scripts/com2_easy_1_map_builder.gd")
 const CampaignDirectorScript = preload("res://scripts/campaign_director.gd")
@@ -165,8 +172,8 @@ func _load_map_spawns() -> void:
 		map_spawns_path = "res://data/maps/com2_hard_1_spawns.json"
 	elif standalone_map_name.begins_with("kill"):
 		map_spawns_path = "res://data/maps/com2_kill_%s_spawns.json" % standalone_map_name.trim_prefix("kill")
-	elif standalone_map_name.begins_with("lab"):
-		map_spawns_path = "res://data/maps/%s_spawns.json" % standalone_map_name
+	elif LAB_STANDALONE_MAPS.has(standalone_map_name):
+		map_spawns_path = LAB_STANDALONE_MAPS[standalone_map_name]
 	_load_map_data(map_spawns_path)
 
 func _load_map_data(path: String) -> void:
@@ -250,7 +257,7 @@ func _select_standalone_map(map_name: String) -> bool:
 			map_path = "res://data/maps/com2_kill_%s_spawns.json" % map_name.to_lower().trim_prefix("kill")
 			standalone_map_name = map_name.to_lower()
 		"labdefend1", "labdefend2", "labkill1", "labkill2", "labkill3":
-			map_path = "res://data/maps/%s_spawns.json" % map_name.to_lower().replace("labdefend", "lab_defend_").replace("labkill", "lab_kill_")
+			map_path = LAB_STANDALONE_MAPS[map_name.to_lower()]
 			standalone_map_name = map_name.to_lower()
 		_:
 			return false
