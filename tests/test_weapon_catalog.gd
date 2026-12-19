@@ -12,6 +12,10 @@ func _run_checks() -> void:
     var m16 := WeaponCatalog.get_weapon("M16")
     var shotgun := WeaponCatalog.get_weapon("Winchester1200")
     var laser := WeaponCatalog.get_weapon("Laser")
+    var rpg := WeaponCatalog.get_weapon("RPG")
+    var m32 := WeaponCatalog.get_weapon("M32")
+    var ion := WeaponCatalog.get_weapon("IonCannon")
+    var ice := WeaponCatalog.get_weapon("IceGun")
     if mp5.is_empty():
         failures.append("MP5 weapon config missing.")
     else:
@@ -33,6 +37,12 @@ func _run_checks() -> void:
         failures.append("Winchester1200 shotgun range and clip do not match source config.")
     if m16.is_empty() or not is_equal_approx(float(m16.get("damage_ratio", 0.0)), 5.2):
         failures.append("M16 damage ratio does not match source config.")
+    if not is_equal_approx(float(rpg.get("explode_range", 0.0)), 6.0) or not is_equal_approx(float(m32.get("explode_range", 0.0)), 5.0):
+        failures.append("RPG/M32 blast radii do not match source weapon configuration.")
+    if not is_equal_approx(float(ion.get("explode_range", 0.0)), 4.0):
+        failures.append("IonCannon blast radius does not match source weapon configuration.")
+    if not is_equal_approx(float(ice.get("frozen_time", 0.0)), 2.5):
+        failures.append("IceGun freeze duration does not match source weapon configuration.")
 
     if failures.is_empty():
         print("WeaponCatalog checks passed: %d weapon definitions; MP5 and M16 match source tuning." % WeaponCatalog.weapon_configs.size())
