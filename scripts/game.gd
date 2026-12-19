@@ -253,6 +253,8 @@ func _select_standalone_map(map_name: String) -> bool:
 	return true
 
 func _ensure_map_for_quest(quest: Dictionary) -> void:
+	if not standalone_map_name.is_empty():
+		return
 	var scene_name := str(quest.get("scene", ""))
 	var map_path := ""
 	match scene_name:
