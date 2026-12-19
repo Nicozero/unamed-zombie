@@ -374,6 +374,20 @@ func _run_runtime_check() -> void:
         quit(1)
         return
 
+    if not game._select_standalone_map("hard1") or not game.active_map_scene.ends_with("/COM2_HARD_1.unity") or game.map_root.get_node_or_null("EasyVariantNest_12") == null:
+        push_error("Standalone COM2 HARD 1 selection did not build all twelve source nest anchors.")
+        quit(1)
+        return
+    if game.player.global_position.distance_to(Vector3(-39.826435, 0.12109375, -6.1866913)) > 0.02:
+        push_error("COM2 HARD 1 player spawn did not use the extracted Unity transform.")
+        quit(1)
+        return
+    var elevated_hard_nest = game.map_root.get_node_or_null("EasyVariantNest_05")
+    if elevated_hard_nest == null or absf(elevated_hard_nest.position.y - 3.0419922) > 0.01:
+        push_error("COM2 HARD 1 elevated nest did not preserve its source height.")
+        quit(1)
+        return
+
     game.player.take_damage(100000.0)
     if not game.game_over:
         push_error("Player death did not end the game.")
