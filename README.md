@@ -7,8 +7,8 @@ A native Godot reimplementation of the Unity project [COM-Zombies-2-Overhauled](
 - GDScript
 - 3D desktop gameplay prototype (keyboard and mouse)
 - Original enemy, normal-wave and weapon tuning XML are preserved under `data/` and parsed at runtime
-- COM2 Easy 1, Junkyard, Depot and Church spawn anchors are extracted from the Unity scene hierarchy, including player, grave, zombie nests and mission NPC/home markers
-- COM2 Easy 1, Junkyard, Depot and Church maps use source transform anchors with procedural collision blockouts; Junkyard includes 17 nests and 110 selected prop anchors; Depot includes 16 nests and 11 container/building anchors; Church includes 22 nests and 108 graveyard/structure anchors. Dimensions remain approximations rather than imported Unity mesh bounds
+- COM2 Easy 1, COM2 ZERO 1, Junkyard, Depot and Church spawn anchors are extracted from the Unity scene hierarchy, including player, grave, zombie nests and mission NPC/home markers
+- COM2 Easy 1, COM2 ZERO 1, Junkyard, Depot and Church maps use source transform anchors with procedural collision blockouts; Junkyard includes 17 nests and 110 selected prop anchors; Depot includes 16 nests and 11 container/building anchors; Church includes 22 nests and 108 graveyard/structure anchors; COM2 ZERO 1 includes 6 nests, rescue/player/home anchors and a two-level sewage-yard blockout. Dimensions remain approximations rather than imported Unity mesh bounds
 
 ## Current gameplay foundation
 - Third-person over-the-shoulder camera with mouse look
@@ -66,7 +66,7 @@ godot --headless --path . --script res://tests/test_game_runtime.gd
 ```
 
 ## Porting status
-This remains an incremental reimplementation, not a feature-complete recreation of every Unity mode. Enemy, normal-wave, campaign boss-wave, daily challenge, endless boss-wave, weapon and main-quest configuration is imported; core endless-wave combat, first-pass boss abilities, rescue/boss campaign objectives, weapon purchases/rewards and persistent progress are implemented. The COM2 Easy 1 map is the default gameplay arena, and Junkyard, Depot and Church are loaded for their campaign missions (Junkyard levels 3 and 20; Depot level 6; Church level 12). Other distinct Unity scenes named by the source quest configuration are not yet converted. Rescue interaction and several boss abilities are functional first-pass approximations, not exact reproductions of the Unity mission controllers and animation timelines.
+This remains an incremental reimplementation, not a feature-complete recreation of every Unity mode. Enemy, normal-wave, campaign boss-wave, daily challenge, endless boss-wave, weapon and main-quest configuration is imported; core endless-wave combat, first-pass boss abilities, rescue/boss campaign objectives, weapon purchases/rewards and persistent progress are implemented. The COM2 Easy 1 map is the default gameplay arena, and COM2 ZERO 1, Junkyard, Depot and Church are loaded for their campaign missions (COM2 ZERO 1 level 2; Junkyard levels 3 and 20; Depot level 6; Church level 12). Other distinct Unity scenes named by the source quest configuration are not yet converted. Rescue interaction and several boss abilities are functional first-pass approximations, not exact reproductions of the Unity mission controllers and animation timelines.
 
 ## Conversion notes
 Unity `.asset`, `.prefab`, `.unity`, `.anim` and `.mat` files are not directly loadable in Godot. Gameplay behavior is being reimplemented in GDScript; scene geometry, models, textures, animation and audio require separate conversion or replacement. The current map structures, survivor and weapon models use procedural placeholder meshes. Original character models, source map meshes, animation clips, textures, effects and audio have not yet been converted.
