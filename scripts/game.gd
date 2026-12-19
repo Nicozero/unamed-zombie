@@ -25,6 +25,7 @@ var spawn_timer := 0.0
 var intermission := 3.0
 var game_over := false
 var map_spawns: Dictionary = {}
+var bosses_remaining := 0
 
 func _ready() -> void:
 	EnemyCatalog.load_all()
@@ -61,7 +62,8 @@ func _process(delta: float) -> void:
 		spawn_timer -= delta
 		if spawn_timer <= 0.0:
 			var group: Dictionary = spawn_plan[spawn_group_index]
-			_spawn_zombie(str(group.get("type", "Zombie")), str(group.get("spawn", "grave")))
+			var is_boss := bool(group.get("boss", false))
+			_spawn_zombie(str(group.get("type", "Zombie")), str(group.get("spawn", "grave")), is_boss)
 			spawn_group_remaining -= 1
 			spawn_timer = 0.55
 			if spawn_group_remaining <= 0:
@@ -149,13 +151,20 @@ func _build_world() -> void:
 func _start_next_wave() -> void:
 	wave += 1
 	spawn_plan = EnemyCatalog.get_wave(wave)
+	var boss_groups := EnemyCatalog.get_endless_boss_wave(wave)
+	bosses_remaining = 0
+	for boss_group in boss_groups:
+		var marked_group: Dictionary = boss_group.duplicate(true)
+		marked_group["boss"] = true
+		bosses_remaining += int(marked_group.get("count", 1))
+		spawn_plan.append(marked_group)
 	spawn_group_index = 0
 	spawn_group_remaining = 0
 	spawn_timer = 0.25
 	intermission = 4.0
 	_advance_spawn_plan()
 	if is_instance_valid(hud):
-		hud.show_message("WAVE %02d" % wave)
+		hud.show_message("BOSS WAVE %02d" % wave if bosses_remaining > 0 else "WAVE %02d" % wave)
 
 func _advance_spawn_plan() -> void:
 	while spawn_group_index < spawn_plan.size():
@@ -168,11 +177,11 @@ func _advance_spawn_plan() -> void:
 	if spawn_group_index >= spawn_plan.size() and alive_zombies == 0:
 		intermission = 3.0
 
-func _spawn_zombie(type_name: String, spawn_kind: String) -> void:
+func _spawn_zombie(type_name: String, spawn_kind: String, is_boss: bool = false) -> void:
 	var zombie = ZombieScript.new()
 	zombie.name = "%s_%d" % [type_name, kills + alive_zombies + spawn_group_index]
 	var config := EnemyCatalog.get_enemy_config(type_name)
-	zombie.setup(type_name, config, STANDARD_ENEMY_HP, STANDARD_ENEMY_DPS)
+	zombie.setup(type_name, config, STANDARD_ENEMY_HP, STANDARD_ENEMY_DPS, is_boss)
 	var angle := randf() * TAU
 	var spawn_position := Vector3.ZERO
 	var points: Array = map_spawns.get("nest_spawns", [])
@@ -190,9 +199,17 @@ func _spawn_zombie(type_name: String, spawn_kind: String) -> void:
 	zombie.target = player
 	zombie.add_to_group("zombies")
 	zombie.died.connect(_on_zombie_died)
+	if is_boss:
+		zombie.died.connect(_on_boss_died)
 	add_child(zombie)
 	zombie.global_position = Vector3(spawn_position.x + cos(angle) * jitter, 0.0, spawn_position.z + sin(angle) * jitter)
 	alive_zombies += 1
+
+
+func _on_boss_died(_reward: int) -> void:
+	bosses_remaining = maxi(0, bosses_remaining - 1)
+	if is_instance_valid(hud):
+		hud.show_message("BOSS DEFEATED — %d LEFT" % bosses_remaining)
 
 func _on_zombie_died(reward: int) -> void:
 	kills += 1
