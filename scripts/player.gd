@@ -17,6 +17,7 @@ var gravity := 18.0
 var pitch := -0.12
 var fire_cooldown := 0.0
 var weapon_name := "MP5"
+var current_weapon_id := "MP5"
 var weapon_type := "Rifle"
 var weapon_damage := 34.0
 var fire_interval := 0.105
@@ -34,10 +35,10 @@ func _ready() -> void:
 
 func setup_weapon(config: Dictionary) -> void:
     var next_weapon_id := str(config.get("name", "MP5"))
-    if not weapon_name.is_empty() and weapon_inventory.has(weapon_name):
-        weapon_inventory[weapon_name] = {"ammo": ammo, "reserve": reserve_ammo}
+    if not current_weapon_id.is_empty() and weapon_inventory.has(current_weapon_id):
+        weapon_inventory[current_weapon_id] = {"ammo": ammo, "reserve": reserve_ammo}
     weapon_config = config.duplicate(true)
-    weapon_name = next_weapon_id
+    current_weapon_id = next_weapon_id
     var display_name := str(config.get("display_name", next_weapon_id))
     weapon_name = display_name
     weapon_type = str(config.get("type", "Rifle"))
