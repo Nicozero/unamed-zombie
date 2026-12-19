@@ -38,6 +38,7 @@ A native Godot reimplementation of the Unity project [COM-Zombies-2-Overhauled](
 | Move | WASD |
 | Look | Mouse |
 | Fire | Hold left mouse button |
+| Avatar skill | F (uses the selected character's configured skill and cooldown) |
 | Reload | R |
 | Jump | Space |
 | Buy next eligible weapon | B |
