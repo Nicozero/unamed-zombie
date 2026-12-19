@@ -1,7 +1,7 @@
 extends CharacterBody3D
 class_name ZombieEnemy
 
-signal died(reward: int)
+signal died(reward: int, counts_as_player_kill: bool)
 signal summon_minions_requested(minion_type: String, count: int, origin: Vector3)
 
 const BASE_HP := 55.0
@@ -268,7 +268,7 @@ func _explode() -> void:
 	if is_instance_valid(target) and global_position.distance_to(target.global_position) <= explode_range:
 		if target.has_method("take_damage"):
 			target.take_damage(attack_damage)
-	died.emit(reward_value)
+	died.emit(0, false)
 	queue_free()
 
 func charm_for_duration(duration: float) -> void:
@@ -311,7 +311,7 @@ func take_damage(amount: float) -> void:
 		_trigger_boss_phase()
 	if health <= 0.0:
 		is_dead = true
-		died.emit(reward_value)
+		died.emit(reward_value, true)
 		queue_free()
 
 func _trigger_boss_phase() -> void:
