@@ -66,7 +66,7 @@ static func _build_props(parent: Node3D, props: Array) -> void:
 		var p := _point(prop.get("position", [0, 0, 0]))
 		var lower := name.to_lower()
 		if lower.begins_with("tree"):
-			_cylinder(parent, name, p, 0.42, 3.0, Color(0.22, 0.25, 0.17), false)
+			_cylinder(parent, name, p, 0.42, 3.0, Color(0.22, 0.25, 0.17), true)
 			_cylinder(parent, name + "_Canopy", p + Vector3(0, 2.3, 0), 1.35, 2.2, Color(0.16, 0.22, 0.14), false)
 		elif lower.begins_with("drums"):
 			_cylinder(parent, name, p, 0.48, 1.0, Color(0.38, 0.25, 0.15), true)
