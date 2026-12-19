@@ -188,6 +188,17 @@ func _run_runtime_check() -> void:
         quit(1)
         return
 
+    game.wave = 5
+    game._start_next_wave()
+    if game.wave != 6 or not game.active_map_scene.ends_with("/Depot.unity"):
+        push_error("Campaign level 6 did not switch to its imported Depot scene.")
+        quit(1)
+        return
+    if game.map_root.get_node_or_null("DepotNest_16") == null or game.map_root.get_node_or_null("container_07") == null:
+        push_error("Depot map blockout did not create the extracted nest and container anchors.")
+        quit(1)
+        return
+
     game.wave = 44
     game._start_next_wave()
     var boss_groups: Array = game.spawn_plan.filter(func(group): return bool(group.get("boss", false)))
