@@ -219,7 +219,8 @@ func _buy_next_weapon() -> void:
 		var config: Dictionary = WeaponCatalog.get_weapon(str(weapon_id))
 		var price := int(config.get("price", 0))
 		var unlock_wave := int(config.get("unlock_day", 0))
-		if price > 0 and unlock_wave >= 0 and unlock_wave <= wave and price < chosen_price:
+		var currency_type := float(config.get("buy_currency_type", 1.0))
+		if is_equal_approx(currency_type, 1.0) and price > 0 and unlock_wave >= 0 and unlock_wave <= wave and price < chosen_price:
 			chosen_id = str(weapon_id)
 			chosen_price = price
 	if chosen_id.is_empty() or cash < chosen_price:
