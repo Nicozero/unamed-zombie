@@ -102,3 +102,8 @@ This does not yet implement player-facing damage/frequency upgrades, persistence
 ## Ammo inventory cap parity (2026-12-20)
 
 The Unity WeaponData.BuyBulletShop path rejects a purchase when total ammunition plus the configured purchase amount would exceed 19,999. The Godot player now exposes the same capacity check, and the cash ammo-shop action checks capacity before charging the player. A full inventory therefore cannot consume cash for an ammo purchase that the source implementation would reject. The battle-ammo purchase path, its separate currency/price settings, and exact reload interruption/timing behavior are not yet ported.
+
+
+## Weapon upgrade price curves (2026-12-20)
+
+Added source-derived price calculation helpers for damage, firing-frequency, and magazine-capacity upgrades. They select the standard cash or voucher price curve according to each weapon's UpgradeCurrencyType, use the next upgrade level, and apply the weapon's upPriceRatio and track-specific upDamagePriceRatio, upFrequencyPriceRatio, or upClipPriceRatio. The helpers return zero at maximum level or for an unsupported track. The source's special Medicine/Shield pricing branches are not yet implemented, and these calculations are not yet wired to a player-facing upgrade flow or persistent per-weapon upgrade levels.
