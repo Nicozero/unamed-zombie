@@ -29,6 +29,8 @@ var spawn_timer := 0.0
 var intermission := 3.0
 var game_over := false
 var map_spawns: Dictionary = {}
+var map_root: Node3D
+var active_map_scene := ""
 var bosses_remaining := 0
 var campaign: CampaignDirector
 var extraction_marker: MeshInstance3D
@@ -64,10 +66,7 @@ func _ready() -> void:
 		campaign.completed_levels.append(int(completed_level))
 	_load_map_spawns()
 	_build_world()
-	if str(map_spawns.get("source_scene", "")).ends_with("/Junkyard.unity"):
-		JunkyardMapBuilder.build(self, map_spawns)
-	else:
-		MapBuilder.build(self, map_spawns)
+	_build_map_blockout()
 	player = PlayerScript.new()
 	player.name = "Player"
 	add_child(player)
@@ -145,24 +144,31 @@ func _process(delta: float) -> void:
 			extraction_marker.visible = campaign != null and campaign.rescue_ready
 
 func _load_map_spawns() -> void:
-	var next_quest := QuestCatalog.get_quest(wave + 1)
-	if str(next_quest.get("scene", "")) == "Junkyard":
-		map_spawns_path = "res://data/maps/junkyard_spawns.json"
-	if not FileAccess.file_exists(map_spawns_path):
-		push_warning("Map spawn data missing at %s; using fallback arena spawns." % map_spawns_path)
+	map_spawns_path = DEFAULT_MAP_SPAWNS_PATH
+	_load_map_data(map_spawns_path)
+
+func _load_map_data(path: String) -> void:
+	if not FileAccess.file_exists(path):
+		push_warning("Map spawn data missing at %s; using fallback arena spawns." % path)
 		return
-	var parsed = JSON.parse_string(FileAccess.get_file_as_string(map_spawns_path))
+	var parsed = JSON.parse_string(FileAccess.get_file_as_string(path))
 	if parsed is Dictionary:
 		map_spawns = parsed
+		active_map_scene = str(map_spawns.get("source_scene", ""))
 	else:
 		push_error("Map spawn data is not a JSON object.")
 
-func _vector3_from_data(value: Array) -> Vector3:
-	if value.size() < 3:
-		return Vector3.ZERO
-	return Vector3(float(value[0]), float(value[1]), float(value[2]))
+func _build_map_blockout() -> void:
+	map_root = Node3D.new()
+	map_root.name = "MapGeometry"
+	add_child(map_root)
+	_create_map_floor(map_root)
+	if active_map_scene.ends_with("/Junkyard.unity"):
+		JunkyardMapBuilder.build(map_root, map_spawns)
+	else:
+		MapBuilder.build(map_root, map_spawns)
 
-func _build_world() -> void:
+func _create_map_floor(parent: Node3D) -> void:
 	var floor_body := StaticBody3D.new()
 	floor_body.name = "ArenaFloor"
 	var floor_mesh := MeshInstance3D.new()
@@ -183,8 +189,30 @@ func _build_world() -> void:
 	floor_shape.shape = box
 	floor_shape.position.y = -0.1
 	floor_body.add_child(floor_shape)
-	add_child(floor_body)
+	parent.add_child(floor_body)
 
+func _ensure_map_for_quest(quest: Dictionary) -> void:
+	if str(quest.get("scene", "")) != "Junkyard" or active_map_scene.ends_with("/Junkyard.unity"):
+		return
+	_load_map_data("res://data/maps/junkyard_spawns.json")
+	if not active_map_scene.ends_with("/Junkyard.unity"):
+		return
+	if is_instance_valid(map_root):
+		map_root.queue_free()
+	map_root = Node3D.new()
+	map_root.name = "MapGeometry_Junkyard"
+	add_child(map_root)
+	_create_map_floor(map_root)
+	JunkyardMapBuilder.build(map_root, map_spawns)
+	if is_instance_valid(player):
+		player.global_position = _vector3_from_data(map_spawns.get("player_spawn", [17.29, 0.0, -15.16]))
+
+func _vector3_from_data(value: Array) -> Vector3:
+	if value.size() < 3:
+		return Vector3.ZERO
+	return Vector3(float(value[0]), float(value[1]), float(value[2]))
+
+func _build_world() -> void:
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-55, -25, 0)
 	sun.light_energy = 1.1
@@ -199,7 +227,6 @@ func _build_world() -> void:
 	world_env.environment = env
 	add_child(world_env)
 
-
 func _start_next_wave() -> void:
 	wave += 1
 	wave_cleared = false
@@ -213,6 +240,7 @@ func _start_next_wave() -> void:
 			return
 	else:
 		var quest := campaign.begin_for_wave(wave)
+		_ensure_map_for_quest(quest)
 		spawn_plan = EnemyCatalog.get_campaign_wave(wave, not quest.is_empty() and campaign.is_boss_mission())
 		var boss_groups := EnemyCatalog.get_endless_boss_wave(wave)
 		for boss_group in boss_groups:
