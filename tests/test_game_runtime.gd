@@ -1,6 +1,8 @@
 extends SceneTree
 
 const MainScene = preload("res://scenes/main.tscn")
+const ZombieScript = preload("res://scripts/zombie.gd")
+const EnemyCatalog = preload("res://scripts/enemy_catalog.gd")
 
 func _initialize() -> void:
     call_deferred("_run_runtime_check")
@@ -60,6 +62,25 @@ func _run_runtime_check() -> void:
         push_error("Switching weapons did not preserve each weapon ammunition inventory.")
         quit(1)
         return
+
+    var boss_probe = ZombieScript.new()
+    boss_probe.setup("FatCook", EnemyCatalog.get_enemy_config("FatCook"), 55.0, 9.0, true)
+    var summon_events: Array = []
+    boss_probe.summon_minions_requested.connect(func(minion_type: String, count: int): summon_events.append([minion_type, count]))
+    boss_probe.take_damage(boss_probe.max_health * 0.51)
+    if summon_events.size() != 1 or summon_events[0] != ["BoomerTimer", 8]:
+        push_error("FatCook half-health phase did not request the source eight BoomerTimer minions.")
+        quit(1)
+        return
+    var haoke_probe = ZombieScript.new()
+    haoke_probe.setup("Haoke_A", EnemyCatalog.get_enemy_config("Haoke_A"), 55.0, 9.0, true)
+    haoke_probe._start_boss_rush(Vector3.FORWARD)
+    if not haoke_probe._boss_rushing:
+        push_error("Haoke boss charge attack did not enter its rush state.")
+        quit(1)
+        return
+    boss_probe.free()
+    haoke_probe.free()
 
     game.wave = 44
     game._start_next_wave()
