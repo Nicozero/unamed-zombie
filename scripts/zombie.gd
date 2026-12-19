@@ -29,6 +29,8 @@ var _boss_skill_timer := 0.0
 var _boss_rush_timer := 0.0
 var _boss_rushing := false
 var _boss_rush_direction := Vector3.ZERO
+var _boss_wind_timer := 0.0
+var _boss_config_extra: Dictionary = {}
 
 func setup(type_name: String, config: Dictionary, standard_hp: float, standard_dps: float, boss: bool = false) -> void:
 	enemy_type = type_name
@@ -47,6 +49,7 @@ func setup(type_name: String, config: Dictionary, standard_hp: float, standard_d
 		attack_damage *= 1.5
 		reward_value *= 15
 		move_speed *= 0.82
+	_boss_config_extra = config.get("extra", {}).duplicate(true)
 	var extra: Dictionary = config.get("extra", {})
 	explode_range = float(extra.get("explodeRange", 3.0))
 	if enemy_type.begins_with("Clown"):
@@ -111,6 +114,7 @@ func _physics_process(delta: float) -> void:
 	attack_timer = maxf(0.0, attack_timer - delta)
 	if is_boss:
 		_boss_skill_timer = maxf(0.0, _boss_skill_timer - delta)
+		_boss_wind_timer = maxf(0.0, _boss_wind_timer - delta)
 		_boss_rush_timer = maxf(0.0, _boss_rush_timer - delta)
 		if _boss_rushing:
 			velocity.x = _boss_rush_direction.x * move_speed * 3.2
@@ -122,7 +126,9 @@ func _physics_process(delta: float) -> void:
 					target.take_damage(attack_damage * 1.8)
 			move_and_slide()
 			return
-		if _boss_skill_timer <= 0.0 and enemy_type in ["Haoke_A", "Haoke_B", "Shark"] and global_position.distance_to(target.global_position) > 4.0 and global_position.distance_to(target.global_position) < 15.0:
+		if enemy_type in ["Wrestler", "Wrestler_E"] and _boss_wind_timer <= 0.0 and global_position.distance_to(target.global_position) <= float(_boss_config_extra.get("windRange", 12.0)):
+			_start_wrestler_wind()
+		if _boss_skill_timer <= 0.0 and enemy_type in ["Haoke_A", "Haoke_B", "Shark", "Shark_E", "Wrestler", "Wrestler_E"] and global_position.distance_to(target.global_position) > 4.0 and global_position.distance_to(target.global_position) < 15.0:
 			_start_boss_rush(target.global_position - global_position)
 			move_and_slide()
 			return
@@ -220,3 +226,10 @@ func _start_boss_rush(direction: Vector3) -> void:
 	_boss_rush_direction = direction.normalized()
 	_boss_rush_timer = 1.25
 	_boss_skill_timer = 8.0
+
+func _start_wrestler_wind() -> void:
+	_boss_wind_timer = float(_boss_config_extra.get("windCDTime", 14.0))
+	var hit_range := float(_boss_config_extra.get("bellowDmgRange", 5.0))
+	var damage_ratio := float(_boss_config_extra.get("windDmgRatio", 0.4))
+	if is_instance_valid(target) and global_position.distance_to(target.global_position) <= hit_range and target.has_method("take_damage"):
+		target.take_damage(attack_damage * damage_ratio)
