@@ -270,7 +270,7 @@ func _explode() -> void:
 	var explosion_targets: Array = []
 	if is_charmed:
 		for enemy in get_tree().get_nodes_in_group("zombies"):
-			if enemy != self and is_instance_valid(enemy) and not enemy.is_dead and not enemy.is_charmed:
+			if enemy != self and is_instance_valid(enemy) and not enemy.is_dead:
 				explosion_targets.append(enemy)
 	else:
 		explosion_targets = get_tree().get_nodes_in_group("player")
