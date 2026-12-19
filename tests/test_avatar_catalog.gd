@@ -40,6 +40,12 @@ func _run_checks() -> void:
 		failures.append("Skill upgrade pricing parameters were not imported.")
 	elif not is_equal_approx(float(AvatarCatalogScript.global_configs.SkillUpPriceCfg.get("ParaA", 0.0)), 3.43069):
 		failures.append("Skill upgrade pricing parameter A differs from source.")
+	var price_1 := AvatarCatalogScript.get_skill_upgrade_price(grenade, 1)
+	var price_2 := AvatarCatalogScript.get_skill_upgrade_price(grenade, 2)
+	if price_1 <= 0 or price_2 <= price_1:
+		failures.append("Skill upgrade price progression is not increasing.")
+	if AvatarCatalogScript.get_skill_upgrade_price(grenade, int(grenade.get("maxLevel", 20))) != 0:
+		failures.append("Maximum-level skill should not have an upgrade price.")
 	if failures.is_empty():
 		print("AvatarCatalog checks passed: %d avatars, %d skills, combo and XP curves." % [AvatarCatalogScript.avatar_configs.size(), AvatarCatalogScript.skill_configs.size()])
 		quit(0)
