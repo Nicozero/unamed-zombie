@@ -8,6 +8,7 @@ const WeaponCatalog = preload("res://scripts/weapon_catalog.gd")
 const MAP_SPAWNS_PATH := "res://data/maps/com2_easy_1_spawns.json"
 const MapBuilder = preload("res://scripts/com2_easy_1_map_builder.gd")
 const CampaignDirectorScript = preload("res://scripts/campaign_director.gd")
+const SaveManagerScript = preload("res://scripts/save_manager.gd")
 
 const STANDARD_ENEMY_HP := 55.0
 const STANDARD_ENEMY_DPS := 9.0
@@ -29,11 +30,23 @@ var map_spawns: Dictionary = {}
 var bosses_remaining := 0
 var campaign: CampaignDirector
 var extraction_marker: MeshInstance3D
+var saved_progress: Dictionary = {}
+var save_timer := 0.0
 
 func _ready() -> void:
 	EnemyCatalog.load_all()
 	WeaponCatalog.load_all()
 	QuestCatalog.load_all()
+	saved_progress = SaveManagerScript.load_progress()
+	cash = int(saved_progress.get("cash", 0))
+	kills = int(saved_progress.get("kills", 0))
+	wave = maxi(0, int(saved_progress.get("wave", 0)) - 1)
+	owned_weapons.clear()
+	for saved_weapon in saved_progress.get("owned_weapons", ["MP5"]):
+		if saved_weapon is String and not owned_weapons.has(saved_weapon):
+			owned_weapons.append(saved_weapon)
+	if owned_weapons.is_empty():
+		owned_weapons.append("MP5")
 	campaign = CampaignDirectorScript.new()
 	campaign.mission_started.connect(_on_campaign_started)
 	campaign.mission_updated.connect(_on_campaign_updated)
@@ -45,11 +58,19 @@ func _ready() -> void:
 	player.name = "Player"
 	add_child(player)
 	player.global_position = _vector3_from_data(map_spawns.get("player_spawn", [0.0, 0.0, 5.0]))
-	player.setup_weapon(WeaponCatalog.get_weapon("MP5"))
+	var saved_inventory = saved_progress.get("weapon_inventory", {})
+	player.weapon_inventory = saved_inventory.duplicate(true) if saved_inventory is Dictionary else {}
+	var saved_weapon_id := str(saved_progress.get("current_weapon", "MP5"))
+	if not owned_weapons.has(saved_weapon_id):
+		saved_weapon_id = "MP5"
+	player.current_weapon_id = ""
+	player.setup_weapon(WeaponCatalog.get_weapon(saved_weapon_id))
+	player.health = clampf(float(saved_progress.get("health", player.max_health)), 1.0, player.max_health)
 	player.died.connect(_on_player_died)
 	hud = HudScript.new()
 	add_child(hud)
 	_start_next_wave()
+	_save_progress()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not event is InputEventKey or not event.pressed or event.echo or game_over:
@@ -68,6 +89,10 @@ func _unhandled_input(event: InputEvent) -> void:
 func _process(delta: float) -> void:
 	if game_over:
 		return
+	save_timer += delta
+	if save_timer >= 10.0:
+		save_timer = 0.0
+		_save_progress()
 	if spawn_group_remaining > 0:
 		spawn_timer -= delta
 		if spawn_timer <= 0.0:
@@ -260,6 +285,7 @@ func _buy_next_weapon() -> void:
 	cash -= chosen_price
 	owned_weapons.append(chosen_id)
 	_equip_weapon(chosen_id)
+	_save_progress()
 
 func _buy_ammo() -> void:
 	if not is_instance_valid(player):
@@ -274,11 +300,13 @@ func _buy_ammo() -> void:
 		return
 	cash -= price
 	player.add_reserve_ammo(amount)
+	_save_progress()
 	if is_instance_valid(hud):
 		hud.show_message("+%d AMMO" % amount)
 
 func _on_player_died() -> void:
 	game_over = true
+	_save_progress()
 	if is_instance_valid(hud):
 		hud.show_message("YOU DIED — KILLS: %d" % kills)
 
@@ -336,6 +364,7 @@ func _on_campaign_completed(quest: Dictionary, reward: int) -> void:
 		extraction_marker.queue_free()
 		extraction_marker = null
 	intermission = 3.0
+	_save_progress()
 
 func _unlock_campaign_weapon(source_name: String) -> String:
 	if source_name.is_empty():
@@ -377,3 +406,24 @@ func _try_extract() -> void:
 			hud.show_message("MOVE CLOSER TO EXTRACTION")
 		return
 	campaign.extract()
+
+func _save_progress() -> void:
+	if not is_instance_valid(player):
+		return
+	var data := {
+		"wave": wave,
+		"kills": kills,
+		"cash": cash,
+		"owned_weapons": owned_weapons.duplicate(),
+		"current_weapon": player.current_weapon_id,
+		"health": player.health,
+		"ammo": player.ammo,
+		"reserve_ammo": player.reserve_ammo,
+		"weapon_inventory": player.weapon_inventory.duplicate(true)
+	}
+	var error := SaveManagerScript.save_progress(data)
+	if error != OK:
+		push_warning("Unable to save game progress: %s" % error)
+
+func _exit_tree() -> void:
+	_save_progress()
