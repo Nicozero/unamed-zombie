@@ -99,48 +99,48 @@ func _build_character() -> void:
 
 
 func _rebuild_weapon_visual() -> void:
-	if not is_instance_valid(camera):
-		return
-	if is_instance_valid(weapon_root):
-		weapon_root.queue_free()
-	weapon_root = Node3D.new()
-	weapon_root.name = "WeaponVisual_" + current_weapon_id
-	weapon_root.position = Vector3(0.34, -0.28, -0.58)
-	camera.add_child(weapon_root)
-	var is_shotgun := weapon_type.to_lower() == "shotgun"
-	var receiver := BoxMesh.new()
-	receiver.size = Vector3(0.19, 0.16, 0.52 if is_shotgun else 0.42)
-	_add_weapon_mesh(receiver, Vector3(0.0, 0.0, 0.0), Color(0.105, 0.12, 0.13))
-	var stock := BoxMesh.new()
-	stock.size = Vector3(0.17, 0.13, 0.26)
-	_add_weapon_mesh(stock, Vector3(0.0, 0.015, 0.31), Color(0.19, 0.16, 0.12))
-	var grip := BoxMesh.new()
-	grip.size = Vector3(0.11, 0.22, 0.13)
-	_add_weapon_mesh(grip, Vector3(0.0, -0.16, 0.08), Color(0.12, 0.13, 0.13))
-	var magazine := BoxMesh.new()
-	magazine.size = Vector3(0.12, 0.2 if is_shotgun else 0.25, 0.15)
-	_add_weapon_mesh(magazine, Vector3(0.0, -0.17, -0.04), Color(0.16, 0.17, 0.17))
-	var barrel_count := 2 if is_shotgun else 1
-	for index in range(barrel_count):
-		var barrel := CylinderMesh.new()
-		barrel.top_radius = 0.027 if is_shotgun else 0.018
-		barrel.bottom_radius = barrel.top_radius
-		barrel.height = 0.42 if is_shotgun else 0.36
-		var x_offset := (float(index) - 0.5) * 0.075 if is_shotgun else 0.0
-		var barrel_node := _add_weapon_mesh(barrel, Vector3(x_offset, 0.015, -0.43), Color(0.075, 0.085, 0.09))
-		barrel_node.rotation.x = PI * 0.5
+    if not is_instance_valid(camera):
+        return
+    if is_instance_valid(weapon_root):
+        weapon_root.queue_free()
+    weapon_root = Node3D.new()
+    weapon_root.name = "WeaponVisual_" + current_weapon_id
+    weapon_root.position = Vector3(0.34, -0.28, -0.58)
+    camera.add_child(weapon_root)
+    var is_shotgun := weapon_type.to_lower() == "shotgun"
+    var receiver := BoxMesh.new()
+    receiver.size = Vector3(0.19, 0.16, 0.52 if is_shotgun else 0.42)
+    _add_weapon_mesh(receiver, Vector3(0.0, 0.0, 0.0), Color(0.105, 0.12, 0.13))
+    var stock := BoxMesh.new()
+    stock.size = Vector3(0.17, 0.13, 0.26)
+    _add_weapon_mesh(stock, Vector3(0.0, 0.015, 0.31), Color(0.19, 0.16, 0.12))
+    var grip := BoxMesh.new()
+    grip.size = Vector3(0.11, 0.22, 0.13)
+    _add_weapon_mesh(grip, Vector3(0.0, -0.16, 0.08), Color(0.12, 0.13, 0.13))
+    var magazine := BoxMesh.new()
+    magazine.size = Vector3(0.12, 0.2 if is_shotgun else 0.25, 0.15)
+    _add_weapon_mesh(magazine, Vector3(0.0, -0.17, -0.04), Color(0.16, 0.17, 0.17))
+    var barrel_count := 2 if is_shotgun else 1
+    for index in range(barrel_count):
+        var barrel := CylinderMesh.new()
+        barrel.top_radius = 0.027 if is_shotgun else 0.018
+        barrel.bottom_radius = barrel.top_radius
+        barrel.height = 0.42 if is_shotgun else 0.36
+        var x_offset := (float(index) - 0.5) * 0.075 if is_shotgun else 0.0
+        var barrel_node := _add_weapon_mesh(barrel, Vector3(x_offset, 0.015, -0.43), Color(0.075, 0.085, 0.09))
+        barrel_node.rotation.x = PI * 0.5
 
 func _add_weapon_mesh(mesh: Mesh, local_position: Vector3, color: Color) -> MeshInstance3D:
-	var instance := MeshInstance3D.new()
-	instance.mesh = mesh
-	instance.position = local_position
-	var material := StandardMaterial3D.new()
-	material.albedo_color = color
-	material.metallic = 0.45
-	material.roughness = 0.55
-	instance.material_override = material
-	weapon_root.add_child(instance)
-	return instance
+    var instance := MeshInstance3D.new()
+    instance.mesh = mesh
+    instance.position = local_position
+    var material := StandardMaterial3D.new()
+    material.albedo_color = color
+    material.metallic = 0.45
+    material.roughness = 0.55
+    instance.material_override = material
+    weapon_root.add_child(instance)
+    return instance
 
 func _unhandled_input(event: InputEvent) -> void:
     if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
