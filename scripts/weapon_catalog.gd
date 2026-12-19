@@ -20,6 +20,7 @@ static func load_all() -> void:
 					"name": active_name,
 					"display_name": parser.get_named_attribute_value_safe("showName"),
 					"price": int(_number(parser, "price", 0.0)),
+					"buy_currency_type": _number(parser, "BuyCurrencyType", 1.0),
 					"type": parser.get_named_attribute_value_safe("type"),
 					"damage_ratio": _number(parser, "dmgRatio", 1.0),
 					"initial_bullets": int(_number(parser, "initBullet", 90.0)),
