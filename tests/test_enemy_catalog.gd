@@ -28,6 +28,8 @@ func _run_checks() -> void:
     boss.free()
     var boomer = load("res://scripts/zombie.gd").new()
     boomer.setup("Boomer", EnemyCatalog.get_enemy_config("Boomer"), 55.0, 9.0, 17.0, false)
+    if not (is_equal_approx(boomer.move_speed, 4.0) or is_equal_approx(boomer.move_speed, 5.2)):
+        failures.append("Boomer movement must use its configured walkSpeed and optional 1.3x run variant.")
     var boomer_death_events: Array = []
     boomer.died.connect(func(reward: int, counts_as_player_kill: bool): boomer_death_events.append([reward, counts_as_player_kill]))
     boomer._explode()
