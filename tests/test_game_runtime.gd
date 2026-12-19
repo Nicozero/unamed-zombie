@@ -53,6 +53,14 @@ func _run_runtime_check() -> void:
         quit(1)
         return
 
+    var saved_shotgun_reserve: int = game.player.reserve_ammo
+    game._equip_weapon("MP5")
+    game._equip_weapon("Winchester1200")
+    if game.player.reserve_ammo != saved_shotgun_reserve:
+        push_error("Switching weapons did not preserve each weapon ammunition inventory.")
+        quit(1)
+        return
+
     game.player.take_damage(100000.0)
     if not game.game_over:
         push_error("Player death did not end the game.")
