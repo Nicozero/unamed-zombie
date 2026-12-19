@@ -184,7 +184,13 @@ func fire() -> void:
     ammo -= 1
     fire_cooldown = fire_interval
     var weapon_type_lower := weapon_type.to_lower()
-    if weapon_type_lower == "rpg" or weapon_type_lower == "m32" or weapon_type_lower == "ioncannon":
+    if weapon_type_lower == "icegun":
+        _fire_ice_beam(direction)
+        return
+    if weapon_type_lower == "laser":
+        _fire_piercing_beam(direction)
+        return
+    if weapon_type_lower == "rpg" or weapon_type_lower == "m32" or weapon_type_lower == "ioncannon" or weapon_type_lower == "pgm":
         var projectile_damage := weapon_damage * 3.0
         var blast_radius := 4.0
         var projectile_speed := 20.0
@@ -194,6 +200,10 @@ func fire() -> void:
             blast_radius = source_blast_radius
         if weapon_type_lower == "rpg":
             projectile_damage = weapon_damage * 4.0
+        elif weapon_type_lower == "pgm":
+            projectile_damage = weapon_damage
+            projectile_speed = 20.0
+            projectile_color = Color(0.72, 0.78, 0.88)
         elif weapon_type_lower == "ioncannon":
             projectile_damage = weapon_damage * 4.5
             projectile_speed = 28.0
@@ -219,8 +229,55 @@ func fire() -> void:
             var collider = hit.get("collider")
             if collider and collider.has_method("take_damage"):
                 collider.take_damage(damage_per_pellet)
-                if weapon_type.to_lower() == "icegun" and collider.has_method("apply_freeze"):
-                    collider.apply_freeze(float(weapon_config.get("frozen_time", 2.5)))
+
+
+func _fire_ice_beam(direction: Vector3) -> void:
+    var freeze_duration := float(weapon_config.get("frozen_time", 2.5))
+    var cone_limit := cos(deg_to_rad(30.0))
+    for enemy in get_tree().get_nodes_in_group("zombies"):
+        if not is_instance_valid(enemy) or not enemy.has_method("take_damage"):
+            continue
+        var target_point: Vector3 = enemy.global_position + Vector3.UP * 0.85
+        var offset: Vector3 = target_point - camera.global_position
+        var distance := offset.length()
+        if distance > weapon_range or distance <= 0.1:
+            continue
+        var target_direction := offset / distance
+        if direction.dot(target_direction) < cone_limit:
+            continue
+        var query := PhysicsRayQueryParameters3D.create(camera.global_position, target_point)
+        query.exclude = [get_rid()]
+        query.collision_mask = 1
+        var hit := get_world_3d().direct_space_state.intersect_ray(query)
+        if hit.is_empty() or hit.get("collider") == enemy:
+            enemy.take_damage(weapon_damage)
+            if enemy.has_method("apply_freeze"):
+                enemy.apply_freeze(freeze_duration)
+
+func _fire_piercing_beam(direction: Vector3) -> void:
+    var targets: Array[Dictionary] = []
+    for enemy in get_tree().get_nodes_in_group("zombies"):
+        if not is_instance_valid(enemy) or not enemy.has_method("take_damage"):
+            continue
+        var target_point: Vector3 = enemy.global_position + Vector3.UP * 0.85
+        var offset: Vector3 = target_point - camera.global_position
+        var distance := offset.length()
+        if distance > weapon_range or distance <= 0.1:
+            continue
+        var target_direction := offset / distance
+        if direction.dot(target_direction) < 0.995:
+            continue
+        targets.append({"enemy": enemy, "point": target_point, "distance": distance})
+    targets.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(a.distance) < float(b.distance))
+    for target_data in targets:
+        var enemy = target_data.enemy
+        var query := PhysicsRayQueryParameters3D.create(camera.global_position, target_data.point)
+        query.exclude = [get_rid()]
+        query.collision_mask = 1
+        var hit := get_world_3d().direct_space_state.intersect_ray(query)
+        if not hit.is_empty() and hit.get("collider") != enemy:
+            continue
+        enemy.take_damage(weapon_damage)
 
 func reload() -> void:
     if is_reloading or ammo >= magazine_size or reserve_ammo <= 0:
