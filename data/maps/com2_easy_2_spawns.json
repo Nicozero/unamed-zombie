@@ -1,0 +1,184 @@
+{
+  "source_scene": "Assets/Scene/Scenes/COM2_EASY_2.unity",
+  "coordinate_note": "Unity transform anchors extracted from COM2_EASY_2.unity; the Scene_Config +10000 Y staging offset is omitted.",
+  "arena_center": [
+    0,
+    0,
+    -20
+  ],
+  "arena_size": [
+    50,
+    0,
+    55
+  ],
+  "player_spawn": [
+    21.68729,
+    0.13769531,
+    2.396586
+  ],
+  "grave_spawns": [
+    [
+      0,
+      -0.33984375,
+      0
+    ]
+  ],
+  "nest_spawns": [
+    [
+      19.333296,
+      0.123046875,
+      -20.965088
+    ],
+    [
+      -22.820713,
+      0.123046875,
+      -0.796607
+    ],
+    [
+      -18.999918,
+      0.123046875,
+      -14.686354
+    ],
+    [
+      3.0422773,
+      0.10449219,
+      -0.796607
+    ],
+    [
+      6.607581,
+      0.10253906,
+      -20.363129
+    ],
+    [
+      -4.0906467,
+      0.1171875,
+      -39.92101
+    ],
+    [
+      -21.247444,
+      0.123046875,
+      -25.609291
+    ],
+    [
+      -21.36265,
+      0.1171875,
+      -34.239708
+    ],
+    [
+      13.594038,
+      0.123046875,
+      -40.27381
+    ],
+    [
+      21.63536,
+      0.123046875,
+      -36.981777
+    ]
+  ],
+  "props": [
+    {
+      "name": "ChannelCorner_A",
+      "position": [
+        -18.085,
+        0,
+        -2.5371
+      ]
+    },
+    {
+      "name": "Wall_NorthEast",
+      "position": [
+        17.8761,
+        0,
+        -37.6995
+      ]
+    },
+    {
+      "name": "Water_02_A",
+      "position": [
+        -7.2657,
+        0.05,
+        -5.9814
+      ]
+    },
+    {
+      "name": "ChannelCorner_B",
+      "position": [
+        17.3983,
+        0,
+        -2.0972
+      ]
+    },
+    {
+      "name": "PartitionDoor_North",
+      "position": [
+        0.2651,
+        0,
+        -40.4531
+      ]
+    },
+    {
+      "name": "ChannelCorner_B_West",
+      "position": [
+        -17.6403,
+        0,
+        -38.0466
+      ]
+    },
+    {
+      "name": "PartitionDoor_West",
+      "position": [
+        -18.085,
+        0,
+        -2.5371
+      ]
+    },
+    {
+      "name": "PartitionDoor_Centre",
+      "position": [
+        -20.0263,
+        0,
+        -20.5026
+      ]
+    },
+    {
+      "name": "WoodBox",
+      "position": [
+        5.099,
+        -0.006,
+        -22.7258
+      ]
+    },
+    {
+      "name": "ChannelStraight_A",
+      "position": [
+        -20.0263,
+        0,
+        -20.5026
+      ]
+    },
+    {
+      "name": "Wall_Centre",
+      "position": [
+        2.4019,
+        0,
+        -17.9661
+      ]
+    },
+    {
+      "name": "Water_02_B",
+      "position": [
+        3.6644,
+        0.0406,
+        2.9686
+      ]
+    },
+    {
+      "name": "ChannelTube",
+      "position": [
+        17.8069,
+        0,
+        -19.6511
+      ]
+    }
+  ]
+}
