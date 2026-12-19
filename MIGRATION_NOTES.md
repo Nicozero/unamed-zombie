@@ -60,3 +60,13 @@ Remaining reward parity gaps: crazy-daily selection (`ratioDailyB`), main-missio
 Unity `ResetMissionDifficulty` applies `MissionMonsterReward.ratioDailyA` to ordinary daily missions and `ratioDailyB` when `GameData.is_crazy_daily` is true. The Godot daily-mode command now accepts `--crazy-daily`, and the enemy standard reward calculation selects the matching configured ratio. The flag is opt-in; ordinary daily mode remains on `ratioDailyA`.
 
 This addresses only per-enemy cash payouts. It does not yet port the full daily mission selection/price/progression flow or mission-completion rewards. Main-mission reward scaling and co-op reward scaling remain separate gaps. Runtime validation under Godot 4.7.2 is still pending.
+
+## Main-mission enemy reward scaling (2026-12-20)
+
+Imported the original `MainQuestDifficultyCfg` table into `data/MainQuestDifficultyCfg.xml`. `EnemyCatalog` now parses its per-level `reward` values and the `StandardMonsterCount` curve already embedded in `EnemyCfg.xml`. For a main campaign mission with a matching difficulty row, the standard per-enemy payout is calculated as:
+
+`main difficulty reward / configured standard enemy count × ratioSide`
+
+This matches the algebra in Unity `GameSceneController.ResetMissionDifficulty`, which rescales the standard payout by `reward / enemy_standard_reward_total` before applying the mission reward ratio. The enemy's own `reward_ratio` and integer truncation are then applied by `ZombieEnemy.setup`.
+
+The original table contains sparse difficulty keys; the loader chooses the greatest configured key not exceeding the active mission level, consistent with the source's `FindValidKey` approach. If there is no applicable difficulty row or no valid enemy count, this helper returns zero rather than fabricating a reward. This is a source-derived implementation, but Godot 4.7.2 runtime validation and mission-by-mission comparison remain outstanding.
