@@ -141,6 +141,7 @@ func _spawn_zombie(type_name: String, spawn_kind: String) -> void:
 		radius = randf_range(15.0, 21.0)
 	zombie.global_position = Vector3(cos(angle) * radius, 0.0, sin(angle) * radius)
 	zombie.target = player
+	zombie.add_to_group("zombies")
 	zombie.died.connect(_on_zombie_died)
 	add_child(zombie)
 	alive_zombies += 1
