@@ -1,6 +1,8 @@
 extends CharacterBody3D
 class_name SurvivorPlayer
 
+const ProjectileScript = preload("res://scripts/explosive_projectile.gd")
+
 signal died
 
 @export var move_speed := 6.0
@@ -181,6 +183,25 @@ func fire() -> void:
         return
     ammo -= 1
     fire_cooldown = fire_interval
+    var weapon_type_lower := weapon_type.to_lower()
+    if weapon_type_lower == "rpg" or weapon_type_lower == "m32" or weapon_type_lower == "ioncannon":
+        var projectile_damage := weapon_damage * 3.0
+        var blast_radius := 4.0
+        var projectile_speed := 20.0
+        var projectile_color := Color(1.0, 0.38, 0.12)
+        if weapon_type_lower == "rpg":
+            projectile_damage = weapon_damage * 4.0
+            blast_radius = 5.5
+        elif weapon_type_lower == "ioncannon":
+            projectile_damage = weapon_damage * 4.5
+            blast_radius = 6.0
+            projectile_speed = 28.0
+            projectile_color = Color(0.25, 0.75, 1.0)
+        var projectile = ProjectileScript.new()
+        projectile.configure(-camera.global_transform.basis.z, projectile_damage, blast_radius, projectile_speed, get_rid(), projectile_color)
+        get_parent().add_child(projectile)
+        projectile.global_position = camera.global_position - camera.global_transform.basis.z * 0.8
+        return
     var pellet_count := 8 if weapon_type.to_lower() == "shotgun" else 1
     var damage_per_pellet := weapon_damage / float(pellet_count)
     for pellet in range(pellet_count):
