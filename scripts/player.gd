@@ -184,12 +184,13 @@ func apply_weapon_upgrade(track: String) -> bool:
 	weapon_inventory[current_weapon_id] = _current_weapon_save_data()
 	return true
 
-func _update_weapon_sight_origin(reset_position: bool) -> void:
+func _update_weapon_sight_origin(reset_position: bool, running: bool = false) -> void:
 	var max_level := maxi(1, int(weapon_config.get("max_level", 1)))
 	var stretch_base := float(weapon_config.get("stretch_max", 20.0))
 	var stretch_max := float(weapon_config.get("stretch_max_max", stretch_base))
 	weapon_stretch_max = stretch_base + float(weapon_stretch_level - 1) * (stretch_max - stretch_base) / float(maxi(1, max_level - 1))
-	var configured_origin := float(weapon_config.get("stretch_range", 0.0))
+	var origin_key := "stretch_range_run" if running else "stretch_range"
+	var configured_origin := float(weapon_config.get(origin_key, weapon_config.get("stretch_range", 0.0)))
 	weapon_sight_origin = minf(configured_origin, weapon_stretch_max)
 	weapon_sight_stretch_limit = weapon_stretch_max
 	if reset_position:
@@ -388,6 +389,7 @@ func _physics_process(delta: float) -> void:
     if Input.is_action_just_pressed("skill"):
         use_skill()
     var input_2d := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
+    _update_weapon_sight_origin(false, not input_2d.is_zero_approx())
     var direction := (transform.basis * Vector3(input_2d.x, 0, input_2d.y)).normalized()
     velocity.x = direction.x * move_speed
     velocity.z = direction.z * move_speed
