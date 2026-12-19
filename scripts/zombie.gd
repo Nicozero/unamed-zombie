@@ -180,7 +180,7 @@ func _physics_process(delta: float) -> void:
 			_ranged_attack()
 	else:
 		if distance > attack_range:
-			var direction := offset.normalized()
+			var direction := _avoid_obstacles(offset.normalized())
 			velocity.x = direction.x * move_speed
 			velocity.z = direction.z * move_speed
 			if distance > 0.05:
@@ -191,6 +191,33 @@ func _physics_process(delta: float) -> void:
 			if attack_timer <= 0.0:
 				_melee_attack()
 	move_and_slide()
+
+func _avoid_obstacles(direction: Vector3) -> Vector3:
+	if not is_inside_tree():
+		return direction
+	var origin := global_position + Vector3.UP * 0.85
+	var forward_distance := _ray_distance(origin, direction, 1.6)
+	if forward_distance >= 1.5:
+		return direction
+	var side := Vector3(-direction.z, 0.0, direction.x)
+	var left_direction := (direction + side * 0.9).normalized()
+	var right_direction := (direction - side * 0.9).normalized()
+	var left_clearance := _ray_distance(origin, left_direction, 1.8)
+	var right_clearance := _ray_distance(origin, right_direction, 1.8)
+	var steer := side if left_clearance >= right_clearance else -side
+	return (direction + steer * 1.25).normalized()
+
+func _ray_distance(origin: Vector3, direction: Vector3, length: float) -> float:
+	var query := PhysicsRayQueryParameters3D.create(origin, origin + direction * length)
+	var exclusions: Array[RID] = [get_rid()]
+	if is_instance_valid(target):
+		exclusions.append(target.get_rid())
+	query.exclude = exclusions
+	query.collision_mask = 1
+	var hit := get_world_3d().direct_space_state.intersect_ray(query)
+	if hit.is_empty():
+		return length
+	return origin.distance_to(hit.get("position", origin))
 
 func _is_ranged_type() -> bool:
 	return enemy_type.begins_with("Nurse") or enemy_type.begins_with("Clown")
