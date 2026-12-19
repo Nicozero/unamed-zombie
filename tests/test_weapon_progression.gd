@@ -34,6 +34,7 @@ func _run_checks() -> void:
 	player.setup_weapon(mp5)
 	var initial_stretch_max := player.weapon_stretch_max
 	var stretch_price := player.get_weapon_upgrade_price("stretch")
+	player.weapon_sight_position = 20.0
 	if stretch_price <= 0:
 		failures.append("MP5 accuracy upgrade price should be positive.")
 	if not player.apply_weapon_upgrade("stretch"):
