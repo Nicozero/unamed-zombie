@@ -192,21 +192,17 @@ func fire() -> void:
         _fire_piercing_beam(direction)
         return
     if weapon_type_lower == "rpg" or weapon_type_lower == "m32" or weapon_type_lower == "ioncannon" or weapon_type_lower == "pgm":
-        var projectile_damage := weapon_damage * 3.0
+        var projectile_damage := weapon_damage
         var blast_radius := 4.0
         var projectile_speed := 20.0
         var projectile_color := Color(1.0, 0.38, 0.12)
         var source_blast_radius := float(weapon_config.get("explode_range", 0.0))
         if source_blast_radius > 0.0:
             blast_radius = source_blast_radius
-        if weapon_type_lower == "rpg":
-            projectile_damage = weapon_damage * 4.0
-        elif weapon_type_lower == "pgm":
-            projectile_damage = weapon_damage
+        if weapon_type_lower == "pgm":
             projectile_speed = 20.0
             projectile_color = Color(0.72, 0.78, 0.88)
         elif weapon_type_lower == "ioncannon":
-            projectile_damage = weapon_damage * 4.5
             projectile_speed = 28.0
             projectile_color = Color(0.25, 0.75, 1.0)
         var projectile = ProjectileScript.new()
