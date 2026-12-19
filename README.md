@@ -23,7 +23,7 @@ A native Godot reimplementation of the Unity project [COM-Zombies-2-Overhauled](
 - Increasing mission waves, enemy health/damage/reward scaling and HUD
 - Boss wave milestones and first-pass FatCook, Halloween, Haoke, Shark and Wrestler mechanics
 - All ten original main-quest milestones imported; boss missions use their matching source campaign boss-wave compositions alongside the quest boss, while rescue objectives run in the wave loop
-- Source side-quest schedule (35 orders), spare side-quest pool (50 orders), and HP/damage difficulty tiers imported into a dedicated catalog parser; these definitions are data-only until the side-quest mode controller is ported
+- Source side-quest schedule (35 orders), spare side-quest pool (50 orders), and HP/damage difficulty tiers imported into a dedicated catalog parser; the standalone side-quest runner supports the source objective categories with placeholder supply props and first-pass rewards
 - Rescue NPC interaction, survivor-follow behavior and extraction objective
 - Campaign completion cash and configured weapon unlock rewards
 - Procedural weapon silhouettes rebuild when equipping rifles and shotguns
@@ -54,7 +54,7 @@ The imported Daily Challenge data can be played as a standalone single-challenge
 godot --path . -- --mode=daily --daily-level=1
 ```
 
-Select the additional source arenas directly for standalone wave play:
+Play an imported side-quest entry (1–35), or choose an entry from the 50-entry spare pool with `--side-quest-spare`:\n\n```sh\ngodot --path . -- --mode=side-quest --side-quest-level=1\ngodot --path . -- --mode=side-quest --side-quest-level=30\ngodot --path . -- --mode=side-quest --side-quest-level=50 --side-quest-spare\n```\n\nSide-quest mode currently implements clear-area (mode 1), timed survival (mode 2), supply recovery (mode 3), survivor rescue/extraction (mode 4), boss elimination (mode 5), and clear-area handling for main-mission entries (mode 8). Supply recovery uses a temporary crate placeholder; rewards and survival duration are first-pass approximations, not the original online side-quest economy or scaling.\n\nSelect the additional source arenas directly for standalone wave play:
 
 ```sh
 godot --path . -- --map=easy2
