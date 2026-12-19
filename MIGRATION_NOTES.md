@@ -127,3 +127,8 @@ The source WeaponCfg.xml uses the historical attribute spelling `bulletBalletPri
 ## Weapon range upgrades (2026-12-20)
 
 Added the source range progression track: per-weapon range level is persisted, its price uses the standard cash/voucher curve and upRangePriceRatio, and the effective ray/targeting range interpolates from the WeaponCfg Range base to max over maxLevel. X upgrades the current weapon's range. The source stretch-level track remains unimplemented because its gameplay effect is not yet represented in the current Godot weapon firing implementation; it will not be approximated as range.
+
+
+## Weapon purchase currency parity (2026-12-20)
+
+The next-weapon purchase flow now reads each weapon's BuyCurrencyType and charges the matching cash, voucher, or crystal balance. The selected weapon remains the lowest configured price among currently unlocked, unowned weapons; if its currency balance is insufficient, the purchase is refused without deducting another currency. Ownership and the selected weapon are saved through the existing progression path. This is still a simplified keyboard purchase flow rather than the original shop UI.
