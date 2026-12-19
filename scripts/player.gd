@@ -87,8 +87,9 @@ func configure_avatar(config: Dictionary) -> void:
 	avatar_armor = maxf(0.0, float(armor_stats.get("base", 0.0)))
 	weapon_damage = 34.0 * float(weapon_config.get("damage_ratio", 1.0)) * avatar_damage_multiplier
 
-func configure_skill(config: Dictionary) -> void:
+func configure_skill(config: Dictionary, level: int = 1) -> void:
 	skill_config = config.duplicate(true)
+	skill_level = clampi(level, 1, int(skill_config.get("maxLevel", 20)))
 	skill_cooldown = 0.0
 
 func add_reserve_ammo(amount: int) -> void:
@@ -391,7 +392,13 @@ func use_skill() -> void:
 			skill_cooldown = 0.0
 
 func _skill_stat(stats: Dictionary, key: String, fallback: float) -> float:
-	return float(stats.get(key, fallback))
+	if not stats.has("base"):
+		return fallback
+	var base_value := float(stats.get("base", fallback))
+	var max_value := float(stats.get("max", base_value))
+	var max_level := maxi(1, int(skill_config.get("maxLevel", 20)))
+	var progress := float(skill_level - 1) / float(maxi(1, max_level - 1))
+	return lerpf(base_value, max_value, clampf(progress, 0.0, 1.0))
 
 func _start_whirlwind(stats: Dictionary) -> void:
 	if active_whirlwind:
