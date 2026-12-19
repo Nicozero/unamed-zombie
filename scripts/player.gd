@@ -23,7 +23,13 @@ var weapon_name := "MP5"
 var current_weapon_id := "MP5"
 var weapon_type := "Rifle"
 var weapon_damage := 34.0
+var base_weapon_damage := 34.0
+var base_fire_interval := 0.105
 var fire_interval := 0.105
+var combo_value := 0.0
+var combo_tier := 0
+var combo_damage_ratio := 1.0
+var combo_rate_ratio := 1.0
 var weapon_range := 70.0
 var weapon_config: Dictionary = {}
 var avatar_config: Dictionary = {}
@@ -68,10 +74,12 @@ func setup_weapon(config: Dictionary) -> void:
         ammo = mini(magazine_size, total_bullets)
         reserve_ammo = maxi(0, total_bullets - ammo)
         weapon_inventory[next_weapon_id] = {"ammo": ammo, "reserve": reserve_ammo}
-    fire_interval = maxf(0.05, float(config.get("fire_interval", fire_interval)))
+    base_fire_interval = maxf(0.05, float(config.get("fire_interval", base_fire_interval)))
+    fire_interval = maxf(0.05, base_fire_interval / combo_rate_ratio)
     var configured_range := float(config.get("range", 0.0))
     weapon_range = configured_range if configured_range > 0.0 else 70.0
-    weapon_damage = 34.0 * float(config.get("damage_ratio", 1.0)) * avatar_damage_multiplier
+    base_weapon_damage = 34.0 * float(config.get("damage_ratio", 1.0)) * avatar_damage_multiplier
+    weapon_damage = base_weapon_damage * combo_damage_ratio
     _rebuild_weapon_visual()
 
 func configure_avatar(config: Dictionary) -> void:
@@ -234,6 +242,7 @@ func _physics_process(delta: float) -> void:
         return
     fire_cooldown = maxf(0.0, fire_cooldown - delta)
     skill_cooldown = maxf(0.0, skill_cooldown - delta)
+    _update_combo(delta)
     if Input.is_action_just_pressed("skill"):
         use_skill()
     var input_2d := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
@@ -260,6 +269,7 @@ func fire() -> void:
         return
     ammo -= 1
     fire_cooldown = fire_interval
+    var hit_any := false
     var weapon_type_lower := weapon_type.to_lower()
     var direction: Vector3 = -camera.global_transform.basis.z
     if weapon_type_lower == "icegun":
@@ -305,6 +315,9 @@ func fire() -> void:
             var collider = hit.get("collider")
             if collider and collider.has_method("take_damage"):
                 collider.take_damage(damage_per_pellet)
+                hit_any = true
+    if hit_any:
+        add_combo_value(float(weapon_config.get("combo_base", 0.0)))
 
 
 func _find_pgm_target(direction: Vector3) -> Node3D:
@@ -332,6 +345,7 @@ func _find_pgm_target(direction: Vector3) -> Node3D:
 
 func _fire_ice_beam(direction: Vector3) -> void:
     var freeze_duration := float(weapon_config.get("frozen_time", 2.5))
+    var hit_any := false
     var cone_limit := cos(deg_to_rad(30.0))
     for enemy in get_tree().get_nodes_in_group("zombies"):
         if not is_instance_valid(enemy) or not enemy.has_method("take_damage"):
@@ -350,10 +364,14 @@ func _fire_ice_beam(direction: Vector3) -> void:
         var hit := get_world_3d().direct_space_state.intersect_ray(query)
         if hit.is_empty() or hit.get("collider") == enemy:
             enemy.take_damage(weapon_damage)
+            hit_any = true
             if enemy.has_method("apply_freeze"):
                 enemy.apply_freeze(freeze_duration)
+    if hit_any:
+        add_combo_value(float(weapon_config.get("combo_base", 0.0)))
 
 func _fire_piercing_beam(direction: Vector3) -> void:
+    var hit_any := false
     var targets: Array[Dictionary] = []
     for enemy in get_tree().get_nodes_in_group("zombies"):
         if not is_instance_valid(enemy) or not enemy.has_method("take_damage"):
@@ -377,6 +395,44 @@ func _fire_piercing_beam(direction: Vector3) -> void:
         if not hit.is_empty() and hit.get("collider") != enemy:
             continue
         enemy.take_damage(weapon_damage)
+        hit_any = true
+    if hit_any:
+        add_combo_value(float(weapon_config.get("combo_base", 0.0)))
+
+func add_combo_value(value: float) -> void:
+    if value <= 0.0:
+        return
+    combo_value = minf(40.0, combo_value + value)
+    var next_tier := 3 if combo_value >= 30.0 else (2 if combo_value >= 20.0 else (1 if combo_value >= 10.0 else 0))
+    if next_tier > combo_tier:
+        combo_tier = next_tier
+        _apply_combo_tier()
+
+func _update_combo(delta: float) -> void:
+    if combo_tier <= 0:
+        return
+    combo_value = maxf(0.0, combo_value - delta * 0.75 * float(combo_tier + 1))
+    if combo_value <= 0.0:
+        combo_tier = 0
+        _apply_combo_tier()
+    else:
+        var remaining_tier := 3 if combo_value >= 30.0 else (2 if combo_value >= 20.0 else (1 if combo_value >= 10.0 else 0))
+        if remaining_tier < combo_tier:
+            combo_tier = remaining_tier
+            _apply_combo_tier()
+
+func _apply_combo_tier() -> void:
+    combo_damage_ratio = 1.0
+    combo_rate_ratio = 1.0
+    if combo_tier > 0:
+        var combo_configs: Array = AvatarCatalogScript.combo_configs
+        var index := mini(combo_tier - 1, combo_configs.size() - 1)
+        if index >= 0:
+            var config: Dictionary = combo_configs[index]
+            combo_damage_ratio = float(config.get("DmgRatio", 1.0))
+            combo_rate_ratio = float(config.get("RateRatio", 1.0))
+    weapon_damage = base_weapon_damage * combo_damage_ratio
+    fire_interval = maxf(0.05, base_fire_interval / combo_rate_ratio)
 
 func reload() -> void:
     if is_reloading or ammo >= magazine_size or reserve_ammo <= 0:
