@@ -174,3 +174,8 @@ The original `EnemyData.InitData` computes enemy health, damage, movement speed,
 ## Boomer explosion targeting (2026-12-20)
 
 The original `BoomerController.CheckHit` applies explosion damage to every eligible target inside `explodeRange`, rather than only the Boomer's current target. Normal Boomers hit player-side targets; enchanted Boomers hit nearby ordinary enemies and exclude other enchanted enemies. Godot now queries the corresponding player/zombie groups, applies damage to every in-range target, and uses a physics ray to respect blocking geometry when a 3D world is available. The port currently has no separate NPC or Guardian Force gameplay groups, so those original target categories remain unimplemented. Regression coverage verifies that a charmed Boomer damages nearby ordinary zombies but leaves targets outside its configured radius untouched. CI validation is pending.
+
+
+## Boss half-health phase versus summon skills (2026-12-20)
+
+A closer source audit found that `BossHalfHpState` only plays the half-health animation/effect and returns to idle. FatCook's `SummonTimerBoomer` is a separate animation event, while Halloween's `OnReplicationCast` summons minions during its replication skill. The earlier Godot behavior incorrectly spawned FatCook and Halloween minions immediately when either boss crossed 50% health. That automatic summon was removed; the half-health transition no longer emits a summon request. The corresponding animation-event skills still need to be ported before those summons can be triggered at their source timing. Regression checks verify that crossing half health alone does not summon minions.
