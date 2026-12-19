@@ -30,10 +30,9 @@ static func _load_avatars() -> void:
 			if node == "Avatar":
 				active = parser.get_named_attribute_value_safe("avatar_name")
 				avatar_configs[active] = _attributes(parser, [
-					"avatar_name", "type", "showName", "firstSkill", "price",
-					"CrystalUnlockPrice", "unlockDay", "maxLevel", "hpRatio",
+					"price", "CrystalUnlockPrice", "unlockDay", "maxLevel", "hpRatio",
 					"reloadRatio", "fixVal", "existState", "upHpPriceFactor",
-					"upDamagePriceFactor", "upArmorPriceFactor", "upPriceFactor", "hpRatio", "maxLevel"
+					"upDamagePriceFactor", "upArmorPriceFactor", "upPriceFactor"
 				])
 				avatar_configs[active]["stats"] = {}
 			elif node in ["HP", "Speed", "Damage", "Armor", "Ex"] and not active.is_empty():
@@ -63,8 +62,7 @@ static func _load_skills() -> void:
 			if node == "Skill":
 				active = parser.get_named_attribute_value_safe("name")
 				skill_configs[active] = _attributes(parser, [
-					"name", "showName", "owner", "ownerType", "content",
-					"unlockLevel", "maxLevel", "unlockPrice", "upPriceRatio",
+					"ownerType", "unlockLevel", "maxLevel", "unlockPrice", "upPriceRatio",
 					"damagePara", "existState"
 				])
 				skill_configs[active]["stats"] = {}
