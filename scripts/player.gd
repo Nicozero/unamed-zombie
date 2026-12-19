@@ -3,6 +3,7 @@ class_name SurvivorPlayer
 
 const ProjectileScript = preload("res://scripts/explosive_projectile.gd")
 const AvatarCatalogScript = preload("res://scripts/avatar_catalog.gd")
+const ComboProgressionScript = preload("res://scripts/combo_progression.gd")
 
 signal died
 
@@ -404,26 +405,21 @@ func add_combo_value(value: float) -> void:
     if value <= 0.0:
         return
     combo_value = minf(40.0, combo_value + value)
-    var next_tier := 3 if combo_value >= 30.0 else (2 if combo_value >= 20.0 else (1 if combo_value >= 10.0 else 0))
+    var next_tier := ComboProgressionScript.tier_for_value(combo_value, combo_tier)
     if next_tier > combo_tier:
         combo_tier = next_tier
         _apply_combo_tier()
 
 func _update_combo(delta: float) -> void:
-    if combo_tier <= 0:
-        return
-    combo_value = maxf(0.0, combo_value - delta * 0.75 * float(combo_tier + 1))
-    if combo_value <= 0.0:
-        combo_tier = 0
-        _apply_combo_tier()
-    else:
-        var remaining_tier := 3 if combo_value >= 30.0 else (2 if combo_value >= 20.0 else (1 if combo_value >= 10.0 else 0))
-        if remaining_tier < combo_tier:
-            combo_tier = remaining_tier
-            _apply_combo_tier()
+	if combo_tier <= 0:
+		return
+	combo_value = maxf(0.0, combo_value - delta * ComboProgressionScript.decay_rate(combo_tier))
+	if combo_value <= 0.0:
+		combo_tier = 0
+		_apply_combo_tier()
 
 func get_combo_limit() -> float:
-	return [10.0, 20.0, 30.0, 40.0][clampi(combo_tier, 0, 3)]
+	return ComboProgressionScript.limit_for_tier(combo_tier)
 
 func _apply_combo_tier() -> void:
     combo_damage_ratio = 1.0
