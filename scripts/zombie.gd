@@ -34,6 +34,10 @@ var _boss_config_extra: Dictionary = {}
 var _freeze_timer := 0.0
 var _pre_freeze_speed := 0.0
 var _body_material: StandardMaterial3D
+var is_charmed := false
+var charm_timer := 0.0
+var taunt_timer := 0.0
+var _original_target: Node3D
 
 func setup(type_name: String, config: Dictionary, standard_hp: float, standard_dps: float, boss: bool = false) -> void:
 	enemy_type = type_name
@@ -99,6 +103,8 @@ func _build_body() -> void:
 	add_child(head)
 
 func _body_color() -> Color:
+	if is_charmed:
+		return Color(0.25, 0.85, 0.55)
 	if enemy_type.begins_with("Nurse"):
 		return Color(0.72, 0.78, 0.68)
 	if enemy_type.begins_with("Boomer"):
@@ -138,7 +144,20 @@ func _update_freeze(delta: float) -> bool:
 	return true
 
 func _physics_process(delta: float) -> void:
-	if is_dead or not is_instance_valid(target):
+	if is_dead:
+		return
+	if charm_timer > 0.0:
+		charm_timer = maxf(0.0, charm_timer - delta)
+		if charm_timer <= 0.0:
+			is_charmed = false
+			target = _original_target
+			_original_target = null
+	if taunt_timer > 0.0:
+		taunt_timer = maxf(0.0, taunt_timer - delta)
+		if taunt_timer <= 0.0:
+			target = _original_target if is_instance_valid(_original_target) else get_tree().get_first_node_in_group("player")
+			_original_target = null
+	if not is_instance_valid(target):
 		return
 	if _update_freeze(delta):
 		move_and_slide()
@@ -255,6 +274,38 @@ func _explode() -> void:
 			target.take_damage(attack_damage)
 	died.emit(reward_value)
 	queue_free()
+
+func charm_for_duration(duration: float) -> void:
+	if is_dead or duration <= 0.0:
+		return
+	is_charmed = true
+	charm_timer = duration
+	_original_target = get_tree().get_first_node_in_group("player")
+	target = _find_nearest_other_zombie()
+	if not is_instance_valid(target):
+		target = _original_target
+	if is_instance_valid(_body_material):
+		_body_material.albedo_color = Color(0.25, 0.85, 0.55)
+
+func apply_taunt(decoy: Node3D, duration: float) -> void:
+	if is_dead or not is_instance_valid(decoy):
+		return
+	if not is_instance_valid(_original_target):
+		_original_target = target
+	target = decoy
+	taunt_timer = maxf(taunt_timer, duration)
+
+func _find_nearest_other_zombie() -> Node3D:
+	var nearest: Node3D
+	var best_distance := INF
+	for other in get_tree().get_nodes_in_group("zombies"):
+		if other == self or not is_instance_valid(other) or other.is_dead or other.is_charmed:
+			continue
+		var distance := global_position.distance_to(other.global_position)
+		if distance < best_distance:
+			best_distance = distance
+			nearest = other
+	return nearest
 
 func take_damage(amount: float) -> void:
 	if is_dead:
