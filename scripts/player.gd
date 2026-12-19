@@ -22,6 +22,7 @@ var weapon_damage := 34.0
 var fire_interval := 0.105
 var weapon_range := 70.0
 var weapon_config: Dictionary = {}
+var weapon_inventory: Dictionary = {}
 var camera: Camera3D
 var pivot: Node3D
 
@@ -32,13 +33,24 @@ func _ready() -> void:
     Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func setup_weapon(config: Dictionary) -> void:
+    var next_weapon_id := str(config.get("name", "MP5"))
+    if not weapon_name.is_empty() and weapon_inventory.has(weapon_name):
+        weapon_inventory[weapon_name] = {"ammo": ammo, "reserve": reserve_ammo}
     weapon_config = config.duplicate(true)
-    weapon_name = str(config.get("display_name", config.get("name", "MP5")))
+    weapon_name = next_weapon_id
+    var display_name := str(config.get("display_name", next_weapon_id))
+    weapon_name = display_name
     weapon_type = str(config.get("type", "Rifle"))
     magazine_size = int(config.get("magazine_size", magazine_size))
-    var total_bullets := int(config.get("initial_bullets", magazine_size + reserve_ammo))
-    ammo = mini(magazine_size, total_bullets)
-    reserve_ammo = maxi(0, total_bullets - ammo)
+    if weapon_inventory.has(next_weapon_id):
+        var saved: Dictionary = weapon_inventory[next_weapon_id]
+        ammo = int(saved.get("ammo", magazine_size))
+        reserve_ammo = int(saved.get("reserve", 0))
+    else:
+        var total_bullets := int(config.get("initial_bullets", magazine_size + reserve_ammo))
+        ammo = mini(magazine_size, total_bullets)
+        reserve_ammo = maxi(0, total_bullets - ammo)
+        weapon_inventory[next_weapon_id] = {"ammo": ammo, "reserve": reserve_ammo}
     fire_interval = maxf(0.05, float(config.get("fire_interval", fire_interval)))
     var configured_range := float(config.get("range", 0.0))
     weapon_range = configured_range if configured_range > 0.0 else 70.0
