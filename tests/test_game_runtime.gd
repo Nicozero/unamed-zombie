@@ -39,6 +39,20 @@ func _run_runtime_check() -> void:
         quit(1)
         return
 
+    game.wave = 3
+    game.cash = 2000
+    game._buy_next_weapon()
+    if not game.owned_weapons.has("Winchester1200") or game.player.weapon_name != "Winchester1200":
+        push_error("Weapon shop did not unlock and equip the first eligible source weapon.")
+        quit(1)
+        return
+    var cash_before_ammo := game.cash
+    game._buy_ammo()
+    if game.player.reserve_ammo <= 50 or game.cash >= cash_before_ammo:
+        push_error("Ammo purchase did not add reserve ammunition and deduct cash.")
+        quit(1)
+        return
+
     game.player.take_damage(100000.0)
     if not game.game_over:
         push_error("Player death did not end the game.")
