@@ -171,11 +171,11 @@ func _spawn_zombie(type_name: String, spawn_kind: String) -> void:
 	else:
 		spawn_position = Vector3(cos(angle) * randf_range(19.0, 25.0), 0.0, sin(angle) * randf_range(19.0, 25.0))
 	var jitter := randf_range(1.0, 3.0)
-	zombie.global_position = Vector3(spawn_position.x + cos(angle) * jitter, 0.0, spawn_position.z + sin(angle) * jitter)
 	zombie.target = player
 	zombie.add_to_group("zombies")
 	zombie.died.connect(_on_zombie_died)
 	add_child(zombie)
+	zombie.global_position = Vector3(spawn_position.x + cos(angle) * jitter, 0.0, spawn_position.z + sin(angle) * jitter)
 	alive_zombies += 1
 
 func _on_zombie_died(reward: int) -> void:
