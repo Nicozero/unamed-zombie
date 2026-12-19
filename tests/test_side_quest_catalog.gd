@@ -15,6 +15,11 @@ func _initialize() -> void:
 	var boss := SideQuestCatalogScript.get_order(30)
 	if boss.get("boss", "") != "FatCook_E" or boss.get("mode", 0) != 5:
 		failures.append("Scheduled boss side quest 30 does not preserve FatCook_E.")
+	var timed := SideQuestCatalogScript.get_order(5)
+	var supplies := SideQuestCatalogScript.get_order(4)
+	var rescue := SideQuestCatalogScript.get_order(33)
+	if timed.get("mode", 0) != 2 or supplies.get("mode", 0) != 3 or rescue.get("mode", 0) != 4:
+		failures.append("Scheduled survival, supply and rescue quest modes do not match source data.")
 	var spare_boss := SideQuestCatalogScript.get_order(50, true)
 	if spare_boss.get("boss", "") != "Shark_E" or spare_boss.get("scene", "") != "Lab_Boss_02":
 		failures.append("Spare side quest 50 does not preserve the elite Shark encounter.")
