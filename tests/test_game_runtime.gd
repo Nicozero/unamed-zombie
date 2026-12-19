@@ -162,6 +162,10 @@ func _run_runtime_check() -> void:
         push_error("Campaign rescue mission did not create its survivor and extraction markers.")
         quit(1)
         return
+    if game.hud.objective_label.text != "FIND AND RESCUE: MIKE":
+        push_error("Campaign objective was not displayed persistently in the HUD.")
+        quit(1)
+        return
     game.player.global_position = game.rescue_npc.global_position
     game._try_extract()
     if not game.campaign.rescue_person_found:
