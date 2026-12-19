@@ -41,6 +41,10 @@ func _run_runtime_check() -> void:
         push_error("Main scene did not create a player.")
         quit(1)
         return
+    if not is_instance_valid(game.player.weapon_root) or game.player.weapon_root.get_child_count() < 5:
+        push_error("Player did not build a visible procedural firearm model.")
+        quit(1)
+        return
     if game.player.weapon_name != "MP5" or game.player.ammo != 150 or game.player.reserve_ammo != 50:
         push_error("Player did not initialize with source MP5 ammunition values.")
         quit(1)
@@ -68,6 +72,10 @@ func _run_runtime_check() -> void:
     game.wave = 3
     game.cash = 2000
     game._buy_next_weapon()
+    if game.player.weapon_type.to_lower() == "shotgun" and game.player.weapon_root.get_child_count() < 6:
+        push_error("Shotgun equipment did not rebuild the double-barrel weapon model.")
+        quit(1)
+        return
     if not game.owned_weapons.has("Winchester1200") or game.player.weapon_name != "Winchester1200":
         push_error("Weapon shop did not unlock and equip the first eligible source weapon.")
         quit(1)
