@@ -152,6 +152,8 @@ func _physics_process(delta: float) -> void:
 			is_charmed = false
 			target = _original_target
 			_original_target = null
+			if is_instance_valid(_body_material):
+				_body_material.albedo_color = Color(0.72, 0.24, 0.12) if is_boss else _body_color()
 	if taunt_timer > 0.0:
 		taunt_timer = maxf(0.0, taunt_timer - delta)
 		if taunt_timer <= 0.0:
