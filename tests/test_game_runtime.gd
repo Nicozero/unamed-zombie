@@ -13,6 +13,18 @@ func _run_runtime_check() -> void:
     await process_frame
     await process_frame
 
+    var map_landmarks := ["WallCluster_NorthEast", "SewageChannel_North", "PartitionDoor_West", "WoodBox_Source", "WaterPipe_Source_A"]
+    for landmark in map_landmarks:
+        var obstacle = game.get_node_or_null(landmark)
+        if obstacle == null or obstacle.get_child_count() < 2 or obstacle.get_child(1) is not CollisionShape3D:
+            push_error("COM2 map landmark is missing its collision geometry: " + landmark)
+            quit(1)
+            return
+    if game.get_node_or_null("ZombieNest_01") == null or game.get_node_or_null("GraveBase") == null:
+        push_error("COM2 map builder did not create the source nest and grave landmarks.")
+        quit(1)
+        return
+
     if not is_instance_valid(game.player):
         push_error("Main scene did not create a player.")
         quit(1)
