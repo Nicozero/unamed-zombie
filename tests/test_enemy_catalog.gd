@@ -36,6 +36,14 @@ func _run_checks() -> void:
     if boomer_death_events.size() != 1 or int(boomer_death_events[0][0]) != 0 or bool(boomer_death_events[0][1]):
         failures.append("Boomer self-destruction must not grant a player-kill reward.")
     boomer.free()
+    var charmed_target = load("res://scripts/zombie.gd").new()
+    charmed_target.setup("Zombie", EnemyCatalog.get_enemy_config("Zombie"), 55.0, 9.0, 12.0, false)
+    var charmed_death_events: Array = []
+    charmed_target.died.connect(func(reward: int, counts_as_player_kill: bool): charmed_death_events.append([reward, counts_as_player_kill]))
+    charmed_target.take_damage(100.0, false)
+    if charmed_death_events.size() != 1 or int(charmed_death_events[0][0]) != 12 or bool(charmed_death_events[0][1]):
+        failures.append("A zombie killed by another zombie must not award player cash or kill credit.")
+    charmed_target.free()
     if not EnemyCatalog.normal_waves.has(1):
         failures.append("Normal mission wave 1 missing.")
     else:
