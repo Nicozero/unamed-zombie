@@ -218,6 +218,12 @@ func add_reserve_ammo(amount: int) -> bool:
     reserve_ammo += amount
     return true
 
+func add_battle_reserve_ammo(amount: int) -> bool:
+    if amount <= 0:
+        return false
+    reserve_ammo += amount
+    return true
+
 func equip_weapon(config: Dictionary) -> void:
     setup_weapon(config)
     is_reloading = false
