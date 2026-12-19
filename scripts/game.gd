@@ -5,7 +5,9 @@ const ZombieScript = preload("res://scripts/zombie.gd")
 const HudScript = preload("res://scripts/hud.gd")
 const EnemyCatalog = preload("res://scripts/enemy_catalog.gd")
 const WeaponCatalog = preload("res://scripts/weapon_catalog.gd")
-const MAP_SPAWNS_PATH := "res://data/maps/com2_easy_1_spawns.json"
+const DEFAULT_MAP_SPAWNS_PATH := "res://data/maps/com2_easy_1_spawns.json"
+const JunkyardMapBuilder = preload("res://scripts/junkyard_map_builder.gd")
+var map_spawns_path := DEFAULT_MAP_SPAWNS_PATH
 const MapBuilder = preload("res://scripts/com2_easy_1_map_builder.gd")
 const CampaignDirectorScript = preload("res://scripts/campaign_director.gd")
 const SaveManagerScript = preload("res://scripts/save_manager.gd")
@@ -62,7 +64,10 @@ func _ready() -> void:
 		campaign.completed_levels.append(int(completed_level))
 	_load_map_spawns()
 	_build_world()
-	MapBuilder.build(self, map_spawns)
+	if str(map_spawns.get("source_scene", "")).ends_with("/Junkyard.unity"):
+		JunkyardMapBuilder.build(self, map_spawns)
+	else:
+		MapBuilder.build(self, map_spawns)
 	player = PlayerScript.new()
 	player.name = "Player"
 	add_child(player)
@@ -140,10 +145,13 @@ func _process(delta: float) -> void:
 			extraction_marker.visible = campaign != null and campaign.rescue_ready
 
 func _load_map_spawns() -> void:
-	if not FileAccess.file_exists(MAP_SPAWNS_PATH):
-		push_warning("Map spawn data missing; using fallback arena spawns.")
+	var next_quest := QuestCatalog.get_quest(wave + 1)
+	if str(next_quest.get("scene", "")) == "Junkyard":
+		map_spawns_path = "res://data/maps/junkyard_spawns.json"
+	if not FileAccess.file_exists(map_spawns_path):
+		push_warning("Map spawn data missing at %s; using fallback arena spawns." % map_spawns_path)
 		return
-	var parsed = JSON.parse_string(FileAccess.get_file_as_string(MAP_SPAWNS_PATH))
+	var parsed = JSON.parse_string(FileAccess.get_file_as_string(map_spawns_path))
 	if parsed is Dictionary:
 		map_spawns = parsed
 	else:
@@ -159,8 +167,10 @@ func _build_world() -> void:
 	floor_body.name = "ArenaFloor"
 	var floor_mesh := MeshInstance3D.new()
 	var plane := PlaneMesh.new()
-	plane.size = Vector2(76, 61)
-	floor_body.position = Vector3(5, 0, -18)
+	var arena_size := _vector3_from_data(map_spawns.get("arena_size", [76.0, 0.0, 61.0]))
+	var arena_center := _vector3_from_data(map_spawns.get("arena_center", [5.0, 0.0, -18.0]))
+	plane.size = Vector2(arena_size.x, arena_size.z)
+	floor_body.position = arena_center
 	floor_mesh.mesh = plane
 	var floor_mat := StandardMaterial3D.new()
 	floor_mat.albedo_color = Color(0.16, 0.19, 0.17)
@@ -169,7 +179,7 @@ func _build_world() -> void:
 	floor_body.add_child(floor_mesh)
 	var floor_shape := CollisionShape3D.new()
 	var box := BoxShape3D.new()
-	box.size = Vector3(76, 0.2, 61)
+	box.size = Vector3(arena_size.x, 0.2, arena_size.z)
 	floor_shape.shape = box
 	floor_shape.position.y = -0.1
 	floor_body.add_child(floor_shape)
