@@ -14,6 +14,7 @@ const Com2Normal1MapBuilder = preload("res://scripts/com2_normal_1_map_builder.g
 const Com2Normal2MapBuilder = preload("res://scripts/com2_normal_2_map_builder.gd")
 const Com2Normal3MapBuilder = preload("res://scripts/com2_normal_3_map_builder.gd")
 const LabBossMapBuilder = preload("res://scripts/lab_boss_map_builder.gd")
+const Com2EasyVariantMapBuilder = preload("res://scripts/com2_easy_variant_map_builder.gd")
 var map_spawns_path := DEFAULT_MAP_SPAWNS_PATH
 const MapBuilder = preload("res://scripts/com2_easy_1_map_builder.gd")
 const CampaignDirectorScript = preload("res://scripts/campaign_director.gd")
@@ -47,6 +48,7 @@ var saved_progress: Dictionary = {}
 var save_timer := 0.0
 var daily_challenge_mode := false
 var daily_challenge_level := 1
+var standalone_map_name := ""
 
 func _ready() -> void:
 	_parse_game_mode_arguments()
@@ -101,6 +103,8 @@ func _parse_game_mode_arguments() -> void:
 			daily_challenge_mode = true
 		elif argument.begins_with("--daily-level="):
 			daily_challenge_level = clampi(int(argument.trim_prefix("--daily-level=")), 1, 26)
+		elif argument.begins_with("--map="):
+			standalone_map_name = argument.trim_prefix("--map=").to_lower()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not event is InputEventKey or not event.pressed or event.echo or game_over:
@@ -152,6 +156,10 @@ func _process(delta: float) -> void:
 
 func _load_map_spawns() -> void:
 	map_spawns_path = DEFAULT_MAP_SPAWNS_PATH
+	if standalone_map_name == "easy2":
+		map_spawns_path = "res://data/maps/com2_easy_2_spawns.json"
+	elif standalone_map_name == "easy3":
+		map_spawns_path = "res://data/maps/com2_easy_3_spawns.json"
 	_load_map_data(map_spawns_path)
 
 func _load_map_data(path: String) -> void:
@@ -212,8 +220,37 @@ func _build_selected_map(parent: Node3D) -> void:
 		Com2Normal3MapBuilder.build(parent, map_spawns)
 	elif active_map_scene.ends_with("/Lab_Boss_01.unity") or active_map_scene.ends_with("/Lab_Boss_02.unity"):
 		LabBossMapBuilder.build(parent, map_spawns)
+	elif active_map_scene.ends_with("/COM2_EASY_2.unity") or active_map_scene.ends_with("/COM2_EASY_3.unity"):
+		Com2EasyVariantMapBuilder.build(parent, map_spawns)
 	else:
 		MapBuilder.build(parent, map_spawns)
+
+func _select_standalone_map(map_name: String) -> bool:
+	var map_path := ""
+	match map_name.to_lower():
+		"easy2":
+			map_path = "res://data/maps/com2_easy_2_spawns.json"
+			standalone_map_name = "easy2"
+		"easy3":
+			map_path = "res://data/maps/com2_easy_3_spawns.json"
+			standalone_map_name = "easy3"
+		_:
+			return false
+	_load_map_data(map_path)
+	if map_spawns.is_empty():
+		return false
+	map_spawns_path = map_path
+	if is_instance_valid(map_root):
+		map_root.queue_free()
+	map_root = Node3D.new()
+	map_root.name = "MapGeometry_" + map_name.to_upper()
+	add_child(map_root)
+	_create_map_floor(map_root)
+	_build_selected_map(map_root)
+	if is_instance_valid(player):
+		player.global_position = _vector3_from_data(map_spawns.get("player_spawn", [0.0, 0.0, 5.0]))
+		player.velocity = Vector3.ZERO
+	return true
 
 func _ensure_map_for_quest(quest: Dictionary) -> void:
 	var scene_name := str(quest.get("scene", ""))
