@@ -258,6 +258,48 @@ func _run_runtime_check() -> void:
         quit(1)
         return
 
+    game.wave = 13
+    game._start_next_wave()
+    if game.wave != 14 or not game.active_map_scene.ends_with("/COM2_NORMAL_2.unity") or game.map_root.get_node_or_null("Com2Normal2Nest_06") == null:
+        push_error("Campaign level 14 did not load the extracted COM2 NORMAL 2 rescue map.")
+        quit(1)
+        return
+    if absf(game.player.global_position.y - 0.081) > 0.01 or game.rescue_npc.position.distance_to(Vector3(-1.8678164, 0.15625, -20.907072)) > 0.01:
+        push_error("COM2 NORMAL 2 player or survivor did not use its source transform.")
+        quit(1)
+        return
+    game.player.global_position = game.rescue_npc.global_position
+    game._try_extract()
+    game.wave_cleared = true
+    game.campaign.on_wave_cleared()
+    game.player.global_position = game.extraction_marker.global_position
+    game._try_extract()
+    if not game.campaign.completed_levels.has(14):
+        push_error("COM2 NORMAL 2 extraction did not complete campaign level 14.")
+        quit(1)
+        return
+
+    game.wave = 18
+    game._start_next_wave()
+    if game.wave != 19 or not game.active_map_scene.ends_with("/COM2_NORMAL_3.unity") or game.map_root.get_node_or_null("Com2Normal3Nest_08") == null or game.map_root.get_node_or_null("Normal3NorthPlatform") == null:
+        push_error("Campaign level 19 did not load the extracted COM2 NORMAL 3 elevated rescue map.")
+        quit(1)
+        return
+    if absf(game.player.global_position.y - 0.095) > 0.01 or game.rescue_npc.position.distance_to(Vector3(-1.8678164, 0.15625, -20.907072)) > 0.01:
+        push_error("COM2 NORMAL 3 player or survivor did not use its source transform.")
+        quit(1)
+        return
+    game.player.global_position = game.rescue_npc.global_position
+    game._try_extract()
+    game.wave_cleared = true
+    game.campaign.on_wave_cleared()
+    game.player.global_position = game.extraction_marker.global_position
+    game._try_extract()
+    if not game.campaign.completed_levels.has(19):
+        push_error("COM2 NORMAL 3 extraction did not complete campaign level 19.")
+        quit(1)
+        return
+
     game.wave = 44
     game._start_next_wave()
     var boss_groups: Array = game.spawn_plan.filter(func(group): return bool(group.get("boss", false)))
