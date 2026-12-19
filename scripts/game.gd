@@ -13,7 +13,7 @@ var hud: CanvasLayer
 var wave := 0
 var kills := 0
 var alive_zombies := 0
-var spawn_plan: Array[Dictionary] = []
+var spawn_plan: Array = []
 var spawn_group_index := 0
 var spawn_group_remaining := 0
 var spawn_timer := 0.0
