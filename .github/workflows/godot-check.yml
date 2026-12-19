@@ -40,7 +40,9 @@ jobs:
       - name: Test imported avatar and skill configuration
         run: Godot_v4.7.2-stable_linux.x86_64 --headless --path . --script res://tests/test_avatar_catalog.gd
 
-      - name: Test source combo progression\n        run: Godot_v4.7.2-stable_linux.x86_64 --headless --path . --script res://tests/test_combo_progression.gd\n\n      - name: Test imported campaign quest configuration
+      - name: Test source combo progression
+        run: Godot_v4.7.2-stable_linux.x86_64 --headless --path . --script res://tests/test_combo_progression.gd
+
         run: Godot_v4.7.2-stable_linux.x86_64 --headless --path . --script res://tests/test_quest_catalog.gd
 
       - name: Test imported weapon configuration
