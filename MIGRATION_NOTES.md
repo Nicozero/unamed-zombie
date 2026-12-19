@@ -80,3 +80,9 @@ A follow-up audit found two prototype-only behaviors that were not supported by 
 The standard-enemy reward selection is now shared by regular spawns and summoned minions. This prevents minions from silently falling back to the side reward in daily or main-campaign modes. Side-quest standard rewards now use the selected side-quest level rather than the mutable wave counter.
 
 This is a parity correction, not a claim that side-quest completion rewards are finished. The Unity mission result panel calls `GameData.GetMissionRewardCash(...)`, but the implementation and its relevant source/config dependencies still need to be located before that payout can be reproduced. Godot 4.7.2 runtime validation remains outstanding.
+
+## Standard weapon progression data import (2026-12-20)
+
+Imported the original `StandardWeaponCfg` table and added catalog parsing for the standard weapon DPS, cash upgrade-price, and voucher upgrade-price curves. The source `WeaponData.ResetData` computes per-shot damage from `Standard_Weapon_Dps_Info[damage_level] * GetFrequencyWithLevel(damage_level) * config.damage_ratio`; the source config's DPS curve is now available through `WeaponCatalog.get_standard_weapon_dps(level)`. Price curves are also exposed for subsequent weapon upgrade work.
+
+This is a data-layer step only. The current Godot player still uses a prototype hardcoded base damage and does not yet reproduce Unity's independent weapon damage/frequency/clip/range/stretch upgrade levels, currency types, or ammo purchase limits. Those gameplay behaviors must not be considered ported by this import. Godot 4.7.2 runtime validation remains outstanding.
