@@ -1,0 +1,183 @@
+<EnemyWaveCfg>
+  <IntervalCfg wave="6" line="1" />
+
+  <WaveEndlessBoss level="45">
+    <enemy type="FatCook" count="1" spawntype="grave"/>  
+  </WaveEndlessBoss>
+
+  <WaveEndlessBoss level="60">
+    <enemy type="Haoke_A" count="1" spawntype="grave"/> 
+    <enemy type="Wrestler" count="1" spawntype="grave"/> 
+  </WaveEndlessBoss>
+
+  <WaveEndlessBoss level="75">
+    <enemy type="Halloween" count="1" spawntype="grave"/>
+    <enemy type="FatCook_E" count="1" spawntype="grave"/>  
+  </WaveEndlessBoss>
+
+  <WaveEndlessBoss level="90">
+    <enemy type="Haoke_B" count="1" spawntype="grave"/>
+    <enemy type="Shark" count="1" spawntype="grave"/>
+  </WaveEndlessBoss>
+
+  <WaveEndlessBoss level="105">
+    <enemy type="Halloween_E" count="1" spawntype="grave"/> 
+    <enemy type="Shark_E" count="1" spawntype="grave"/>
+  </WaveEndlessBoss>
+
+  <WaveEndlessBoss level="120">
+    <enemy type="FatCook" count="1" spawntype="grave"/> 
+    <enemy type="Haoke_B" count="1" spawntype="grave"/>
+    <enemy type="Wrestler" count="1" spawntype="grave"/>
+  </WaveEndlessBoss>
+
+  <WaveEndlessBoss level="135">
+    <enemy type="Wrestler_E" count="1" spawntype="grave"/>
+    <enemy type="Halloween_E" count="1" spawntype="grave"/> 
+    <enemy type="Haoke_B" count="1" spawntype="grave"/>
+  </WaveEndlessBoss>
+
+  <WaveEndlessBoss level="150">
+    <enemy type="Shark_E" count="1" spawntype="grave"/>
+    <enemy type="Halloween_E" count="1" spawntype="grave"/> 
+    <enemy type="Haoke_B" count="1" spawntype="grave"/>
+	<enemy type="Halloween_E" count="1" spawntype="grave"/> 
+  </WaveEndlessBoss>
+
+  <WaveEndlessBoss level="165">
+    <enemy type="FatCook_E" count="1" spawntype="grave"/>
+    <enemy type="Halloween" count="1" spawntype="grave"/>
+    <enemy type="Shark_E" count="1" spawntype="grave"/>
+	<enemy type="Halloween" count="1" spawntype="grave"/>
+    <enemy type="FatCook_E" count="1" spawntype="grave"/>
+  </WaveEndlessBoss>
+
+  <WaveEndlessBoss level="180">
+    <enemy type="Haoke_B" count="1" spawntype="grave"/>
+    <enemy type="Wrestler_E" count="1" spawntype="grave"/>
+    <enemy type="Shark_E" count="1" spawntype="grave"/>
+    <enemy type="Haoke_B" count="1" spawntype="grave"/>
+    <enemy type="Wrestler_E" count="1" spawntype="grave"/>
+  </WaveEndlessBoss>
+  
+  <WaveEndlessBoss level="195">
+    <enemy type="Haoke_B" count="1" spawntype="grave"/>
+    <enemy type="FatCook_E" count="1" spawntype="grave"/>
+    <enemy type="Shark_E" count="1" spawntype="grave"/>
+    <enemy type="Halloween_E" count="1" spawntype="grave"/>
+    <enemy type="Wrestler_E" count="1" spawntype="grave"/>
+  </WaveEndlessBoss>
+
+    <WaveEndlessBoss level="210">
+    <enemy type="Shark_E" count="1" spawntype="grave"/>
+    <enemy type="Halloween_E" count="1" spawntype="grave"/>
+    <enemy type="Wrestler_E" count="1" spawntype="grave"/>
+    <enemy type="Haoke_B" count="1" spawntype="grave"/>
+    <enemy type="FatCook_E" count="1" spawntype="grave"/>
+  </WaveEndlessBoss>
+
+    <WaveEndlessBoss level="225">
+    <enemy type="Shark_E" count="1" spawntype="grave"/>
+    <enemy type="Haoke_B" count="1" spawntype="grave"/>
+    <enemy type="FatCook_E" count="1" spawntype="grave"/>
+    <enemy type="Halloween_E" count="1" spawntype="grave"/>
+    <enemy type="Wrestler_E" count="1" spawntype="grave"/>
+  </WaveEndlessBoss>
+
+    <WaveEndlessBoss level="240">
+    <enemy type="Halloween_E" count="1" spawntype="grave"/>
+    <enemy type="Wrestler_E" count="1" spawntype="grave"/>
+    <enemy type="Haoke_B" count="1" spawntype="grave"/>
+    <enemy type="FatCook_E" count="1" spawntype="grave"/>
+    <enemy type="Shark_E" count="1" spawntype="grave"/>
+  </WaveEndlessBoss>
+
+    <WaveEndlessBoss level="255">
+    <enemy type="Haoke_B" count="1" spawntype="grave"/>
+    <enemy type="FatCook_E" count="1" spawntype="grave"/>
+    <enemy type="Shark_E" count="1" spawntype="grave"/>
+    <enemy type="Halloween_E" count="1" spawntype="grave"/>
+    <enemy type="Wrestler_E" count="1" spawntype="grave"/>
+  </WaveEndlessBoss>
+
+    <WaveEndlessBoss level="270">
+    <enemy type="Haoke_B" count="1" spawntype="grave"/>
+    <enemy type="FatCook_E" count="1" spawntype="grave"/>
+    <enemy type="Shark_E" count="1" spawntype="grave"/>
+    <enemy type="Halloween_E" count="1" spawntype="grave"/>
+    <enemy type="Wrestler_E" count="1" spawntype="grave"/>
+  </WaveEndlessBoss>
+
+    <WaveEndlessBoss level="285">
+    <enemy type="Haoke_B" count="1" spawntype="grave"/>
+    <enemy type="FatCook_E" count="1" spawntype="grave"/>
+    <enemy type="Shark_E" count="1" spawntype="grave"/>
+    <enemy type="Halloween_E" count="1" spawntype="grave"/>
+    <enemy type="Wrestler_E" count="1" spawntype="grave"/>
+  </WaveEndlessBoss>
+
+    <WaveEndlessBoss level="300">
+    <enemy type="Haoke_B" count="1" spawntype="grave"/>
+    <enemy type="FatCook_E" count="1" spawntype="grave"/>
+    <enemy type="Shark_E" count="1" spawntype="grave"/>
+    <enemy type="Halloween_E" count="1" spawntype="grave"/>
+    <enemy type="Wrestler_E" count="1" spawntype="grave"/>
+  </WaveEndlessBoss>
+
+    <WaveEndlessBoss level="315">
+    <enemy type="Haoke_B" count="1" spawntype="grave"/>
+    <enemy type="FatCook_E" count="1" spawntype="grave"/>
+    <enemy type="Shark_E" count="1" spawntype="grave"/>
+    <enemy type="Halloween_E" count="1" spawntype="grave"/>
+    <enemy type="Wrestler_E" count="1" spawntype="grave"/>
+  </WaveEndlessBoss>
+
+    <WaveEndlessBoss level="330">
+    <enemy type="Haoke_B" count="1" spawntype="grave"/>
+    <enemy type="FatCook_E" count="1" spawntype="grave"/>
+    <enemy type="Shark_E" count="1" spawntype="grave"/>
+    <enemy type="Halloween_E" count="1" spawntype="grave"/>
+    <enemy type="Wrestler_E" count="1" spawntype="grave"/>
+  </WaveEndlessBoss>
+
+  <WaveEndlessBoss level="345">
+    <enemy type="Haoke_B" count="1" spawntype="grave"/>
+    <enemy type="FatCook_E" count="1" spawntype="grave"/>
+    <enemy type="Shark_E" count="1" spawntype="grave"/>
+    <enemy type="Halloween_E" count="1" spawntype="grave"/>
+    <enemy type="Wrestler_E" count="1" spawntype="grave"/>
+  </WaveEndlessBoss>
+
+  <WaveEndlessBoss level="360">
+    <enemy type="Haoke_B" count="1" spawntype="grave"/>
+    <enemy type="FatCook_E" count="1" spawntype="grave"/>
+    <enemy type="Shark_E" count="1" spawntype="grave"/>
+    <enemy type="Halloween_E" count="1" spawntype="grave"/>
+    <enemy type="Wrestler_E" count="1" spawntype="grave"/>
+  </WaveEndlessBoss>
+
+  <WaveEndlessBoss level="375">
+    <enemy type="Haoke_B" count="1" spawntype="grave"/>
+    <enemy type="FatCook_E" count="1" spawntype="grave"/>
+    <enemy type="Shark_E" count="1" spawntype="grave"/>
+    <enemy type="Halloween_E" count="1" spawntype="grave"/>
+    <enemy type="Wrestler_E" count="1" spawntype="grave"/>
+  </WaveEndlessBoss>
+
+  <WaveEndlessBoss level="390">
+    <enemy type="Haoke_B" count="1" spawntype="grave"/>
+    <enemy type="FatCook_E" count="1" spawntype="grave"/>
+    <enemy type="Shark_E" count="1" spawntype="grave"/>
+    <enemy type="Halloween_E" count="1" spawntype="grave"/>
+    <enemy type="Wrestler_E" count="1" spawntype="grave"/>
+  </WaveEndlessBoss>
+
+  <WaveEndlessBoss level="405">
+    <enemy type="Haoke_B" count="1" spawntype="grave"/>
+    <enemy type="FatCook_E" count="1" spawntype="grave"/>
+    <enemy type="Shark_E" count="1" spawntype="grave"/>
+    <enemy type="Halloween_E" count="1" spawntype="grave"/>
+    <enemy type="Wrestler_E" count="1" spawntype="grave"/>
+  </WaveEndlessBoss>
+
+</EnemyWaveCfg>
