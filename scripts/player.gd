@@ -23,8 +23,10 @@ var fire_cooldown := 0.0
 var weapon_name := "MP5"
 var current_weapon_id := "MP5"
 var weapon_type := "Rifle"
-var weapon_damage := 34.0
-var base_weapon_damage := 34.0
+var weapon_damage := 1.56
+var base_weapon_damage := 1.56
+var weapon_damage_level := 1
+var weapon_frequency_level := 1
 var base_fire_interval := 0.105
 var fire_interval := 0.105
 var combo_value := 0.0
@@ -75,11 +77,11 @@ func setup_weapon(config: Dictionary) -> void:
         ammo = mini(magazine_size, total_bullets)
         reserve_ammo = maxi(0, total_bullets - ammo)
         weapon_inventory[next_weapon_id] = {"ammo": ammo, "reserve": reserve_ammo}
-    base_fire_interval = maxf(0.05, float(config.get("fire_interval", base_fire_interval)))
+    base_fire_interval = maxf(0.05, WeaponCatalogScript.get_weapon_frequency(config, weapon_frequency_level))
     fire_interval = maxf(0.05, base_fire_interval / combo_rate_ratio)
     var configured_range := float(config.get("range", 0.0))
     weapon_range = configured_range if configured_range > 0.0 else 70.0
-    base_weapon_damage = 34.0 * float(config.get("damage_ratio", 1.0)) * avatar_damage_multiplier
+    base_weapon_damage = WeaponCatalogScript.get_weapon_damage_per_shot(config, weapon_damage_level) * avatar_damage_multiplier
     weapon_damage = base_weapon_damage * combo_damage_ratio
     _rebuild_weapon_visual()
 
@@ -99,7 +101,7 @@ func configure_avatar(config: Dictionary) -> void:
 	move_speed = float(speed_stats.get("base", move_speed))
 	avatar_damage_multiplier = maxf(0.1, float(damage_stats.get("base", 10.0)) / 10.0)
 	avatar_armor = maxf(0.0, float(armor_stats.get("base", 0.0)))
-	weapon_damage = 34.0 * float(weapon_config.get("damage_ratio", 1.0)) * avatar_damage_multiplier
+	weapon_damage = WeaponCatalogScript.get_weapon_damage_per_shot(weapon_config, weapon_damage_level) * avatar_damage_multiplier
 	apply_avatar_progression({})
 
 
