@@ -131,6 +131,27 @@ func _run_runtime_check() -> void:
     haoke_probe.free()
     wrestler_probe.free()
 
+    game.wave = 1
+    game._start_next_wave()
+    if game.wave != 2 or not game.campaign.is_rescue_mission() or not is_instance_valid(game.extraction_marker) or not is_instance_valid(game.rescue_npc):
+        push_error("Campaign rescue mission did not create its survivor and extraction markers.")
+        quit(1)
+        return
+    game.player.global_position = game.rescue_npc.global_position
+    game._try_extract()
+    if not game.campaign.rescue_person_found:
+        push_error("Player interaction did not rescue the campaign survivor.")
+        quit(1)
+        return
+    game.wave_cleared = true
+    game.campaign.on_wave_cleared()
+    game.player.global_position = game.extraction_marker.global_position
+    game._try_extract()
+    if not game.campaign.completed_levels.has(2) or is_instance_valid(game.rescue_npc):
+        push_error("Survivor extraction did not complete and clean up the campaign mission.")
+        quit(1)
+        return
+
     game.wave = 44
     game._start_next_wave()
     var boss_groups: Array = game.spawn_plan.filter(func(group): return bool(group.get("boss", false)))
