@@ -53,6 +53,13 @@ The imported Daily Challenge data can be played as a standalone single-challenge
 godot --path . -- --mode=daily --daily-level=1
 ```
 
+Select the additional source arenas directly for standalone wave play:
+
+```sh
+godot --path . -- --map=easy2
+godot --path . -- --map=easy3
+```
+
 Choose a level from 1 to 26 with `--daily-level`. This mode loads that source-configured daily wave and ends when its enemies are defeated; it is a first-pass standalone mode, not the original daily rotation, reward or online-service flow.
 
 ## Headless data check
@@ -66,7 +73,7 @@ godot --headless --path . --script res://tests/test_game_runtime.gd
 ```
 
 ## Porting status
-This remains an incremental reimplementation, not a feature-complete recreation of every Unity mode. Enemy, normal-wave, campaign boss-wave, daily challenge, endless boss-wave, weapon and main-quest configuration is imported; core endless-wave combat, first-pass boss abilities, rescue/boss campaign objectives, weapon purchases/rewards and persistent progress are implemented. The COM2 Easy 1 map is the default gameplay arena, and COM2 ZERO 1, COM2 NORMAL 1/2/3, Junkyard, Depot, Church and Lab Boss 01/02 are loaded for their campaign missions (COM2 ZERO 1 level 2; COM2 NORMAL 1 level 9, NORMAL 2 level 14, NORMAL 3 level 19; Junkyard levels 3 and 20; Depot level 6; Church level 12; Lab Boss 02 level 25 and Lab Boss 01 level 35). All nine distinct Unity scenes referenced by the ten main-quest milestones now have procedural blockouts; other non-quest Unity scenes and optional game-mode maps remain unconverted. Rescue interaction and several boss abilities are functional first-pass approximations, not exact reproductions of the Unity mission controllers and animation timelines.
+This remains an incremental reimplementation, not a feature-complete recreation of every Unity mode. Enemy, normal-wave, campaign boss-wave, daily challenge, endless boss-wave, weapon and main-quest configuration is imported; core endless-wave combat, first-pass boss abilities, rescue/boss campaign objectives, weapon purchases/rewards and persistent progress are implemented. The COM2 Easy 1 map is the default gameplay arena, and COM2 ZERO 1, COM2 NORMAL 1/2/3, Junkyard, Depot, Church and Lab Boss 01/02 are loaded for their campaign missions (COM2 ZERO 1 level 2; COM2 NORMAL 1 level 9, NORMAL 2 level 14, NORMAL 3 level 19; Junkyard levels 3 and 20; Depot level 6; Church level 12; Lab Boss 02 level 25 and Lab Boss 01 level 35). All nine distinct Unity scenes referenced by the ten main-quest milestones now have procedural blockouts. COM2 EASY 2 and COM2 EASY 3 are also available as standalone wave arenas via `--map=easy2` and `--map=easy3`; other non-quest Unity scenes and optional game-mode maps remain unconverted. Rescue interaction and several boss abilities are functional first-pass approximations, not exact reproductions of the Unity mission controllers and animation timelines.
 
 ## Conversion notes
 Unity `.asset`, `.prefab`, `.unity`, `.anim` and `.mat` files are not directly loadable in Godot. Gameplay behavior is being reimplemented in GDScript; scene geometry, models, textures, animation and audio require separate conversion or replacement. The current map structures, survivor and weapon models use procedural placeholder meshes. Original character models, source map meshes, animation clips, textures, effects and audio have not yet been converted.
