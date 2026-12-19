@@ -126,7 +126,7 @@ The source WeaponCfg.xml uses the historical attribute spelling `bulletBalletPri
 
 ## Weapon range upgrades (2026-12-20)
 
-Added the source range progression track: per-weapon range level is persisted, its price uses the standard cash/voucher curve and upRangePriceRatio, and the effective ray/targeting range interpolates from the WeaponCfg Range base to max over maxLevel. X upgrades the current weapon's range. The source stretch-level track remains unimplemented because its gameplay effect is not yet represented in the current Godot weapon firing implementation; it will not be approximated as range.
+Added the source range progression track: per-weapon range level is persisted, its price uses the standard cash/voucher curve and upRangePriceRatio, and the effective ray/targeting range interpolates from the WeaponCfg Range base to max over maxLevel. X upgrades the current weapon's range. The source stretch-level track is an accuracy/recoil mechanic, not a range upgrade. `WeaponData.ResetData` interpolates `stretchMaxRange` from base to max; `PlayerController` applies it to the sight bead's recovery/origin position, and weapon controllers call `SightBead.Stretch(config.recoil)` and use `SightBead.GetFireOffset()` to perturb the shot ray. The Godot port currently parses only the base `stretchMaxRange` value and still uses a fixed per-pellet spread, so accuracy-level persistence, pricing, and the source sight-bead recoil/spread behavior remain outstanding. Do not map this track to range.
 
 
 ## Weapon purchase currency parity (2026-12-20)
