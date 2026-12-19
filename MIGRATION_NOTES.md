@@ -72,3 +72,11 @@ This matches the algebra in Unity `GameSceneController.ResetMissionDifficulty`, 
 The original main-mission code performs an exact dictionary lookup for `GameData.day_level` in `Main_Quest_Difficulty_Set`, rather than a nearest-lower-key fallback. The Godot helper now also requires an exact difficulty row and returns zero when it is missing or when no valid standard-enemy count exists. This is a source-derived implementation, but Godot 4.7.2 runtime validation and mission-by-mission comparison remain outstanding.
 
 Main campaign completion payout also now reads the matching `finishReward` from the imported difficulty table for both boss and rescue campaign missions. This replaces the prototype's fixed $1,500/$1,000 completion payouts. Missing difficulty data yields zero, matching the source fallback rather than inventing a payout. Side-quest completion rewards remain separate and are not covered by this change.
+
+## Side-quest completion reward and spawn parity correction (2026-12-20)
+
+A follow-up audit found two prototype-only behaviors that were not supported by the inspected Unity reward path: side-quest completion granted a hardcoded `$500`, and side-quest rescue completion passed through the main-campaign `finishReward` calculation. Both have been removed. Side-quest completion currently grants no completion cash until the exact source reward calculation and its required config inputs are recovered; per-enemy side-quest cash remains sourced from the configured side reward ratio.
+
+The standard-enemy reward selection is now shared by regular spawns and summoned minions. This prevents minions from silently falling back to the side reward in daily or main-campaign modes. Side-quest standard rewards now use the selected side-quest level rather than the mutable wave counter.
+
+This is a parity correction, not a claim that side-quest completion rewards are finished. The Unity mission result panel calls `GameData.GetMissionRewardCash(...)`, but the implementation and its relevant source/config dependencies still need to be located before that payout can be reproduced. Godot 4.7.2 runtime validation remains outstanding.
