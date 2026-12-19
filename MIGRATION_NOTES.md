@@ -36,3 +36,18 @@ The Unity source is a Unity 2017.4.40f1 project. Relevant systems include:
 - The GitHub connector can read text source but cannot retrieve binary assets as file bytes.
 - This initial commit intentionally does not copy Unity Library, imported cache, serialized scenes or third-party SDK binaries.
 - The first playable slice is a systems prototype and is not a completed conversion.
+
+## Enemy cash reward parity audit (2026-12-20)
+
+The Unity source reward path is confirmed:
+- `EnemyData` calculates `loot_cash = (int)(enemy_standard_reward * config.reward_ratio)`.
+- `EnemyController.OnDead` awards that value through `GameSceneController.LootCash`.
+- `LootCash` increments both the mission cash total and the persistent player cash balance.
+- For main missions, `ResetMissionDifficulty` rescales the standard reward using the configured mission reward and the standard-enemy reward total. For daily/side missions it applies the configured daily/side reward ratio.
+- The baseline side reward is calculated from `StandardMonster` parameters (`paraA`, `paraB`, `paraC`, `paraK`) and the day level; the total also depends on the configured standard-enemy count.
+
+The current Godot implementation is **not yet equivalent**: `ZombieEnemy.setup` derives reward from `standard_dps * 2.0 * reward_ratio`, and applies an additional fixed boss multiplier. That couples cash to combat damage and does not reproduce the Unity reward configuration or mission-mode scaling.
+
+Do not treat this as parity or silently tune it with guessed values. The source configuration values for `StandardMonster`, standard-enemy counts, mission reward ratios, and boss reward behavior must be brought into the Godot data layer first. Then calculate the standard reward per active mode/day, apply the enemy `reward_ratio`, and preserve Unity's integer truncation point. Also verify summoned-minion and boss reward rules against the complete Unity death path.
+
+This audit is source-backed but does not change runtime behavior. Exact Godot 4.7.2 editor/runtime validation remains outstanding.
