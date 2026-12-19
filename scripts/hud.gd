@@ -5,6 +5,7 @@ var message_label: Label
 var message_timer := 0.0
 var boss_label: Label
 var boss_health_bar: ProgressBar
+var objective_label: Label
 
 func _ready() -> void:
     var root := Control.new()
@@ -52,8 +53,17 @@ func _ready() -> void:
     boss_health_bar.visible = false
     root.add_child(boss_health_bar)
 
+    objective_label = Label.new()
+    objective_label.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
+    objective_label.position = Vector2(-250, 205)
+    objective_label.size = Vector2(500, 34)
+    objective_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    objective_label.add_theme_font_size_override("font_size", 17)
+    objective_label.add_theme_color_override("font_color", Color(0.72, 0.92, 0.78))
+    root.add_child(objective_label)
+
     var help := Label.new()
-    help.text = "WASD move • Mouse aim • LMB fire • R reload • B buy weapon • 1-9 equip • V buy ammo • ESC cursor"
+    help.text = "WASD move • Mouse aim • LMB fire • R reload • B buy weapon • 1-9 equip • V ammo • E rescue/extract • ESC cursor"
     help.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
     help.position.y = -34
     help.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -82,3 +92,6 @@ func update_boss_status(boss: Node) -> void:
 func show_message(value: String) -> void:
     message_label.text = value
     message_timer = 2.5
+
+func update_objective(value: String) -> void:
+    objective_label.text = value
