@@ -26,6 +26,8 @@ func _run_checks() -> void:
             failures.append("MP5 weapon and ammo shop prices do not match source config.")
         if mp5.get("display_name", "") != "MP5":
             failures.append("MP5 display name was not imported.")
+        if not is_equal_approx(float(mp5.get("combo_base", 0.0)), 0.6):
+            failures.append("MP5 combo gain does not match source WeaponCfg.")
         if int(mp5.get("initial_bullets", 0)) != 200:
             failures.append("MP5 starting ammunition does not match source config.")
         if not is_equal_approx(float(mp5.get("fire_interval", 0.0)), 0.13):
@@ -40,6 +42,8 @@ func _run_checks() -> void:
         failures.append("M16 damage ratio does not match source config.")
     if not is_equal_approx(float(rpg.get("explode_range", 0.0)), 6.0) or not is_equal_approx(float(m32.get("explode_range", 0.0)), 5.0):
         failures.append("RPG/M32 blast radii do not match source weapon configuration.")
+    if not is_equal_approx(float(rpg.get("combo_base", 0.0)), 2.0):
+        failures.append("RPG combo gain does not match source WeaponCfg.")
     if not is_equal_approx(float(ion.get("explode_range", 0.0)), 4.0):
         failures.append("IonCannon blast radius does not match source weapon configuration.")
     if not is_equal_approx(float(pgm.get("explode_range", 0.0)), 4.0):
