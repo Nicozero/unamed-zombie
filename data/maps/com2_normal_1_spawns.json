@@ -1,33 +1,168 @@
 {
   "source_scene": "Assets/Scene/Scenes/COM2_NORMAL_1.unity",
   "coordinate_note": "Unity Transform anchors extracted from COM2_NORMAL_1.unity. Scene_Config staging offset of +10000 Y is omitted. The main survivor/player deck is at Y=0; the sewer channel floor is at approximately Y=-3.",
-  "arena_center": [5.0, -3.0, 0.0],
-  "arena_size": [100.0, 0.0, 55.0],
-  "player_spawn": [-21.06937, 0.11328125, -1.9064159],
-  "rescue_spawn": [-1.8678164, 0.15625, -20.907072],
-  "rescue_home": [-0.5183904, 0.15625, 3.750616],
+  "arena_center": [
+    5,
+    -3,
+    0
+  ],
+  "arena_size": [
+    100,
+    0,
+    55
+  ],
+  "player_spawn": [
+    -21.06937,
+    0.11328125,
+    -1.9064159
+  ],
+  "rescue_spawn": [
+    -1.8678164,
+    0.15625,
+    -20.907072
+  ],
+  "rescue_home": [
+    -0.5183904,
+    0.15625,
+    3.750616
+  ],
   "grave_spawns": [],
   "nest_spawns": [
-    [31.184433, -2.8935547, -20.074247],
-    [-20.030922, 0.119140625, 13.563085],
-    [19.897808, -2.8935547, 13.269619],
-    [-6.5156045, 0.119140625, -0.7265072],
-    [39.494442, -2.8935547, -0.7610636],
-    [0.3258233, 0.119140625, -13.8682575]
+    [
+      31.184433,
+      -2.8935547,
+      -20.074247
+    ],
+    [
+      -20.030922,
+      0.119140625,
+      13.563085
+    ],
+    [
+      19.897808,
+      -2.8935547,
+      13.269619
+    ],
+    [
+      -6.5156045,
+      0.119140625,
+      -0.7265072
+    ],
+    [
+      39.494442,
+      -2.8935547,
+      -0.7610636
+    ],
+    [
+      0.3258233,
+      0.119140625,
+      -13.8682575
+    ]
   ],
   "props": [
-    {"name":"ChannelCorner_A_Upper","position":[-17.728931,0.0,2.0000248]},
-    {"name":"ChannelCorner_A_Lower","position":[37.903763,-3.0,-17.615032]},
-    {"name":"ChannelCorner_B_Lower_A","position":[37.441635,-3.0,-2.101901]},
-    {"name":"ChannelCorner_B_Lower_B","position":[17.422771,-3.0,17.892134]},
-    {"name":"ChannelCorner_B_Upper_A","position":[-2.6027884,0.0,-2.16356]},
-    {"name":"ChannelCorner_B_Upper_B","position":[2.45356,0.0,-17.966133]},
-    {"name":"ChannelStraight_Lower_A","position":[30.47185,-3.191,-20.076542]},
-    {"name":"ChannelStraight_Lower_B","position":[10.445772,-3.23,19.997814]},
-    {"name":"Wood_Box","position":[31.776896,-3.02,0.4994926]},
-    {"name":"WaterChannel_A","position":[23.729, -2.959, 2.954]},
-    {"name":"WaterChannel_B","position":[12.799, -2.95, -5.996]},
-    {"name":"WaterChannel_C","position":[-16.316, 0.041, 22.943]},
-    {"name":"WaterChannel_D","position":[-27.246, 0.05, 13.993]}
+    {
+      "name": "ChannelCorner_A_Upper",
+      "position": [
+        -17.728931,
+        0,
+        2.0000248
+      ]
+    },
+    {
+      "name": "ChannelCorner_A_Lower",
+      "position": [
+        37.903763,
+        -3,
+        -17.615032
+      ]
+    },
+    {
+      "name": "ChannelCorner_B_Lower_A",
+      "position": [
+        37.441635,
+        -3,
+        -2.101901
+      ]
+    },
+    {
+      "name": "ChannelCorner_B_Lower_B",
+      "position": [
+        17.422771,
+        -3,
+        17.892134
+      ]
+    },
+    {
+      "name": "ChannelCorner_B_Upper_A",
+      "position": [
+        -2.6027884,
+        0,
+        -2.16356
+      ]
+    },
+    {
+      "name": "ChannelCorner_B_Upper_B",
+      "position": [
+        2.45356,
+        0,
+        -17.966133
+      ]
+    },
+    {
+      "name": "ChannelStraight_Lower_A",
+      "position": [
+        30.47185,
+        -3.191,
+        -20.076542
+      ]
+    },
+    {
+      "name": "ChannelStraight_Lower_B",
+      "position": [
+        10.445772,
+        -3.23,
+        19.997814
+      ]
+    },
+    {
+      "name": "Wood_Box",
+      "position": [
+        31.776896,
+        -3.02,
+        0.4994926
+      ]
+    },
+    {
+      "name": "WaterChannel_A",
+      "position": [
+        23.7289134,
+        -2.95937642,
+        2.953584152
+      ]
+    },
+    {
+      "name": "WaterChannel_B",
+      "position": [
+        12.7988284,
+        -2.95,
+        -5.996371248
+      ]
+    },
+    {
+      "name": "WaterChannel_C",
+      "position": [
+        -16.3155836,
+        0.04062358,
+        22.9430107
+      ]
+    },
+    {
+      "name": "WaterChannel_D",
+      "position": [
+        -27.2456686,
+        0.05,
+        13.9930553
+      ]
+    }
   ]
 }
