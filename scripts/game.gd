@@ -6,6 +6,7 @@ const HudScript = preload("res://scripts/hud.gd")
 const EnemyCatalog = preload("res://scripts/enemy_catalog.gd")
 const WeaponCatalog = preload("res://scripts/weapon_catalog.gd")
 const MAP_SPAWNS_PATH := "res://data/maps/com2_easy_1_spawns.json"
+const MapBuilder = preload("res://scripts/com2_easy_1_map_builder.gd")
 
 const STANDARD_ENEMY_HP := 55.0
 const STANDARD_ENEMY_DPS := 9.0
@@ -28,6 +29,7 @@ func _ready() -> void:
 	WeaponCatalog.load_all()
 	_load_map_spawns()
 	_build_world()
+	MapBuilder.build(self, map_spawns)
 	player = PlayerScript.new()
 	player.name = "Player"
 	add_child(player)
