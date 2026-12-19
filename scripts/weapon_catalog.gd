@@ -34,6 +34,7 @@ static func load_all() -> void:
 					"fire_interval": 0.15,
 					"frequency_max": 0.15,
 					"magazine_size": 30,
+					"magazine_max": 30,
 					"range": 0.0,
 					"stretch_max": 0.0,
 					"explode_range": 0.0,
@@ -51,6 +52,7 @@ static func load_all() -> void:
 					weapon_configs[active_name]["frequency_max"] = _number(parser, "max", weapon_configs[active_name]["fire_interval"])
 				elif node_name == "Clip":
 					weapon_configs[active_name]["magazine_size"] = int(_number(parser, "base", 30.0))
+					weapon_configs[active_name]["magazine_max"] = int(_number(parser, "max", weapon_configs[active_name]["magazine_size"]))
 				elif node_name == "Range":
 					weapon_configs[active_name]["range"] = _number(parser, "base", 0.0)
 				elif node_name == "stretchMaxRange":
