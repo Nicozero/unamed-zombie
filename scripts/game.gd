@@ -165,9 +165,6 @@ func _start_next_wave() -> void:
 	wave += 1
 	spawn_plan = EnemyCatalog.get_wave(wave)
 	var quest := campaign.begin_for_wave(wave)
-	if not quest.is_empty() and campaign.is_boss_mission():
-		spawn_plan.append({"type": campaign.get_boss_to_spawn(), "count": 1, "spawn": "grave", "boss": true})
-		bosses_remaining += 1
 	var boss_groups := EnemyCatalog.get_endless_boss_wave(wave)
 	bosses_remaining = 0
 	for boss_group in boss_groups:
@@ -175,6 +172,9 @@ func _start_next_wave() -> void:
 		marked_group["boss"] = true
 		bosses_remaining += int(marked_group.get("count", 1))
 		spawn_plan.append(marked_group)
+	if not quest.is_empty() and campaign.is_boss_mission():
+		spawn_plan.append({"type": campaign.get_boss_to_spawn(), "count": 1, "spawn": "grave", "boss": true})
+		bosses_remaining += 1
 	spawn_group_index = 0
 	spawn_group_remaining = 0
 	spawn_timer = 0.25
