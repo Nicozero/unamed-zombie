@@ -1,5 +1,7 @@
 extends SceneTree
 
+const EnemyCatalog = preload("res://scripts/enemy_catalog.gd")
+
 func _initialize() -> void:
     call_deferred("_run_checks")
 
