@@ -34,7 +34,8 @@ static func load_all() -> void:
 					"stretch_max": 0.0,
 					"explode_range": 0.0,
 					"frozen_time": 0.0,
-					"upgrade_price_ratio": _number(parser, "upPriceRatio", 1.0)
+					"upgrade_price_ratio": _number(parser, "upPriceRatio", 1.0),
+					"combo_base": _number(parser, "ComboBase", 0.0)
 				}
 			elif not active_name.is_empty():
 				if node_name == "Frequency":
