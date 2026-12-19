@@ -1,0 +1,98 @@
+extends RefCounted
+class_name EnemyCatalog
+
+const ENEMY_CONFIG_PATH := "res://data/EnemyCfg.xml"
+const NORMAL_WAVE_PATH := "res://data/EnemyWaveNormalCfg.xml"
+
+static var enemy_configs: Dictionary = {}
+static var normal_waves: Dictionary = {}
+static var endless_waves: Array[Array] = []
+
+static func load_all() -> void:
+	enemy_configs.clear()
+	normal_waves.clear()
+	endless_waves.clear()
+	_load_enemy_configs()
+	_load_normal_waves()
+
+static func _load_enemy_configs() -> void:
+	var parser := XMLParser.new()
+	if parser.open(ENEMY_CONFIG_PATH) != OK:
+		push_error("Unable to open source enemy config: " + ENEMY_CONFIG_PATH)
+		return
+	var active_name := ""
+	while parser.read() == OK:
+		if parser.get_node_type() == XMLParser.NODE_ELEMENT:
+			var node_name := parser.get_node_name()
+			if node_name == "Monster":
+				active_name = parser.get_named_attribute_value_safe("name")
+				enemy_configs[active_name] = {
+					"name": active_name,
+					"view_range": _number(parser, "viewRange", 20.0),
+					"attack_range": _number(parser, "attackRange", 1.5),
+					"move_speed": _number(parser, "walkSpeed", 2.8),
+					"attack_frequency": _number(parser, "attackFrequency", 1.5),
+					"mission_weight": _number(parser, "missionWeight", 1.0),
+					"hp_ratio": _number(parser, "hpRatio", 1.0),
+					"damage_ratio": _number(parser, "damRatio", 1.0),
+					"reward_ratio": _number(parser, "rewardRatio", 1.0),
+					"extra": {}
+				}
+			elif node_name == "Ex" and not active_name.is_empty():
+				var extra: Dictionary = enemy_configs[active_name]["extra"]
+				for index in range(parser.get_attribute_count()):
+					var key := parser.get_attribute_name(index)
+					extra[key] = parser.get_attribute_value(index).to_float()
+				enemy_configs[active_name]["extra"] = extra
+		elif parser.get_node_type() == XMLParser.NODE_ELEMENT_END and parser.get_node_name() == "Monster":
+			active_name = ""
+
+static func _load_normal_waves() -> void:
+	var parser := XMLParser.new()
+	if parser.open(NORMAL_WAVE_PATH) != OK:
+		push_error("Unable to open source wave config: " + NORMAL_WAVE_PATH)
+		return
+	var current_level := 0
+	var current_groups: Array[Dictionary] = []
+	while parser.read() == OK:
+		if parser.get_node_type() == XMLParser.NODE_ELEMENT:
+			var node_name := parser.get_node_name()
+			if node_name == "WaveNormal":
+				current_level = int(parser.get_named_attribute_value_safe("level"))
+				current_groups = []
+			elif node_name == "enemy" and current_level > 0:
+				current_groups.append({
+					"type": parser.get_named_attribute_value_safe("type"),
+					"count": maxi(1, int(parser.get_named_attribute_value_safe("count"))),
+					"spawn": parser.get_named_attribute_value_safe("spawn")
+				})
+		elif parser.get_node_type() == XMLParser.NODE_ELEMENT_END and parser.get_node_name() == "WaveNormal":
+			if current_level == 9999:
+				endless_waves.append(current_groups.duplicate(true))
+			elif current_level > 0:
+				normal_waves[current_level] = current_groups.duplicate(true)
+			current_level = 0
+			current_groups = []
+
+static func get_enemy_config(enemy_name: String) -> Dictionary:
+	if enemy_configs.has(enemy_name):
+		return enemy_configs[enemy_name]
+	return enemy_configs.get("Zombie", {
+		"name": "Zombie", "view_range": 20.0, "attack_range": 1.2,
+		"move_speed": 2.8, "attack_frequency": 1.6, "mission_weight": 1.0,
+		"hp_ratio": 1.5, "damage_ratio": 0.8, "reward_ratio": 0.8, "extra": {}
+	})
+
+static func get_wave(level: int) -> Array[Dictionary]:
+	if normal_waves.has(level):
+		return normal_waves[level].duplicate(true)
+	if not endless_waves.is_empty():
+		var endless_index := posmod(level - 27, endless_waves.size())
+		return endless_waves[endless_index].duplicate(true)
+	if not normal_waves.is_empty():
+		return normal_waves[normal_waves.keys().max()].duplicate(true)
+	return [{"type": "Zombie", "count": 8 + level, "spawn": "grave"}]
+
+static func _number(parser: XMLParser, attribute: String, fallback: float) -> float:
+	var value := parser.get_named_attribute_value_safe(attribute)
+	return value.to_float() if not value.is_empty() else fallback
