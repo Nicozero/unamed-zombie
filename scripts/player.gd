@@ -193,6 +193,7 @@ func _update_weapon_sight_origin(reset_position: bool, running: bool = false) ->
 	var configured_origin := float(weapon_config.get(origin_key, weapon_config.get("stretch_range", 0.0)))
 	weapon_sight_origin = minf(configured_origin, weapon_stretch_max)
 	weapon_sight_stretch_limit = weapon_stretch_max
+	weapon_sight_position = minf(weapon_sight_position, weapon_sight_stretch_limit)
 	if reset_position:
 		weapon_sight_position = weapon_sight_origin
 
