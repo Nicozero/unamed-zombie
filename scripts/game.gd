@@ -51,6 +51,8 @@ func _ready() -> void:
 	campaign.mission_started.connect(_on_campaign_started)
 	campaign.mission_updated.connect(_on_campaign_updated)
 	campaign.mission_completed.connect(_on_campaign_completed)
+	for completed_level in saved_progress.get("completed_campaign_levels", []):
+		campaign.completed_levels.append(int(completed_level))
 	_load_map_spawns()
 	_build_world()
 	MapBuilder.build(self, map_spawns)
@@ -410,6 +412,7 @@ func _try_extract() -> void:
 func _save_progress() -> void:
 	if not is_instance_valid(player):
 		return
+	player.weapon_inventory[player.current_weapon_id] = {"ammo": player.ammo, "reserve": player.reserve_ammo}
 	var data := {
 		"wave": wave,
 		"kills": kills,
@@ -419,7 +422,8 @@ func _save_progress() -> void:
 		"health": player.health,
 		"ammo": player.ammo,
 		"reserve_ammo": player.reserve_ammo,
-		"weapon_inventory": player.weapon_inventory.duplicate(true)
+		"weapon_inventory": player.weapon_inventory.duplicate(true),
+		"completed_campaign_levels": campaign.completed_levels.duplicate() if campaign != null else []
 	}
 	var error := SaveManagerScript.save_progress(data)
 	if error != OK:
