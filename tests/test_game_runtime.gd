@@ -158,6 +158,14 @@ func _run_runtime_check() -> void:
         push_error("Campaign rescue mission did not create its survivor and extraction markers.")
         quit(1)
         return
+    if not game.active_map_scene.ends_with("/COM2_ZERO_1.unity") or game.map_root.get_node_or_null("Com2Zero1Nest_06") == null or game.map_root.get_node_or_null("ZeroUpperPlatform") == null:
+        push_error("Level 2 rescue mission did not load the extracted COM2 ZERO 1 map and its source landmarks.")
+        quit(1)
+        return
+    if game.rescue_npc.position.distance_to(Vector3(-1.8678164, 0.15625, -20.907072)) > 0.01 or game.extraction_marker.position.distance_to(Vector3(-0.5183904, 1.55625, 3.750616)) > 0.01:
+        push_error("COM2 ZERO 1 survivor or extraction marker did not use its source transform.")
+        quit(1)
+        return
     if game.hud.objective_label.text != "FIND AND RESCUE: MIKE":
         push_error("Campaign objective was not displayed persistently in the HUD.")
         quit(1)
