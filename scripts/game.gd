@@ -585,10 +585,12 @@ func _on_zombie_died(reward: int) -> void:
 			intermission = 999999.0
 		elif daily_challenge_mode:
 			game_over = true
+			var finish_reward := EnemyCatalog.get_daily_finish_reward(daily_challenge_level, daily_challenge_crazy)
+			cash += finish_reward
 			_save_progress()
 			if is_instance_valid(hud):
 				hud.update_objective("DAILY CHALLENGE COMPLETE")
-				hud.show_message("DAILY CHALLENGE CLEARED!")
+				hud.show_message("DAILY CHALLENGE CLEARED +$%d" % finish_reward)
 		elif campaign != null and campaign.is_rescue_mission():
 			wave_cleared = true
 			if campaign.rescue_person_found:
@@ -1028,9 +1030,11 @@ func _complete_side_quest() -> void:
 	if game_over or active_side_quest.is_empty():
 		return
 	game_over = true
+	var finish_reward := EnemyCatalog.get_side_finish_reward(side_quest_level)
+	cash += finish_reward
 	if is_instance_valid(hud):
 		hud.update_objective("SIDE QUEST COMPLETE")
-		hud.show_message("SIDE QUEST CLEARED")
+		hud.show_message("SIDE QUEST CLEARED +$%d" % finish_reward)
 
 func _save_progress() -> void:
 	if daily_challenge_mode or side_quest_mode or not is_instance_valid(player):
