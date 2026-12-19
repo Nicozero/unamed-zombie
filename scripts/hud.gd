@@ -63,7 +63,7 @@ func _ready() -> void:
     root.add_child(objective_label)
 
     var help := Label.new()
-    help.text = "WASD move • Mouse aim • LMB fire • F skill • U skill • H HP • J damage • K armor • R reload • B buy weapon • 1-9 equip • V ammo • E rescue/extract • ESC cursor"
+    help.text = "WASD move • Mouse aim • LMB fire • F skill • U skill • L avatar level • H HP • J damage • K armor • R reload • B buy weapon • 1-9 equip • V ammo • E rescue/extract • ESC cursor"
     help.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
     help.position.y = -34
     help.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -77,9 +77,9 @@ func _process(delta: float) -> void:
         if message_timer <= 0.0:
             message_label.text = ""
 
-func update_status(wave: int, kills: int, alive: int, hp: float, ammo: int, reserve: int, weapon: String, cash: int, weapon_slots: int, skill_name: String = "", skill_level: int = 1, skill_max_level: int = 20, skill_cooldown: float = 0.0) -> void:
+func update_status(wave: int, kills: int, alive: int, hp: float, ammo: int, reserve: int, weapon: String, cash: int, weapon_slots: int, skill_name: String = "", skill_level: int = 1, skill_max_level: int = 20, skill_cooldown: float = 0.0, avatar_hp_level: int = 1, avatar_damage_level: int = 1, avatar_armor_level: int = 1, avatar_level: int = 1) -> void:
     var skill_state := "READY" if skill_cooldown <= 0.0 else "%.1fs" % skill_cooldown
-    status_label.text = "WAVE %02d    KILLS %03d    ZOMBIES %02d    CASH $%d\nHP %03d    %s    AMMO %03d / %03d    OWNED %d\nSKILL %s  LV %02d/%02d  %s" % [wave, kills, alive, cash, int(hp), weapon, ammo, reserve, weapon_slots, skill_name.to_upper(), skill_level, skill_max_level, skill_state]
+    status_label.text = "WAVE %02d    KILLS %03d    ZOMBIES %02d    CASH $%d\nHP %03d    %s    AMMO %03d / %03d    OWNED %d\nSKILL %s  LV %02d/%02d  %s\\nAVATAR LV %02d  HP %02d  DMG %02d  ARM %02d" % [wave, kills, alive, cash, int(hp), weapon, ammo, reserve, weapon_slots, skill_name.to_upper(), skill_level, skill_max_level, skill_state, avatar_level, avatar_hp_level, avatar_damage_level, avatar_armor_level]
 
 func update_boss_status(boss: Node) -> void:
     var has_boss := is_instance_valid(boss)
