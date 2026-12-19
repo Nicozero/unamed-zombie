@@ -177,6 +177,8 @@ func _load_map_spawns() -> void:
 		map_spawns_path = LAB_STANDALONE_MAPS[standalone_map_name]
 	elif standalone_map_name == "street":
 		map_spawns_path = "res://data/maps/street_spawns.json"
+	elif standalone_map_name == "tutorial":
+		map_spawns_path = "res://data/maps/game_tutorial_spawns.json"
 	_load_map_data(map_spawns_path)
 
 func _load_map_data(path: String) -> void:
@@ -241,7 +243,7 @@ func _build_selected_map(parent: Node3D) -> void:
 		Com2EasyVariantMapBuilder.build(parent, map_spawns)
 	elif active_map_scene.contains("/Lab_"):
 		LabArenaMapBuilder.build(parent, map_spawns)
-	elif active_map_scene.ends_with("/Street.unity"):
+	elif active_map_scene.ends_with("/Street.unity") or active_map_scene.ends_with("/GameTutorial.unity"):
 		StreetMapBuilder.build(parent, map_spawns)
 	else:
 		MapBuilder.build(parent, map_spawns)
@@ -267,6 +269,9 @@ func _select_standalone_map(map_name: String) -> bool:
 		"street":
 			map_path = "res://data/maps/street_spawns.json"
 			standalone_map_name = "street"
+		"tutorial":
+			map_path = "res://data/maps/game_tutorial_spawns.json"
+			standalone_map_name = "tutorial"
 		_:
 			return false
 	_load_map_data(map_path)
