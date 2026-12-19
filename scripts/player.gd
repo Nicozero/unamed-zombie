@@ -207,6 +207,8 @@ func fire() -> void:
             projectile_color = Color(0.25, 0.75, 1.0)
         var projectile = ProjectileScript.new()
         projectile.configure(direction, projectile_damage, blast_radius, projectile_speed, get_rid(), projectile_color)
+        if weapon_type_lower == "pgm":
+            projectile.homing_target = _find_pgm_target(direction)
         get_parent().add_child(projectile)
         projectile.global_position = camera.global_position + direction * 0.8
         return
@@ -227,6 +229,29 @@ func fire() -> void:
             if collider and collider.has_method("take_damage"):
                 collider.take_damage(damage_per_pellet)
 
+
+func _find_pgm_target(direction: Vector3) -> Node3D:
+    var best_target: Node3D
+    var best_distance := weapon_range
+    for enemy in get_tree().get_nodes_in_group("zombies"):
+        if not is_instance_valid(enemy):
+            continue
+        var target_point: Vector3 = enemy.global_position + Vector3.UP * 0.85
+        var offset: Vector3 = target_point - camera.global_position
+        var distance := offset.length()
+        if distance <= 0.1 or distance >= best_distance:
+            continue
+        if direction.dot(offset / distance) < 0.72:
+            continue
+        var query := PhysicsRayQueryParameters3D.create(camera.global_position, target_point)
+        query.exclude = [get_rid()]
+        query.collision_mask = 1
+        var hit := get_world_3d().direct_space_state.intersect_ray(query)
+        if not hit.is_empty() and hit.get("collider") != enemy:
+            continue
+        best_target = enemy
+        best_distance = distance
+    return best_target
 
 func _fire_ice_beam(direction: Vector3) -> void:
     var freeze_duration := float(weapon_config.get("frozen_time", 2.5))
