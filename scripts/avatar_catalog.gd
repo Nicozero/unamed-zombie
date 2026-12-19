@@ -33,7 +33,7 @@ static func _load_avatars() -> void:
 					"avatar_name", "type", "showName", "firstSkill", "price",
 					"CrystalUnlockPrice", "unlockDay", "maxLevel", "hpRatio",
 					"reloadRatio", "fixVal", "existState", "upHpPriceFactor",
-					"upDamagePriceFactor", "upArmorPriceFactor", "upPriceFactor"
+					"upDamagePriceFactor", "upArmorPriceFactor", "upPriceFactor", "hpRatio", "maxLevel"
 				])
 				avatar_configs[active]["stats"] = {}
 			elif node in ["HP", "Speed", "Damage", "Armor", "Ex"] and not active.is_empty():
@@ -47,7 +47,7 @@ static func _load_avatars() -> void:
 				exp_configs.append(_attributes(parser, ["levelRange", "ParaA", "ParaB"]))
 			elif node in ["GameInitCurrency", "Rebirth", "AvatarHpCfg", "AvatarUpCfg", "AvatarHpUpPriceCfg", "AvatarDamagePriceCfg", "AvatarArmorPriceCfg", "ExchgCurrcyCfg", "ChannelSceneColor"]:
 				global_configs[node] = global_configs.get(node, [])
-				global_configs[node].append(_attributes(parser, []))
+				global_configs[node].append(_attributes(parser, ["ParaA", "ParaB", "ParaC", "ParaK"]))
 		elif parser.get_node_type() == XMLParser.NODE_ELEMENT_END and parser.get_node_name() == "Avatar":
 			active = ""
 
@@ -111,3 +111,61 @@ static func get_skill_upgrade_price(skill: Dictionary, current_level: int) -> in
 	var ratio := maxf(1.0, float(skill.get("upPriceRatio", 1.1)))
 	var base_price := para_a * pow(float(maxi(1, current_level)), para_k) + para_b
 	return maxi(1, int(ceil(base_price * pow(ratio, float(maxi(0, current_level - 1))))))
+
+static func get_avatar_upgrade_price(avatar: Dictionary, stat: String, current_level: int) -> int:
+	var max_level := maxi(1, int(avatar.get("maxLevel", 60)))
+	if current_level >= max_level:
+		return 0
+	var config_key := ""
+	var ratio_key := ""
+	match stat.to_lower():
+		"hp":
+			config_key = "AvatarHpUpPriceCfg"
+			ratio_key = "upHpPriceFactor"
+		"damage":
+			config_key = "AvatarDamagePriceCfg"
+			ratio_key = "upDamagePriceFactor"
+		"armor":
+			config_key = "AvatarArmorPriceCfg"
+			ratio_key = "upArmorPriceFactor"
+		_:
+			return 0
+	var configs: Array = global_configs.get(config_key, [])
+	if configs.is_empty():
+		return 0
+	var price_config: Dictionary = configs[0]
+	var para_a := float(price_config.get("ParaA", 0.0))
+	var para_b := float(price_config.get("ParaB", 0.0))
+	var para_k := float(price_config.get("ParaK", 1.0))
+	var level_offset := float(current_level - 1)
+	var ratio := float(avatar.get(ratio_key, 1.0))
+	return maxi(0, int((para_a * pow(level_offset, para_k) + para_b) * ratio))
+
+static func get_avatar_stat_value(avatar: Dictionary, stat: String, level: int) -> float:
+	var stats: Dictionary = avatar.get("stats", {})
+	var values: Dictionary = stats.get(stat.to_lower(), {})
+	var base_value := float(values.get("base", 0.0))
+	var max_value := float(values.get("max", base_value))
+	var max_level := maxi(1, int(avatar.get("maxLevel", 60)))
+	var safe_level := clampi(level, 1, max_level)
+	if stat.to_lower() == "hp":
+		var hp_configs: Array = global_configs.get("AvatarHpCfg", [])
+		if hp_configs.is_empty():
+			return base_value
+		var hp_cfg: Dictionary = hp_configs[0]
+		var a := float(hp_cfg.get("ParaA", 0.0))
+		var b := float(hp_cfg.get("ParaB", 0.0))
+		var c := float(hp_cfg.get("ParaC", 0.0))
+		return base_value + (a * pow(float(safe_level), 2.0) + b * safe_level + c) * float(avatar.get("hpRatio", 1.0))
+	var progress := float(safe_level - 1) / float(maxi(1, max_level - 1))
+	progress = pow(progress, 2.0)
+	return base_value + (max_value - base_value) * progress
+
+static func get_avatar_speed_value(avatar: Dictionary, level: int) -> float:
+	var stats: Dictionary = avatar.get("stats", {})
+	var values: Dictionary = stats.get("speed", {})
+	var base_value := float(values.get("base", 0.0))
+	var max_value := float(values.get("max", base_value))
+	var max_level := maxi(1, int(avatar.get("maxLevel", 60)))
+	var progress := float(clampi(level, 1, max_level) - 1) / float(maxi(1, max_level - 1))
+	return lerpf(base_value, max_value, progress)
