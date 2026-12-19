@@ -1,0 +1,31 @@
+extends SceneTree
+
+const WeaponCatalog = preload("res://scripts/weapon_catalog.gd")
+
+func _initialize() -> void:
+    call_deferred("_run_checks")
+
+func _run_checks() -> void:
+    WeaponCatalog.load_all()
+    var failures: Array[String] = []
+    var mp5 := WeaponCatalog.get_weapon("MP5")
+    var m16 := WeaponCatalog.get_weapon("M16")
+    if mp5.is_empty():
+        failures.append("MP5 weapon config missing.")
+    else:
+        if int(mp5.get("magazine_size", 0)) != 150:
+            failures.append("MP5 magazine capacity does not match source config.")
+        if int(mp5.get("initial_bullets", 0)) != 200:
+            failures.append("MP5 starting ammunition does not match source config.")
+        if not is_equal_approx(float(mp5.get("fire_interval", 0.0)), 0.13):
+            failures.append("MP5 fire interval does not match source config.")
+    if m16.is_empty() or not is_equal_approx(float(m16.get("damage_ratio", 0.0)), 5.2):
+        failures.append("M16 damage ratio does not match source config.")
+
+    if failures.is_empty():
+        print("WeaponCatalog checks passed: %d weapon definitions; MP5 and M16 match source tuning." % WeaponCatalog.weapon_configs.size())
+        quit(0)
+    else:
+        for failure in failures:
+            push_error(failure)
+        quit(1)
