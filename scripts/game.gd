@@ -501,7 +501,7 @@ func _spawn_zombie(type_name: String, spawn_kind: String, is_boss: bool = false)
 	var zombie = ZombieScript.new()
 	zombie.name = "%s_%d" % [type_name, kills + alive_zombies + spawn_group_index]
 	var config := EnemyCatalog.get_enemy_config(type_name)
-	zombie.setup(type_name, config, STANDARD_ENEMY_HP, STANDARD_ENEMY_DPS, EnemyCatalog.get_side_standard_reward(wave), is_boss)
+	zombie.setup(type_name, config, STANDARD_ENEMY_HP, STANDARD_ENEMY_DPS, EnemyCatalog.get_daily_standard_reward(daily_challenge_level) if daily_challenge_mode else EnemyCatalog.get_side_standard_reward(wave), is_boss)
 	var angle := randf() * TAU
 	var spawn_position := Vector3.ZERO
 	var points: Array = map_spawns.get("nest_spawns", [])
@@ -747,7 +747,7 @@ func _spawn_minion(type_name: String, origin: Vector3, index: int) -> void:
 	var minion = ZombieScript.new()
 	minion.name = "%s_Summoned_%d" % [type_name, index]
 	var config := EnemyCatalog.get_enemy_config(type_name)
-	minion.setup(type_name, config, STANDARD_ENEMY_HP, STANDARD_ENEMY_DPS, EnemyCatalog.get_side_standard_reward(wave), false)
+	minion.setup(type_name, config, STANDARD_ENEMY_HP, STANDARD_ENEMY_DPS, EnemyCatalog.get_daily_standard_reward(daily_challenge_level) if daily_challenge_mode else EnemyCatalog.get_side_standard_reward(wave), false)
 	minion.target = player
 	minion.add_to_group("zombies")
 	minion.died.connect(_on_zombie_died)
