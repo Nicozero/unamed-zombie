@@ -122,3 +122,8 @@ Imported the per-weapon shop and battle ammo currency types, battle ammo price, 
 ## Source XML battle ammo price spelling correction (2026-12-20)
 
 The source WeaponCfg.xml uses the historical attribute spelling `bulletBalletPrice` (not `bulletBattletPrice`, despite the C# property name). The Godot parser now reads the exact XML attribute, preventing fallback prices from being silently used for battle ammo.
+
+
+## Weapon range upgrades (2026-12-20)
+
+Added the source range progression track: per-weapon range level is persisted, its price uses the standard cash/voucher curve and upRangePriceRatio, and the effective ray/targeting range interpolates from the WeaponCfg Range base to max over maxLevel. X upgrades the current weapon's range. The source stretch-level track remains unimplemented because its gameplay effect is not yet represented in the current Godot weapon firing implementation; it will not be approximated as range.
