@@ -43,30 +43,32 @@ static func _add_city_props(parent: Node3D, props: Array) -> void:
 		var name := str(prop.get("name", "StreetProp"))
 		var lower := name.to_lower()
 		var p := _point(prop.get("position", [0, 0, 0]))
+		var yaw := float(prop.get("rotation_y", 0.0))
 		if lower.begins_with("tree") or lower.begins_with("old_tree"):
-			_box(parent, name + "_Trunk", p + Vector3(0, 2.0, 0), Vector3(0.8, 4.0, 0.8), TRUNK)
-			_box(parent, name + "_Canopy", p + Vector3(0, 5.0, 0), Vector3(3.6, 3.0, 3.6), LEAF)
+			_box(parent, name + "_Trunk", p + Vector3(0, 2.0, 0), Vector3(0.8, 4.0, 0.8), TRUNK, yaw)
+			_box(parent, name + "_Canopy", p + Vector3(0, 5.0, 0), Vector3(3.6, 3.0, 3.6), LEAF, yaw)
 		elif lower.begins_with("house"):
-			_box(parent, name + "_Building", p + Vector3(0, 3.5, 0), Vector3(10.0, 7.0, 9.0), BRICK)
-			_box(parent, name + "_Roof", p + Vector3(0, 7.2, 0), Vector3(10.8, 0.5, 9.8), ROOF)
-			_box(parent, name + "_Door", p + Vector3(0, 1.0, 4.56), Vector3(1.4, 2.0, 0.18), ROOF)
+			_box(parent, name + "_Building", p + Vector3(0, 3.5, 0), Vector3(10.0, 7.0, 9.0), BRICK, yaw)
+			_box(parent, name + "_Roof", p + Vector3(0, 7.2, 0), Vector3(10.8, 0.5, 9.8), ROOF, yaw)
+			_box(parent, name + "_Door", p + Vector3(0, 1.0, 4.56), Vector3(1.4, 2.0, 0.18), ROOF, yaw)
 		elif lower.begins_with("wall_"):
-			_box(parent, name, p + Vector3(0, 1.5, 0), Vector3(2.5, 3.0, 0.5), CONCRETE)
+			_box(parent, name, p + Vector3(0, 1.5, 0), Vector3(2.5, 3.0, 0.5), CONCRETE, yaw)
 		elif lower.begins_with("car"):
-			_box(parent, name + "_Body", p + Vector3(0, 0.8, 0), Vector3(2.2, 1.3, 4.6), CAR)
-			_box(parent, name + "_Cabin", p + Vector3(0, 1.65, -0.25), Vector3(1.8, 0.8, 2.3), ROOF)
+			_box(parent, name + "_Body", p + Vector3(0, 0.8, 0), Vector3(2.2, 1.3, 4.6), CAR, yaw)
+			_box(parent, name + "_Cabin", p + Vector3(0, 1.65, -0.25), Vector3(1.8, 0.8, 2.3), ROOF, yaw)
 		elif lower.begins_with("dds2street"):
 			var dims := Vector3(28.0, 0.18, 8.0)
 			if lower.contains("cross"):
 				dims = Vector3(22.0, 0.18, 22.0)
 			elif lower.contains("corner"):
 				dims = Vector3(18.0, 0.18, 18.0)
-			_box(parent, name, p + Vector3(0, 0.05, 0), dims, ASPHALT)
+			_box(parent, name, p + Vector3(0, 0.05, 0), dims, ASPHALT, yaw)
 
-static func _box(parent: Node3D, name: String, position: Vector3, dimensions: Vector3, color: Color) -> void:
+static func _box(parent: Node3D, name: String, position: Vector3, dimensions: Vector3, color: Color, rotation_y: float = 0.0) -> void:
 	var body := StaticBody3D.new()
 	body.name = name
 	body.position = position
+	body.rotation.y = rotation_y
 	var visual := MeshInstance3D.new()
 	var mesh := BoxMesh.new()
 	mesh.size = dimensions
