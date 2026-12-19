@@ -2,6 +2,8 @@
   "source_scene": "Assets/Scene/Scenes/COM2_EASY_1.unity",
   "coordinate_note": "Unity Transform local coordinates are preserved. The source scene parents these markers under a Scene_Config transform offset by 10000 units on Y; the port keeps the extracted local marker coordinates and does not apply that staging offset.",
   "player_spawn": [0.13413835, 0.13378906, 5.399166],
+  "rescue_spawn": [-1.8678164, 0.15625, -20.907072],
+  "rescue_home": [-0.52, 0.16, 3.75],
   "grave_spawns": [
     [39.74787, -0.296875, -13.87426]
   ],
