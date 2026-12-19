@@ -4,7 +4,7 @@ const PlayerScript = preload("res://scripts/player.gd")
 const ZombieScript = preload("res://scripts/zombie.gd")
 const HudScript = preload("res://scripts/hud.gd")
 
-var player: CharacterBody3D
+var player: SurvivorPlayer
 var hud: CanvasLayer
 var wave := 0
 var kills := 0
@@ -18,13 +18,17 @@ func _ready() -> void:
     player = PlayerScript.new()
     player.name = "Player"
     add_child(player)
-    player.global_position = Vector3(0, 1, 5)
+    player.global_position = Vector3(0, 0, 5)
     player.died.connect(_on_player_died)
     hud = HudScript.new()
     add_child(hud)
     _start_next_wave()
 
 func _process(delta: float) -> void:
+    if not is_instance_valid(player) or player.is_dead:
+        if is_instance_valid(hud):
+            hud.update_status(wave, kills, alive_zombies, player.health, player.ammo, player.reserve_ammo)
+        return
     if spawn_queue > 0:
         spawn_timer -= delta
         if spawn_timer <= 0.0:
@@ -103,7 +107,7 @@ func _spawn_zombie() -> void:
     var zombie := ZombieScript.new()
     zombie.name = "Zombie_%d" % (kills + alive_zombies + spawn_queue)
     var angle := randf() * TAU
-    zombie.global_position = Vector3(cos(angle) * 22.0, 0.1, sin(angle) * 22.0)
+    zombie.global_position = Vector3(cos(angle) * 22.0, 0.0, sin(angle) * 22.0)
     zombie.target = player
     zombie.max_health = 65.0 + wave * 12.0
     zombie.health = zombie.max_health
