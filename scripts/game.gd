@@ -63,6 +63,7 @@ var side_quest_level := 1
 var side_quest_use_spare := false
 var active_side_quest: Dictionary = {}
 var side_quest_timer := 90.0
+var supply_cache: MeshInstance3D
 var standalone_map_name := ""
 
 func _ready() -> void:
@@ -333,6 +334,26 @@ func _ensure_map_for_quest(quest: Dictionary) -> void:
 			map_path = "res://data/maps/lab_boss_01_spawns.json"
 		"Lab_Boss_02":
 			map_path = "res://data/maps/lab_boss_02_spawns.json"
+		"COM2_EASY_1":
+			map_path = DEFAULT_MAP_SPAWNS_PATH
+		"COM2_EASY_2":
+			map_path = "res://data/maps/com2_easy_2_spawns.json"
+		"COM2_EASY_3":
+			map_path = "res://data/maps/com2_easy_3_spawns.json"
+		"COM2_HARD_1":
+			map_path = "res://data/maps/com2_hard_1_spawns.json"
+		"COM2_KILL_1", "COM2_KILL_2", "COM2_KILL_3", "COM2_KILL_4", "COM2_KILL_5", "COM2_KILL_6":
+			map_path = "res://data/maps/com2_kill_%s_spawns.json" % scene_name.trim_prefix("COM2_KILL_").to_lower()
+		"Lab_Defend_01":
+			map_path = "res://data/maps/lab_defend_01_spawns.json"
+		"Lab_Defend_02":
+			map_path = "res://data/maps/lab_defend_02_spawns.json"
+		"Lab_Kill_01":
+			map_path = "res://data/maps/lab_kill_01_spawns.json"
+		"Lab_Kill_02":
+			map_path = "res://data/maps/lab_kill_02_spawns.json"
+		"Lab_Kill_03":
+			map_path = "res://data/maps/lab_kill_03_spawns.json"
 		_:
 			return
 	if active_map_scene.ends_with("/" + scene_name + ".unity"):
@@ -387,6 +408,13 @@ func _start_next_wave() -> void:
 		side_quest_timer = 90.0
 		_ensure_map_for_quest(active_side_quest)
 		var side_mode := int(active_side_quest.get("mode", 0))
+		if side_mode == 4:
+			campaign.active_quest = active_side_quest.duplicate(true)
+			campaign.rescue_ready = false
+			campaign.rescue_person_found = false
+			_on_campaign_started(active_side_quest)
+		elif side_mode == 3:
+			_create_supply_cache()
 		spawn_plan = EnemyCatalog.get_campaign_wave(side_quest_level, side_mode == 5)
 		if side_mode == 5:
 			var side_boss := str(active_side_quest.get("boss", ""))
@@ -697,7 +725,38 @@ func _create_rescue_npc(avatar_name: String) -> void:
 	rescue_npc.add_child(label)
 	add_child(rescue_npc)
 
+func _create_supply_cache() -> void:
+	if is_instance_valid(supply_cache):
+		supply_cache.queue_free()
+	supply_cache = MeshInstance3D.new()
+	supply_cache.name = "SideQuestSupplyCache"
+	var crate := BoxMesh.new()
+	crate.size = Vector3(1.2, 0.9, 0.9)
+	supply_cache.mesh = crate
+	var material := StandardMaterial3D.new()
+	material.albedo_color = Color(0.72, 0.52, 0.18)
+	material.metallic = 0.25
+	supply_cache.material_override = material
+	var spawn := _vector3_from_data(map_spawns.get("rescue_home", map_spawns.get("player_spawn", [0.0, 0.0, 0.0])))
+	supply_cache.position = spawn + Vector3(2.5, 0.45, 1.5)
+	var marker := Label3D.new()
+	marker.text = "SUPPLIES — PRESS E"
+	marker.position.y = 1.2
+	marker.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	supply_cache.add_child(marker)
+	add_child(supply_cache)
+
 func _try_extract() -> void:
+	if side_quest_mode and int(active_side_quest.get("mode", 0)) == 3:
+		if not is_instance_valid(supply_cache) or player.global_position.distance_to(supply_cache.global_position) > 3.0:
+			if is_instance_valid(hud):
+				hud.show_message("FIND THE SUPPLY CACHE")
+			return
+		_complete_side_quest()
+		if is_instance_valid(supply_cache):
+			supply_cache.queue_free()
+			supply_cache = null
+		return
 	if campaign == null or not campaign.is_rescue_mission():
 		return
 	if not campaign.rescue_person_found:
