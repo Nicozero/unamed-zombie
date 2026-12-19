@@ -30,7 +30,7 @@ static func load_all() -> void:
 					"buy_bullets": int(_number(parser, "buyBulletCount", 90.0)),
 					"bullet_shop_price": int(_number(parser, "bulletShopPrice", 250.0)),
 					"bullet_shop_currency_type": int(_number(parser, "BulletShopCurrencyType", 1.0)),
-					"bullet_battle_price": int(_number(parser, "bulletBattletPrice", 450.0)),
+					"bullet_battle_price": int(_number(parser, "bulletBalletPrice", 450.0)),
 					"bullet_battle_currency_type": int(_number(parser, "BulletBattleCurrencyType", 1.0)),
 					"battle_bullet_count_ratio": _number(parser, "battleButtleCountRatio", 1.0),
 					"max_level": int(_number(parser, "maxLevel", 1.0)),
