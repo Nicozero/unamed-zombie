@@ -53,3 +53,10 @@ Do not treat this as parity or silently tune it with guessed values. The source 
 Implementation follow-up: the Godot catalog now parses the four `StandardMonster` parameters and `MissionMonsterReward` ratios. Standard enemies receive the side-mode baseline computed as `paraA * (dayLevel - paraB)^paraK + paraC`, multiplied by `ratioSide`; daily challenge spawns use the same baseline with `ratioDailyA`. `ZombieEnemy.setup` now multiplies that standard reward by the enemy `reward_ratio` and truncates to an integer, matching the verified Unity calculation. The old damage-derived reward and extra fixed 15x boss reward have been removed; boss payout now comes from the configured boss `reward_ratio`. Summoned minions with a configured zero reward therefore award zero cash.
 
 Remaining reward parity gaps: crazy-daily selection (`ratioDailyB`), main-mission reward scaling from the mission difficulty tables, co-op reward scaling, and any special boss/death exclusions still need dedicated mode-by-mode verification. The Godot game currently uses the ordinary daily ratio for daily challenges because its mode model does not yet expose the original crazy-daily flag. The wave number is used as the side-mode day-level input in the current prototype. Exact Godot 4.7.2 editor/runtime validation remains outstanding; no engine execution is claimed.
+
+
+## Crazy-daily enemy payout selection (2026-12-20)
+
+Unity `ResetMissionDifficulty` applies `MissionMonsterReward.ratioDailyA` to ordinary daily missions and `ratioDailyB` when `GameData.is_crazy_daily` is true. The Godot daily-mode command now accepts `--crazy-daily`, and the enemy standard reward calculation selects the matching configured ratio. The flag is opt-in; ordinary daily mode remains on `ratioDailyA`.
+
+This addresses only per-enemy cash payouts. It does not yet port the full daily mission selection/price/progression flow or mission-completion rewards. Main-mission reward scaling and co-op reward scaling remain separate gaps. Runtime validation under Godot 4.7.2 is still pending.
