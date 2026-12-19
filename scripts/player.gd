@@ -484,7 +484,7 @@ func _run_pitcher(turret: Node3D, duration: float, frequency: float, damage: flo
 			query.exclude = [get_rid()]
 			var hit := get_world_3d().direct_space_state.intersect_ray(query)
 			if hit.is_empty() or hit.get("collider") == target_enemy:
-				target_enemy.take_damage(damage)
+				target_enemy.call("take_damage", damage)
 		var pulse := minf(frequency, duration - elapsed)
 		await get_tree().create_timer(pulse).timeout
 		elapsed += pulse
@@ -517,7 +517,7 @@ func _charm_nearest_zombie(stats: Dictionary) -> void:
 			best_distance = distance
 			nearest = enemy
 	if is_instance_valid(nearest):
-		nearest.charm_for_duration(10.0)
+		nearest.call("charm_for_duration", 10.0)
 
 func _damage_enemies_in_radius(center: Vector3, radius: float, damage: float) -> void:
 	for enemy in get_tree().get_nodes_in_group("zombies"):
