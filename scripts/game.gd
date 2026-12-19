@@ -46,6 +46,8 @@ func _ready() -> void:
 	cash = int(saved_progress.get("cash", 0))
 	kills = int(saved_progress.get("kills", 0))
 	wave = maxi(0, int(saved_progress.get("wave", 0)) - 1)
+	if daily_challenge_mode:
+		wave = 0
 	owned_weapons.clear()
 	for saved_weapon in saved_progress.get("owned_weapons", ["MP5"]):
 		if saved_weapon is String and not owned_weapons.has(saved_weapon):
@@ -507,7 +509,7 @@ func _try_extract() -> void:
 	campaign.extract()
 
 func _save_progress() -> void:
-	if not is_instance_valid(player):
+	if daily_challenge_mode or not is_instance_valid(player):
 		return
 	player.weapon_inventory[player.current_weapon_id] = {"ammo": player.ammo, "reserve": player.reserve_ammo}
 	var data := {
