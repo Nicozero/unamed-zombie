@@ -16,6 +16,11 @@ var is_dead := false
 var gravity := 18.0
 var pitch := -0.12
 var fire_cooldown := 0.0
+var weapon_name := "MP5"
+var weapon_type := "Rifle"
+var weapon_damage := 34.0
+var fire_interval := 0.105
+var weapon_range := 70.0
 var camera: Camera3D
 var pivot: Node3D
 
@@ -24,6 +29,17 @@ func _ready() -> void:
     ammo = magazine_size
     _build_character()
     Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+func setup_weapon(config: Dictionary) -> void:
+    weapon_name = str(config.get("name", "MP5"))
+    weapon_type = str(config.get("type", "Rifle"))
+    magazine_size = int(config.get("magazine_size", magazine_size))
+    var total_bullets := int(config.get("initial_bullets", magazine_size + reserve_ammo))
+    ammo = mini(magazine_size, total_bullets)
+    reserve_ammo = maxi(0, total_bullets - ammo)
+    fire_interval = maxf(0.05, float(config.get("fire_interval", fire_interval)))
+    weapon_range = maxf(70.0, float(config.get("range", weapon_range)))
+    weapon_damage = 34.0 * float(config.get("damage_ratio", 1.0))
 
 func _build_character() -> void:
     var collider := CollisionShape3D.new()
@@ -92,9 +108,9 @@ func fire() -> void:
         reload()
         return
     ammo -= 1
-    fire_cooldown = 0.105
+    fire_cooldown = fire_interval
     var from := camera.global_position
-    var to := from + (-camera.global_transform.basis.z * 70.0)
+    var to := from + (-camera.global_transform.basis.z * weapon_range)
     var query := PhysicsRayQueryParameters3D.create(from, to)
     query.exclude = [get_rid()]
     query.collision_mask = 1
@@ -102,7 +118,7 @@ func fire() -> void:
     if not hit.is_empty():
         var collider = hit.get("collider")
         if collider and collider.has_method("take_damage"):
-            collider.take_damage(34.0)
+            collider.take_damage(weapon_damage)
 
 func reload() -> void:
     if is_reloading or ammo >= magazine_size or reserve_ammo <= 0:
