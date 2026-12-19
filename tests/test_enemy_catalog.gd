@@ -34,6 +34,12 @@ func _run_checks() -> void:
     var campaign_boss_one: Array = EnemyCatalog.get_campaign_boss_wave(1)
     if campaign_boss_one.size() != 6 or campaign_boss_one[0].get("type", "") != "Zombie_Commis":
         failures.append("Campaign boss wave 1 composition differs from source config.")
+    var selected_boss_wave: Array = EnemyCatalog.get_campaign_wave(3, true)
+    if selected_boss_wave.is_empty() or selected_boss_wave[0].get("type", "") != "Zombie":
+        failures.append("Boss missions should select their source campaign boss-wave composition.")
+    var selected_normal_wave: Array = EnemyCatalog.get_campaign_wave(3, false)
+    if selected_normal_wave.is_empty() or selected_normal_wave[0].get("type", "") != EnemyCatalog.get_wave(3)[0].get("type", ""):
+        failures.append("Non-boss campaign missions should keep the normal wave composition.")
     if EnemyCatalog.endless_boss_waves.size() != 25:
         failures.append("Expected 25 source Endless boss milestones; got %d." % EnemyCatalog.endless_boss_waves.size())
     var first_boss_wave: Array = EnemyCatalog.get_endless_boss_wave(45)
