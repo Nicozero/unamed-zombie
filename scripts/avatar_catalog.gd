@@ -68,6 +68,8 @@ static func _load_skills() -> void:
 					"damagePara", "existState"
 				])
 				skill_configs[active]["stats"] = {}
+			elif node == "SkillUpPriceCfg":
+				global_configs[node] = _attributes(parser, ["ParaA", "ParaB", "ParaK"])
 			elif node in ["CDTime", "LifeTime", "HP", "Frequency", "Damage", "Range"] and not active.is_empty():
 				skill_configs[active]["stats"][node.to_lower()] = {
 					"base": _number(parser, "base", 0.0),
