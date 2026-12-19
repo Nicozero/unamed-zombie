@@ -36,7 +36,7 @@ func get_boss_to_spawn() -> String:
 func on_boss_defeated(enemy_type: String) -> bool:
 	if not is_boss_mission() or str(active_quest.get("boss", "")) != enemy_type:
 		return false
-	_complete_active(1500)
+	_complete_active(EnemyCatalog.get_main_finish_reward(int(active_quest.get("level", 0))))
 	return true
 
 func rescue_person() -> bool:
@@ -56,7 +56,7 @@ func on_wave_cleared() -> bool:
 func extract() -> bool:
 	if not is_rescue_mission() or not rescue_ready:
 		return false
-	_complete_active(1000)
+	_complete_active(EnemyCatalog.get_main_finish_reward(int(active_quest.get("level", 0))))
 	return true
 
 func _complete_active(reward: int) -> void:
