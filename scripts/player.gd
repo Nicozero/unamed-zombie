@@ -29,6 +29,10 @@ var avatar_config: Dictionary = {}
 var avatar_skill_name := "Whirlwind"
 var avatar_damage_multiplier := 1.0
 var avatar_armor := 0.0
+var avatar_level := 1
+var avatar_hp_level := 1
+var avatar_damage_level := 1
+var avatar_armor_level := 1
 var skill_config: Dictionary = {}
 var skill_cooldown := 0.0
 var skill_level := 1
@@ -85,6 +89,44 @@ func configure_avatar(config: Dictionary) -> void:
 	move_speed = float(speed_stats.get("base", move_speed))
 	avatar_damage_multiplier = maxf(0.1, float(damage_stats.get("base", 10.0)) / 10.0)
 	avatar_armor = maxf(0.0, float(armor_stats.get("base", 0.0)))
+	weapon_damage = 34.0 * float(weapon_config.get("damage_ratio", 1.0)) * avatar_damage_multiplier
+	apply_avatar_progression({})
+
+
+func apply_avatar_progression(levels: Dictionary) -> void:
+	if avatar_config.is_empty():
+		return
+	var max_level := maxi(1, int(avatar_config.get("maxLevel", 60)))
+	avatar_level = clampi(int(levels.get("level", 1)), 1, max_level)
+	avatar_hp_level = clampi(int(levels.get("hp", 1)), 1, max_level)
+	avatar_damage_level = clampi(int(levels.get("damage", 1)), 1, max_level)
+	avatar_armor_level = clampi(int(levels.get("armor", 1)), 1, max_level)
+	var stats: Dictionary = avatar_config.get("stats", {})
+	var hp_stats: Dictionary = stats.get("hp", {})
+	var damage_stats: Dictionary = stats.get("damage", {})
+	var armor_stats: Dictionary = stats.get("armor", {})
+	var speed_stats: Dictionary = stats.get("speed", {})
+	var hp_base := float(hp_stats.get("base", 100.0))
+	var hp_ratio := float(avatar_config.get("hpRatio", 1.0))
+	var hp_cfgs: Array = AvatarCatalog.global_configs.get("AvatarHpCfg", [])
+	if not hp_cfgs.is_empty():
+		var hp_cfg: Dictionary = hp_cfgs[0]
+		var level_value := float(avatar_hp_level)
+		max_health = maxf(1.0, hp_base + (float(hp_cfg.get("ParaA", 0.0)) * level_value * level_value + float(hp_cfg.get("ParaB", 0.0)) * level_value + float(hp_cfg.get("ParaC", 0.0))) * hp_ratio)
+	else:
+		max_health = hp_base
+	var damage_base := float(damage_stats.get("base", 10.0))
+	var damage_max := float(damage_stats.get("max", damage_base))
+	var damage_progress := pow(float(avatar_damage_level - 1) / float(maxi(1, max_level - 1)), 2.0)
+	avatar_damage_multiplier = maxf(0.1, lerpf(damage_base, damage_max, damage_progress) / 10.0)
+	var armor_base := float(armor_stats.get("base", 0.0))
+	var armor_max := float(armor_stats.get("max", armor_base))
+	var armor_progress := pow(float(avatar_armor_level - 1) / float(maxi(1, max_level - 1)), 2.0)
+	avatar_armor = maxf(0.0, lerpf(armor_base, armor_max, armor_progress))
+	var speed_base := float(speed_stats.get("base", move_speed))
+	var speed_max := float(speed_stats.get("max", speed_base))
+	move_speed = lerpf(speed_base, speed_max, float(avatar_level - 1) / float(maxi(1, max_level - 1)))
+	health = minf(health, max_health)
 	weapon_damage = 34.0 * float(weapon_config.get("damage_ratio", 1.0)) * avatar_damage_multiplier
 
 func configure_skill(config: Dictionary, level: int = 1) -> void:
