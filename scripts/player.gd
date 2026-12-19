@@ -30,6 +30,12 @@ var weapon_damage_level := 1
 var weapon_frequency_level := 1
 var weapon_clip_level := 1
 var weapon_range_level := 1
+var weapon_stretch_level := 1
+var weapon_stretch_max := 20.0
+var weapon_sight_origin := 1.0
+var weapon_sight_position := 1.0
+var weapon_sight_recover_speed := 30.0
+var weapon_sight_stretch_limit := 20.0
 var base_fire_interval := 0.105
 var fire_interval := 0.105
 var combo_value := 0.0
@@ -77,6 +83,7 @@ func setup_weapon(config: Dictionary) -> void:
         weapon_frequency_level = clampi(int(saved.get("frequency_level", 1)), 1, maxi(1, int(config.get("max_level", 1))))
         weapon_clip_level = clampi(int(saved.get("clip_level", 1)), 1, maxi(1, int(config.get("max_level", 1))))
         weapon_range_level = clampi(int(saved.get("range_level", 1)), 1, maxi(1, int(config.get("max_level", 1))))
+        weapon_stretch_level = clampi(int(saved.get("stretch_level", 1)), 1, maxi(1, int(config.get("max_level", 1))))
         ammo = int(saved.get("ammo", magazine_size))
         reserve_ammo = int(saved.get("reserve", 0))
     else:
@@ -87,6 +94,7 @@ func setup_weapon(config: Dictionary) -> void:
         weapon_frequency_level = 1
         weapon_clip_level = 1
         weapon_range_level = 1
+        weapon_stretch_level = 1
         weapon_inventory[next_weapon_id] = _current_weapon_save_data()
     var clip_conf_base := int(config.get("magazine_size", magazine_size))
     var clip_conf_max := int(config.get("magazine_max", clip_conf_base))
@@ -100,6 +108,7 @@ func setup_weapon(config: Dictionary) -> void:
     weapon_range = range_base + float(weapon_range_level - 1) * (range_max - range_base) / float(maxi(1, max_level - 1))
     if weapon_range <= 0.0:
         weapon_range = 70.0
+    _update_weapon_sight_origin(true)
     base_weapon_damage = WeaponCatalogScript.get_weapon_damage_per_shot(config, weapon_damage_level) * avatar_damage_multiplier
     weapon_damage = base_weapon_damage * combo_damage_ratio
     _rebuild_weapon_visual()
@@ -111,7 +120,8 @@ func _current_weapon_save_data() -> Dictionary:
 		"damage_level": weapon_damage_level,
 		"frequency_level": weapon_frequency_level,
 		"clip_level": weapon_clip_level,
-		"range_level": weapon_range_level
+		"range_level": weapon_range_level,
+		"stretch_level": weapon_stretch_level
 	}
 
 func get_weapon_upgrade_price(track: String) -> int:
@@ -122,6 +132,8 @@ func get_weapon_upgrade_price(track: String) -> int:
 		level = weapon_clip_level
 	elif track == "range":
 		level = weapon_range_level
+	elif track == "stretch":
+		level = weapon_stretch_level
 	elif track != "damage":
 		return 0
 	return WeaponCatalogScript.get_weapon_upgrade_price(weapon_config, track, level)
@@ -145,6 +157,10 @@ func apply_weapon_upgrade(track: String) -> bool:
 			if weapon_range_level >= max_level:
 				return false
 			weapon_range_level += 1
+		"stretch":
+			if weapon_stretch_level >= max_level:
+				return false
+			weapon_stretch_level += 1
 		_:
 			return false
 	if track == "clip":
@@ -160,11 +176,38 @@ func apply_weapon_upgrade(track: String) -> bool:
 		weapon_range = range_base + float(weapon_range_level - 1) * (range_max - range_base) / float(maxi(1, max_level - 1))
 		if weapon_range <= 0.0:
 			weapon_range = 70.0
+	elif track == "stretch":
+		_update_weapon_sight_origin(false)
 	elif track == "damage":
 		base_weapon_damage = WeaponCatalogScript.get_weapon_damage_per_shot(weapon_config, weapon_damage_level) * avatar_damage_multiplier
 		weapon_damage = base_weapon_damage * combo_damage_ratio
 	weapon_inventory[current_weapon_id] = _current_weapon_save_data()
 	return true
+
+func _update_weapon_sight_origin(reset_position: bool) -> void:
+	var max_level := maxi(1, int(weapon_config.get("max_level", 1)))
+	var stretch_base := float(weapon_config.get("stretch_max", 20.0))
+	var stretch_max := float(weapon_config.get("stretch_max_max", stretch_base))
+	weapon_stretch_max = stretch_base + float(weapon_stretch_level - 1) * (stretch_max - stretch_base) / float(maxi(1, max_level - 1))
+	var configured_origin := float(weapon_config.get("stretch_range", 0.0))
+	weapon_sight_origin = minf(configured_origin, weapon_stretch_max)
+	if reset_position:
+		weapon_sight_position = weapon_sight_origin
+
+func _recover_weapon_sight(delta: float) -> void:
+	weapon_sight_position = move_toward(weapon_sight_position, weapon_sight_origin, weapon_sight_recover_speed * delta)
+
+func _get_recoil_fire_direction() -> Vector3:
+	var viewport_size := get_viewport().get_visible_rect().size
+	var spread_radius := absf(weapon_sight_position - weapon_sight_origin) * viewport_size.y / 320.0
+	if spread_radius <= 0.0:
+		return -camera.global_transform.basis.z
+	var offset := Vector2.from_angle(randf() * TAU) * sqrt(randf()) * spread_radius
+	return camera.project_ray_normal(viewport_size * 0.5 + offset).normalized()
+
+func _apply_weapon_recoil() -> void:
+	var recoil := maxf(0.0, float(weapon_config.get("recoil", 0.0)))
+	weapon_sight_position = minf(weapon_sight_stretch_limit, weapon_sight_position + recoil)
 
 func configure_avatar(config: Dictionary) -> void:
 	if config.is_empty():
@@ -338,6 +381,7 @@ func _physics_process(delta: float) -> void:
     if is_dead:
         return
     fire_cooldown = maxf(0.0, fire_cooldown - delta)
+    _recover_weapon_sight(delta)
     skill_cooldown = maxf(0.0, skill_cooldown - delta)
     _update_combo(delta)
     if Input.is_action_just_pressed("skill"):
@@ -368,7 +412,8 @@ func fire() -> void:
     fire_cooldown = fire_interval
     var hit_any := false
     var weapon_type_lower := weapon_type.to_lower()
-    var direction: Vector3 = -camera.global_transform.basis.z
+    var direction: Vector3 = _get_recoil_fire_direction()
+    _apply_weapon_recoil()
     if weapon_type_lower == "icegun":
         _fire_ice_beam(direction)
         return
@@ -401,7 +446,7 @@ func fire() -> void:
     for pellet in range(pellet_count):
         var spread_x := randf_range(-0.045, 0.045) if pellet_count > 1 else 0.0
         var spread_y := randf_range(-0.045, 0.045) if pellet_count > 1 else 0.0
-        var pellet_direction := (-camera.global_transform.basis.z + camera.global_transform.basis.x * spread_x + camera.global_transform.basis.y * spread_y).normalized()
+        var pellet_direction := (direction + camera.global_transform.basis.x * spread_x + camera.global_transform.basis.y * spread_y).normalized()
         var from := camera.global_position
         var to := from + pellet_direction * weapon_range
         var query := PhysicsRayQueryParameters3D.create(from, to)
