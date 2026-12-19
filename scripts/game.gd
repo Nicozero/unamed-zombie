@@ -7,6 +7,7 @@ const EnemyCatalog = preload("res://scripts/enemy_catalog.gd")
 const WeaponCatalog = preload("res://scripts/weapon_catalog.gd")
 const DEFAULT_MAP_SPAWNS_PATH := "res://data/maps/com2_easy_1_spawns.json"
 const JunkyardMapBuilder = preload("res://scripts/junkyard_map_builder.gd")
+const DepotMapBuilder = preload("res://scripts/depot_map_builder.gd")
 var map_spawns_path := DEFAULT_MAP_SPAWNS_PATH
 const MapBuilder = preload("res://scripts/com2_easy_1_map_builder.gd")
 const CampaignDirectorScript = preload("res://scripts/campaign_director.gd")
@@ -163,10 +164,7 @@ func _build_map_blockout() -> void:
 	map_root.name = "MapGeometry"
 	add_child(map_root)
 	_create_map_floor(map_root)
-	if active_map_scene.ends_with("/Junkyard.unity"):
-		JunkyardMapBuilder.build(map_root, map_spawns)
-	else:
-		MapBuilder.build(map_root, map_spawns)
+	_build_selected_map(map_root)
 
 func _create_map_floor(parent: Node3D) -> void:
 	var floor_body := StaticBody3D.new()
@@ -191,21 +189,39 @@ func _create_map_floor(parent: Node3D) -> void:
 	floor_body.add_child(floor_shape)
 	parent.add_child(floor_body)
 
+func _build_selected_map(parent: Node3D) -> void:
+	if active_map_scene.ends_with("/Junkyard.unity"):
+		JunkyardMapBuilder.build(parent, map_spawns)
+	elif active_map_scene.ends_with("/Depot.unity"):
+		DepotMapBuilder.build(parent, map_spawns)
+	else:
+		MapBuilder.build(parent, map_spawns)
+
 func _ensure_map_for_quest(quest: Dictionary) -> void:
-	if str(quest.get("scene", "")) != "Junkyard" or active_map_scene.ends_with("/Junkyard.unity"):
+	var scene_name := str(quest.get("scene", ""))
+	var map_path := ""
+	match scene_name:
+		"Junkyard":
+			map_path = "res://data/maps/junkyard_spawns.json"
+		"Depot":
+			map_path = "res://data/maps/depot_spawns.json"
+		_:
+			return
+	if active_map_scene.ends_with("/" + scene_name + ".unity"):
 		return
-	_load_map_data("res://data/maps/junkyard_spawns.json")
-	if not active_map_scene.ends_with("/Junkyard.unity"):
+	_load_map_data(map_path)
+	if not active_map_scene.ends_with("/" + scene_name + ".unity"):
 		return
 	if is_instance_valid(map_root):
 		map_root.queue_free()
 	map_root = Node3D.new()
-	map_root.name = "MapGeometry_Junkyard"
+	map_root.name = "MapGeometry_" + scene_name
 	add_child(map_root)
 	_create_map_floor(map_root)
-	JunkyardMapBuilder.build(map_root, map_spawns)
+	_build_selected_map(map_root)
 	if is_instance_valid(player):
-		player.global_position = _vector3_from_data(map_spawns.get("player_spawn", [17.29, 0.0, -15.16]))
+		player.global_position = _vector3_from_data(map_spawns.get("player_spawn", [0.0, 0.0, 5.0]))
+		player.velocity = Vector3.ZERO
 
 func _vector3_from_data(value: Array) -> Vector3:
 	if value.size() < 3:
