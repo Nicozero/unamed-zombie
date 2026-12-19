@@ -127,6 +127,20 @@ func _run_runtime_check() -> void:
         push_error("Haoke boss charge attack did not enter its rush state.")
         quit(1)
         return
+    var ice_probe = ZombieScript.new()
+    ice_probe.setup("Zombie", EnemyCatalog.get_enemy_config("Zombie"), 55.0, 9.0, false)
+    var unfrozen_speed: float = ice_probe.move_speed
+    ice_probe.apply_freeze(2.5)
+    if ice_probe.move_speed != 0.0 or ice_probe._freeze_timer != 2.5:
+        push_error("IceGun freeze effect did not stop zombie movement for the source duration.")
+        quit(1)
+        return
+    ice_probe.target = game.player
+    ice_probe._physics_process(3.0)
+    if not is_equal_approx(ice_probe.move_speed, unfrozen_speed):
+        push_error("Frozen zombie did not recover its original movement speed.")
+        quit(1)
+        return
     var wrestler_probe = ZombieScript.new()
     wrestler_probe.setup("Wrestler", EnemyCatalog.get_enemy_config("Wrestler"), 55.0, 9.0, true)
     wrestler_probe._start_wrestler_wind()
@@ -138,6 +152,7 @@ func _run_runtime_check() -> void:
     halloween_probe.free()
     haoke_probe.free()
     wrestler_probe.free()
+    ice_probe.free()
 
     game.wave = 1
     game._start_next_wave()
