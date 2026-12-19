@@ -18,7 +18,7 @@ A native Godot reimplementation of the Unity project [COM-Zombies-2-Overhauled](
 - Zombie, nurse, boomer and clown attack patterns (melee, ranged spit/throw, and suicide explosion)
 - Original normal mission and campaign boss-wave and daily challenge compositions from `EnemyWaveNormalCfg.txt`, `EnemyWaveBossCfg.txt` and `EnemyWaveDailyCfg.txt`, including endless fallback entries
 - Weapon shop imports source prices, display names, unlock days, magazine sizes, damage ratios, fire intervals and ammunition prices
-- Original five avatar definitions and five avatar skills are imported with level caps, base/max HP, speed, damage, armor, skill cooldown/lifetime/damage/range, unlock values, combo bonuses and avatar XP progression; catalog data is validated by a dedicated headless test
+- Original five avatar definitions and five avatar skills are imported with level caps, base/max HP, speed, damage, armor, skill cooldown/lifetime/damage/range, unlock values, combo bonuses and avatar battle-count progression; catalog data is validated by a dedicated headless test
 - Cash rewards from kills; buy eligible weapons with B, equip owned weapons with 1–9, and buy reserve ammo with V
 - MP5 magazine capacity, starting ammunition and fire interval are initialized from the original `WeaponCfg.txt`
 - Original weapon `ComboBase` gains on successful hits, with the source 10/20/30 thresholds, 40-point cap, decay rates and three imported damage/fire-rate buffs; combo tier and meter are shown in the HUD
@@ -61,7 +61,17 @@ The imported Daily Challenge data can be played as a standalone single-challenge
 godot --path . -- --mode=daily --daily-level=1
 ```
 
-Play an imported side-quest entry (1–35), or choose an entry from the 50-entry spare pool with `--side-quest-spare`:\n\n```sh\ngodot --path . -- --mode=side-quest --side-quest-level=1\ngodot --path . -- --mode=side-quest --side-quest-level=30\ngodot --path . -- --mode=side-quest --side-quest-level=50 --side-quest-spare\n```\n\nSide-quest mode currently implements clear-area (mode 1), timed survival (mode 2), supply recovery (mode 3), survivor rescue/extraction (mode 4), boss elimination (mode 5), and clear-area handling for main-mission entries (mode 8). Supply recovery uses a temporary crate placeholder; rewards and survival duration are first-pass approximations, not the original online side-quest economy or scaling.\n\nSelect the additional source arenas directly for standalone wave play:
+Play an imported side-quest entry (1–35), or choose an entry from the 50-entry spare pool with `--side-quest-spare`:
+
+```sh
+godot --path . -- --mode=side-quest --side-quest-level=1
+godot --path . -- --mode=side-quest --side-quest-level=30
+godot --path . -- --mode=side-quest --side-quest-level=50 --side-quest-spare
+```
+
+Side-quest mode currently implements clear-area (mode 1), timed survival (mode 2), supply recovery (mode 3), survivor rescue/extraction (mode 4), boss elimination (mode 5), and clear-area handling for main-mission entries (mode 8). Supply recovery uses a temporary crate placeholder; rewards and survival duration are first-pass approximations, not the original online side-quest economy or scaling.
+
+Select the additional source arenas directly for standalone wave play:
 
 ```sh
 godot --path . -- --map=easy2
