@@ -43,6 +43,12 @@ func _run_checks() -> void:
 		failures.append("Accuracy upgrade did not interpolate stretchMaxRange to level 2.")
 	if is_equal_approx(player.weapon_stretch_max, initial_stretch_max):
 		failures.append("Accuracy upgrade did not change the source stretch maximum.")
+	if not is_equal_approx(player.weapon_sight_stretch_limit, expected_stretch_max):
+		failures.append("Accuracy upgrade did not update the recoil stretch cap.")
+	player._apply_weapon_recoil()
+	player._apply_weapon_recoil()
+	if not is_equal_approx(player.weapon_sight_position, expected_stretch_max):
+		failures.append("Weapon recoil did not clamp to the upgraded stretch maximum.")
 	var stretch_saved := player._current_weapon_save_data()
 	if int(stretch_saved.get("stretch_level", 0)) != 2:
 		failures.append("Accuracy upgrade level was not included in the weapon save record.")
