@@ -21,9 +21,10 @@ var target: Node3D
 var attack_timer := 0.0
 var gravity := 18.0
 var is_dead := false
+var is_boss := false
 var _configured := false
 
-func setup(type_name: String, config: Dictionary, standard_hp: float, standard_dps: float) -> void:
+func setup(type_name: String, config: Dictionary, standard_hp: float, standard_dps: float, boss: bool = false) -> void:
 	enemy_type = type_name
 	max_health = maxf(1.0, standard_hp * float(config.get("hp_ratio", 1.0)))
 	health = max_health
@@ -33,6 +34,13 @@ func setup(type_name: String, config: Dictionary, standard_hp: float, standard_d
 	view_range = float(config.get("view_range", 20.0))
 	attack_interval = maxf(0.25, float(config.get("attack_frequency", 1.6)))
 	reward_value = int(standard_dps * 2.0 * float(config.get("reward_ratio", 1.0)))
+	is_boss = boss
+	if is_boss:
+		max_health *= 12.0
+		health = max_health
+		attack_damage *= 1.5
+		reward_value *= 15
+		move_speed *= 0.82
 	var extra: Dictionary = config.get("extra", {})
 	explode_range = float(extra.get("explodeRange", 3.0))
 	if enemy_type.begins_with("Clown"):
@@ -62,9 +70,11 @@ func _build_body() -> void:
 	visual.mesh = mesh
 	visual.position.y = 0.88
 	var material := StandardMaterial3D.new()
-	material.albedo_color = _body_color()
+	material.albedo_color = Color(0.72, 0.24, 0.12) if is_boss else _body_color()
 	material.roughness = 0.95
 	visual.material_override = material
+	if is_boss:
+		visual.scale = Vector3(1.65, 1.55, 1.65)
 	add_child(visual)
 
 	var head := MeshInstance3D.new()
