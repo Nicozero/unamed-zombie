@@ -28,6 +28,7 @@ var weapon_damage := 1.56
 var base_weapon_damage := 1.56
 var weapon_damage_level := 1
 var weapon_frequency_level := 1
+var weapon_clip_level := 1
 var base_fire_interval := 0.105
 var fire_interval := 0.105
 var combo_value := 0.0
@@ -62,7 +63,7 @@ func _ready() -> void:
 func setup_weapon(config: Dictionary) -> void:
     var next_weapon_id := str(config.get("name", "MP5"))
     if not current_weapon_id.is_empty() and weapon_inventory.has(current_weapon_id):
-        weapon_inventory[current_weapon_id] = {"ammo": ammo, "reserve": reserve_ammo}
+        weapon_inventory[current_weapon_id] = _current_weapon_save_data()
     weapon_config = config.duplicate(true)
     current_weapon_id = next_weapon_id
     var display_name := str(config.get("display_name", next_weapon_id))
@@ -71,13 +72,24 @@ func setup_weapon(config: Dictionary) -> void:
     magazine_size = int(config.get("magazine_size", magazine_size))
     if weapon_inventory.has(next_weapon_id):
         var saved: Dictionary = weapon_inventory[next_weapon_id]
+        weapon_damage_level = clampi(int(saved.get("damage_level", 1)), 1, maxi(1, int(config.get("max_level", 1))))
+        weapon_frequency_level = clampi(int(saved.get("frequency_level", 1)), 1, maxi(1, int(config.get("max_level", 1))))
+        weapon_clip_level = clampi(int(saved.get("clip_level", 1)), 1, maxi(1, int(config.get("max_level", 1))))
         ammo = int(saved.get("ammo", magazine_size))
         reserve_ammo = int(saved.get("reserve", 0))
     else:
         var total_bullets := int(config.get("initial_bullets", magazine_size + reserve_ammo))
         ammo = mini(magazine_size, total_bullets)
         reserve_ammo = maxi(0, total_bullets - ammo)
-        weapon_inventory[next_weapon_id] = {"ammo": ammo, "reserve": reserve_ammo}
+        weapon_damage_level = 1
+        weapon_frequency_level = 1
+        weapon_clip_level = 1
+        weapon_inventory[next_weapon_id] = _current_weapon_save_data()
+    var clip_conf_base := int(config.get("magazine_size", magazine_size))
+    var clip_conf_max := int(config.get("magazine_max", clip_conf_base))
+    var max_level := maxi(1, int(config.get("max_level", 1)))
+    magazine_size = int(float(clip_conf_base) + float(weapon_clip_level - 1) * float(clip_conf_max - clip_conf_base) / float(maxi(1, max_level - 1)))
+    ammo = mini(ammo, magazine_size)
     base_fire_interval = maxf(0.05, WeaponCatalogScript.get_weapon_frequency(config, weapon_frequency_level))
     fire_interval = maxf(0.05, base_fire_interval / combo_rate_ratio)
     var configured_range := float(config.get("range", 0.0))
@@ -85,6 +97,55 @@ func setup_weapon(config: Dictionary) -> void:
     base_weapon_damage = WeaponCatalogScript.get_weapon_damage_per_shot(config, weapon_damage_level) * avatar_damage_multiplier
     weapon_damage = base_weapon_damage * combo_damage_ratio
     _rebuild_weapon_visual()
+
+func _current_weapon_save_data() -> Dictionary:
+	return {
+		"ammo": ammo,
+		"reserve": reserve_ammo,
+		"damage_level": weapon_damage_level,
+		"frequency_level": weapon_frequency_level,
+		"clip_level": weapon_clip_level
+	}
+
+func get_weapon_upgrade_price(track: String) -> int:
+	var level := weapon_damage_level
+	if track == "frequency":
+		level = weapon_frequency_level
+	elif track == "clip":
+		level = weapon_clip_level
+	elif track != "damage":
+		return 0
+	return WeaponCatalogScript.get_weapon_upgrade_price(weapon_config, track, level)
+
+func apply_weapon_upgrade(track: String) -> bool:
+	var max_level := maxi(1, int(weapon_config.get("max_level", 1)))
+	match track:
+		"damage":
+			if weapon_damage_level >= max_level:
+				return false
+			weapon_damage_level += 1
+		"frequency":
+			if weapon_frequency_level >= max_level:
+				return false
+			weapon_frequency_level += 1
+		"clip":
+			if weapon_clip_level >= max_level:
+				return false
+			weapon_clip_level += 1
+		_:
+			return false
+	if track == "clip":
+		var base_clip := int(weapon_config.get("magazine_size", magazine_size))
+		var max_clip := int(weapon_config.get("magazine_max", base_clip))
+		magazine_size = int(float(base_clip) + float(weapon_clip_level - 1) * float(max_clip - base_clip) / float(maxi(1, max_level - 1)))
+	elif track == "frequency":
+		base_fire_interval = maxf(0.05, WeaponCatalogScript.get_weapon_frequency(weapon_config, weapon_frequency_level))
+		fire_interval = maxf(0.05, base_fire_interval / combo_rate_ratio)
+	elif track == "damage":
+		base_weapon_damage = WeaponCatalogScript.get_weapon_damage_per_shot(weapon_config, weapon_damage_level) * avatar_damage_multiplier
+		weapon_damage = base_weapon_damage * combo_damage_ratio
+	weapon_inventory[current_weapon_id] = _current_weapon_save_data()
+	return true
 
 func configure_avatar(config: Dictionary) -> void:
 	if config.is_empty():
