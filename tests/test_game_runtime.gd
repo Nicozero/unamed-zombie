@@ -32,7 +32,7 @@ func _run_runtime_check() -> void:
             push_error("COM2 map landmark is missing its collision geometry: " + landmark)
             quit(1)
             return
-    if game.get_node_or_null("ZombieNest_01") == null or game.get_node_or_null("GraveBase") == null:
+    if game.map_root.get_node_or_null("ZombieNest_01") == null or game.map_root.get_node_or_null("GraveBase") == null:
         push_error("COM2 map builder did not create the source nest and grave landmarks.")
         quit(1)
         return
@@ -174,6 +174,17 @@ func _run_runtime_check() -> void:
     game._try_extract()
     if not game.campaign.completed_levels.has(2) or is_instance_valid(game.rescue_npc):
         push_error("Survivor extraction did not complete and clean up the campaign mission.")
+        quit(1)
+        return
+
+    game.wave = 2
+    game._start_next_wave()
+    if game.wave != 3 or not game.active_map_scene.ends_with("/Junkyard.unity"):
+        push_error("Campaign level 3 did not switch to its imported Junkyard scene.")
+        quit(1)
+        return
+    if game.map_root.get_node_or_null("JunkyardNest_17") == null or game.map_root.get_node_or_null("car_18") == null:
+        push_error("Junkyard map blockout did not create the extracted nest and vehicle anchors.")
         quit(1)
         return
 
