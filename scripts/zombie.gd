@@ -121,7 +121,7 @@ func _physics_process(delta: float) -> void:
 			move_and_slide()
 			return
 		if _boss_skill_timer <= 0.0 and enemy_type in ["Haoke_A", "Haoke_B", "Shark"] and global_position.distance_to(target.global_position) > 4.0 and global_position.distance_to(target.global_position) < 15.0:
-			_start_boss_rush(offset)
+			_start_boss_rush(target.global_position - global_position)
 			move_and_slide()
 			return
 	if not is_on_floor():
