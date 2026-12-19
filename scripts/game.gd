@@ -344,12 +344,28 @@ func _on_campaign_updated(message: String) -> void:
 
 func _on_campaign_completed(quest: Dictionary, reward: int) -> void:
 	cash += reward
+	var reward_weapon := _unlock_campaign_weapon(str(quest.get("weapon", "")))
 	if is_instance_valid(hud):
-		hud.show_message("MISSION COMPLETE +$%d" % reward)
+		var message := "MISSION COMPLETE +$%d" % reward
+		if not reward_weapon.is_empty():
+			message += " — UNLOCKED " + reward_weapon
+		hud.show_message(message)
 	if is_instance_valid(extraction_marker):
 		extraction_marker.queue_free()
 		extraction_marker = null
 	intermission = 3.0
+
+func _unlock_campaign_weapon(source_name: String) -> String:
+	if source_name.is_empty():
+		return ""
+	for weapon_id in WeaponCatalog.weapon_configs.keys():
+		if str(weapon_id).to_lower() != source_name.to_lower():
+			continue
+		var resolved_id := str(weapon_id)
+		if not owned_weapons.has(resolved_id):
+			owned_weapons.append(resolved_id)
+		return str(WeaponCatalog.get_weapon(resolved_id).get("name", resolved_id))
+	return ""
 
 func _create_extraction_marker() -> void:
 	if is_instance_valid(extraction_marker):
