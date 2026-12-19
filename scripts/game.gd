@@ -60,6 +60,7 @@ var save_timer := 0.0
 var daily_challenge_mode := false
 var daily_challenge_level := 1
 var selected_avatar_name := "Human"
+var selected_skill_level := 1
 var side_quest_mode := false
 var side_quest_level := 1
 var side_quest_use_spare := false
@@ -108,7 +109,7 @@ func _ready() -> void:
 	player.current_weapon_id = ""
 	player.setup_weapon(WeaponCatalog.get_weapon(saved_weapon_id))
 	player.configure_avatar(AvatarCatalogScript.get_avatar(selected_avatar_name))
-	player.configure_skill(AvatarCatalogScript.get_skill_for_avatar(selected_avatar_name))
+	player.configure_skill(AvatarCatalogScript.get_skill_for_avatar(selected_avatar_name), selected_skill_level)
 	player.add_to_group("player")
 	player.health = clampf(float(saved_progress.get("health", player.max_health)), 1.0, player.max_health)
 	player.died.connect(_on_player_died)
@@ -122,7 +123,9 @@ func _ready() -> void:
 
 func _parse_game_mode_arguments() -> void:
 	for argument in OS.get_cmdline_user_args():
-		if argument.begins_with("--avatar="):
+		if argument.begins_with("--skill-level="):
+			selected_skill_level = clampi(int(argument.trim_prefix("--skill-level=")), 1, 20)
+		elif argument.begins_with("--avatar="):
 			var requested_avatar := argument.trim_prefix("--avatar=")
 			if AvatarCatalogScript.avatar_configs.has(requested_avatar):
 				selected_avatar_name = requested_avatar
