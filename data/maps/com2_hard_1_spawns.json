@@ -1,0 +1,250 @@
+{
+  "source_scene": "Assets/Scene/Scenes/COM2_HARD_1.unity",
+  "coordinate_note": "Unity transform anchors extracted from COM2_HARD_1.unity; the Scene_Config +10000 Y staging offset is omitted. Elevated nest positions preserve source vertical levels.",
+  "arena_center": [
+    -10,
+    0,
+    -39
+  ],
+  "arena_size": [
+    90,
+    0,
+    112
+  ],
+  "player_spawn": [
+    -39.826435,
+    0.12109375,
+    -6.1866913
+  ],
+  "grave_spawns": [
+    [
+      0,
+      0,
+      0
+    ]
+  ],
+  "nest_spawns": [
+    [
+      19.589779,
+      0.12695312,
+      -63.032097
+    ],
+    [
+      -1.048151,
+      0.13183594,
+      -54.545944
+    ],
+    [
+      -14.754411,
+      0.13183594,
+      -45.280407
+    ],
+    [
+      -13.43637,
+      0.13183594,
+      -20.010715
+    ],
+    [
+      -21.51926,
+      3.0419922,
+      -82.29688
+    ],
+    [
+      -38.397556,
+      0.13183594,
+      -34.750565
+    ],
+    [
+      -38.161427,
+      0.13183594,
+      3.456482
+    ],
+    [
+      19.589779,
+      0.12695312,
+      -79.392296
+    ],
+    [
+      -25.126913,
+      0.13183594,
+      -38.237354
+    ],
+    [
+      -21.669413,
+      0.13183594,
+      -63.208225
+    ],
+    [
+      -36.66957,
+      3.0419922,
+      -75.03182
+    ],
+    [
+      -42.3381,
+      0.13183594,
+      -17.237038
+    ]
+  ],
+  "props": [
+    {
+      "name": "Wall_NorthWest",
+      "position": [
+        -37.45631,
+        2.918,
+        -78.28219
+      ]
+    },
+    {
+      "name": "ChannelStraight_WestSouth",
+      "position": [
+        -40.13856,
+        0,
+        -40.66168
+      ]
+    },
+    {
+      "name": "ChannelStraight_WestCentre",
+      "position": [
+        -39.8588,
+        -0.203,
+        -49.79882
+      ]
+    },
+    {
+      "name": "ChannelTube_West",
+      "position": [
+        -17.75861,
+        0,
+        -20.61785
+      ]
+    },
+    {
+      "name": "ChannelStraight_WestNorth",
+      "position": [
+        -39.74135,
+        0,
+        -20.60555
+      ]
+    },
+    {
+      "name": "ChannelCorner_SouthWest",
+      "position": [
+        -22.27953,
+        0,
+        -2.25901
+      ]
+    },
+    {
+      "name": "ChannelCorner_NorthWest",
+      "position": [
+        -17.3024,
+        0,
+        -58.26664
+      ]
+    },
+    {
+      "name": "ChannelStraight_North",
+      "position": [
+        10.67165,
+        -0.2,
+        -80.34547
+      ]
+    },
+    {
+      "name": "ChannelTube_North",
+      "position": [
+        0.59183,
+        0,
+        -58.37423
+      ]
+    },
+    {
+      "name": "ChannelCorner_NorthEast",
+      "position": [
+        18.09647,
+        0,
+        -77.84615
+      ]
+    },
+    {
+      "name": "ChannelCorner_East",
+      "position": [
+        17.80488,
+        0,
+        -62.43788
+      ]
+    },
+    {
+      "name": "Water_02_A",
+      "position": [
+        -16.05921,
+        0.04062,
+        -37.29158
+      ]
+    },
+    {
+      "name": "Water_02_B",
+      "position": [
+        -26.9893,
+        0.05,
+        -46.24153
+      ]
+    },
+    {
+      "name": "Water_02_C",
+      "position": [
+        -36.17743,
+        0.04062,
+        2.62466
+      ]
+    },
+    {
+      "name": "WoodBox_A",
+      "position": [
+        -40.80207,
+        2.912,
+        -72.43363
+      ]
+    },
+    {
+      "name": "WoodBox_B",
+      "position": [
+        2.22591,
+        -0.006,
+        -53.30548
+      ]
+    },
+    {
+      "name": "PartitionDoor_A",
+      "position": [
+        -37.45631,
+        2.918,
+        -78.28219
+      ]
+    },
+    {
+      "name": "PartitionDoor_B",
+      "position": [
+        -17.3024,
+        0,
+        -58.26664
+      ]
+    },
+    {
+      "name": "PartitionDoor_C",
+      "position": [
+        -39.74135,
+        0,
+        -20.60555
+      ]
+    },
+    {
+      "name": "PartitionDoor_D",
+      "position": [
+        0.59183,
+        0,
+        -58.37423
+      ]
+    }
+  ]
+}
