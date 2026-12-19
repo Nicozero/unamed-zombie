@@ -352,9 +352,18 @@ func take_damage(amount: float, caused_by_player: bool = true) -> void:
 		queue_free()
 
 func _trigger_boss_phase() -> void:
-	# The source half-HP state only plays the boss phase animation/effect.
-	# FatCook and Halloween summons are separate animation-event skills.
 	_boss_skill_timer = 5.0
+	# The source boss enters its summon skill after crossing the half-HP
+	# threshold; the animation event dispatches these exact mission summons.
+	match enemy_type:
+		"FatCook":
+			summon_minions_requested.emit("BoomerTimer", 8, global_position)
+		"FatCook_E":
+			summon_minions_requested.emit("BoomerTimer_E", 12, global_position)
+		"Halloween":
+			summon_minions_requested.emit("HalloweenSub", 2, global_position)
+		"Halloween_E":
+			summon_minions_requested.emit("HalloweenSub_E", 3, global_position)
 
 func _start_boss_rush(direction: Vector3) -> void:
 	_boss_rushing = true
