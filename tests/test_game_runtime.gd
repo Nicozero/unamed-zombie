@@ -72,6 +72,15 @@ func _run_runtime_check() -> void:
         push_error("FatCook half-health phase did not request the source eight BoomerTimer minions.")
         quit(1)
         return
+    var halloween_probe = ZombieScript.new()
+    halloween_probe.setup("Halloween_E", EnemyCatalog.get_enemy_config("Halloween_E"), 55.0, 9.0, true)
+    var halloween_events: Array = []
+    halloween_probe.summon_minions_requested.connect(func(minion_type: String, count: int, _origin: Vector3): halloween_events.append([minion_type, count]))
+    halloween_probe.take_damage(halloween_probe.max_health * 0.51)
+    if halloween_events.size() != 1 or halloween_events[0] != ["HalloweenSub_E", 3]:
+        push_error("Elite Halloween phase did not request the source three HalloweenSub_E minions.")
+        quit(1)
+        return
     var haoke_probe = ZombieScript.new()
     haoke_probe.setup("Haoke_A", EnemyCatalog.get_enemy_config("Haoke_A"), 55.0, 9.0, true)
     haoke_probe._start_boss_rush(Vector3.FORWARD)
@@ -87,6 +96,7 @@ func _run_runtime_check() -> void:
         quit(1)
         return
     boss_probe.free()
+    halloween_probe.free()
     haoke_probe.free()
     wrestler_probe.free()
 
