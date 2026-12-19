@@ -6,7 +6,7 @@ const NORMAL_WAVE_PATH := "res://data/EnemyWaveNormalCfg.xml"
 
 static var enemy_configs: Dictionary = {}
 static var normal_waves: Dictionary = {}
-static var endless_waves: Array[Array] = []
+static var endless_waves: Array = []
 
 static func load_all() -> void:
 	enemy_configs.clear()
@@ -53,7 +53,7 @@ static func _load_normal_waves() -> void:
 		push_error("Unable to open source wave config: " + NORMAL_WAVE_PATH)
 		return
 	var current_level := 0
-	var current_groups: Array[Dictionary] = []
+	var current_groups: Array = []
 	while parser.read() == OK:
 		if parser.get_node_type() == XMLParser.NODE_ELEMENT:
 			var node_name := parser.get_node_name()
@@ -83,7 +83,7 @@ static func get_enemy_config(enemy_name: String) -> Dictionary:
 		"hp_ratio": 1.5, "damage_ratio": 0.8, "reward_ratio": 0.8, "extra": {}
 	})
 
-static func get_wave(level: int) -> Array[Dictionary]:
+static func get_wave(level: int) -> Array:
 	if normal_waves.has(level):
 		return normal_waves[level].duplicate(true)
 	if not endless_waves.is_empty():
