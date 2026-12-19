@@ -300,6 +300,44 @@ func _run_runtime_check() -> void:
         quit(1)
         return
 
+    game.wave = 24
+    game._start_next_wave()
+    if game.wave != 25 or not game.campaign.is_boss_mission() or not game.active_map_scene.ends_with("/Lab_Boss_02.unity") or game.map_root.get_node_or_null("LabBossNest_10") == null or game.map_root.get_node_or_null("LabBossSpawnAnchor") == null:
+        push_error("Campaign level 25 did not load the Lab Boss 02 arena and source boss anchor.")
+        quit(1)
+        return
+    if game.campaign.get_boss_to_spawn() != "Shark" or absf(game.player.global_position.y - (-4.7773438)) > 0.01:
+        push_error("Lab Boss 02 campaign boss or player spawn did not match the source configuration.")
+        quit(1)
+        return
+    game._spawn_zombie("Shark", "grave", true)
+    var shark_probe: Node3D = game.get_child(game.get_child_count() - 1) as Node3D
+    if shark_probe.global_position.distance_to(Vector3(40.937197, -4.77539075, -9.21096797)) > 3.1:
+        push_error("Shark boss did not spawn near the extracted Lab Boss 02 boss anchor.")
+        quit(1)
+        return
+    shark_probe.queue_free()
+    game.alive_zombies = maxi(0, game.alive_zombies - 1)
+
+    game.wave = 34
+    game._start_next_wave()
+    if game.wave != 35 or not game.campaign.is_boss_mission() or not game.active_map_scene.ends_with("/Lab_Boss_01.unity") or game.map_root.get_node_or_null("LabBossNest_11") == null:
+        push_error("Campaign level 35 did not load the Lab Boss 01 arena.")
+        quit(1)
+        return
+    if game.campaign.get_boss_to_spawn() != "Haoke_B" or absf(game.player.global_position.y - (-4.817383)) > 0.01:
+        push_error("Lab Boss 01 campaign boss or player spawn did not match the source configuration.")
+        quit(1)
+        return
+    game._spawn_zombie("Haoke_B", "grave", true)
+    var haoke_probe: Node3D = game.get_child(game.get_child_count() - 1) as Node3D
+    if haoke_probe.global_position.distance_to(Vector3(27.866288, -4.77539075, -39.83679197)) > 3.1:
+        push_error("Haoke_B did not spawn near the extracted Lab Boss 01 boss anchor.")
+        quit(1)
+        return
+    haoke_probe.queue_free()
+    game.alive_zombies = maxi(0, game.alive_zombies - 1)
+
     game.wave = 44
     game._start_next_wave()
     var boss_groups: Array = game.spawn_plan.filter(func(group): return bool(group.get("boss", false)))
