@@ -517,9 +517,9 @@ func _on_zombie_died(reward: int) -> void:
 	cash += reward
 	alive_zombies = maxi(0, alive_zombies - 1)
 	if alive_zombies == 0 and spawn_group_index >= spawn_plan.size() and spawn_group_remaining <= 0:
-		if side_quest_mode and int(active_side_quest.get("mode", 0)) == 1:
+		if side_quest_mode and int(active_side_quest.get("mode", 0)) in [1, 8]:
 			_complete_side_quest()
-		elif side_quest_mode and int(active_side_quest.get("mode", 0)) == 2:
+		elif side_quest_mode and int(active_side_quest.get("mode", 0)) in [2, 3]:
 			intermission = 999999.0
 		elif daily_challenge_mode:
 			game_over = true
