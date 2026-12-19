@@ -63,6 +63,7 @@ var selected_avatar_name := "Human"
 var selected_skill_level := 1
 var skill_level_was_overridden := false
 var saved_skill_levels: Dictionary = {}
+var saved_avatar_progress: Dictionary = {}
 var side_quest_mode := false
 var side_quest_level := 1
 var side_quest_use_spare := false
@@ -81,6 +82,7 @@ func _ready() -> void:
 	saved_progress = SaveManagerScript.load_progress()
 	cash = int(saved_progress.get("cash", 0))
 	saved_skill_levels = saved_progress.get("skill_levels", {}).duplicate(true) if saved_progress.get("skill_levels", {}) is Dictionary else {}
+	saved_avatar_progress = saved_progress.get("avatar_progress", {}).duplicate(true) if saved_progress.get("avatar_progress", {}) is Dictionary else {}
 	if not skill_level_was_overridden:
 		selected_skill_level = maxi(1, int(saved_skill_levels.get(selected_avatar_name, 1)))
 	kills = int(saved_progress.get("kills", 0))
@@ -114,6 +116,7 @@ func _ready() -> void:
 	player.current_weapon_id = ""
 	player.setup_weapon(WeaponCatalog.get_weapon(saved_weapon_id))
 	player.configure_avatar(AvatarCatalogScript.get_avatar(selected_avatar_name))
+	player.apply_avatar_progression(saved_avatar_progress.get(selected_avatar_name, {}))
 	player.configure_skill(AvatarCatalogScript.get_skill_for_avatar(selected_avatar_name), selected_skill_level)
 	player.add_to_group("player")
 	player.health = clampf(float(saved_progress.get("health", player.max_health)), 1.0, player.max_health)
@@ -157,6 +160,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		_buy_next_weapon()
 	elif event.keycode == KEY_U:
 		_upgrade_avatar_skill()
+	elif event.keycode == KEY_H:
+		_upgrade_avatar_stat("hp")
+	elif event.keycode == KEY_J:
+		_upgrade_avatar_stat("damage")
+	elif event.keycode == KEY_K:
+		_upgrade_avatar_stat("armor")
 	elif event.keycode == KEY_V:
 		_buy_ammo()
 	elif event.keycode == KEY_E:
@@ -572,6 +581,49 @@ func _equip_weapon(weapon_id: String) -> void:
 		hud.show_message("EQUIPPED %s" % player.weapon_name)
 
 
+
+func _upgrade_avatar_stat(stat: String) -> void:
+	if not is_instance_valid(player) or player.avatar_config.is_empty():
+		return
+	var current_level := 1
+	match stat:
+		"hp":
+			current_level = player.avatar_hp_level
+		"damage":
+			current_level = player.avatar_damage_level
+		"armor":
+			current_level = player.avatar_armor_level
+	var max_level := int(player.avatar_config.get("maxLevel", 60))
+	if current_level >= max_level:
+		if is_instance_valid(hud):
+			hud.show_message("%s MAX LEVEL" % stat.to_upper())
+		return
+	var price := AvatarCatalogScript.get_avatar_upgrade_price(player.avatar_config, stat, current_level)
+	if price <= 0 or cash < price:
+		if is_instance_valid(hud):
+			hud.show_message("%s UPGRADE NEEDS $%d" % [stat.to_upper(), price])
+		return
+	cash -= price
+	current_level += 1
+	match stat:
+		"hp":
+			player.avatar_hp_level = current_level
+		"damage":
+			player.avatar_damage_level = current_level
+		"armor":
+			player.avatar_armor_level = current_level
+	var levels := {
+		"level": player.avatar_level,
+		"hp": player.avatar_hp_level,
+		"damage": player.avatar_damage_level,
+		"armor": player.avatar_armor_level
+	}
+	saved_avatar_progress[selected_avatar_name] = levels
+	player.apply_avatar_progression(levels)
+	_save_progress()
+	if is_instance_valid(hud):
+		hud.show_message("%s LEVEL %d — $%d" % [stat.to_upper(), current_level, price])
+
 func _upgrade_avatar_skill() -> void:
 	if not is_instance_valid(player) or player.skill_config.is_empty():
 		return
@@ -851,7 +903,8 @@ func _save_progress() -> void:
 		"reserve_ammo": player.reserve_ammo,
 		"weapon_inventory": player.weapon_inventory.duplicate(true),
 		"completed_campaign_levels": campaign.completed_levels.duplicate() if campaign != null else [],
-		"skill_levels": saved_skill_levels.duplicate(true)
+		"skill_levels": saved_skill_levels.duplicate(true),
+		"avatar_progress": saved_avatar_progress.duplicate(true)
 	}
 	var error := SaveManagerScript.save_progress(data)
 	if error != OK:
