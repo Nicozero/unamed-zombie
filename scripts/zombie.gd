@@ -50,11 +50,6 @@ func setup(type_name: String, config: Dictionary, standard_hp: float, standard_d
 	attack_interval = maxf(0.25, float(config.get("attack_frequency", 1.6)))
 	reward_value = int(standard_reward * float(config.get("reward_ratio", 1.0)))
 	is_boss = boss
-	if is_boss:
-		max_health *= 12.0
-		health = max_health
-		attack_damage *= 1.5
-		move_speed *= 0.82
 	_boss_config_extra = config.get("extra", {}).duplicate(true)
 	var extra: Dictionary = config.get("extra", {})
 	explode_range = float(extra.get("explodeRange", 3.0))
