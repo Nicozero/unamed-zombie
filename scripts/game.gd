@@ -166,6 +166,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		_upgrade_avatar_stat("damage")
 	elif event.keycode == KEY_K:
 		_upgrade_avatar_stat("armor")
+	elif event.keycode == KEY_L:
+		_upgrade_avatar_level()
 	elif event.keycode == KEY_V:
 		_buy_ammo()
 	elif event.keycode == KEY_E:
@@ -210,7 +212,7 @@ func _process(delta: float) -> void:
 		var follow_point: Vector3 = player.global_position - player.global_transform.basis.z * 1.8
 		rescue_npc.global_position = rescue_npc.global_position.move_toward(follow_point, delta * 4.0)
 	if is_instance_valid(hud) and is_instance_valid(player):
-		hud.update_status(wave, kills, alive_zombies, player.health, player.ammo, player.reserve_ammo, player.weapon_name, cash, owned_weapons.size(), str(player.skill_config.get("showName", player.avatar_skill_name)), player.skill_level, int(player.skill_config.get("maxLevel", 20)), player.skill_cooldown, player.avatar_hp_level, player.avatar_damage_level, player.avatar_armor_level)
+		hud.update_status(wave, kills, alive_zombies, player.health, player.ammo, player.reserve_ammo, player.weapon_name, cash, owned_weapons.size(), str(player.skill_config.get("showName", player.avatar_skill_name)), player.skill_level, int(player.skill_config.get("maxLevel", 20)), player.skill_cooldown, player.avatar_hp_level, player.avatar_damage_level, player.avatar_armor_level, player.avatar_level)
 		hud.update_boss_status(_get_active_boss())
 		if is_instance_valid(extraction_marker):
 			extraction_marker.visible = campaign != null and campaign.rescue_ready
@@ -581,6 +583,35 @@ func _equip_weapon(weapon_id: String) -> void:
 		hud.show_message("EQUIPPED %s" % player.weapon_name)
 
 
+
+func _upgrade_avatar_level() -> void:
+	if not is_instance_valid(player) or player.avatar_config.is_empty():
+		return
+	var max_level := int(player.avatar_config.get("maxLevel", 60))
+	if player.avatar_level >= max_level:
+		if is_instance_valid(hud):
+			hud.show_message("AVATAR MAX LEVEL")
+		return
+	var price := AvatarCatalogScript.get_avatar_level_upgrade_price(player.avatar_config, player.avatar_level)
+	if price <= 0 or cash < price:
+		if is_instance_valid(hud):
+			hud.show_message("AVATAR LEVEL NEEDS $%d" % price)
+		return
+	cash -= price
+	player.avatar_level += 1
+	player.avatar_hp_level = mini(max_level, player.avatar_hp_level + 1)
+	player.avatar_damage_level = mini(max_level, player.avatar_damage_level + 1)
+	var levels := {
+		"level": player.avatar_level,
+		"hp": player.avatar_hp_level,
+		"damage": player.avatar_damage_level,
+		"armor": player.avatar_armor_level
+	}
+	saved_avatar_progress[selected_avatar_name] = levels
+	player.apply_avatar_progression(levels)
+	_save_progress()
+	if is_instance_valid(hud):
+		hud.show_message("AVATAR LEVEL %d — $%d" % [player.avatar_level, price])
 
 func _upgrade_avatar_stat(stat: String) -> void:
 	if not is_instance_valid(player) or player.avatar_config.is_empty():
