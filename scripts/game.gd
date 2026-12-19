@@ -148,6 +148,8 @@ func _spawn_zombie(type_name: String, spawn_kind: String) -> void:
 func _on_zombie_died(reward: int) -> void:
 	kills += 1
 	alive_zombies = maxi(0, alive_zombies - 1)
+	if alive_zombies == 0 and spawn_group_index >= spawn_plan.size() and spawn_group_remaining <= 0:
+		intermission = 3.0
 	if is_instance_valid(hud):
 		hud.show_message("+%d CASH" % reward)
 
