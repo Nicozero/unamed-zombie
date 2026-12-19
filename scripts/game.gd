@@ -436,7 +436,17 @@ func _create_rescue_npc(avatar_name: String) -> void:
 	body.mesh = capsule
 	body.position.y = 0.85
 	var material := StandardMaterial3D.new()
-	material.albedo_color = Color(0.18, 0.62, 0.72)
+	var avatar_color := Color(0.18, 0.62, 0.72)
+	match avatar_name.to_lower():
+		"cowboy":
+			avatar_color = Color(0.56, 0.36, 0.19)
+		"swat":
+			avatar_color = Color(0.28, 0.38, 0.26)
+		"doctor":
+			avatar_color = Color(0.78, 0.82, 0.76)
+		"mike":
+			avatar_color = Color(0.18, 0.62, 0.72)
+	material.albedo_color = avatar_color
 	body.material_override = material
 	rescue_npc.add_child(body)
 	var label := Label3D.new()
