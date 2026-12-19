@@ -282,8 +282,6 @@ func charm_for_duration(duration: float) -> void:
 	charm_timer = duration
 	_original_target = get_tree().get_first_node_in_group("player")
 	target = _find_nearest_other_zombie()
-	if not is_instance_valid(target):
-		target = _original_target
 	if is_instance_valid(_body_material):
 		_body_material.albedo_color = Color(0.25, 0.85, 0.55)
 
