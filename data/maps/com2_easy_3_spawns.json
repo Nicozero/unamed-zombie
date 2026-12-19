@@ -1,0 +1,187 @@
+{
+  "source_scene": "Assets/Scene/Scenes/COM2_EASY_3.unity",
+  "coordinate_note": "Unity transform anchors extracted from COM2_EASY_3.unity; the Scene_Config +10000 Y staging offset is omitted.",
+  "arena_center": [
+    0,
+    0,
+    0
+  ],
+  "arena_size": [
+    50,
+    0,
+    55
+  ],
+  "player_spawn": [
+    19.38311,
+    0.08105469,
+    21.752228
+  ],
+  "grave_spawns": [
+    [
+      0,
+      0,
+      0
+    ]
+  ],
+  "nest_spawns": [
+    [
+      -16.713665,
+      0.12890625,
+      -18.615324
+    ],
+    [
+      -15.934136,
+      0.12890625,
+      17.151264
+    ],
+    [
+      -0.20848656,
+      0.12890625,
+      14.897378
+    ],
+    [
+      5.9260597,
+      0.123046875,
+      -25.154247
+    ],
+    [
+      16.578382,
+      0.123046875,
+      -2.3319178
+    ],
+    [
+      -0.581124,
+      0.123046875,
+      -3.4099033
+    ],
+    [
+      -19.897264,
+      0.12011719,
+      -3.4180837
+    ],
+    [
+      21.08894,
+      0.123046875,
+      8.4100685
+    ],
+    [
+      17.717905,
+      0.123046875,
+      -20.394518
+    ]
+  ],
+  "props": [
+    {
+      "name": "ChannelCorner_A_West",
+      "position": [
+        -17.4369,
+        0,
+        -18.1196
+      ]
+    },
+    {
+      "name": "ChannelCorner_B_SouthWest",
+      "position": [
+        -17.7638,
+        0,
+        17.3235
+      ]
+    },
+    {
+      "name": "ChannelTube_West",
+      "position": [
+        -17.8494,
+        0,
+        -0.566
+      ]
+    },
+    {
+      "name": "ChannelTube_East",
+      "position": [
+        18.2134,
+        0,
+        0.2406
+      ]
+    },
+    {
+      "name": "Wall_NorthWest",
+      "position": [
+        -17.4369,
+        0,
+        -18.1196
+      ]
+    },
+    {
+      "name": "Wall_SouthWest",
+      "position": [
+        -17.7638,
+        0,
+        17.3235
+      ]
+    },
+    {
+      "name": "ChannelCorner_A_East",
+      "position": [
+        17.8345,
+        0,
+        17.794
+      ]
+    },
+    {
+      "name": "ChannelCorner_B_NorthEast",
+      "position": [
+        18.1035,
+        0,
+        -17.6834
+      ]
+    },
+    {
+      "name": "ChannelTube_Centre",
+      "position": [
+        -0.1979,
+        0,
+        -2.2516
+      ]
+    },
+    {
+      "name": "Water_02_A",
+      "position": [
+        -6.9635,
+        0.05,
+        -26.119
+      ]
+    },
+    {
+      "name": "Water_02_B",
+      "position": [
+        -7.057,
+        0.05,
+        13.8615
+      ]
+    },
+    {
+      "name": "Water_01_A",
+      "position": [
+        3.9666,
+        0.0406,
+        -17.1691
+      ]
+    },
+    {
+      "name": "WoodBox",
+      "position": [
+        6.4829,
+        -0.006,
+        -1.2522
+      ]
+    },
+    {
+      "name": "Water_01_B",
+      "position": [
+        3.873,
+        0.0406,
+        22.8115
+      ]
+    }
+  ]
+}
