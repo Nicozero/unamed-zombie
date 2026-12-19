@@ -47,8 +47,8 @@ func _process(delta: float) -> void:
         if message_timer <= 0.0:
             message_label.text = ""
 
-func update_status(wave: int, kills: int, alive: int, hp: float, ammo: int, reserve: int, weapon: String) -> void:
-    status_label.text = "WAVE %02d    KILLS %03d    ZOMBIES %02d\nHP %03d    %s    AMMO %03d / %03d" % [wave, kills, alive, int(hp), weapon, ammo, reserve]
+func update_status(wave: int, kills: int, alive: int, hp: float, ammo: int, reserve: int, weapon: String, cash: int, weapon_slots: int) -> void:
+    status_label.text = "WAVE %02d    KILLS %03d    ZOMBIES %02d    CASH $%d\nHP %03d    %s    AMMO %03d / %03d    OWNED %d" % [wave, kills, alive, cash, int(hp), weapon, ammo, reserve, weapon_slots]
 
 func show_message(value: String) -> void:
     message_label.text = value
