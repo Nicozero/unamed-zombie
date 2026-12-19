@@ -13,6 +13,8 @@ static func decay_rate(tier: int) -> float:
 			return 0.75 * 3.0
 		3:
 			return 0.75 * 5.0
+		0:
+			return 0.75
 		_:
 			return 0.0
 
