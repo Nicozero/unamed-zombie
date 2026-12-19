@@ -172,7 +172,7 @@ func _physics_process(delta: float) -> void:
 				_boss_rushing = false
 				attack_timer = attack_interval
 				if is_instance_valid(target) and global_position.distance_to(target.global_position) <= 3.5 and target.has_method("take_damage"):
-					target.take_damage(attack_damage * 1.8)
+					_damage_target(attack_damage * 1.8)
 			move_and_slide()
 			return
 		if enemy_type in ["Wrestler", "Wrestler_E"] and _boss_wind_timer <= 0.0 and global_position.distance_to(target.global_position) <= float(_boss_config_extra.get("windRange", 12.0)):
@@ -249,7 +249,7 @@ func _melee_attack() -> void:
 		_explode()
 		return
 	if target.has_method("take_damage"):
-		target.take_damage(attack_damage)
+		_damage_target(attack_damage)
 	attack_timer = attack_interval
 
 func _ranged_attack() -> void:
@@ -262,14 +262,14 @@ func _ranged_attack() -> void:
 			query.exclude = [get_rid()]
 			var hit := get_world_3d().direct_space_state.intersect_ray(query)
 			if hit.is_empty() or hit.get("collider") == target:
-				target.take_damage(attack_damage)
+				_damage_target(attack_damage)
 	attack_timer = attack_interval
 
 func _explode() -> void:
 	is_dead = true
 	if is_instance_valid(target) and global_position.distance_to(target.global_position) <= explode_range:
 		if target.has_method("take_damage"):
-			target.take_damage(attack_damage)
+			_damage_target(attack_damage)
 	died.emit(0, false)
 	queue_free()
 
@@ -303,7 +303,15 @@ func _find_nearest_other_zombie() -> Node3D:
 			nearest = other
 	return nearest
 
-func take_damage(amount: float) -> void:
+func _damage_target(amount: float) -> void:
+	if not is_instance_valid(target) or not target.has_method("take_damage"):
+		return
+	if target is ZombieEnemy:
+		target.take_damage(amount, false)
+	else:
+		target.take_damage(amount)
+
+func take_damage(amount: float, caused_by_player: bool = true) -> void:
 	if is_dead:
 		return
 	var previous_health := health
@@ -313,7 +321,7 @@ func take_damage(amount: float) -> void:
 		_trigger_boss_phase()
 	if health <= 0.0:
 		is_dead = true
-		died.emit(reward_value, true)
+		died.emit(reward_value, caused_by_player)
 		queue_free()
 
 func _trigger_boss_phase() -> void:
@@ -339,4 +347,4 @@ func _start_wrestler_wind() -> void:
 	var hit_range := float(_boss_config_extra.get("bellowDmgRange", 5.0))
 	var damage_ratio := float(_boss_config_extra.get("windDmgRatio", 0.4))
 	if is_instance_valid(target) and global_position.distance_to(target.global_position) <= hit_range and target.has_method("take_damage"):
-		target.take_damage(attack_damage * damage_ratio)
+		_damage_target(attack_damage * damage_ratio)
