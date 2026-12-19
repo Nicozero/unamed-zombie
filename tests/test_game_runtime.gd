@@ -417,6 +417,34 @@ func _run_runtime_check() -> void:
             quit(1)
             return
 
+    var lab_map_checks := [
+        ["labdefend1", 10, "Lab_Defend_01"],
+        ["labdefend2", 9, "Lab_Defend_02"],
+        ["labkill1", 5, "Lab_Kill_01"],
+        ["labkill2", 8, "Lab_Kill_02"],
+        ["labkill3", 9, "Lab_Kill_03"]
+    ]
+    for check in lab_map_checks:
+        var lab_map_name: String = check[0]
+        var expected_nests: int = check[1]
+        var expected_scene: String = check[2]
+        if not game._select_standalone_map(lab_map_name):
+            push_error("Standalone " + expected_scene + " selection failed.")
+            quit(1)
+            return
+        if not game.active_map_scene.ends_with("/" + expected_scene + ".unity") or game.map_spawns.get("nest_spawns", []).size() != expected_nests:
+            push_error(expected_scene + " did not load its source spawn layout.")
+            quit(1)
+            return
+        if game.map_root.get_node_or_null("LabArenaNest_%02d" % expected_nests) == null:
+            push_error(expected_scene + " blockout is missing a zombie nest.")
+            quit(1)
+            return
+        if not is_finite(game.player.global_position.x) or not is_finite(game.player.global_position.z):
+            push_error(expected_scene + " player spawn is not finite.")
+            quit(1)
+            return
+
     game.player.take_damage(100000.0)
     if not game.game_over:
         push_error("Player death did not end the game.")
