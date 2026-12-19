@@ -21,6 +21,7 @@ A native Godot reimplementation of the Unity project [COM-Zombies-2-Overhauled](
 - Original five avatar definitions and five avatar skills are imported with level caps, base/max HP, speed, damage, armor, skill cooldown/lifetime/damage/range, unlock values, combo bonuses and avatar XP progression; catalog data is validated by a dedicated headless test
 - Cash rewards from kills; buy eligible weapons with B, equip owned weapons with 1–9, and buy reserve ammo with V
 - MP5 magazine capacity, starting ammunition and fire interval are initialized from the original `WeaponCfg.txt`
+- Original weapon `ComboBase` gains on successful hits, with the source 10/20/30 thresholds, 40-point cap, decay rates and three imported damage/fire-rate buffs; combo tier and meter are shown in the HUD
 - Increasing mission waves, enemy health/damage/reward scaling and HUD
 - Boss wave milestones and first-pass FatCook, Halloween, Haoke, Shark and Wrestler mechanics
 - All ten original main-quest milestones imported; boss missions use their matching source campaign boss-wave compositions alongside the quest boss, while rescue objectives run in the wave loop
@@ -39,6 +40,7 @@ A native Godot reimplementation of the Unity project [COM-Zombies-2-Overhauled](
 | Look | Mouse |
 | Fire | Hold left mouse button |
 | Avatar skill | F (uses the selected character's configured skill and cooldown) |
+| Combo buffs | Build combo by landing hits; Fast / Strong / Super unlock at 10 / 20 / 30 points |
 | Upgrade avatar skill | U (spends cash; saves level per character) |
 | Upgrade avatar level | L (also raises HP and damage levels) |
 | Upgrade HP / damage / armor | H / J / K (cash-funded, per-character) |
