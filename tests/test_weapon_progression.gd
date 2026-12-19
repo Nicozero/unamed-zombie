@@ -62,6 +62,17 @@ func _run_checks() -> void:
 	player.setup_weapon(mp5)
 	if player.weapon_stretch_level != 2 or not is_equal_approx(player.weapon_stretch_max, expected_stretch_max):
 		failures.append("Accuracy upgrade did not persist when switching weapons.")
+	player.magazine_size = 12
+	player.ammo = 4
+	player.reserve_ammo = 30
+	var loaded := player._transfer_reload_ammo()
+	if loaded != 8 or player.ammo != 12 or player.reserve_ammo != 22:
+		failures.append("Reload did not transfer the full magazine immediately from reserve ammo.")
+	player.ammo = 3
+	player.reserve_ammo = 2
+	loaded = player._transfer_reload_ammo()
+	if loaded != 2 or player.ammo != 5 or player.reserve_ammo != 0:
+		failures.append("Reload did not transfer only the remaining reserve when ammunition was low.")
 	player.free()
 	if failures.is_empty():
 		print("Weapon progression checks passed: range and accuracy upgrades, pricing, and per-weapon persistence.")
