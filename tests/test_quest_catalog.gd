@@ -1,6 +1,7 @@
 extends SceneTree
 
 const QuestCatalog = preload("res://scripts/quest_catalog.gd")
+const CampaignDirectorScript = preload("res://scripts/campaign_director.gd")
 
 func _initialize() -> void:
 	QuestCatalog.load_all()
@@ -16,8 +17,25 @@ func _initialize() -> void:
 	var next_quest := QuestCatalog.get_next_quest(3)
 	if next_quest.get("level", 0) != 6 or next_quest.get("boss", "") != "Haoke_A":
 		failures.append("Quest progression after level 3 should unlock Haoke_A at level 6.")
+	var director: CampaignDirector = CampaignDirectorScript.new()
+	var rescue_quest := director.begin_for_wave(2)
+	if rescue_quest.is_empty() or not director.is_rescue_mission():
+		failures.append("Campaign director did not activate the level 2 rescue objective.")
+	if not director.on_wave_cleared() or not director.rescue_ready:
+		failures.append("Rescue mission did not unlock extraction after the wave was cleared.")
+	var completed: Array = []
+	director.mission_completed.connect(func(quest: Dictionary, reward: int): completed.append([quest.get("level", 0), reward]))
+	if not director.extract() or completed != [[2, 1000]]:
+		failures.append("Rescue extraction did not complete the mission and award its source-port reward.")
+	var boss_quest := director.begin_for_wave(3)
+	if boss_quest.is_empty() or director.get_boss_to_spawn() != "FatCook":
+		failures.append("Campaign director did not select the level 3 FatCook encounter.")
+	if not director.on_boss_defeated("FatCook") or completed.size() != 2 or completed[1] != [3, 1500]:
+		failures.append("Defeating the campaign boss did not complete the objective and award cash.")
+	if director.on_boss_defeated("FatCook"):
+		failures.append("Campaign director accepted a duplicate boss completion.")
 	if failures.is_empty():
-		print("QuestCatalog checks passed: %d source campaign missions." % QuestCatalog.quests.size())
+		print("QuestCatalog and CampaignDirector checks passed: %d source missions and rescue/boss objectives." % QuestCatalog.quests.size())
 		quit(0)
 	else:
 		for failure in failures:
