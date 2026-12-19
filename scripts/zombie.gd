@@ -31,6 +31,8 @@ var _boss_rushing := false
 var _boss_rush_direction := Vector3.ZERO
 var _boss_wind_timer := 0.0
 var _boss_config_extra: Dictionary = {}
+var _freeze_timer := 0.0
+var _pre_freeze_speed := 0.0
 
 func setup(type_name: String, config: Dictionary, standard_hp: float, standard_dps: float, boss: bool = false) -> void:
 	enemy_type = type_name
@@ -108,9 +110,26 @@ func _body_color() -> Color:
 		return Color(0.38, 0.28, 0.22)
 	return Color(0.35, 0.48, 0.28)
 
+func apply_freeze(duration: float) -> void:
+	if duration <= 0.0 or is_dead:
+		return
+	if _freeze_timer <= 0.0:
+		_pre_freeze_speed = move_speed
+	_freeze_timer = maxf(_freeze_timer, duration)
+	move_speed = 0.0
+
 func _physics_process(delta: float) -> void:
 	if is_dead or not is_instance_valid(target):
 		return
+	if _freeze_timer > 0.0:
+		_freeze_timer = maxf(0.0, _freeze_timer - delta)
+		if _freeze_timer <= 0.0:
+			move_speed = _pre_freeze_speed
+			_pre_freeze_speed = 0.0
+		else:
+			velocity = Vector3.ZERO
+			move_and_slide()
+			return
 	attack_timer = maxf(0.0, attack_timer - delta)
 	if is_boss:
 		_boss_skill_timer = maxf(0.0, _boss_skill_timer - delta)
