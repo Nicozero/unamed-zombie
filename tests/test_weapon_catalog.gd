@@ -15,6 +15,7 @@ func _run_checks() -> void:
     var rpg := WeaponCatalog.get_weapon("RPG")
     var m32 := WeaponCatalog.get_weapon("M32")
     var ion := WeaponCatalog.get_weapon("IonCannon")
+    var pgm := WeaponCatalog.get_weapon("PGM")
     var ice := WeaponCatalog.get_weapon("IceGun")
     if mp5.is_empty():
         failures.append("MP5 weapon config missing.")
@@ -41,6 +42,8 @@ func _run_checks() -> void:
         failures.append("RPG/M32 blast radii do not match source weapon configuration.")
     if not is_equal_approx(float(ion.get("explode_range", 0.0)), 4.0):
         failures.append("IonCannon blast radius does not match source weapon configuration.")
+    if not is_equal_approx(float(pgm.get("explode_range", 0.0)), 4.0):
+        failures.append("PGM blast radius does not match source weapon configuration.")
     if not is_equal_approx(float(ice.get("frozen_time", 0.0)), 2.5):
         failures.append("IceGun freeze duration does not match source weapon configuration.")
 
