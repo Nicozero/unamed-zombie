@@ -47,7 +47,7 @@ A native Godot reimplementation of the Unity project [COM-Zombies-2-Overhauled](
 | Rescue / extract | E |
 
 ## Run
-Open this repository in Godot 4.7.2 and run `res://scenes/main.tscn`.
+Open this repository in Godot 4.7.2 and run `res://scenes/main.tscn`. Choose one of the five imported character stat profiles at launch with `--avatar=Human`, `--avatar=Mike`, `--avatar=Cowboy`, `--avatar=Swat` or `--avatar=Doctor`. The current runtime applies source base HP, movement speed, damage and a provisional armor reduction; character-specific skill behavior and level-up UI are not yet implemented.
 
 The imported Daily Challenge data can be played as a standalone single-challenge run from a terminal:
 
