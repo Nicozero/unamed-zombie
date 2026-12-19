@@ -2,6 +2,7 @@ extends CharacterBody3D
 class_name SurvivorPlayer
 
 const ProjectileScript = preload("res://scripts/explosive_projectile.gd")
+const AvatarCatalogScript = preload("res://scripts/avatar_catalog.gd")
 
 signal died
 
@@ -108,7 +109,7 @@ func apply_avatar_progression(levels: Dictionary) -> void:
 	var speed_stats: Dictionary = stats.get("speed", {})
 	var hp_base := float(hp_stats.get("base", 100.0))
 	var hp_ratio := float(avatar_config.get("hpRatio", 1.0))
-	var hp_cfgs: Array = AvatarCatalog.global_configs.get("AvatarHpCfg", [])
+	var hp_cfgs: Array = AvatarCatalogScript.global_configs.get("AvatarHpCfg", [])
 	if not hp_cfgs.is_empty():
 		var hp_cfg: Dictionary = hp_cfgs[0]
 		var level_value := float(avatar_hp_level)
@@ -126,7 +127,7 @@ func apply_avatar_progression(levels: Dictionary) -> void:
 	var speed_base := float(speed_stats.get("base", move_speed))
 	var speed_max := float(speed_stats.get("max", speed_base))
 	move_speed = lerpf(speed_base, speed_max, float(avatar_level - 1) / float(maxi(1, max_level - 1)))
-	health = minf(health, max_health)
+	health = max_health
 	weapon_damage = 34.0 * float(weapon_config.get("damage_ratio", 1.0)) * avatar_damage_multiplier
 
 func configure_skill(config: Dictionary, level: int = 1) -> void:
