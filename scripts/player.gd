@@ -576,13 +576,17 @@ func _apply_combo_tier() -> void:
     weapon_damage = base_weapon_damage * combo_damage_ratio
     fire_interval = maxf(0.05, base_fire_interval / combo_rate_ratio)
 
-func reload() -> void:
-    if is_reloading or ammo >= magazine_size or reserve_ammo <= 0:
-        return
-    var needed := magazine_size - ammo
-    var loaded := mini(needed, reserve_ammo)
+func _transfer_reload_ammo() -> int:
+    if ammo >= magazine_size or reserve_ammo <= 0:
+        return 0
+    var loaded := mini(magazine_size - ammo, reserve_ammo)
     ammo += loaded
     reserve_ammo -= loaded
+    return loaded
+
+func reload() -> void:
+    if is_reloading or _transfer_reload_ammo() <= 0:
+        return
     is_reloading = true
     await get_tree().create_timer(reload_seconds * 0.85).timeout
     if not is_inside_tree():
