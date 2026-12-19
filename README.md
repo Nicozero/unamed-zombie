@@ -6,7 +6,7 @@ A native Godot reimplementation of the Unity project [COM-Zombies-2-Overhauled](
 - Godot 4.7.2
 - GDScript
 - 3D desktop gameplay prototype (keyboard and mouse)
-- Original enemy, normal-wave and weapon tuning XML are preserved under `data/` and parsed at runtime
+- Original enemy, normal-wave, weapon, main-quest and side-quest tuning XML are preserved under `data/` and parsed at runtime
 - COM2 Easy 1, COM2 ZERO 1, COM2 NORMAL 1/2/3, Junkyard, Depot, Church and both Lab Boss scenes' spawn anchors are extracted from the Unity scene hierarchy, including player, grave, zombie nests and mission NPC/home markers
 - COM2 Easy 1, COM2 ZERO 1, COM2 NORMAL 1/2/3, Junkyard, Depot, Church and Lab Boss 01/02 maps use source transform anchors with procedural collision blockouts; Junkyard includes 17 nests and 110 selected prop anchors; Depot includes 16 nests and 11 container/building anchors; Church includes 22 nests and 108 graveyard/structure anchors; COM2 ZERO 1 includes 6 nests, rescue/player/home anchors and a two-level sewage-yard blockout; COM2 NORMAL 1 and 2 include 6 nests each and sewer/channel blockouts; COM2 NORMAL 3 includes 8 nests and an elevated northern platform with an access ramp; Lab Boss 01/02 include 11/10 nests and dedicated player/boss spawn anchors. Dimensions remain approximations rather than imported Unity mesh bounds
 
@@ -23,6 +23,7 @@ A native Godot reimplementation of the Unity project [COM-Zombies-2-Overhauled](
 - Increasing mission waves, enemy health/damage/reward scaling and HUD
 - Boss wave milestones and first-pass FatCook, Halloween, Haoke, Shark and Wrestler mechanics
 - All ten original main-quest milestones imported; boss missions use their matching source campaign boss-wave compositions alongside the quest boss, while rescue objectives run in the wave loop
+- Source side-quest schedule (35 orders), spare side-quest pool (50 orders), and HP/damage difficulty tiers imported into a dedicated catalog parser; these definitions are data-only until the side-quest mode controller is ported
 - Rescue NPC interaction, survivor-follow behavior and extraction objective
 - Campaign completion cash and configured weapon unlock rewards
 - Procedural weapon silhouettes rebuild when equipping rifles and shotguns
@@ -83,11 +84,12 @@ Run from a terminal with Godot 4.7.2 installed:
 godot --headless --path . --script res://tests/test_enemy_catalog.gd
 godot --headless --path . --script res://tests/test_weapon_catalog.gd
 godot --headless --path . --script res://tests/test_quest_catalog.gd
+godot --headless --path . --script res://tests/test_side_quest_catalog.gd
 godot --headless --path . --script res://tests/test_game_runtime.gd
 ```
 
 ## Porting status
-This remains an incremental reimplementation, not a feature-complete recreation of every Unity mode. Enemy, normal-wave, campaign boss-wave, daily challenge, endless boss-wave, weapon and main-quest configuration is imported; core endless-wave combat, first-pass boss abilities, rescue/boss campaign objectives, weapon purchases/rewards and persistent progress are implemented. The COM2 Easy 1 map is the default gameplay arena, and COM2 ZERO 1, COM2 NORMAL 1/2/3, Junkyard, Depot, Church and Lab Boss 01/02 are loaded for their campaign missions (COM2 ZERO 1 level 2; COM2 NORMAL 1 level 9, NORMAL 2 level 14, NORMAL 3 level 19; Junkyard levels 3 and 20; Depot level 6; Church level 12; Lab Boss 02 level 25 and Lab Boss 01 level 35). All nine distinct Unity scenes referenced by the ten main-quest milestones now have procedural blockouts. COM2 EASY 2, COM2 EASY 3, COM2 HARD 1 and COM2 KILL 1–6, Lab Defend 01/02, Lab Kill 01/02/03 the Street city arena and GameTutorial scene are also available as standalone wave arenas via `--map=kill1` through `--map=kill6`, `--map=labdefend1`, `--map=labdefend2` and `--map=labkill1` through `--map=labkill3`; other non-quest Unity scenes and optional game-mode maps remain unconverted. Rescue interaction and several boss abilities are functional first-pass approximations, not exact reproductions of the Unity mission controllers and animation timelines.
+This remains an incremental reimplementation, not a feature-complete recreation of every Unity mode. Enemy, normal-wave, campaign boss-wave, daily challenge, endless boss-wave, weapon, main-quest and side-quest configuration is imported; core endless-wave combat, first-pass boss abilities, rescue/boss campaign objectives, weapon purchases/rewards and persistent progress are implemented. The COM2 Easy 1 map is the default gameplay arena, and COM2 ZERO 1, COM2 NORMAL 1/2/3, Junkyard, Depot, Church and Lab Boss 01/02 are loaded for their campaign missions (COM2 ZERO 1 level 2; COM2 NORMAL 1 level 9, NORMAL 2 level 14, NORMAL 3 level 19; Junkyard levels 3 and 20; Depot level 6; Church level 12; Lab Boss 02 level 25 and Lab Boss 01 level 35). All nine distinct Unity scenes referenced by the ten main-quest milestones now have procedural blockouts. COM2 EASY 2, COM2 EASY 3, COM2 HARD 1 and COM2 KILL 1–6, Lab Defend 01/02, Lab Kill 01/02/03 the Street city arena and GameTutorial scene are also available as standalone wave arenas via `--map=kill1` through `--map=kill6`, `--map=labdefend1`, `--map=labdefend2` and `--map=labkill1` through `--map=labkill3`; other non-quest Unity scenes and optional game-mode maps remain unconverted. Rescue interaction and several boss abilities are functional first-pass approximations, not exact reproductions of the Unity mission controllers and animation timelines.
 
 ## Conversion notes
 Unity `.asset`, `.prefab`, `.unity`, `.anim` and `.mat` files are not directly loadable in Godot. Gameplay behavior is being reimplemented in GDScript; scene geometry, models, textures, animation and audio require separate conversion or replacement. The current map structures, survivor and weapon models use procedural placeholder meshes. Original character models, source map meshes, animation clips, textures, effects and audio have not yet been converted.
