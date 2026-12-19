@@ -11,6 +11,7 @@ func _run_checks() -> void:
     var mp5 := WeaponCatalog.get_weapon("MP5")
     var m16 := WeaponCatalog.get_weapon("M16")
     var shotgun := WeaponCatalog.get_weapon("Winchester1200")
+    var laser := WeaponCatalog.get_weapon("Laser")
     if mp5.is_empty():
         failures.append("MP5 weapon config missing.")
     else:
@@ -24,6 +25,10 @@ func _run_checks() -> void:
             failures.append("MP5 starting ammunition does not match source config.")
         if not is_equal_approx(float(mp5.get("fire_interval", 0.0)), 0.13):
             failures.append("MP5 fire interval does not match source config.")
+    if not is_equal_approx(float(shotgun.get("buy_currency_type", 0.0)), 1.0):
+        failures.append("Winchester1200 cash currency type was not imported.")
+    if laser.is_empty() or not is_equal_approx(float(laser.get("buy_currency_type", 0.0)), 3.0):
+        failures.append("Laser premium currency type was not imported.")
     if shotgun.is_empty() or int(shotgun.get("magazine_size", 0)) != 12 or not is_equal_approx(float(shotgun.get("range", 0.0)), 8.0):
         failures.append("Winchester1200 shotgun range and clip do not match source config.")
     if m16.is_empty() or not is_equal_approx(float(m16.get("damage_ratio", 0.0)), 5.2):
