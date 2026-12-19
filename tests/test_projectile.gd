@@ -9,6 +9,9 @@ class DamageDummy:
 		health -= amount
 
 func _initialize() -> void:
+	call_deferred("_run_check")
+
+func _run_check() -> void:
 	var target := DamageDummy.new()
 	target.add_to_group("zombies")
 	root.add_child(target)
