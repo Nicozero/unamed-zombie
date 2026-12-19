@@ -8,7 +8,7 @@ A native Godot reimplementation of the Unity project [COM-Zombies-2-Overhauled](
 - 3D desktop gameplay prototype (keyboard and mouse)
 - Original enemy, normal-wave and weapon tuning XML are preserved under `data/` and parsed at runtime
 - COM2 Easy 1, Junkyard and Depot spawn anchors are extracted from the Unity scene hierarchy, including player, grave, zombie nests and mission NPC/home markers
-- COM2 Easy 1, Junkyard and Depot maps use source transform anchors with procedural collision blockouts; Junkyard includes 17 nests and 110 selected prop anchors, while dimensions remain approximations rather than imported Unity mesh bounds
+- COM2 Easy 1, Junkyard and Depot maps use source transform anchors with procedural collision blockouts; Junkyard includes 17 nests and 110 selected prop anchors; Depot includes 16 nests and 11 container/building anchors. Dimensions remain approximations rather than imported Unity mesh bounds
 
 ## Current gameplay foundation
 - Third-person over-the-shoulder camera with mouse look
