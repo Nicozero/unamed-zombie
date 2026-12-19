@@ -46,6 +46,8 @@ func _run_checks() -> void:
 		failures.append("Accuracy upgrade did not change the source stretch maximum.")
 	if not is_equal_approx(player.weapon_sight_stretch_limit, expected_stretch_max):
 		failures.append("Accuracy upgrade did not update the recoil stretch cap.")
+	if not is_equal_approx(player.weapon_sight_position, expected_stretch_max):
+		failures.append("Accuracy upgrade did not clamp an existing recoil offset to its new maximum.")
 	player._update_weapon_sight_origin(false, true)
 	if not is_equal_approx(player.weapon_sight_origin, minf(float(mp5.get("stretch_range_run", 0.0)), expected_stretch_max)):
 		failures.append("Running sight origin did not use source stretchRangeRun.")
