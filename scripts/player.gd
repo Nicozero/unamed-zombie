@@ -184,6 +184,7 @@ func fire() -> void:
     ammo -= 1
     fire_cooldown = fire_interval
     var weapon_type_lower := weapon_type.to_lower()
+    var direction: Vector3 = -camera.global_transform.basis.z
     if weapon_type_lower == "icegun":
         _fire_ice_beam(direction)
         return
@@ -209,9 +210,9 @@ func fire() -> void:
             projectile_speed = 28.0
             projectile_color = Color(0.25, 0.75, 1.0)
         var projectile = ProjectileScript.new()
-        projectile.configure(-camera.global_transform.basis.z, projectile_damage, blast_radius, projectile_speed, get_rid(), projectile_color)
+        projectile.configure(direction, projectile_damage, blast_radius, projectile_speed, get_rid(), projectile_color)
         get_parent().add_child(projectile)
-        projectile.global_position = camera.global_position - camera.global_transform.basis.z * 0.8
+        projectile.global_position = camera.global_position + direction * 0.8
         return
     var pellet_count := 8 if weapon_type.to_lower() == "shotgun" else 1
     var damage_per_pellet := weapon_damage / float(pellet_count)
