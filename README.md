@@ -1,40 +1,47 @@
 # COM Zombies 2 — Godot 4.7.2 Port
 
-This repository contains the first native Godot migration slice for the Unity project [COM-Zombies-2-Overhauled](https://github.com/ShadowOsmium/COM-Zombies-2-Overhauled).
+A native Godot reimplementation of the Unity project [COM-Zombies-2-Overhauled](https://github.com/ShadowOsmium/COM-Zombies-2-Overhauled).
 
-## Engine
-- **Target:** Godot 4.7.2
-- **Language:** GDScript
-- **Renderer:** GL Compatibility
+## Target
+- Godot 4.7.2
+- GDScript
+- 3D desktop gameplay prototype (keyboard and mouse)
+- Original enemy tuning and normal-wave XML are preserved under `data/` and parsed at runtime
 
-## Current playable migration slice
-- Third-person character movement and camera look
-- Hitscan rifle with magazine, reserve ammo and reload
-- Zombie chase/attack AI and damage/death handling
-- Wave spawning, kill tracking and basic HUD
-- Greybox arena generated at runtime (no imported Unity binaries)
+## Current gameplay foundation
+- Third-person over-the-shoulder camera with mouse look
+- WASD movement and jump
+- Held automatic fire, hitscan weapon, magazine and reload
+- Enemy archetypes driven by the original `EnemyCfg.txt` tuning values
+- Zombie, nurse, boomer and clown attack patterns (melee, ranged spit/throw, and suicide explosion)
+- Original normal mission wave compositions from `EnemyWaveNormalCfg.txt`, including endless fallback entries
+- Increasing mission waves, enemy health/damage/reward scaling and HUD
 
 ## Controls
-| Action | Control |
+| Action | Input |
 |---|---|
 | Move | WASD |
-| Aim | Mouse |
-| Fire | Left mouse button |
+| Look | Mouse |
+| Fire | Hold left mouse button |
 | Reload | R |
 | Jump | Space |
-| Release cursor | Escape |
+| Release mouse | Escape; click to recapture |
 
-## Open the project
-1. Install Godot 4.7.2.
-2. Import this repository's project.godot.
-3. Run scenes/main.tscn (or press F6/F5 in the editor).
+## Run
+Open this repository in Godot 4.7.2 and run `res://scenes/main.tscn`.
 
-## Migration status
-This is a **first playable foundation, not a complete 1:1 conversion**. The source project contains thousands of Unity assets and hundreds of C# scripts. Unity scenes, prefabs, animation controllers, shaders, mobile SDK integrations, multiplayer, progression, mission variants and boss logic still need dedicated conversion and testing. Unity asset files are not directly executable in Godot.
+## Headless data check
+Run from a terminal with Godot 4.7.2 installed:
 
-See MIGRATION_NOTES.md for the porting map and next steps.
+```sh
+godot --headless --path . --script res://tests/test_enemy_catalog.gd
+```
 
-## Source attribution and license
-The source repository identifies its code under the MIT License. This initial Godot implementation is a migration scaffold based on documented gameplay concepts and inspected architecture. The upstream license notice is retained in LICENSE; original game art, audio and other third-party content must be checked separately before redistribution.
+## Porting status
+This is an incremental port, not a claim that every Unity feature has already been recreated. The source contains hundreds of gameplay scripts and Unity scenes. The current branch establishes the runtime foundation and begins converting enemy and wave data. Next work includes weapon definitions, player state/animation logic, mission objectives, boss-specific mechanics, map reconstruction, UI/progression, audio and asset migration.
 
-Upstream: https://github.com/ShadowOsmium/COM-Zombies-2-Overhauled
+## Conversion notes
+Unity `.asset`, `.prefab`, `.unity`, `.anim` and `.mat` files are not directly loadable in Godot. Gameplay behavior is being reimplemented in GDScript; scene geometry, models, textures, animation and audio require separate conversion or replacement. The current arena and characters use procedural placeholder meshes.
+
+## Attribution and licensing
+The source repository includes an MIT license. The original enemy and wave configuration files were ported from that repository. See [LICENSE](LICENSE). Third-party Call of Mini Zombies 2 art, audio, names and other game assets may have separate rights and are not included in this prototype.
