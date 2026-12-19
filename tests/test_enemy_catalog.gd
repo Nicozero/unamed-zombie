@@ -24,6 +24,11 @@ func _run_checks() -> void:
             failures.append("Wave 1 first enemy differs from source config.")
     if EnemyCatalog.get_wave(27).is_empty():
         failures.append("Endless wave fallback is empty.")
+    if EnemyCatalog.daily_waves.size() != 26:
+        failures.append("Expected 26 source daily challenge waves; got %d." % EnemyCatalog.daily_waves.size())
+    var daily_wave_one: Array = EnemyCatalog.get_daily_wave(1)
+    if daily_wave_one.size() != 5 or daily_wave_one[0].get("type", "") != "Zombie_Commis":
+        failures.append("Daily challenge wave 1 composition differs from source config.")
     if EnemyCatalog.campaign_boss_waves.size() != 28:
         failures.append("Expected 28 source campaign boss wave compositions; got %d." % EnemyCatalog.campaign_boss_waves.size())
     var campaign_boss_one: Array = EnemyCatalog.get_campaign_boss_wave(1)
@@ -39,12 +44,13 @@ func _run_checks() -> void:
         failures.append("Endless day 60 boss composition differs from source config.")
 
     if failures.is_empty():
-        print("EnemyCatalog checks passed: %d enemy configs, %d normal waves, %d endless patterns, %d boss milestones and %d campaign boss waves." % [
+        print("EnemyCatalog checks passed: %d enemy configs, %d normal waves, %d endless patterns, %d boss milestones, %d campaign boss waves and %d daily waves." % [
             EnemyCatalog.enemy_configs.size(),
             EnemyCatalog.normal_waves.size(),
             EnemyCatalog.endless_waves.size(),
             EnemyCatalog.endless_boss_waves.size(),
-            EnemyCatalog.campaign_boss_waves.size()
+            EnemyCatalog.campaign_boss_waves.size(),
+            EnemyCatalog.daily_waves.size()
         ])
         quit(0)
     else:
