@@ -201,7 +201,7 @@ func _process(delta: float) -> void:
 		var follow_point: Vector3 = player.global_position - player.global_transform.basis.z * 1.8
 		rescue_npc.global_position = rescue_npc.global_position.move_toward(follow_point, delta * 4.0)
 	if is_instance_valid(hud) and is_instance_valid(player):
-		hud.update_status(wave, kills, alive_zombies, player.health, player.ammo, player.reserve_ammo, player.weapon_name, cash, owned_weapons.size())
+		hud.update_status(wave, kills, alive_zombies, player.health, player.ammo, player.reserve_ammo, player.weapon_name, cash, owned_weapons.size(), str(player.skill_config.get("showName", player.avatar_skill_name)), player.skill_level, int(player.skill_config.get("maxLevel", 20)), player.skill_cooldown)
 		hud.update_boss_status(_get_active_boss())
 		if is_instance_valid(extraction_marker):
 			extraction_marker.visible = campaign != null and campaign.rescue_ready
