@@ -1,0 +1,45 @@
+extends SceneTree
+
+const AvatarCatalogScript = preload("res://scripts/avatar_catalog.gd")
+
+func _initialize() -> void:
+	call_deferred("_run_checks")
+
+func _run_checks() -> void:
+	AvatarCatalogScript.load_all()
+	var failures: Array[String] = []
+	if AvatarCatalogScript.avatar_configs.size() != 5:
+		failures.append("Expected all five source playable avatar definitions.")
+	if AvatarCatalogScript.skill_configs.size() != 5:
+		failures.append("Expected all five source avatar skill definitions.")
+	var human := AvatarCatalogScript.get_avatar("Human")
+	var mike := AvatarCatalogScript.get_avatar("Mike")
+	var swat := AvatarCatalogScript.get_avatar("Swat")
+	var doctor := AvatarCatalogScript.get_avatar("Doctor")
+	if human.is_empty() or human.get("firstSkill", "") != "Whirlwind":
+		failures.append("Human starter skill mapping was not imported.")
+	if human.get("showName", "") != "Joe Blo" or int(human.get("maxLevel", 0)) != 60:
+		failures.append("Human display name or level cap differs from source.")
+	if float(human.get("stats", {}).get("hp", {}).get("base", 0.0)) != 500.0:
+		failures.append("Human base HP differs from source.")
+	if mike.get("firstSkill", "") != "BaseballRobot" or swat.get("firstSkill", "") != "Grenade":
+		failures.append("Mike or Swat starter skill mapping was not imported.")
+	if doctor.get("firstSkill", "") != "Enchant":
+		failures.append("Doctor starter skill mapping was not imported.")
+	var grenade := AvatarCatalogScript.get_skill("Grenade")
+	if grenade.get("owner", "") != "Swat" or int(grenade.get("maxLevel", 0)) != 20:
+		failures.append("Grenade ownership or skill level cap differs from source.")
+	if not is_equal_approx(float(grenade.get("stats", {}).get("range", {}).get("max", 0.0)), 8.0):
+		failures.append("Grenade maximum range differs from source.")
+	var cowboy_skill := AvatarCatalogScript.get_skill_for_avatar("Cowboy")
+	if cowboy_skill.get("name", "") != "Scarecrow":
+		failures.append("Cowboy skill lookup did not resolve Scarecrow.")
+	if AvatarCatalogScript.combo_configs.size() != 3 or AvatarCatalogScript.exp_configs.size() != 4:
+		failures.append("Avatar combo or experience progression curves are incomplete.")
+	if failures.is_empty():
+		print("AvatarCatalog checks passed: %d avatars, %d skills, combo and XP curves." % [AvatarCatalogScript.avatar_configs.size(), AvatarCatalogScript.skill_configs.size()])
+		quit(0)
+	else:
+		for failure in failures:
+			push_error(failure)
+		quit(1)
