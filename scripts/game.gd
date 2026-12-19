@@ -601,7 +601,7 @@ func _on_zombie_died(reward: int, counts_as_player_kill: bool) -> void:
 			intermission = 999999.0
 		else:
 			intermission = 3.0
-	if is_instance_valid(hud) and not ((daily_challenge_mode or side_quest_mode) and game_over):
+	if counts_as_player_kill and is_instance_valid(hud) and not ((daily_challenge_mode or side_quest_mode) and game_over):
 		hud.show_message("+%d CASH" % reward)
 
 func _equip_weapon(weapon_id: String) -> void:
