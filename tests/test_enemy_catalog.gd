@@ -44,7 +44,7 @@ func _run_checks() -> void:
             EnemyCatalog.normal_waves.size(),
             EnemyCatalog.endless_waves.size(),
             EnemyCatalog.endless_boss_waves.size(),
-        EnemyCatalog.campaign_boss_waves.size()
+            EnemyCatalog.campaign_boss_waves.size()
         ])
         quit(0)
     else:
