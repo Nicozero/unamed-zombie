@@ -75,11 +75,11 @@ Main campaign completion payout also now reads the matching `finishReward` from 
 
 ## Side-quest completion reward and spawn parity correction (2026-12-20)
 
-A follow-up audit found two prototype-only behaviors that were not supported by the inspected Unity reward path: side-quest completion granted a hardcoded `$500`, and side-quest rescue completion passed through the main-campaign `finishReward` calculation. Both have been removed. Side-quest completion currently grants no completion cash until the exact source reward calculation and its required config inputs are recovered; per-enemy side-quest cash remains sourced from the configured side reward ratio.
+A follow-up audit found two prototype-only behaviors that were not supported by the inspected Unity reward path: side-quest completion granted a hardcoded `$500`, and side-quest rescue completion passed through the main-campaign `finishReward` calculation. Both were removed. The exact source side/daily completion reward formulas were subsequently located in `GameData.GetMissionRewardCash` and are implemented in the mission completion reward section below.
 
 The standard-enemy reward selection is now shared by regular spawns and summoned minions. This prevents minions from silently falling back to the side reward in daily or main-campaign modes. Side-quest standard rewards now use the selected side-quest level rather than the mutable wave counter.
 
-This is a parity correction, not a claim that side-quest completion rewards are finished. The Unity mission result panel calls `GameData.GetMissionRewardCash(...)`, but the implementation and its relevant source/config dependencies still need to be located before that payout can be reproduced. Godot 4.7.2 runtime validation remains outstanding.
+This correction was initially incomplete; the source `GameData.GetMissionRewardCash(...)` implementation and `MissionFinishReward` config have since been recovered and ported. See the mission completion reward section below. Godot 4.7.2 runtime validation remains outstanding.
 
 ## Standard weapon progression data import (2026-12-20)
 
@@ -142,3 +142,8 @@ Extended `tests/test_weapon_catalog.gd` to verify the exact historical `bulletBa
 ## Accuracy and recoil progression (2026-12-20)
 
 Imported `stretchMaxRange` base/max, `upStretchPriceRatio`, `stretchRange`, `stretchRangeRun`, and `Recoil` from the original weapon XML. Each weapon now saves an independent `stretch_level`; its upgrade price follows the same standard cash/voucher curve used by Unity `UpgradeStretchPrice`. The player interpolates the source stretch maximum by level, applies the standing sight-origin offset, and uses that maximum as the recoil cap, matching the source `GameSceneController.SetSightBeadMaxStretch` call. Shot recoil accumulates after firing, recovers at the source `recover_max_speed` of 30 units/second, and applicable hitscan shots sample a randomized screen-space offset based on the current sight displacement before applying the next recoil impulse. Z upgrades accuracy; X continues to upgrade range. The four-bead visual UI remains unimplemented; standing and running origin offsets are selected from the source weapon config based on movement input. Godot 4.7.2 CI validation is pending.
+
+
+## Side and daily mission completion rewards (2026-12-20)
+
+Imported `MissionFinishReward` cash ratios from `EnemyCfg.xml`. The source `GameData.GetMissionRewardCash` computes its baseline from the raw side-enemy standard reward multiplied by `GetStandaryEnemyCount(day_level)` (without applying the `MissionMonsterReward.ratioSide` enemy-kill multiplier). Side completion cash is `int(ratioSide * total / 1.5)` through day 35, then `int(total) * 2` above day 35, `* 3` above day 55, and `* 4` above day 85. Daily completion cash uses `ratioDailyA` for ordinary daily challenges and `ratioDailyB` for crazy daily challenges. The Godot side-quest and daily-completion paths now award these values, and `tests/test_enemy_catalog.gd` covers the configured ratios and threshold branches. Main-mission completion rewards continue to use the separate `MainQuestDifficultyCfg.finishReward` lookup. Godot 4.7.2 CI validation remains pending.
