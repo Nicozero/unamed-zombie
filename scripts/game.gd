@@ -112,8 +112,8 @@ func _build_world() -> void:
 	floor_body.name = "ArenaFloor"
 	var floor_mesh := MeshInstance3D.new()
 	var plane := PlaneMesh.new()
-	plane.size = Vector2(120, 100)
-	floor_body.position = Vector3(-10, 0, -8)
+	plane.size = Vector2(76, 61)
+	floor_body.position = Vector3(5, 0, -18)
 	floor_mesh.mesh = plane
 	var floor_mat := StandardMaterial3D.new()
 	floor_mat.albedo_color = Color(0.16, 0.19, 0.17)
@@ -122,7 +122,7 @@ func _build_world() -> void:
 	floor_body.add_child(floor_mesh)
 	var floor_shape := CollisionShape3D.new()
 	var box := BoxShape3D.new()
-	box.size = Vector3(120, 0.2, 100)
+	box.size = Vector3(76, 0.2, 61)
 	floor_shape.shape = box
 	floor_shape.position.y = -0.1
 	floor_body.add_child(floor_shape)
@@ -142,24 +142,6 @@ func _build_world() -> void:
 	world_env.environment = env
 	add_child(world_env)
 
-	for i in range(12):
-		var angle := TAU * float(i) / 12.0
-		var cover := StaticBody3D.new()
-		cover.position = Vector3(cos(angle) * 18.0, 1.0, sin(angle) * 18.0)
-		var visual := MeshInstance3D.new()
-		var mesh := BoxMesh.new()
-		mesh.size = Vector3(2.5, 2.0, 1.0)
-		visual.mesh = mesh
-		var mat := StandardMaterial3D.new()
-		mat.albedo_color = Color(0.22, 0.25, 0.23)
-		visual.material_override = mat
-		cover.add_child(visual)
-		var collider := CollisionShape3D.new()
-		var shape := BoxShape3D.new()
-		shape.size = mesh.size
-		collider.shape = shape
-		cover.add_child(collider)
-		add_child(cover)
 
 func _start_next_wave() -> void:
 	wave += 1
@@ -383,7 +365,7 @@ func _create_extraction_marker() -> void:
 	material.emission_enabled = true
 	material.emission = Color(0.05, 0.8, 0.2)
 	extraction_marker.material_override = material
-	extraction_marker.position = Vector3(-22.0, 1.4, -18.0)
+	extraction_marker.position = Vector3(-0.52, 1.4, 3.75) # Source NpcResHome anchor from COM2_EASY_1
 	extraction_marker.visible = false
 	add_child(extraction_marker)
 
