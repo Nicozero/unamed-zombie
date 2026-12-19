@@ -30,6 +30,16 @@ func _run_checks() -> void:
             failures.append("MP5 combo gain does not match source WeaponCfg.")
         if int(mp5.get("initial_bullets", 0)) != 200:
             failures.append("MP5 starting ammunition does not match source config.")
+        if int(mp5.get("bullet_battle_price", 0)) != 450:
+            failures.append("MP5 battle ammo price did not read the source bulletBalletPrice attribute.")
+        if int(mp5.get("bullet_battle_currency_type", 0)) != 1 or not is_equal_approx(float(mp5.get("battle_bullet_count_ratio", 0.0)), 1.0):
+            failures.append("MP5 battle ammo currency or quantity ratio does not match source config.")
+        var expected_damage_price := int(WeaponCatalog.get_standard_weapon_price(2) * float(mp5.get("upgrade_price_ratio", 1.0)) * float(mp5.get("damage_price_ratio", 1.0)))
+        if WeaponCatalog.get_weapon_upgrade_price(mp5, "damage", 1) != expected_damage_price:
+            failures.append("MP5 damage upgrade price does not match source cash price curve.")
+        var expected_range_price := int(WeaponCatalog.get_standard_weapon_price(2) * float(shotgun.get("upgrade_price_ratio", 1.0)) * float(shotgun.get("range_price_ratio", 1.0)))
+        if WeaponCatalog.get_weapon_upgrade_price(shotgun, "range", 1) != expected_range_price:
+            failures.append("Shotgun range upgrade price does not match source range price ratio.")
         if not is_equal_approx(float(mp5.get("fire_interval", 0.0)), 0.13):
             failures.append("MP5 fire interval does not match source config.")
     if not is_equal_approx(float(shotgun.get("buy_currency_type", 0.0)), 1.0):
