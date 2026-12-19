@@ -13,6 +13,8 @@ static var endless_waves: Array = []
 static var endless_boss_waves: Dictionary = {}
 static var campaign_boss_waves: Dictionary = {}
 static var daily_waves: Dictionary = {}
+static var standard_reward_parameters: Dictionary = {"para_a": -13875.70021, "para_b": -48.37001713, "para_c": 50.0, "para_k": -1.5}
+static var mission_reward_ratios: Dictionary = {"main": 0.0, "side": 1.0, "daily_a": 0.7, "daily_b": 2.0}
 
 static func load_all() -> void:
 	enemy_configs.clear()
@@ -21,6 +23,8 @@ static func load_all() -> void:
 	endless_boss_waves.clear()
 	campaign_boss_waves.clear()
 	daily_waves.clear()
+	standard_reward_parameters = {"para_a": -13875.70021, "para_b": -48.37001713, "para_c": 50.0, "para_k": -1.5}
+	mission_reward_ratios = {"main": 0.0, "side": 1.0, "daily_a": 0.7, "daily_b": 2.0}
 	_load_enemy_configs()
 	_load_normal_waves()
 	_load_endless_boss_waves()
@@ -36,7 +40,21 @@ static func _load_enemy_configs() -> void:
 	while parser.read() == OK:
 		if parser.get_node_type() == XMLParser.NODE_ELEMENT:
 			var node_name := parser.get_node_name()
-			if node_name == "Monster":
+			if node_name == "StandardMonster":
+				standard_reward_parameters = {
+					"para_a": _number(parser, "paraA", -13875.70021),
+					"para_b": _number(parser, "paraB", -48.37001713),
+					"para_c": _number(parser, "paraC", 50.0),
+					"para_k": _number(parser, "paraK", -1.5)
+				}
+			elif node_name == "MissionMonsterReward":
+				mission_reward_ratios = {
+					"main": _number(parser, "ratioMain", 0.0),
+					"side": _number(parser, "ratioSide", 1.0),
+					"daily_a": _number(parser, "ratioDailyA", 0.7),
+					"daily_b": _number(parser, "ratioDailyB", 2.0)
+				}
+			elif node_name == "Monster":
 				active_name = parser.get_named_attribute_value_safe("name")
 				enemy_configs[active_name] = {
 					"name": active_name,
@@ -179,6 +197,15 @@ static func get_campaign_wave(level: int, boss_mission: bool = false) -> Array:
 
 static func get_endless_boss_wave(level: int) -> Array:
 	return endless_boss_waves.get(level, []).duplicate(true)
+
+static func get_side_standard_reward(day_level: int) -> float:
+	var level := maxf(1.0, float(day_level))
+	var para_a := float(standard_reward_parameters.get("para_a", -13875.70021))
+	var para_b := float(standard_reward_parameters.get("para_b", -48.37001713))
+	var para_c := float(standard_reward_parameters.get("para_c", 50.0))
+	var para_k := float(standard_reward_parameters.get("para_k", -1.5))
+	var base_reward := para_a * pow(level - para_b, para_k) + para_c
+	return maxf(0.0, base_reward * float(mission_reward_ratios.get("side", 1.0)))
 
 static func get_enemy_config(enemy_name: String) -> Dictionary:
 	if enemy_configs.has(enemy_name):
