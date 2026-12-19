@@ -24,6 +24,11 @@ func _run_checks() -> void:
             failures.append("Wave 1 first enemy differs from source config.")
     if EnemyCatalog.get_wave(27).is_empty():
         failures.append("Endless wave fallback is empty.")
+    if EnemyCatalog.campaign_boss_waves.size() != 28:
+        failures.append("Expected 28 source campaign boss wave compositions; got %d." % EnemyCatalog.campaign_boss_waves.size())
+    var campaign_boss_one: Array = EnemyCatalog.get_campaign_boss_wave(1)
+    if campaign_boss_one.size() != 6 or campaign_boss_one[0].get("type", "") != "Zombie_Commis":
+        failures.append("Campaign boss wave 1 composition differs from source config.")
     if EnemyCatalog.endless_boss_waves.size() != 25:
         failures.append("Expected 25 source Endless boss milestones; got %d." % EnemyCatalog.endless_boss_waves.size())
     var first_boss_wave: Array = EnemyCatalog.get_endless_boss_wave(45)
@@ -38,7 +43,8 @@ func _run_checks() -> void:
             EnemyCatalog.enemy_configs.size(),
             EnemyCatalog.normal_waves.size(),
             EnemyCatalog.endless_waves.size(),
-            EnemyCatalog.endless_boss_waves.size()
+            EnemyCatalog.endless_boss_waves.size(),
+        EnemyCatalog.campaign_boss_waves.size()
         ])
         quit(0)
     else:
