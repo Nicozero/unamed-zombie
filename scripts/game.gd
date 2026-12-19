@@ -736,7 +736,6 @@ func _buy_next_weapon() -> void:
 			if is_instance_valid(hud):
 				hud.show_message("NO AVAILABLE WEAPON")
 			return
-		var needed_balance := cash if fallback_currency_type == 1 else (vouchers if fallback_currency_type == 2 else crystals)
 		var needed_name := "CASH" if fallback_currency_type == 1 else ("VOUCHERS" if fallback_currency_type == 2 else "CRYSTALS")
 		if is_instance_valid(hud):
 			hud.show_message("NEXT WEAPON NEEDS %d %s" % [fallback_price, needed_name])
