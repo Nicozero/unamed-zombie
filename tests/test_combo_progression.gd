@@ -7,6 +7,8 @@ func _initialize() -> void:
 
 func _run_checks() -> void:
 	var failures: Array[String] = []
+	if ComboProgressionScript.decay_rate(0) != 0.75:
+		failures.append("Unbuffed combo meter should decay at 0.75 points per second.")
 	if ComboProgressionScript.tier_for_value(9.99) != 0:
 		failures.append("Combo should remain inactive below 10 points.")
 	if ComboProgressionScript.tier_for_value(10.0) != 1:
