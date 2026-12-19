@@ -721,6 +721,10 @@ func _buy_ammo() -> void:
 	var amount := int(player.weapon_config.get("buy_bullets", 90))
 	if amount <= 0:
 		amount = 90
+	if not player.can_add_reserve_ammo(amount):
+		if is_instance_valid(hud):
+			hud.show_message("AMMO INVENTORY FULL")
+		return
 	if cash < price:
 		if is_instance_valid(hud):
 			hud.show_message("NEED $%d FOR AMMO" % price)
