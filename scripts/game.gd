@@ -4,6 +4,7 @@ const PlayerScript = preload("res://scripts/player.gd")
 const ZombieScript = preload("res://scripts/zombie.gd")
 const HudScript = preload("res://scripts/hud.gd")
 const EnemyCatalog = preload("res://scripts/enemy_catalog.gd")
+const MAP_SPAWNS_PATH := "res://data/maps/com2_easy_1_spawns.json"
 
 const STANDARD_ENEMY_HP := 55.0
 const STANDARD_ENEMY_DPS := 9.0
@@ -19,14 +20,16 @@ var spawn_group_remaining := 0
 var spawn_timer := 0.0
 var intermission := 3.0
 var game_over := false
+var map_spawns: Dictionary = {}
 
 func _ready() -> void:
 	EnemyCatalog.load_all()
+	_load_map_spawns()
 	_build_world()
 	player = PlayerScript.new()
 	player.name = "Player"
 	add_child(player)
-	player.global_position = Vector3(0, 0, 5)
+	player.global_position = _vector3_from_data(map_spawns.get("player_spawn", [0.0, 0.0, 5.0]))
 	player.died.connect(_on_player_died)
 	hud = HudScript.new()
 	add_child(hud)
@@ -55,12 +58,28 @@ func _process(delta: float) -> void:
 	if is_instance_valid(hud) and is_instance_valid(player):
 		hud.update_status(wave, kills, alive_zombies, player.health, player.ammo, player.reserve_ammo)
 
+func _load_map_spawns() -> void:
+	if not FileAccess.file_exists(MAP_SPAWNS_PATH):
+		push_warning("Map spawn data missing; using fallback arena spawns.")
+		return
+	var parsed = JSON.parse_string(FileAccess.get_file_as_string(MAP_SPAWNS_PATH))
+	if parsed is Dictionary:
+		map_spawns = parsed
+	else:
+		push_error("Map spawn data is not a JSON object.")
+
+func _vector3_from_data(value: Array) -> Vector3:
+	if value.size() < 3:
+		return Vector3.ZERO
+	return Vector3(float(value[0]), float(value[1]), float(value[2]))
+
 func _build_world() -> void:
 	var floor_body := StaticBody3D.new()
 	floor_body.name = "ArenaFloor"
 	var floor_mesh := MeshInstance3D.new()
 	var plane := PlaneMesh.new()
-	plane.size = Vector2(70, 70)
+	plane.size = Vector2(120, 100)
+	floor_body.position = Vector3(-10, 0, -8)
 	floor_mesh.mesh = plane
 	var floor_mat := StandardMaterial3D.new()
 	floor_mat.albedo_color = Color(0.16, 0.19, 0.17)
@@ -69,7 +88,7 @@ func _build_world() -> void:
 	floor_body.add_child(floor_mesh)
 	var floor_shape := CollisionShape3D.new()
 	var box := BoxShape3D.new()
-	box.size = Vector3(70, 0.2, 70)
+	box.size = Vector3(120, 0.2, 100)
 	floor_shape.shape = box
 	floor_shape.position.y = -0.1
 	floor_body.add_child(floor_shape)
@@ -136,10 +155,20 @@ func _spawn_zombie(type_name: String, spawn_kind: String) -> void:
 	var config := EnemyCatalog.get_enemy_config(type_name)
 	zombie.setup(type_name, config, STANDARD_ENEMY_HP, STANDARD_ENEMY_DPS)
 	var angle := randf() * TAU
-	var radius := randf_range(19.0, 25.0)
-	if spawn_kind == "nest":
-		radius = randf_range(15.0, 21.0)
-	zombie.global_position = Vector3(cos(angle) * radius, 0.0, sin(angle) * radius)
+	var spawn_position := Vector3.ZERO
+	var points: Array = map_spawns.get("nest_spawns", [])
+	if spawn_kind == "grave":
+		var graves: Array = map_spawns.get("grave_spawns", [])
+		if not graves.is_empty():
+			spawn_position = _vector3_from_data(graves[randi() % graves.size()])
+		elif not points.is_empty():
+			spawn_position = _vector3_from_data(points[randi() % points.size()])
+	elif not points.is_empty():
+		spawn_position = _vector3_from_data(points[randi() % points.size()])
+	else:
+		spawn_position = Vector3(cos(angle) * randf_range(19.0, 25.0), 0.0, sin(angle) * randf_range(19.0, 25.0))
+	var jitter := randf_range(1.0, 3.0)
+	zombie.global_position = Vector3(spawn_position.x + cos(angle) * jitter, 0.0, spawn_position.z + sin(angle) * jitter)
 	zombie.target = player
 	zombie.add_to_group("zombies")
 	zombie.died.connect(_on_zombie_died)
