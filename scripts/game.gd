@@ -5,6 +5,7 @@ const ZombieScript = preload("res://scripts/zombie.gd")
 const HudScript = preload("res://scripts/hud.gd")
 const EnemyCatalog = preload("res://scripts/enemy_catalog.gd")
 const WeaponCatalog = preload("res://scripts/weapon_catalog.gd")
+const SideQuestCatalogScript = preload("res://scripts/side_quest_catalog.gd")
 const DEFAULT_MAP_SPAWNS_PATH := "res://data/maps/com2_easy_1_spawns.json"
 const JunkyardMapBuilder = preload("res://scripts/junkyard_map_builder.gd")
 const DepotMapBuilder = preload("res://scripts/depot_map_builder.gd")
@@ -57,6 +58,11 @@ var saved_progress: Dictionary = {}
 var save_timer := 0.0
 var daily_challenge_mode := false
 var daily_challenge_level := 1
+var side_quest_mode := false
+var side_quest_level := 1
+var side_quest_use_spare := false
+var active_side_quest: Dictionary = {}
+var side_quest_timer := 90.0
 var standalone_map_name := ""
 
 func _ready() -> void:
@@ -64,11 +70,12 @@ func _ready() -> void:
 	EnemyCatalog.load_all()
 	WeaponCatalog.load_all()
 	QuestCatalog.load_all()
+	SideQuestCatalogScript.load_all()
 	saved_progress = SaveManagerScript.load_progress()
 	cash = int(saved_progress.get("cash", 0))
 	kills = int(saved_progress.get("kills", 0))
 	wave = maxi(0, int(saved_progress.get("wave", 0)) - 1)
-	if daily_challenge_mode:
+	if daily_challenge_mode or side_quest_mode:
 		wave = 0
 	owned_weapons.clear()
 	for saved_weapon in saved_progress.get("owned_weapons", ["MP5"]):
@@ -112,6 +119,12 @@ func _parse_game_mode_arguments() -> void:
 			daily_challenge_mode = true
 		elif argument.begins_with("--daily-level="):
 			daily_challenge_level = clampi(int(argument.trim_prefix("--daily-level=")), 1, 26)
+		elif argument == "--mode=side-quest":
+			side_quest_mode = true
+		elif argument.begins_with("--side-quest-level="):
+			side_quest_level = maxi(1, int(argument.trim_prefix("--side-quest-level=")))
+		elif argument == "--side-quest-spare":
+			side_quest_use_spare = true
 		elif argument.begins_with("--map="):
 			standalone_map_name = argument.trim_prefix("--map=").to_lower()
 
@@ -133,6 +146,12 @@ func _process(delta: float) -> void:
 	if game_over:
 		return
 	save_timer += delta
+	if side_quest_mode and not active_side_quest.is_empty() and int(active_side_quest.get("mode", 0)) == 2:
+		side_quest_timer = maxf(0.0, side_quest_timer - delta)
+		if is_instance_valid(hud):
+			hud.update_objective("SURVIVE: %02d SECONDS" % ceili(side_quest_timer))
+		if side_quest_timer <= 0.0:
+			_complete_side_quest()
 	if save_timer >= 10.0:
 		save_timer = 0.0
 		_save_progress()
@@ -358,6 +377,22 @@ func _start_next_wave() -> void:
 	bosses_remaining = 0
 	if daily_challenge_mode:
 		spawn_plan = EnemyCatalog.get_daily_wave(daily_challenge_level)
+	elif side_quest_mode:
+		active_side_quest = SideQuestCatalogScript.get_order(side_quest_level, side_quest_use_spare)
+		if active_side_quest.is_empty():
+			game_over = true
+			if is_instance_valid(hud):
+				hud.show_message("SIDE QUEST DATA UNAVAILABLE")
+			return
+		side_quest_timer = 90.0
+		_ensure_map_for_quest(active_side_quest)
+		var side_mode := int(active_side_quest.get("mode", 0))
+		spawn_plan = EnemyCatalog.get_campaign_wave(side_quest_level, side_mode == 5)
+		if side_mode == 5:
+			var side_boss := str(active_side_quest.get("boss", ""))
+			if not side_boss.is_empty() and side_boss != "0":
+				spawn_plan.append({"type": side_boss, "count": 1, "spawn": "grave", "boss": true})
+				bosses_remaining += 1
 		if spawn_plan.is_empty():
 			game_over = true
 			if is_instance_valid(hud):
@@ -383,7 +418,11 @@ func _start_next_wave() -> void:
 	intermission = 4.0
 	_advance_spawn_plan()
 	if is_instance_valid(hud):
-		hud.show_message("BOSS WAVE %02d" % wave if bosses_remaining > 0 else "WAVE %02d" % wave)
+		if side_quest_mode:
+			hud.update_objective("SIDE QUEST %02d — %s" % [side_quest_level, str(active_side_quest.get("description", "OBJECTIVE")).to_upper()])
+			hud.show_message("SIDE QUEST %02d" % side_quest_level)
+		else:
+			hud.show_message("BOSS WAVE %02d" % wave if bosses_remaining > 0 else "WAVE %02d" % wave)
 
 func _advance_spawn_plan() -> void:
 	while spawn_group_index < spawn_plan.size():
@@ -438,7 +477,9 @@ func _get_active_boss() -> Node:
 
 func _on_boss_died(_reward: int, enemy_type: String = "") -> void:
 	bosses_remaining = maxi(0, bosses_remaining - 1)
-	if not enemy_type.is_empty():
+	if side_quest_mode and int(active_side_quest.get("mode", 0)) == 5 and str(active_side_quest.get("boss", "")) == enemy_type:
+		_complete_side_quest()
+	elif not enemy_type.is_empty():
 		campaign.on_boss_defeated(enemy_type)
 	if is_instance_valid(hud):
 		hud.show_message("BOSS DEFEATED — %d LEFT" % bosses_remaining)
@@ -448,7 +489,11 @@ func _on_zombie_died(reward: int) -> void:
 	cash += reward
 	alive_zombies = maxi(0, alive_zombies - 1)
 	if alive_zombies == 0 and spawn_group_index >= spawn_plan.size() and spawn_group_remaining <= 0:
-		if daily_challenge_mode:
+		if side_quest_mode and int(active_side_quest.get("mode", 0)) == 1:
+			_complete_side_quest()
+		elif side_quest_mode and int(active_side_quest.get("mode", 0)) == 2:
+			intermission = 999999.0
+		elif daily_challenge_mode:
 			game_over = true
 			_save_progress()
 			if is_instance_valid(hud):
@@ -465,7 +510,7 @@ func _on_zombie_died(reward: int) -> void:
 			intermission = 999999.0
 		else:
 			intermission = 3.0
-	if is_instance_valid(hud) and not (daily_challenge_mode and game_over):
+	if is_instance_valid(hud) and not ((daily_challenge_mode or side_quest_mode) and game_over):
 		hud.show_message("+%d CASH" % reward)
 
 func _equip_weapon(weapon_id: String) -> void:
@@ -674,8 +719,17 @@ func _try_extract() -> void:
 		return
 	campaign.extract()
 
+func _complete_side_quest() -> void:
+	if game_over or active_side_quest.is_empty():
+		return
+	game_over = true
+	cash += 500
+	if is_instance_valid(hud):
+		hud.update_objective("SIDE QUEST COMPLETE")
+		hud.show_message("SIDE QUEST CLEARED +$500")
+
 func _save_progress() -> void:
-	if daily_challenge_mode or not is_instance_valid(player):
+	if daily_challenge_mode or side_quest_mode or not is_instance_valid(player):
 		return
 	player.weapon_inventory[player.current_weapon_id] = {"ammo": player.ammo, "reserve": player.reserve_ammo}
 	var data := {
