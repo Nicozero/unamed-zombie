@@ -3,11 +3,23 @@ extends SceneTree
 const MainScene = preload("res://scenes/main.tscn")
 const ZombieScript = preload("res://scripts/zombie.gd")
 const EnemyCatalog = preload("res://scripts/enemy_catalog.gd")
+const SaveManagerScript = preload("res://scripts/save_manager.gd")
 
 func _initialize() -> void:
     call_deferred("_run_runtime_check")
 
 func _run_runtime_check() -> void:
+    var test_save_path := "user://com_zombies_test_progress.cfg"
+    var save_sample := {"wave": 7, "cash": 420, "owned_weapons": ["MP5", "M16"], "weapon_inventory": {"MP5": {"ammo": 17, "reserve": 83}}}
+    if SaveManagerScript.save_progress(save_sample, test_save_path) != OK:
+        push_error("Save manager could not write progress data.")
+        quit(1)
+        return
+    if SaveManagerScript.load_progress(test_save_path) != save_sample:
+        push_error("Save manager did not restore progress data accurately.")
+        quit(1)
+        return
+    DirAccess.remove_absolute(ProjectSettings.globalize_path(test_save_path))
     var game = MainScene.instantiate()
     root.add_child(game)
     await process_frame
