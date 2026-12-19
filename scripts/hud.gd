@@ -1,0 +1,55 @@
+extends CanvasLayer
+
+var status_label: Label
+var message_label: Label
+var message_timer := 0.0
+
+func _ready() -> void:
+    var root := Control.new()
+    root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    add_child(root)
+
+    status_label = Label.new()
+    status_label.position = Vector2(24, 20)
+    status_label.add_theme_font_size_override("font_size", 22)
+    status_label.add_theme_color_override("font_color", Color(0.9, 0.95, 0.9))
+    root.add_child(status_label)
+
+    var crosshair := Label.new()
+    crosshair.text = "+"
+    crosshair.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+    crosshair.position = Vector2(-8, -18)
+    crosshair.add_theme_font_size_override("font_size", 28)
+    crosshair.add_theme_color_override("font_color", Color.WHITE)
+    root.add_child(crosshair)
+
+    message_label = Label.new()
+    message_label.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
+    message_label.position = Vector2(-180, 80)
+    message_label.size = Vector2(360, 60)
+    message_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    message_label.add_theme_font_size_override("font_size", 30)
+    message_label.add_theme_color_override("font_color", Color(1.0, 0.78, 0.28))
+    root.add_child(message_label)
+
+    var help := Label.new()
+    help.text = "WASD move  •  Mouse aim  •  LMB fire  •  R reload  •  ESC release cursor"
+    help.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+    help.position.y = -34
+    help.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    help.add_theme_font_size_override("font_size", 15)
+    help.add_theme_color_override("font_color", Color(0.8, 0.84, 0.82))
+    root.add_child(help)
+
+func _process(delta: float) -> void:
+    if message_timer > 0.0:
+        message_timer -= delta
+        if message_timer <= 0.0:
+            message_label.text = ""
+
+func update_status(wave: int, kills: int, alive: int, hp: float, ammo: int, reserve: int) -> void:
+    status_label.text = "WAVE %02d    KILLS %03d    ZOMBIES %02d\nHP %03d    AMMO %02d / %03d" % [wave, kills, alive, int(hp), ammo, reserve]
+
+func show_message(value: String) -> void:
+    message_label.text = value
+    message_timer = 2.5

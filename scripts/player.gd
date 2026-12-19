@@ -1,0 +1,125 @@
+extends CharacterBody3D
+class_name SurvivorPlayer
+
+signal died
+
+@export var move_speed := 6.0
+@export var mouse_sensitivity := 0.0022
+@export var max_health := 100.0
+@export var magazine_size := 30
+@export var reload_seconds := 1.35
+var health := 100.0
+var ammo := 30
+var reserve_ammo := 150
+var is_reloading := false
+var is_dead := false
+var gravity := 18.0
+var pitch := -0.12
+var fire_cooldown := 0.0
+var camera: Camera3D
+var pivot: Node3D
+
+func _ready() -> void:
+    health = max_health
+    ammo = magazine_size
+    _build_character()
+    Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+func _build_character() -> void:
+    var collider := CollisionShape3D.new()
+    var capsule := CapsuleShape3D.new()
+    capsule.radius = 0.38
+    capsule.height = 1.8
+    collider.shape = capsule
+    collider.position.y = 0.9
+    add_child(collider)
+
+    var body := MeshInstance3D.new()
+    var body_mesh := CapsuleMesh.new()
+    body_mesh.radius = 0.36
+    body_mesh.height = 1.65
+    body.mesh = body_mesh
+    body.position.y = 0.9
+    var body_mat := StandardMaterial3D.new()
+    body_mat.albedo_color = Color(0.18, 0.34, 0.42)
+    body.material_override = body_mat
+    add_child(body)
+
+    pivot = Node3D.new()
+    pivot.position = Vector3(0, 1.55, 0)
+    add_child(pivot)
+    camera = Camera3D.new()
+    camera.position = Vector3(0, 0.25, 4.6)
+    camera.current = true
+    pivot.add_child(camera)
+    camera.look_at(Vector3.ZERO, Vector3.UP)
+
+func _unhandled_input(event: InputEvent) -> void:
+    if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+        rotate_y(-event.relative.x * mouse_sensitivity)
+        pitch = clampf(pitch - event.relative.y * mouse_sensitivity, -0.85, 0.45)
+        pivot.rotation.x = pitch
+    elif event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
+        Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+    elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+        if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+            Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+func _physics_process(delta: float) -> void:
+    if is_dead:
+        return
+    fire_cooldown = maxf(0.0, fire_cooldown - delta)
+    var input_2d := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
+    var direction := (transform.basis * Vector3(input_2d.x, 0, input_2d.y)).normalized()
+    velocity.x = direction.x * move_speed
+    velocity.z = direction.z * move_speed
+    if not is_on_floor():
+        velocity.y -= gravity * delta
+    elif Input.is_action_just_pressed("jump"):
+        velocity.y = 5.0
+    move_and_slide()
+    if Input.is_action_just_pressed("fire"):
+        fire()
+    if Input.is_action_just_pressed("reload"):
+        reload()
+
+func fire() -> void:
+    if is_dead or is_reloading or fire_cooldown > 0.0:
+        return
+    if ammo <= 0:
+        reload()
+        return
+    ammo -= 1
+    fire_cooldown = 0.105
+    var from := camera.global_position
+    var to := from + (-camera.global_transform.basis.z * 70.0)
+    var query := PhysicsRayQueryParameters3D.create(from, to)
+    query.exclude = [get_rid()]
+    query.collision_mask = 1
+    var hit := get_world_3d().direct_space_state.intersect_ray(query)
+    if not hit.is_empty():
+        var collider = hit.get("collider")
+        if collider and collider.has_method("take_damage"):
+            collider.take_damage(34.0)
+
+func reload() -> void:
+    if is_reloading or ammo >= magazine_size or reserve_ammo <= 0:
+        return
+    is_reloading = true
+    await get_tree().create_timer(reload_seconds).timeout
+    if not is_inside_tree():
+        return
+    var needed := magazine_size - ammo
+    var loaded := mini(needed, reserve_ammo)
+    ammo += loaded
+    reserve_ammo -= loaded
+    is_reloading = false
+
+func take_damage(amount: float) -> void:
+    if is_dead:
+        return
+    health = maxf(0.0, health - amount)
+    if health <= 0.0:
+        is_dead = true
+        died.emit()
+        Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
