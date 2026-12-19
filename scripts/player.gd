@@ -219,9 +219,9 @@ func fire() -> void:
     for pellet in range(pellet_count):
         var spread_x := randf_range(-0.045, 0.045) if pellet_count > 1 else 0.0
         var spread_y := randf_range(-0.045, 0.045) if pellet_count > 1 else 0.0
-        var direction := (-camera.global_transform.basis.z + camera.global_transform.basis.x * spread_x + camera.global_transform.basis.y * spread_y).normalized()
+        var pellet_direction := (-camera.global_transform.basis.z + camera.global_transform.basis.x * spread_x + camera.global_transform.basis.y * spread_y).normalized()
         var from := camera.global_position
-        var to := from + direction * weapon_range
+        var to := from + pellet_direction * weapon_range
         var query := PhysicsRayQueryParameters3D.create(from, to)
         query.exclude = [get_rid()]
         query.collision_mask = 1
