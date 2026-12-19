@@ -224,7 +224,7 @@ func _run_runtime_check() -> void:
     var normal1_nests: Array = game.map_spawns["nest_spawns"]
     game.map_spawns["nest_spawns"] = [[31.184433, -2.8935547, -20.074247]]
     game._spawn_zombie("Zombie", "nest")
-    var spawn_probe = game.get_child(game.get_child_count() - 1)
+    var spawn_probe: Node3D = game.get_child(game.get_child_count() - 1) as Node3D
     if absf(spawn_probe.global_position.y - (-2.8935547)) > 0.01:
         push_error("COM2 NORMAL 1 sewer nest spawn did not preserve its lower channel elevation.")
         quit(1)
