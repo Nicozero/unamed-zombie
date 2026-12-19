@@ -34,7 +34,6 @@ static func _build_upper_deck_and_ramp(parent: Node3D) -> void:
 	ramp.rotation.z = -asin(1.5 / 9.0)
 	_add_box_geometry(ramp, Vector3(18.0, 0.8, 7.0), CONCRETE)
 	parent.add_child(ramp)
-	_box(parent, "Normal1SewerChannelFloor", Vector3(32.0, -3.18, 0.0), Vector3(42.0, 0.24, 48.0), METAL)
 
 static func _build_nests(parent: Node3D, points: Array) -> void:
 	for i in range(points.size()):
