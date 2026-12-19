@@ -43,6 +43,10 @@ static func load_all() -> void:
 					"stretch_max": 0.0,
 					"explode_range": 0.0,
 					"frozen_time": 0.0,
+					"extra_base": _number(parser, "base", 0.0),
+					"extra_max": _number(parser, "max", 0.0),
+					"extra_price_base": _number(parser, "priceBase", 0.0),
+					"extra_price_max": _number(parser, "priceMax", 0.0),
 					"upgrade_price_ratio": _number(parser, "upPriceRatio", 1.0),
 					"upgrade_currency_type": int(_number(parser, "UpgradeCurrencyType", 1.0)),
 					"damage_price_ratio": _number(parser, "upDamagePriceRatio", 1.0),
@@ -64,6 +68,10 @@ static func load_all() -> void:
 				elif node_name == "Ex":
 					weapon_configs[active_name]["explode_range"] = _number(parser, "explodeRange", 0.0)
 					weapon_configs[active_name]["frozen_time"] = _number(parser, "frozenTime", 0.0)
+					weapon_configs[active_name]["extra_base"] = _number(parser, "base", weapon_configs[active_name]["extra_base"])
+					weapon_configs[active_name]["extra_max"] = _number(parser, "max", weapon_configs[active_name]["extra_max"])
+					weapon_configs[active_name]["extra_price_base"] = _number(parser, "priceBase", weapon_configs[active_name]["extra_price_base"])
+					weapon_configs[active_name]["extra_price_max"] = _number(parser, "priceMax", weapon_configs[active_name]["extra_price_max"])
 		elif parser.get_node_type() == XMLParser.NODE_ELEMENT_END and parser.get_node_name() == "Weapon":
 			active_name = ""
 
@@ -142,9 +150,18 @@ static func get_weapon_upgrade_price(config: Dictionary, track: String, current_
 	if current_level >= max_level or current_level < 1:
 		return 0
 	var next_level := current_level + 1
-	var curve_name := "StandardWeaponVoucher" if int(config.get("upgrade_currency_type", 1)) == 2 else "StandardWeaponPrice"
+	var weapon_type := str(config.get("type", "")).to_lower()
+	var normalized_track := track.to_lower()
+	if normalized_track == "damage" and weapon_type == "medicine":
+		var base_price := float(config.get("extra_price_base", 0.0))
+		var max_price := float(config.get("extra_price_max", 0.0))
+		return int(base_price + float(current_level) * (max_price - base_price) / float(max_level - 1))
+	if normalized_track == "clip" and weapon_type == "shield":
+		var base_price := float(config.get("extra_price_base", 0.0))
+		var max_price := float(config.get("extra_price_max", 0.0))
+		return int(base_price + float(current_level) * (max_price - base_price) / float(max_level - 1))
 	var ratio_key := "damage_price_ratio"
-	match track.to_lower():
+	match normalized_track:
 		"frequency":
 			ratio_key = "frequency_price_ratio"
 		"clip":
@@ -153,5 +170,13 @@ static func get_weapon_upgrade_price(config: Dictionary, track: String, current_
 			ratio_key = "damage_price_ratio"
 		_:
 			return 0
-	var base_price := get_standard_weapon_value(curve_name, next_level)
-	return int(base_price * float(config.get("upgrade_price_ratio", 1.0)) * float(config.get(ratio_key, 1.0)))
+	var currency_type := int(config.get("upgrade_currency_type", 1))
+	var curve_name := ""
+	if currency_type == 2:
+		curve_name = "StandardWeaponVoucher"
+	elif currency_type == 1:
+		curve_name = "StandardWeaponPrice"
+	else:
+		return 9999 if normalized_track == "frequency" else 0
+	var base_value := get_standard_weapon_value(curve_name, next_level)
+	return int(base_value * float(config.get("upgrade_price_ratio", 1.0)) * float(config.get(ratio_key, 1.0)))
