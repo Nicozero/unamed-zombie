@@ -34,7 +34,7 @@ func _run_checks() -> void:
         failures.append("Endless day 60 boss composition differs from source config.")
 
     if failures.is_empty():
-        print("EnemyCatalog checks passed: %d enemy configs, %d normal waves, %d endless patterns, %d boss milestones." % [
+        print("EnemyCatalog checks passed: %d enemy configs, %d normal waves, %d endless patterns, %d boss milestones and %d campaign boss waves." % [
             EnemyCatalog.enemy_configs.size(),
             EnemyCatalog.normal_waves.size(),
             EnemyCatalog.endless_waves.size(),
