@@ -116,8 +116,13 @@ func _run_runtime_check() -> void:
     var halloween_events: Array = []
     halloween_probe.summon_minions_requested.connect(func(minion_type: String, count: int, _origin: Vector3): halloween_events.append([minion_type, count]))
     halloween_probe.take_damage(halloween_probe.max_health * 0.51)
+    if not halloween_events.is_empty():
+        push_error("Halloween must not summon merely from crossing half health.")
+        quit(1)
+        return
+    halloween_probe.trigger_boss_summon()
     if halloween_events.size() != 1 or halloween_events[0] != ["HalloweenSub_E", 3]:
-        push_error("Elite Halloween phase did not request the source three HalloweenSub_E minions.")
+        push_error("Elite Halloween summon event did not request the source three HalloweenSub_E minions.")
         quit(1)
         return
     var haoke_probe = ZombieScript.new()
