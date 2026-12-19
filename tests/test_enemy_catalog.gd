@@ -14,6 +14,18 @@ func _run_checks() -> void:
         failures.append("Nurse archetype missing from EnemyCfg.xml.")
     if not EnemyCatalog.enemy_configs.has("Boomer_E"):
         failures.append("Boomer_E archetype missing from EnemyCfg.xml.")
+    var boss_config: Dictionary = EnemyCatalog.get_enemy_config("FatCook")
+    var boss = load("res://scripts/zombie.gd").new()
+    boss.setup("FatCook", boss_config, 55.0, 9.0, 10.0, true)
+    if not is_equal_approx(boss.max_health, 55.0 * float(boss_config.get("hp_ratio", 1.0))):
+        failures.append("Boss HP must use the source hpRatio without an extra generic boss multiplier.")
+    if not is_equal_approx(boss.attack_damage, 9.0 * float(boss_config.get("damage_ratio", 1.0))):
+        failures.append("Boss damage must use the source damRatio without an extra generic boss multiplier.")
+    if not is_equal_approx(boss.move_speed, float(boss_config.get("move_speed", 0.0))):
+        failures.append("Boss movement speed must retain its source walkSpeed.")
+    if boss.reward_value != int(10.0 * float(boss_config.get("reward_ratio", 1.0))):
+        failures.append("Boss cash reward must use the source rewardRatio.")
+    boss.free()
     if not EnemyCatalog.normal_waves.has(1):
         failures.append("Normal mission wave 1 missing.")
     else:
