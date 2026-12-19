@@ -16,6 +16,7 @@ const Com2Normal3MapBuilder = preload("res://scripts/com2_normal_3_map_builder.g
 const LabBossMapBuilder = preload("res://scripts/lab_boss_map_builder.gd")
 const Com2EasyVariantMapBuilder = preload("res://scripts/com2_easy_variant_map_builder.gd")
 const LabArenaMapBuilder = preload("res://scripts/lab_arena_map_builder.gd")
+const StreetMapBuilder = preload("res://scripts/street_map_builder.gd")
 const LAB_STANDALONE_MAPS := {
 	"labdefend1": "res://data/maps/lab_defend_01_spawns.json",
 	"labdefend2": "res://data/maps/lab_defend_02_spawns.json",
@@ -174,6 +175,8 @@ func _load_map_spawns() -> void:
 		map_spawns_path = "res://data/maps/com2_kill_%s_spawns.json" % standalone_map_name.trim_prefix("kill")
 	elif LAB_STANDALONE_MAPS.has(standalone_map_name):
 		map_spawns_path = LAB_STANDALONE_MAPS[standalone_map_name]
+	elif standalone_map_name == "street":
+		map_spawns_path = "res://data/maps/street_spawns.json"
 	_load_map_data(map_spawns_path)
 
 func _load_map_data(path: String) -> void:
@@ -238,6 +241,8 @@ func _build_selected_map(parent: Node3D) -> void:
 		Com2EasyVariantMapBuilder.build(parent, map_spawns)
 	elif active_map_scene.contains("/Lab_"):
 		LabArenaMapBuilder.build(parent, map_spawns)
+	elif active_map_scene.ends_with("/Street.unity"):
+		StreetMapBuilder.build(parent, map_spawns)
 	else:
 		MapBuilder.build(parent, map_spawns)
 
@@ -259,6 +264,9 @@ func _select_standalone_map(map_name: String) -> bool:
 		"labdefend1", "labdefend2", "labkill1", "labkill2", "labkill3":
 			map_path = LAB_STANDALONE_MAPS[map_name.to_lower()]
 			standalone_map_name = map_name.to_lower()
+		"street":
+			map_path = "res://data/maps/street_spawns.json"
+			standalone_map_name = "street"
 		_:
 			return false
 	_load_map_data(map_path)
