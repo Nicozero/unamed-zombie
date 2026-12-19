@@ -255,8 +255,9 @@ func _start_next_wave() -> void:
 				hud.show_message("DAILY CHALLENGE DATA UNAVAILABLE")
 			return
 	else:
+		var quest_data := QuestCatalog.get_quest(wave)
+		_ensure_map_for_quest(quest_data)
 		var quest := campaign.begin_for_wave(wave)
-		_ensure_map_for_quest(quest)
 		spawn_plan = EnemyCatalog.get_campaign_wave(wave, not quest.is_empty() and campaign.is_boss_mission())
 		var boss_groups := EnemyCatalog.get_endless_boss_wave(wave)
 		for boss_group in boss_groups:
