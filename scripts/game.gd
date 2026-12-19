@@ -7,6 +7,7 @@ const EnemyCatalog = preload("res://scripts/enemy_catalog.gd")
 const WeaponCatalog = preload("res://scripts/weapon_catalog.gd")
 const MAP_SPAWNS_PATH := "res://data/maps/com2_easy_1_spawns.json"
 const MapBuilder = preload("res://scripts/com2_easy_1_map_builder.gd")
+const CampaignDirectorScript = preload("res://scripts/campaign_director.gd")
 
 const STANDARD_ENEMY_HP := 55.0
 const STANDARD_ENEMY_DPS := 9.0
@@ -26,10 +27,17 @@ var intermission := 3.0
 var game_over := false
 var map_spawns: Dictionary = {}
 var bosses_remaining := 0
+var campaign: CampaignDirector
+var extraction_marker: MeshInstance3D
 
 func _ready() -> void:
 	EnemyCatalog.load_all()
 	WeaponCatalog.load_all()
+	QuestCatalog.load_all()
+	campaign = CampaignDirectorScript.new()
+	campaign.mission_started.connect(_on_campaign_started)
+	campaign.mission_updated.connect(_on_campaign_updated)
+	campaign.mission_completed.connect(_on_campaign_completed)
 	_load_map_spawns()
 	_build_world()
 	MapBuilder.build(self, map_spawns)
@@ -50,6 +58,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		_buy_next_weapon()
 	elif event.keycode == KEY_V:
 		_buy_ammo()
+	elif event.keycode == KEY_E:
+		_try_extract()
 	elif event.keycode >= KEY_1 and event.keycode <= KEY_9:
 		var slot := int(event.keycode - KEY_1)
 		if slot < owned_weapons.size():
@@ -79,6 +89,8 @@ func _process(delta: float) -> void:
 	if is_instance_valid(hud) and is_instance_valid(player):
 		hud.update_status(wave, kills, alive_zombies, player.health, player.ammo, player.reserve_ammo, player.weapon_name, cash, owned_weapons.size())
 		hud.update_boss_status(_get_active_boss())
+		if is_instance_valid(extraction_marker):
+			extraction_marker.visible = campaign != null and campaign.rescue_ready
 
 func _load_map_spawns() -> void:
 	if not FileAccess.file_exists(MAP_SPAWNS_PATH):
@@ -152,6 +164,10 @@ func _build_world() -> void:
 func _start_next_wave() -> void:
 	wave += 1
 	spawn_plan = EnemyCatalog.get_wave(wave)
+	var quest := campaign.begin_for_wave(wave)
+	if not quest.is_empty() and campaign.is_boss_mission():
+		spawn_plan.append({"type": campaign.get_boss_to_spawn(), "count": 1, "spawn": "grave", "boss": true})
+		bosses_remaining += 1
 	var boss_groups := EnemyCatalog.get_endless_boss_wave(wave)
 	bosses_remaining = 0
 	for boss_group in boss_groups:
@@ -204,7 +220,7 @@ func _spawn_zombie(type_name: String, spawn_kind: String, is_boss: bool = false)
 	zombie.died.connect(_on_zombie_died)
 	zombie.summon_minions_requested.connect(_on_boss_summon_requested)
 	if is_boss:
-		zombie.died.connect(_on_boss_died)
+		zombie.died.connect(func(reward: int): _on_boss_died(reward, type_name))
 	add_child(zombie)
 	zombie.global_position = Vector3(spawn_position.x + cos(angle) * jitter, 0.0, spawn_position.z + sin(angle) * jitter)
 	alive_zombies += 1
@@ -216,8 +232,10 @@ func _get_active_boss() -> Node:
 			return boss
 	return null
 
-func _on_boss_died(_reward: int) -> void:
+func _on_boss_died(_reward: int, enemy_type: String = "") -> void:
 	bosses_remaining = maxi(0, bosses_remaining - 1)
+	if not enemy_type.is_empty():
+		campaign.on_boss_defeated(enemy_type)
 	if is_instance_valid(hud):
 		hud.show_message("BOSS DEFEATED — %d LEFT" % bosses_remaining)
 
@@ -226,7 +244,10 @@ func _on_zombie_died(reward: int) -> void:
 	cash += reward
 	alive_zombies = maxi(0, alive_zombies - 1)
 	if alive_zombies == 0 and spawn_group_index >= spawn_plan.size() and spawn_group_remaining <= 0:
-		intermission = 3.0
+		if campaign != null and campaign.on_wave_cleared():
+			intermission = 999999.0
+		else:
+			intermission = 3.0
 	if is_instance_valid(hud):
 		hud.show_message("+%d CASH" % reward)
 
@@ -310,3 +331,51 @@ func _spawn_minion(type_name: String, origin: Vector3, index: int) -> void:
 	var angle := TAU * float(index) / 8.0
 	minion.global_position = origin + Vector3(cos(angle) * 2.0, 0.0, sin(angle) * 2.0)
 	alive_zombies += 1
+
+func _on_campaign_started(quest: Dictionary) -> void:
+	if is_instance_valid(hud):
+		hud.show_message("CAMPAIGN: " + str(quest.get("comment", "MISSION")))
+	if campaign.is_rescue_mission():
+		_create_extraction_marker()
+
+func _on_campaign_updated(message: String) -> void:
+	if is_instance_valid(hud):
+		hud.show_message(message)
+
+func _on_campaign_completed(quest: Dictionary, reward: int) -> void:
+	cash += reward
+	if is_instance_valid(hud):
+		hud.show_message("MISSION COMPLETE +$%d" % reward)
+	if is_instance_valid(extraction_marker):
+		extraction_marker.queue_free()
+		extraction_marker = null
+	intermission = 3.0
+
+func _create_extraction_marker() -> void:
+	if is_instance_valid(extraction_marker):
+		extraction_marker.queue_free()
+	extraction_marker = MeshInstance3D.new()
+	extraction_marker.name = "CampaignExtractionBeacon"
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = 0.7
+	mesh.bottom_radius = 0.7
+	mesh.height = 2.8
+	extraction_marker.mesh = mesh
+	var material := StandardMaterial3D.new()
+	material.albedo_color = Color(0.1, 0.9, 0.35, 0.65)
+	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	material.emission_enabled = true
+	material.emission = Color(0.05, 0.8, 0.2)
+	extraction_marker.material_override = material
+	extraction_marker.position = Vector3(-22.0, 1.4, -18.0)
+	extraction_marker.visible = false
+	add_child(extraction_marker)
+
+func _try_extract() -> void:
+	if campaign == null or not campaign.rescue_ready or not is_instance_valid(extraction_marker):
+		return
+	if player.global_position.distance_to(extraction_marker.global_position) > 3.5:
+		if is_instance_valid(hud):
+			hud.show_message("MOVE CLOSER TO EXTRACTION")
+		return
+	campaign.extract()
