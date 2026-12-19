@@ -199,6 +199,17 @@ func _run_runtime_check() -> void:
         quit(1)
         return
 
+    game.wave = 11
+    game._start_next_wave()
+    if game.wave != 12 or not game.active_map_scene.ends_with("/Church.unity"):
+        push_error("Campaign level 12 did not switch to its imported Church scene.")
+        quit(1)
+        return
+    if game.map_root.get_node_or_null("ChurchNest_22") == null or game.map_root.get_node_or_null("tombstone_23") == null:
+        push_error("Church map blockout did not create the extracted nest and graveyard anchors.")
+        quit(1)
+        return
+
     game.wave = 44
     game._start_next_wave()
     var boss_groups: Array = game.spawn_plan.filter(func(group): return bool(group.get("boss", false)))
