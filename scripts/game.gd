@@ -160,6 +160,8 @@ func _load_map_spawns() -> void:
 		map_spawns_path = "res://data/maps/com2_easy_2_spawns.json"
 	elif standalone_map_name == "easy3":
 		map_spawns_path = "res://data/maps/com2_easy_3_spawns.json"
+	elif standalone_map_name == "hard1":
+		map_spawns_path = "res://data/maps/com2_hard_1_spawns.json"
 	_load_map_data(map_spawns_path)
 
 func _load_map_data(path: String) -> void:
@@ -220,7 +222,7 @@ func _build_selected_map(parent: Node3D) -> void:
 		Com2Normal3MapBuilder.build(parent, map_spawns)
 	elif active_map_scene.ends_with("/Lab_Boss_01.unity") or active_map_scene.ends_with("/Lab_Boss_02.unity"):
 		LabBossMapBuilder.build(parent, map_spawns)
-	elif active_map_scene.ends_with("/COM2_EASY_2.unity") or active_map_scene.ends_with("/COM2_EASY_3.unity"):
+	elif active_map_scene.ends_with("/COM2_EASY_2.unity") or active_map_scene.ends_with("/COM2_EASY_3.unity") or active_map_scene.ends_with("/COM2_HARD_1.unity"):
 		Com2EasyVariantMapBuilder.build(parent, map_spawns)
 	else:
 		MapBuilder.build(parent, map_spawns)
@@ -234,6 +236,9 @@ func _select_standalone_map(map_name: String) -> bool:
 		"easy3":
 			map_path = "res://data/maps/com2_easy_3_spawns.json"
 			standalone_map_name = "easy3"
+		"hard1":
+			map_path = "res://data/maps/com2_hard_1_spawns.json"
+			standalone_map_name = "hard1"
 		_:
 			return false
 	_load_map_data(map_path)
