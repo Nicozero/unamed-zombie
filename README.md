@@ -21,7 +21,7 @@ A native Godot reimplementation of the Unity project [COM-Zombies-2-Overhauled](
 - Original five avatar definitions and five avatar skills are imported with level caps, base/max HP, speed, damage, armor, skill cooldown/lifetime/damage/range, unlock values, combo bonuses and avatar battle-count progression; catalog data is validated by a dedicated headless test
 - Cash rewards from kills; buy eligible weapons with B, equip owned weapons with 1–9, and buy reserve ammo with V
 - MP5 magazine capacity, starting ammunition and fire interval are initialized from the original `WeaponCfg.txt`
-- Original weapon `ComboBase` gains on successful hits, with the source 10/20/30 thresholds, 40-point cap, decay rates and three imported damage/fire-rate buffs; combo tier and meter are shown in the HUD
+- Original weapon `ComboBase` gains on successful hits, with source 10/20/30 thresholds, 40-point cap, base/FAST/STRONG/SUPERMAN decay rates, retained highest tier until the meter empties, and three imported damage/fire-rate buffs; combo tier and meter are shown in the HUD
 - Increasing mission waves, enemy health/damage/reward scaling and HUD
 - Boss wave milestones and first-pass FatCook, Halloween, Haoke, Shark and Wrestler mechanics
 - All ten original main-quest milestones imported; boss missions use their matching source campaign boss-wave compositions alongside the quest boss, while rescue objectives run in the wave loop
