@@ -579,24 +579,14 @@ func _apply_combo_tier() -> void:
 func reload() -> void:
     if is_reloading or ammo >= magazine_size or reserve_ammo <= 0:
         return
+    var needed := magazine_size - ammo
+    var loaded := mini(needed, reserve_ammo)
+    ammo += loaded
+    reserve_ammo -= loaded
     is_reloading = true
-    if weapon_type.to_lower() == "shotgun":
-        while ammo < magazine_size and reserve_ammo > 0:
-            await get_tree().create_timer(reload_seconds * 0.22).timeout
-            if not is_inside_tree():
-                return
-            ammo += 1
-            reserve_ammo -= 1
-            if Input.is_action_pressed("fire"):
-                break
-    else:
-        await get_tree().create_timer(reload_seconds).timeout
-        if not is_inside_tree():
-            return
-        var needed := magazine_size - ammo
-        var loaded := mini(needed, reserve_ammo)
-        ammo += loaded
-        reserve_ammo -= loaded
+    await get_tree().create_timer(reload_seconds * 0.85).timeout
+    if not is_inside_tree():
+        return
     is_reloading = false
 
 func take_damage(amount: float) -> void:
