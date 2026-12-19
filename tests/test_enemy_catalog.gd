@@ -61,10 +61,10 @@ func _run_checks() -> void:
         failures.append("Side mission completion cash day-56 multiplier differs from source.")
     if EnemyCatalog.get_side_finish_reward(86) != int(EnemyCatalog.get_side_standard_reward_total(86)) * 4:
         failures.append("Side mission completion cash day-86 multiplier differs from source.")
-    if EnemyCatalog.get_daily_finish_reward(1, false) != int(2.0 * side_total):
-        failures.append("Ordinary daily completion cash does not match source MissionFinishReward ratioDailyA.")
-    if EnemyCatalog.get_daily_finish_reward(1, true) != int(10.0 * side_total):
-        failures.append("Crazy daily completion cash does not match source MissionFinishReward ratioDailyB.")
+    if EnemyCatalog.get_daily_finish_reward(1, false) != int(10.0 * side_total):
+        failures.append("Ordinary daily completion cash does not match the source results-panel ratioDailyB selector.")
+    if EnemyCatalog.get_daily_finish_reward(1, true) != int(2.0 * side_total):
+        failures.append("Crazy daily completion cash does not match the source results-panel ratioDailyA selector.")
 
     if failures.is_empty():
         print("EnemyCatalog checks passed: %d enemy configs, %d normal waves, %d endless patterns, %d boss milestones, %d campaign boss waves and %d daily waves." % [
