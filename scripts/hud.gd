@@ -3,6 +3,8 @@ extends CanvasLayer
 var status_label: Label
 var message_label: Label
 var message_timer := 0.0
+var boss_label: Label
+var boss_health_bar: ProgressBar
 
 func _ready() -> void:
     var root := Control.new()
@@ -32,6 +34,24 @@ func _ready() -> void:
     message_label.add_theme_color_override("font_color", Color(1.0, 0.78, 0.28))
     root.add_child(message_label)
 
+    boss_label = Label.new()
+    boss_label.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
+    boss_label.position = Vector2(-180, 145)
+    boss_label.size = Vector2(360, 28)
+    boss_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    boss_label.add_theme_font_size_override("font_size", 18)
+    boss_label.add_theme_color_override("font_color", Color(1.0, 0.45, 0.3))
+    boss_label.visible = false
+    root.add_child(boss_label)
+
+    boss_health_bar = ProgressBar.new()
+    boss_health_bar.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
+    boss_health_bar.position = Vector2(-180, 175)
+    boss_health_bar.size = Vector2(360, 14)
+    boss_health_bar.show_percentage = false
+    boss_health_bar.visible = false
+    root.add_child(boss_health_bar)
+
     var help := Label.new()
     help.text = "WASD move • Mouse aim • LMB fire • R reload • B buy weapon • 1-9 equip • V buy ammo • ESC cursor"
     help.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
@@ -49,6 +69,15 @@ func _process(delta: float) -> void:
 
 func update_status(wave: int, kills: int, alive: int, hp: float, ammo: int, reserve: int, weapon: String, cash: int, weapon_slots: int) -> void:
     status_label.text = "WAVE %02d    KILLS %03d    ZOMBIES %02d    CASH $%d\nHP %03d    %s    AMMO %03d / %03d    OWNED %d" % [wave, kills, alive, cash, int(hp), weapon, ammo, reserve, weapon_slots]
+
+func update_boss_status(boss: Node) -> void:
+    var has_boss := is_instance_valid(boss)
+    boss_label.visible = has_boss
+    boss_health_bar.visible = has_boss
+    if has_boss:
+        boss_label.text = str(boss.enemy_type).to_upper()
+        boss_health_bar.max_value = maxf(1.0, float(boss.max_health))
+        boss_health_bar.value = maxf(0.0, float(boss.health))
 
 func show_message(value: String) -> void:
     message_label.text = value
