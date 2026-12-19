@@ -553,7 +553,7 @@ func _spawn_zombie(type_name: String, spawn_kind: String, is_boss: bool = false)
 	zombie.died.connect(_on_zombie_died)
 	zombie.summon_minions_requested.connect(_on_boss_summon_requested)
 	if is_boss:
-		zombie.died.connect(func(reward: int): _on_boss_died(reward, type_name))
+		zombie.died.connect(func(_reward: int, _counts_as_player_kill: bool): _on_boss_died(0, type_name))
 	add_child(zombie)
 	zombie.global_position = Vector3(spawn_position.x + cos(angle) * jitter, spawn_position.y, spawn_position.z + sin(angle) * jitter)
 	alive_zombies += 1
@@ -574,9 +574,10 @@ func _on_boss_died(_reward: int, enemy_type: String = "") -> void:
 	if is_instance_valid(hud):
 		hud.show_message("BOSS DEFEATED — %d LEFT" % bosses_remaining)
 
-func _on_zombie_died(reward: int) -> void:
-	kills += 1
-	cash += reward
+func _on_zombie_died(reward: int, counts_as_player_kill: bool) -> void:
+	if counts_as_player_kill:
+		kills += 1
+		cash += reward
 	alive_zombies = maxi(0, alive_zombies - 1)
 	if alive_zombies == 0 and spawn_group_index >= spawn_plan.size() and spawn_group_remaining <= 0:
 		if side_quest_mode and int(active_side_quest.get("mode", 0)) in [1, 8]:
