@@ -4,6 +4,7 @@ const MainScene = preload("res://scenes/main.tscn")
 const ZombieScript = preload("res://scripts/zombie.gd")
 const EnemyCatalog = preload("res://scripts/enemy_catalog.gd")
 const SaveManagerScript = preload("res://scripts/save_manager.gd")
+const ProjectileScript = preload("res://scripts/explosive_projectile.gd")
 
 func _initialize() -> void:
     call_deferred("_run_runtime_check")
@@ -94,6 +95,22 @@ func _run_runtime_check() -> void:
         push_error("Switching weapons did not preserve each weapon ammunition inventory.")
         quit(1)
         return
+
+    var blast_target = ZombieScript.new()
+    blast_target.setup("Zombie", EnemyCatalog.get_enemy_config("Zombie"), 55.0, 9.0, false)
+    blast_target.add_to_group("zombies")
+    root.add_child(blast_target)
+    blast_target.global_position = Vector3.ZERO
+    var blast_health_before: float = blast_target.health
+    var explosive = ProjectileScript.new()
+    explosive.configure(Vector3.FORWARD, 100.0, 5.0, 20.0, RID(), Color(1.0, 0.4, 0.1))
+    root.add_child(explosive)
+    explosive.explode_at(Vector3.ZERO)
+    if blast_target.health >= blast_health_before:
+        push_error("Explosive projectile did not apply radial damage to nearby enemies.")
+        quit(1)
+        return
+    blast_target.queue_free()
 
     game.owned_weapons.erase("M16")
     game._on_campaign_completed({"weapon": "M16"}, 0)
