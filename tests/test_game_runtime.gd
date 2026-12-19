@@ -46,7 +46,7 @@ func _run_runtime_check() -> void:
         push_error("Weapon shop did not unlock and equip the first eligible source weapon.")
         quit(1)
         return
-    var cash_before_ammo := game.cash
+    var cash_before_ammo: int = game.cash
     game._buy_ammo()
     if game.player.reserve_ammo <= 50 or game.cash >= cash_before_ammo:
         push_error("Ammo purchase did not add reserve ammunition and deduct cash.")
