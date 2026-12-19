@@ -13,6 +13,7 @@ const Com2Zero1MapBuilder = preload("res://scripts/com2_zero_1_map_builder.gd")
 const Com2Normal1MapBuilder = preload("res://scripts/com2_normal_1_map_builder.gd")
 const Com2Normal2MapBuilder = preload("res://scripts/com2_normal_2_map_builder.gd")
 const Com2Normal3MapBuilder = preload("res://scripts/com2_normal_3_map_builder.gd")
+const LabBossMapBuilder = preload("res://scripts/lab_boss_map_builder.gd")
 var map_spawns_path := DEFAULT_MAP_SPAWNS_PATH
 const MapBuilder = preload("res://scripts/com2_easy_1_map_builder.gd")
 const CampaignDirectorScript = preload("res://scripts/campaign_director.gd")
@@ -209,6 +210,8 @@ func _build_selected_map(parent: Node3D) -> void:
 		Com2Normal2MapBuilder.build(parent, map_spawns)
 	elif active_map_scene.ends_with("/COM2_NORMAL_3.unity"):
 		Com2Normal3MapBuilder.build(parent, map_spawns)
+	elif active_map_scene.ends_with("/Lab_Boss_01.unity") or active_map_scene.ends_with("/Lab_Boss_02.unity"):
+		LabBossMapBuilder.build(parent, map_spawns)
 	else:
 		MapBuilder.build(parent, map_spawns)
 
@@ -230,6 +233,10 @@ func _ensure_map_for_quest(quest: Dictionary) -> void:
 			map_path = "res://data/maps/com2_normal_2_spawns.json"
 		"COM2_NORMAL_3":
 			map_path = "res://data/maps/com2_normal_3_spawns.json"
+		"Lab_Boss_01":
+			map_path = "res://data/maps/lab_boss_01_spawns.json"
+		"Lab_Boss_02":
+			map_path = "res://data/maps/lab_boss_02_spawns.json"
 		_:
 			return
 	if active_map_scene.ends_with("/" + scene_name + ".unity"):
@@ -320,7 +327,9 @@ func _spawn_zombie(type_name: String, spawn_kind: String, is_boss: bool = false)
 	var angle := randf() * TAU
 	var spawn_position := Vector3.ZERO
 	var points: Array = map_spawns.get("nest_spawns", [])
-	if spawn_kind == "grave":
+	if is_boss and map_spawns.has("boss_spawn"):
+		spawn_position = _vector3_from_data(map_spawns.get("boss_spawn", [0.0, 0.0, 0.0]))
+	elif spawn_kind == "grave":
 		var graves: Array = map_spawns.get("grave_spawns", [])
 		if not graves.is_empty():
 			spawn_position = _vector3_from_data(graves[randi() % graves.size()])
