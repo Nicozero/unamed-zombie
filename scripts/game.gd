@@ -108,6 +108,8 @@ func _ready() -> void:
 	player.current_weapon_id = ""
 	player.setup_weapon(WeaponCatalog.get_weapon(saved_weapon_id))
 	player.configure_avatar(AvatarCatalogScript.get_avatar(selected_avatar_name))
+	player.configure_skill(AvatarCatalogScript.get_skill_for_avatar(selected_avatar_name))
+	player.add_to_group("player")
 	player.health = clampf(float(saved_progress.get("health", player.max_health)), 1.0, player.max_health)
 	player.died.connect(_on_player_died)
 	hud = HudScript.new()
