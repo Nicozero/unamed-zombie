@@ -112,3 +112,8 @@ Added source-derived price calculation helpers for damage, firing-frequency, and
 ## Per-weapon upgrades (2026-12-20)
 
 Added independent damage, frequency, and clip upgrade levels to each weapon's saved inventory record. Existing saves remain compatible: absent fields default to level 1. Damage upgrades recalculate source-derived shot damage, frequency upgrades recalculate the source frequency curve, and clip upgrades interpolate between the source Clip base/max values. The game now exposes O (damage), P (frequency), and C (clip) controls and charges the weapon's configured cash or voucher currency using the source-derived price helper. Voucher balances are persisted, but this port does not yet implement source voucher-earning flows; a new save therefore starts with zero vouchers unless a balance already exists. Currency type 3 (crystal), plus Medicine/Shield special upgrade pricing, remains unsupported and is rejected rather than charged incorrectly. No Godot runtime/editor validation has been performed yet.
+
+
+## Ammo purchase currencies and battle purchases (2026-12-20)
+
+Imported the per-weapon shop and battle ammo currency types, battle ammo price, and battle ammo quantity ratio. V (shop) now charges the configured cash, voucher, or crystal balance and retains the source 19,999 total-ammo cap check before charging. N (battle) uses the battle-specific price/currency and multiplies the configured bullet quantity by battleButtleCountRatio; the Unity battle purchase path does not apply the shop's 19,999 capacity guard, so the port keeps that distinction. Cash, voucher, and crystal balances are persisted; voucher/crystal earning and purchase sources beyond these ammo/upgrade spends remain incomplete.
