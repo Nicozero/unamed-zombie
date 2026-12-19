@@ -15,6 +15,8 @@ var player
 var hud: CanvasLayer
 var wave := 0
 var kills := 0
+var cash := 0
+var owned_weapons: Array[String] = ["MP5"]
 var alive_zombies := 0
 var spawn_plan: Array = []
 var spawn_group_index := 0
@@ -40,6 +42,18 @@ func _ready() -> void:
 	add_child(hud)
 	_start_next_wave()
 
+func _unhandled_input(event: InputEvent) -> void:
+	if not event is InputEventKey or not event.pressed or event.echo or game_over:
+		return
+	if event.keycode == KEY_B:
+		_buy_next_weapon()
+	elif event.keycode == KEY_V:
+		_buy_ammo()
+	elif event.keycode >= KEY_1 and event.keycode <= KEY_9:
+		var slot := int(event.keycode - KEY_1)
+		if slot < owned_weapons.size():
+			_equip_weapon(owned_weapons[slot])
+
 func _process(delta: float) -> void:
 	if game_over:
 		return
@@ -61,7 +75,7 @@ func _process(delta: float) -> void:
 			intermission = 4.0
 			_start_next_wave()
 	if is_instance_valid(hud) and is_instance_valid(player):
-		hud.update_status(wave, kills, alive_zombies, player.health, player.ammo, player.reserve_ammo, player.weapon_name)
+		hud.update_status(wave, kills, alive_zombies, player.health, player.ammo, player.reserve_ammo, player.weapon_name, cash, owned_weapons.size())
 
 func _load_map_spawns() -> void:
 	if not FileAccess.file_exists(MAP_SPAWNS_PATH):
@@ -187,6 +201,52 @@ func _on_zombie_died(reward: int) -> void:
 		intermission = 3.0
 	if is_instance_valid(hud):
 		hud.show_message("+%d CASH" % reward)
+
+func _equip_weapon(weapon_id: String) -> void:
+	if not owned_weapons.has(weapon_id):
+		return
+	player.equip_weapon(WeaponCatalog.get_weapon(weapon_id))
+	if is_instance_valid(hud):
+		hud.show_message("EQUIPPED %s" % player.weapon_name)
+
+func _buy_next_weapon() -> void:
+	var candidates: Array = []
+	for weapon_id in WeaponCatalog.weapon_configs.keys():
+		if owned_weapons.has(weapon_id):
+			continue
+		var config: Dictionary = WeaponCatalog.get_weapon(str(weapon_id))
+		if int(config.get("unlock_day", 0)) <= wave and int(config.get("price", 0)) > 0:
+			candidates.append({"id": str(weapon_id), "config": config})
+	candidates.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		return int(a.config.get("price", 0)) < int(b.config.get("price", 0))
+	)
+	for candidate in candidates:
+		var config: Dictionary = candidate.config
+		var price := int(config.get("price", 0))
+		if cash >= price:
+			cash -= price
+			var weapon_id: String = candidate.id
+			owned_weapons.append(weapon_id)
+			_equip_weapon(weapon_id)
+			return
+	if is_instance_valid(hud):
+		hud.show_message("NOT ENOUGH CASH / WEAPON LOCKED")
+
+func _buy_ammo() -> void:
+	if not is_instance_valid(player):
+		return
+	var price := int(player.weapon_config.get("bullet_shop_price", 250))
+	var amount := int(player.weapon_config.get("buy_bullets", 90))
+	if amount <= 0:
+		amount = 90
+	if cash < price:
+		if is_instance_valid(hud):
+			hud.show_message("NEED $%d FOR AMMO" % price)
+		return
+	cash -= price
+	player.add_reserve_ammo(amount)
+	if is_instance_valid(hud):
+		hud.show_message("+%d AMMO" % amount)
 
 func _on_player_died() -> void:
 	game_over = true
