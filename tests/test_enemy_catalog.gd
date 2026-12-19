@@ -41,7 +41,7 @@ func _run_checks() -> void:
     var charmed_death_events: Array = []
     charmed_target.died.connect(func(reward: int, counts_as_player_kill: bool): charmed_death_events.append([reward, counts_as_player_kill]))
     charmed_target.take_damage(100.0, false)
-    if charmed_death_events.size() != 1 or int(charmed_death_events[0][0]) != 12 or bool(charmed_death_events[0][1]):
+    if charmed_death_events.size() != 1 or int(charmed_death_events[0][0]) != int(12.0 * float(EnemyCatalog.get_enemy_config("Zombie").get("reward_ratio", 1.0))) or bool(charmed_death_events[0][1]):
         failures.append("A zombie killed by another zombie must not award player cash or kill credit.")
     charmed_target.free()
     if not EnemyCatalog.normal_waves.has(1):
