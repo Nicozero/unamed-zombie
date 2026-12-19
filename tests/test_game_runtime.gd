@@ -388,6 +388,35 @@ func _run_runtime_check() -> void:
         quit(1)
         return
 
+    var kill_map_checks := [
+        ["kill1", 10, "COM2_KILL_1"],
+        ["kill2", 10, "COM2_KILL_2"],
+        ["kill3", 12, "COM2_KILL_3"],
+        ["kill4", 6, "COM2_KILL_4"],
+        ["kill5", 16, "COM2_KILL_5"],
+        ["kill6", 16, "COM2_KILL_6"]
+    ]
+    for check in kill_map_checks:
+        var kill_map_name: String = check[0]
+        var expected_nests: int = check[1]
+        var expected_scene: String = check[2]
+        if not game._select_standalone_map(kill_map_name):
+            push_error("Standalone " + expected_scene + " selection failed.")
+            quit(1)
+            return
+        if not game.active_map_scene.ends_with("/" + expected_scene + ".unity") or game.map_spawns.get("nest_spawns", []).size() != expected_nests:
+            push_error(expected_scene + " did not load its extracted source scene and nest count.")
+            quit(1)
+            return
+        if game.map_root.get_node_or_null("EasyVariantNest_%02d" % expected_nests) == null:
+            push_error(expected_scene + " blockout is missing its final extracted nest.")
+            quit(1)
+            return
+        if not is_finite(game.player.global_position.x) or not is_finite(game.player.global_position.z):
+            push_error(expected_scene + " player spawn is not finite.")
+            quit(1)
+            return
+
     game.player.take_damage(100000.0)
     if not game.game_over:
         push_error("Player death did not end the game.")
