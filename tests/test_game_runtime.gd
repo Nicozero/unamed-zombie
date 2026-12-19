@@ -213,7 +213,7 @@ func _run_runtime_check() -> void:
 
     game.wave = 8
     game._start_next_wave()
-    if game.wave != 9 or not game.active_map_scene.ends_with("/COM2_NORMAL_1.unity") or game.map_root.get_node_or_null("Com2Normal1Nest_06") == null or game.map_root.get_node_or_null("Normal1SewerRamp") == null:
+    if game.wave != 9 or not game.campaign.is_rescue_mission() or not is_instance_valid(game.rescue_npc) or not is_instance_valid(game.extraction_marker) or not game.active_map_scene.ends_with("/COM2_NORMAL_1.unity") or game.map_root.get_node_or_null("Com2Normal1Nest_06") == null or game.map_root.get_node_or_null("Normal1SewerRamp") == null:
         push_error("Campaign level 9 did not load the extracted COM2 NORMAL 1 rescue map.")
         quit(1)
         return
@@ -260,7 +260,7 @@ func _run_runtime_check() -> void:
 
     game.wave = 13
     game._start_next_wave()
-    if game.wave != 14 or not game.active_map_scene.ends_with("/COM2_NORMAL_2.unity") or game.map_root.get_node_or_null("Com2Normal2Nest_06") == null:
+    if game.wave != 14 or not game.campaign.is_rescue_mission() or not is_instance_valid(game.rescue_npc) or not is_instance_valid(game.extraction_marker) or not game.active_map_scene.ends_with("/COM2_NORMAL_2.unity") or game.map_root.get_node_or_null("Com2Normal2Nest_06") == null:
         push_error("Campaign level 14 did not load the extracted COM2 NORMAL 2 rescue map.")
         quit(1)
         return
@@ -281,7 +281,7 @@ func _run_runtime_check() -> void:
 
     game.wave = 18
     game._start_next_wave()
-    if game.wave != 19 or not game.active_map_scene.ends_with("/COM2_NORMAL_3.unity") or game.map_root.get_node_or_null("Com2Normal3Nest_08") == null or game.map_root.get_node_or_null("Normal3NorthPlatform") == null:
+    if game.wave != 19 or not game.campaign.is_rescue_mission() or not is_instance_valid(game.rescue_npc) or not is_instance_valid(game.extraction_marker) or not game.active_map_scene.ends_with("/COM2_NORMAL_3.unity") or game.map_root.get_node_or_null("Com2Normal3Nest_08") == null or game.map_root.get_node_or_null("Normal3NorthPlatform") == null:
         push_error("Campaign level 19 did not load the extracted COM2 NORMAL 3 elevated rescue map.")
         quit(1)
         return
