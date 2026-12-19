@@ -15,6 +15,10 @@ func _run_runtime_check() -> void:
         push_error("Main scene did not create a player.")
         quit(1)
         return
+    if game.player.weapon_name != "MP5" or game.player.ammo != 150 or game.player.reserve_ammo != 50:
+        push_error("Player did not initialize with source MP5 ammunition values.")
+        quit(1)
+        return
     if game.spawn_plan.is_empty():
         push_error("Main scene did not load the source wave plan.")
         quit(1)
