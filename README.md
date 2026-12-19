@@ -22,7 +22,7 @@ A native Godot reimplementation of the Unity project [COM-Zombies-2-Overhauled](
 - MP5 magazine capacity, starting ammunition and fire interval are initialized from the original `WeaponCfg.txt`
 - Increasing mission waves, enemy health/damage/reward scaling and HUD
 - Boss wave milestones and first-pass FatCook, Halloween, Haoke, Shark and Wrestler mechanics
-- All ten original main-quest milestones imported; rescue and boss objectives run in the wave loop
+- All ten original main-quest milestones imported; boss missions use their matching source campaign boss-wave compositions alongside the quest boss, while rescue objectives run in the wave loop
 - Rescue NPC interaction, survivor-follow behavior and extraction objective
 - Campaign completion cash and configured weapon unlock rewards
 - Procedural weapon silhouettes rebuild when equipping rifles and shotguns
