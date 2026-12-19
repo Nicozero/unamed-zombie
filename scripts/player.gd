@@ -422,6 +422,9 @@ func _update_combo(delta: float) -> void:
             combo_tier = remaining_tier
             _apply_combo_tier()
 
+func get_combo_limit() -> float:
+	return [10.0, 20.0, 30.0, 40.0][clampi(combo_tier, 0, 3)]
+
 func _apply_combo_tier() -> void:
     combo_damage_ratio = 1.0
     combo_rate_ratio = 1.0
