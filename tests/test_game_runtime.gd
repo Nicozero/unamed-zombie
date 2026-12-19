@@ -61,6 +61,13 @@ func _run_runtime_check() -> void:
         quit(1)
         return
 
+    game.wave = 44
+    game._start_next_wave()
+    var boss_groups: Array = game.spawn_plan.filter(func(group): return bool(group.get("boss", false)))
+    if game.wave != 45 or boss_groups.size() != 1 or boss_groups[0].get("type", "") != "FatCook":
+        push_error("Wave director did not append the source day-45 FatCook boss encounter.")
+        quit(1)
+        return
     game.player.take_damage(100000.0)
     if not game.game_over:
         push_error("Player death did not end the game.")
