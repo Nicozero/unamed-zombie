@@ -191,6 +191,7 @@ func _update_weapon_sight_origin(reset_position: bool) -> void:
 	weapon_stretch_max = stretch_base + float(weapon_stretch_level - 1) * (stretch_max - stretch_base) / float(maxi(1, max_level - 1))
 	var configured_origin := float(weapon_config.get("stretch_range", 0.0))
 	weapon_sight_origin = minf(configured_origin, weapon_stretch_max)
+	weapon_sight_stretch_limit = weapon_stretch_max
 	if reset_position:
 		weapon_sight_position = weapon_sight_origin
 
@@ -412,7 +413,9 @@ func fire() -> void:
     fire_cooldown = fire_interval
     var hit_any := false
     var weapon_type_lower := weapon_type.to_lower()
-    var direction: Vector3 = _get_recoil_fire_direction()
+    var direction: Vector3 = -camera.global_transform.basis.z
+    if weapon_type_lower == "rifle" or weapon_type_lower == "pistol" or weapon_type_lower == "gatling":
+        direction = _get_recoil_fire_direction()
     _apply_weapon_recoil()
     if weapon_type_lower == "icegun":
         _fire_ice_beam(direction)
