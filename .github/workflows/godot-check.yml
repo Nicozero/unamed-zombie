@@ -48,6 +48,8 @@ jobs:
 
       - name: Test imported weapon configuration
         run: Godot_v4.7.2-stable_linux.x86_64 --headless --path . --script res://tests/test_weapon_catalog.gd
+      - name: Test weapon upgrade progression and persistence
+        run: Godot_v4.7.2-stable_linux.x86_64 --headless --path . --script res://tests/test_weapon_progression.gd
 
       - name: Test imported side-quest configuration
         run: Godot_v4.7.2-stable_linux.x86_64 --headless --path . --script res://tests/test_side_quest_catalog.gd
