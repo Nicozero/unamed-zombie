@@ -65,4 +65,5 @@ func _complete_active(reward: int) -> void:
 	reward_cash = reward
 	active_quest = {}
 	rescue_ready = false
+	rescue_person_found = false
 	mission_completed.emit(finished, reward)
