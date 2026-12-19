@@ -27,6 +27,8 @@ A native Godot reimplementation of the Unity project [COM-Zombies-2-Overhauled](
 - Rescue NPC interaction, survivor-follow behavior and extraction objective
 - Campaign completion cash and configured weapon unlock rewards
 - Procedural weapon silhouettes rebuild when equipping rifles and shotguns
+- RPG, M32 and IonCannon fire moving explosive projectiles with source-configured blast radii
+- IceGun applies the source-configured freeze duration to enemies
 - Automatic save/restore for wave, kills, cash, health, owned weapons, ammo inventories and completed campaign milestones
 
 ## Controls
