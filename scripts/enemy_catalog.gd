@@ -170,6 +170,13 @@ static func get_daily_wave(level: int) -> Array:
 static func get_campaign_boss_wave(level: int) -> Array:
 	return campaign_boss_waves.get(level, []).duplicate(true)
 
+static func get_campaign_wave(level: int, boss_mission: bool = false) -> Array:
+	if boss_mission:
+		var boss_wave := get_campaign_boss_wave(level)
+		if not boss_wave.is_empty():
+			return boss_wave
+	return get_wave(level)
+
 static func get_endless_boss_wave(level: int) -> Array:
 	return endless_boss_waves.get(level, []).duplicate(true)
 
