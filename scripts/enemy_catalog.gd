@@ -16,6 +16,7 @@ static var campaign_boss_waves: Dictionary = {}
 static var daily_waves: Dictionary = {}
 static var standard_reward_parameters: Dictionary = {"para_a": -13875.70021, "para_b": -48.37001713, "para_c": 50.0, "para_k": -1.5}
 static var mission_reward_ratios: Dictionary = {"main": 0.0, "side": 1.0, "daily_a": 0.7, "daily_b": 2.0}
+static var mission_finish_reward_ratios: Dictionary = {"side": 3.5, "daily_a": 2.0, "daily_b": 10.0}
 static var standard_enemy_counts: Array[Dictionary] = []
 static var main_difficulty: Dictionary = {}
 
@@ -28,6 +29,7 @@ static func load_all() -> void:
 	daily_waves.clear()
 	standard_reward_parameters = {"para_a": -13875.70021, "para_b": -48.37001713, "para_c": 50.0, "para_k": -1.5}
 	mission_reward_ratios = {"main": 0.0, "side": 1.0, "daily_a": 0.7, "daily_b": 2.0}
+	mission_finish_reward_ratios = {"side": 3.5, "daily_a": 2.0, "daily_b": 10.0}
 	standard_enemy_counts.clear()
 	main_difficulty.clear()
 	_load_enemy_configs()
@@ -59,6 +61,12 @@ static func _load_enemy_configs() -> void:
 					"side": _number(parser, "ratioSide", 1.0),
 					"daily_a": _number(parser, "ratioDailyA", 0.7),
 					"daily_b": _number(parser, "ratioDailyB", 2.0)
+				}
+			elif node_name == "MissionFinishReward":
+				mission_finish_reward_ratios = {
+					"side": _number(parser, "ratioSide", 3.5),
+					"daily_a": _number(parser, "ratioDailyA", 2.0),
+					"daily_b": _number(parser, "ratioDailyB", 10.0)
 				}
 			elif node_name == "StandardMonsterCount":
 				standard_enemy_counts.append({
@@ -260,6 +268,29 @@ static func get_side_standard_reward(day_level: int) -> float:
 	var para_k := float(standard_reward_parameters.get("para_k", -1.5))
 	var base_reward := para_a * pow(level - para_b, para_k) + para_c
 	return maxf(0.0, base_reward * float(mission_reward_ratios.get("side", 1.0)))
+
+static func get_side_standard_reward_total(day_level: int) -> float:
+	var side_ratio := float(mission_reward_ratios.get("side", 1.0))
+	if is_zero_approx(side_ratio):
+		return 0.0
+	var raw_standard_reward := get_side_standard_reward(day_level) / side_ratio
+	return raw_standard_reward * get_standard_enemy_count(day_level)
+
+static func get_side_finish_reward(day_level: int) -> int:
+	var total := get_side_standard_reward_total(day_level)
+	var result := int(float(mission_finish_reward_ratios.get("side", 3.5)) * total / 1.5)
+	if day_level > 85:
+		return int(total) * 4
+	if day_level > 55:
+		return int(total) * 3
+	if day_level > 35:
+		return int(total) * 2
+	return result
+
+static func get_daily_finish_reward(day_level: int, crazy_daily: bool = false) -> int:
+	var ratio_key := "daily_b" if crazy_daily else "daily_a"
+	var ratio := float(mission_finish_reward_ratios.get(ratio_key, 10.0 if crazy_daily else 2.0))
+	return int(ratio * get_side_standard_reward_total(day_level))
 
 static func get_daily_standard_reward(day_level: int, crazy_daily: bool = false) -> float:
 	var side_reward := get_side_standard_reward(day_level)
