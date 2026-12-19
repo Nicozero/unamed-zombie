@@ -279,15 +279,18 @@ func _on_player_died() -> void:
 	if is_instance_valid(hud):
 		hud.show_message("YOU DIED — KILLS: %d" % kills)
 
-func _on_boss_summon_requested(minion_type: String, count: int) -> void:
+func _on_boss_summon_requested(minion_type: String, count: int, boss_origin: Vector3) -> void:
 	if game_over:
 		return
 	var graves: Array = map_spawns.get("grave_spawns", [])
-	var spawn_position := Vector3.ZERO
-	if not graves.is_empty():
-		spawn_position = _vector3_from_data(graves[0])
-	else:
-		spawn_position = Vector3(8.0, 0.0, 8.0)
+	var spawn_position := Vector3(8.0, 0.0, 8.0)
+	var nearest_distance := INF
+	for grave_data in graves:
+		var candidate := _vector3_from_data(grave_data)
+		var distance := candidate.distance_squared_to(boss_origin)
+		if distance < nearest_distance:
+			nearest_distance = distance
+			spawn_position = candidate
 	for index in range(count):
 		var minion_name := minion_type
 		_spawn_minion(minion_name, spawn_position, index)
