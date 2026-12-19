@@ -56,7 +56,7 @@ func on_wave_cleared() -> bool:
 func extract() -> bool:
 	if not is_rescue_mission() or not rescue_ready:
 		return false
-	_complete_active(EnemyCatalog.get_main_finish_reward(int(active_quest.get("level", 0))))
+	_complete_active(0)
 	return true
 
 func _complete_active(reward: int) -> void:
