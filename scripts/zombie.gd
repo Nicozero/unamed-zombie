@@ -1,78 +1,166 @@
 extends CharacterBody3D
 class_name ZombieEnemy
 
-signal died
+signal died(reward: int)
 
-@export var max_health := 65.0
-@export var move_speed := 2.0
-@export var attack_damage := 9.0
-@export var attack_range := 1.65
-var health := 65.0
+const BASE_HP := 55.0
+const BASE_DAMAGE := 9.0
+
+@export var enemy_type := "Zombie"
+@export var max_health := BASE_HP
+@export var move_speed := 2.8
+@export var attack_damage := BASE_DAMAGE
+@export var attack_range := 1.2
+@export var view_range := 20.0
+@export var attack_interval := 1.6
+@export var reward_value := 8
+@export var explode_range := 3.0
+
+var health := BASE_HP
 var target: Node3D
 var attack_timer := 0.0
 var gravity := 18.0
 var is_dead := false
+var _configured := false
+
+func setup(type_name: String, config: Dictionary, standard_hp: float, standard_dps: float) -> void:
+	enemy_type = type_name
+	max_health = maxf(1.0, standard_hp * float(config.get("hp_ratio", 1.0)))
+	health = max_health
+	move_speed = float(config.get("move_speed", 2.8))
+	attack_damage = standard_dps * float(config.get("damage_ratio", 1.0))
+	attack_range = float(config.get("attack_range", 1.2))
+	view_range = float(config.get("view_range", 20.0))
+	attack_interval = maxf(0.25, float(config.get("attack_frequency", 1.6)))
+	reward_value = int(standard_dps * 2.0 * float(config.get("reward_ratio", 1.0)))
+	var extra: Dictionary = config.get("extra", {})
+	explode_range = float(extra.get("explodeRange", 3.0))
+	_configured = true
 
 func _ready() -> void:
-    collision_layer = 1
-    collision_mask = 1
-    var collider := CollisionShape3D.new()
-    var capsule := CapsuleShape3D.new()
-    capsule.radius = 0.42
-    capsule.height = 1.75
-    collider.shape = capsule
-    collider.position.y = 0.88
-    add_child(collider)
+	if not _configured:
+		health = max_health
+	_build_body()
 
-    var visual := MeshInstance3D.new()
-    var mesh := CapsuleMesh.new()
-    mesh.radius = 0.4
-    mesh.height = 1.7
-    visual.mesh = mesh
-    visual.position.y = 0.88
-    var mat := StandardMaterial3D.new()
-    mat.albedo_color = Color(0.35, 0.48, 0.28)
-    mat.roughness = 0.95
-    visual.material_override = mat
-    add_child(visual)
+func _build_body() -> void:
+	collision_layer = 1
+	collision_mask = 1
+	var collider := CollisionShape3D.new()
+	var capsule := CapsuleShape3D.new()
+	capsule.radius = 0.42
+	capsule.height = 1.75
+	collider.shape = capsule
+	collider.position.y = 0.88
+	add_child(collider)
 
-    var head := MeshInstance3D.new()
-    var head_mesh := SphereMesh.new()
-    head_mesh.radius = 0.25
-    head_mesh.height = 0.5
-    head.mesh = head_mesh
-    head.position = Vector3(0, 1.82, 0)
-    head.material_override = mat
-    add_child(head)
+	var visual := MeshInstance3D.new()
+	var mesh := CapsuleMesh.new()
+	mesh.radius = 0.4
+	mesh.height = 1.7
+	visual.mesh = mesh
+	visual.position.y = 0.88
+	var material := StandardMaterial3D.new()
+	material.albedo_color = _body_color()
+	material.roughness = 0.95
+	visual.material_override = material
+	add_child(visual)
+
+	var head := MeshInstance3D.new()
+	var head_mesh := SphereMesh.new()
+	head_mesh.radius = 0.25
+	head_mesh.height = 0.5
+	head.mesh = head_mesh
+	head.position = Vector3(0, 1.82, 0)
+	head.material_override = material
+	add_child(head)
+
+func _body_color() -> Color:
+	if enemy_type.begins_with("Nurse"):
+		return Color(0.72, 0.78, 0.68)
+	if enemy_type.begins_with("Boomer"):
+		return Color(0.65, 0.34, 0.18)
+	if enemy_type.begins_with("Clown"):
+		return Color(0.62, 0.25, 0.32)
+	if enemy_type.ends_with("_E"):
+		return Color(0.48, 0.23, 0.2)
+	if enemy_type in ["FatCook", "Haoke_A", "Haoke_B", "Wrestler", "Shark"]:
+		return Color(0.38, 0.28, 0.22)
+	return Color(0.35, 0.48, 0.28)
 
 func _physics_process(delta: float) -> void:
-    if is_dead:
-        return
-    attack_timer = maxf(0.0, attack_timer - delta)
-    if not is_on_floor():
-        velocity.y -= gravity * delta
-    if is_instance_valid(target):
-        var offset := target.global_position - global_position
-        offset.y = 0
-        var distance := offset.length()
-        if distance > attack_range:
-            var direction := offset.normalized()
-            velocity.x = direction.x * move_speed
-            velocity.z = direction.z * move_speed
-            look_at(Vector3(target.global_position.x, global_position.y, target.global_position.z), Vector3.UP)
-        else:
-            velocity.x = move_toward(velocity.x, 0.0, move_speed * 5.0 * delta)
-            velocity.z = move_toward(velocity.z, 0.0, move_speed * 5.0 * delta)
-            if attack_timer <= 0.0 and target.has_method("take_damage"):
-                target.take_damage(attack_damage)
-                attack_timer = 1.0
-    move_and_slide()
+	if is_dead or not is_instance_valid(target):
+		return
+	attack_timer = maxf(0.0, attack_timer - delta)
+	if not is_on_floor():
+		velocity.y -= gravity * delta
+	var offset := target.global_position - global_position
+	offset.y = 0.0
+	var distance := offset.length()
+	if distance > view_range:
+		velocity.x = move_toward(velocity.x, 0.0, move_speed * 4.0 * delta)
+		velocity.z = move_toward(velocity.z, 0.0, move_speed * 4.0 * delta)
+	elif _is_ranged_type() and distance <= attack_range:
+		velocity.x = move_toward(velocity.x, 0.0, move_speed * 5.0 * delta)
+		velocity.z = move_toward(velocity.z, 0.0, move_speed * 5.0 * delta)
+		_face_target()
+		if attack_timer <= 0.0:
+			_ranged_attack()
+	else:
+		if distance > attack_range:
+			var direction := offset.normalized()
+			velocity.x = direction.x * move_speed
+			velocity.z = direction.z * move_speed
+			if distance > 0.05:
+				_face_target()
+		else:
+			velocity.x = move_toward(velocity.x, 0.0, move_speed * 5.0 * delta)
+			velocity.z = move_toward(velocity.z, 0.0, move_speed * 5.0 * delta)
+			if attack_timer <= 0.0:
+				_melee_attack()
+	move_and_slide()
+
+func _is_ranged_type() -> bool:
+	return enemy_type.begins_with("Nurse") or enemy_type.begins_with("Clown")
+
+func _face_target() -> void:
+	if not is_instance_valid(target):
+		return
+	look_at(Vector3(target.global_position.x, global_position.y, target.global_position.z), Vector3.UP)
+
+func _melee_attack() -> void:
+	if enemy_type.begins_with("Boomer"):
+		_explode()
+		return
+	if target.has_method("take_damage"):
+		target.take_damage(attack_damage)
+	attack_timer = attack_interval
+
+func _ranged_attack() -> void:
+	if target.has_method("take_damage"):
+		var target_distance := global_position.distance_to(target.global_position)
+		if target_distance <= attack_range + 0.5:
+			var ray_start := global_position + Vector3.UP * 1.0
+			var ray_end := target.global_position + Vector3.UP * 1.0
+			var query := PhysicsRayQueryParameters3D.create(ray_start, ray_end)
+			query.exclude = [get_rid()]
+			var hit := get_world_3d().direct_space_state.intersect_ray(query)
+			if hit.is_empty() or hit.get("collider") == target:
+				target.take_damage(attack_damage)
+	attack_timer = attack_interval
+
+func _explode() -> void:
+	is_dead = true
+	if is_instance_valid(target) and global_position.distance_to(target.global_position) <= explode_range:
+		if target.has_method("take_damage"):
+			target.take_damage(attack_damage)
+	died.emit(reward_value)
+	queue_free()
 
 func take_damage(amount: float) -> void:
-    if is_dead:
-        return
-    health -= amount
-    if health <= 0.0:
-        is_dead = true
-        died.emit()
-        queue_free()
+	if is_dead:
+		return
+	health -= amount
+	if health <= 0.0:
+		is_dead = true
+		died.emit(reward_value)
+		queue_free()
