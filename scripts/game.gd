@@ -202,6 +202,7 @@ func _spawn_zombie(type_name: String, spawn_kind: String, is_boss: bool = false)
 	if is_boss:
 		zombie.add_to_group("bosses")
 	zombie.died.connect(_on_zombie_died)
+	zombie.summon_minions_requested.connect(_on_boss_summon_requested)
 	if is_boss:
 		zombie.died.connect(_on_boss_died)
 	add_child(zombie)
@@ -277,3 +278,36 @@ func _on_player_died() -> void:
 	game_over = true
 	if is_instance_valid(hud):
 		hud.show_message("YOU DIED — KILLS: %d" % kills)
+
+func _on_boss_summon_requested(minion_type: String, count: int) -> void:
+	if game_over:
+		return
+	var graves: Array = map_spawns.get("grave_spawns", [])
+	var spawn_position := Vector3.ZERO
+	if not graves.is_empty():
+		spawn_position = _vector3_from_data(graves[0])
+	else:
+		spawn_position = Vector3(8.0, 0.0, 8.0)
+	for index in range(count):
+		var minion_name := minion_type
+		if minion_name == "Halloween_Sub":
+			minion_name = "HalloweenSub"
+		elif minion_name == "Halloween_Sub_E":
+			minion_name = "HalloweenSub_E"
+		_spawn_minion(minion_name, spawn_position, index)
+	if is_instance_valid(hud):
+		hud.show_message("BOSS SUMMONED %d MINIONS" % count)
+
+func _spawn_minion(type_name: String, origin: Vector3, index: int) -> void:
+	var minion = ZombieScript.new()
+	minion.name = "%s_Summoned_%d" % [type_name, index]
+	var config := EnemyCatalog.get_enemy_config(type_name)
+	minion.setup(type_name, config, STANDARD_ENEMY_HP, STANDARD_ENEMY_DPS, false)
+	minion.target = player
+	minion.add_to_group("zombies")
+	minion.died.connect(_on_zombie_died)
+	minion.summon_minions_requested.connect(_on_boss_summon_requested)
+	add_child(minion)
+	var angle := TAU * float(index) / 8.0
+	minion.global_position = origin + Vector3(cos(angle) * 2.0, 0.0, sin(angle) * 2.0)
+	alive_zombies += 1
