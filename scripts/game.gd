@@ -3,11 +3,12 @@ extends Node3D
 const PlayerScript = preload("res://scripts/player.gd")
 const ZombieScript = preload("res://scripts/zombie.gd")
 const HudScript = preload("res://scripts/hud.gd")
+const EnemyCatalog = preload("res://scripts/enemy_catalog.gd")
 
 const STANDARD_ENEMY_HP := 55.0
 const STANDARD_ENEMY_DPS := 9.0
 
-var player: SurvivorPlayer
+var player
 var hud: CanvasLayer
 var wave := 0
 var kills := 0
@@ -130,7 +131,7 @@ func _advance_spawn_plan() -> void:
 		intermission = 3.0
 
 func _spawn_zombie(type_name: String, spawn_kind: String) -> void:
-	var zombie: ZombieEnemy = ZombieScript.new()
+	var zombie = ZombieScript.new()
 	zombie.name = "%s_%d" % [type_name, kills + alive_zombies + spawn_group_index]
 	var config := EnemyCatalog.get_enemy_config(type_name)
 	zombie.setup(type_name, config, STANDARD_ENEMY_HP, STANDARD_ENEMY_DPS)
