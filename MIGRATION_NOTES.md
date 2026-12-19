@@ -107,3 +107,8 @@ The Unity WeaponData.BuyBulletShop path rejects a purchase when total ammunition
 ## Weapon upgrade price curves (2026-12-20)
 
 Added source-derived price calculation helpers for damage, firing-frequency, and magazine-capacity upgrades. They select the standard cash or voucher price curve according to each weapon's UpgradeCurrencyType, use the next upgrade level, and apply the weapon's upPriceRatio and track-specific upDamagePriceRatio, upFrequencyPriceRatio, or upClipPriceRatio. The helpers return zero at maximum level or for an unsupported track. The source's special Medicine/Shield pricing branches are not yet implemented, and these calculations are not yet wired to a player-facing upgrade flow or persistent per-weapon upgrade levels.
+
+
+## Per-weapon upgrades (2026-12-20)
+
+Added independent damage, frequency, and clip upgrade levels to each weapon's saved inventory record. Existing saves remain compatible: absent fields default to level 1. Damage upgrades recalculate source-derived shot damage, frequency upgrades recalculate the source frequency curve, and clip upgrades interpolate between the source Clip base/max values. The game now exposes O (damage), P (frequency), and C (clip) controls and charges the weapon's configured cash or voucher currency using the source-derived price helper. Voucher balances are persisted, but this port does not yet implement source voucher-earning flows; a new save therefore starts with zero vouchers unless a balance already exists. Currency type 3 (crystal), plus Medicine/Shield special upgrade pricing, remains unsupported and is rejected rather than charged incorrectly. No Godot runtime/editor validation has been performed yet.
