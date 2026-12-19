@@ -203,11 +203,7 @@ func _start_next_wave() -> void:
 			return
 	else:
 		var quest := campaign.begin_for_wave(wave)
-		spawn_plan = EnemyCatalog.get_wave(wave)
-		if not quest.is_empty() and campaign.is_boss_mission():
-			var campaign_boss_groups := EnemyCatalog.get_campaign_boss_wave(wave)
-			if not campaign_boss_groups.is_empty():
-				spawn_plan = campaign_boss_groups
+		spawn_plan = EnemyCatalog.get_campaign_wave(wave, not quest.is_empty() and campaign.is_boss_mission())
 		var boss_groups := EnemyCatalog.get_endless_boss_wave(wave)
 		for boss_group in boss_groups:
 			var marked_group: Dictionary = boss_group.duplicate(true)
