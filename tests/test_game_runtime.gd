@@ -221,6 +221,17 @@ func _run_runtime_check() -> void:
         push_error("COM2 NORMAL 1 player or survivor did not use its source transform.")
         quit(1)
         return
+    var normal1_nests: Array = game.map_spawns["nest_spawns"]
+    game.map_spawns["nest_spawns"] = [[31.184433, -2.8935547, -20.074247]]
+    game._spawn_zombie("Zombie", "nest")
+    var spawn_probe = game.get_child(game.get_child_count() - 1)
+    if absf(spawn_probe.global_position.y - (-2.8935547)) > 0.01:
+        push_error("COM2 NORMAL 1 sewer nest spawn did not preserve its lower channel elevation.")
+        quit(1)
+        return
+    spawn_probe.queue_free()
+    game.alive_zombies = maxi(0, game.alive_zombies - 1)
+    game.map_spawns["nest_spawns"] = normal1_nests
     game.player.global_position = game.rescue_npc.global_position
     game._try_extract()
     if not game.campaign.rescue_person_found:
