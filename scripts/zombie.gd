@@ -2,6 +2,7 @@ extends CharacterBody3D
 class_name ZombieEnemy
 
 signal died(reward: int)
+signal summon_minions_requested(minion_type: String, count: int)
 
 const BASE_HP := 55.0
 const BASE_DAMAGE := 9.0
@@ -23,6 +24,11 @@ var gravity := 18.0
 var is_dead := false
 var is_boss := false
 var _configured := false
+var _boss_phase_triggered := false
+var _boss_skill_timer := 0.0
+var _boss_rush_timer := 0.0
+var _boss_rushing := false
+var _boss_rush_direction := Vector3.ZERO
 
 func setup(type_name: String, config: Dictionary, standard_hp: float, standard_dps: float, boss: bool = false) -> void:
 	enemy_type = type_name
@@ -103,6 +109,21 @@ func _physics_process(delta: float) -> void:
 	if is_dead or not is_instance_valid(target):
 		return
 	attack_timer = maxf(0.0, attack_timer - delta)
+	if is_boss:
+		_boss_skill_timer = maxf(0.0, _boss_skill_timer - delta)
+		_boss_rush_timer = maxf(0.0, _boss_rush_timer - delta)
+		if _boss_rushing:
+			velocity.x = _boss_rush_direction.x * move_speed * 3.2
+			velocity.z = _boss_rush_direction.z * move_speed * 3.2
+			if _boss_rush_timer <= 0.0:
+				_boss_rushing = false
+				attack_timer = attack_interval
+			move_and_slide()
+			return
+		if _boss_skill_timer <= 0.0 and enemy_type in ["Haoke_A", "Haoke_B", "Shark"] and global_position.distance_to(target.global_position) > 4.0 and global_position.distance_to(target.global_position) < 15.0:
+			_start_boss_rush(offset)
+			move_and_slide()
+			return
 	if not is_on_floor():
 		velocity.y -= gravity * delta
 	var offset := target.global_position - global_position
@@ -171,8 +192,31 @@ func _explode() -> void:
 func take_damage(amount: float) -> void:
 	if is_dead:
 		return
+	var previous_health := health
 	health -= amount
+	if is_boss and not _boss_phase_triggered and previous_health > max_health * 0.5 and health <= max_health * 0.5:
+		_boss_phase_triggered = true
+		_trigger_boss_phase()
 	if health <= 0.0:
 		is_dead = true
 		died.emit(reward_value)
 		queue_free()
+
+func _trigger_boss_phase() -> void:
+	if enemy_type in ["FatCook", "FatCook_E"]:
+		var minion_type := "Boomer_Timer_E" if enemy_type.ends_with("_E") else "Boomer_Timer"
+		var minion_count := 12 if enemy_type.ends_with("_E") else 8
+		summon_minions_requested.emit(minion_type, minion_count)
+	elif enemy_type in ["Halloween", "Halloween_E"]:
+		var minion_type := "Halloween_Sub_E" if enemy_type.ends_with("_E") else "Halloween_Sub"
+		var minion_count := 3 if enemy_type.ends_with("_E") else 2
+		summon_minions_requested.emit(minion_type, minion_count)
+	_boss_skill_timer = 5.0
+
+func _start_boss_rush(direction: Vector3) -> void:
+	_boss_rushing = true
+	_boss_rush_direction = direction.normalized()
+	_boss_rush_timer = 1.25
+	_boss_skill_timer = 8.0
+	if is_instance_valid(target) and global_position.distance_to(target.global_position) < attack_range + 2.0 and target.has_method("take_damage"):
+		target.take_damage(attack_damage * 1.8)
