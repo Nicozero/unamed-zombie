@@ -239,6 +239,14 @@ static func get_standard_enemy_count(day_level: int) -> float:
 		return 0.0
 	return float(selected.base) + float(selected.para) * float(day_level - int(selected.level))
 
+static func get_main_finish_reward(day_level: int) -> int:
+	var selected: Dictionary = {}
+	for key in main_difficulty.keys():
+		if day_level >= int(key) and (selected.is_empty() or int(key) > int(selected.get("level", 0))):
+			selected = main_difficulty[key].duplicate(true)
+			selected["level"] = int(key)
+	return int(selected.get("finish_reward", 0.0))
+
 static func get_main_standard_reward(day_level: int) -> float:
 	var selected: Dictionary = {}
 	for key in main_difficulty.keys():
