@@ -118,6 +118,8 @@ func _physics_process(delta: float) -> void:
 			if _boss_rush_timer <= 0.0:
 				_boss_rushing = false
 				attack_timer = attack_interval
+				if is_instance_valid(target) and global_position.distance_to(target.global_position) <= 3.5 and target.has_method("take_damage"):
+					target.take_damage(attack_damage * 1.8)
 			move_and_slide()
 			return
 		if _boss_skill_timer <= 0.0 and enemy_type in ["Haoke_A", "Haoke_B", "Shark"] and global_position.distance_to(target.global_position) > 4.0 and global_position.distance_to(target.global_position) < 15.0:
@@ -218,5 +220,3 @@ func _start_boss_rush(direction: Vector3) -> void:
 	_boss_rush_direction = direction.normalized()
 	_boss_rush_timer = 1.25
 	_boss_skill_timer = 8.0
-	if is_instance_valid(target) and global_position.distance_to(target.global_position) < attack_range + 2.0 and target.has_method("take_damage"):
-		target.take_damage(attack_damage * 1.8)
