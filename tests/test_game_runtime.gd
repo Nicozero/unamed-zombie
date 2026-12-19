@@ -5,6 +5,7 @@ const ZombieScript = preload("res://scripts/zombie.gd")
 const EnemyCatalog = preload("res://scripts/enemy_catalog.gd")
 const SaveManagerScript = preload("res://scripts/save_manager.gd")
 const ProjectileScript = preload("res://scripts/explosive_projectile.gd")
+const DamageDummyScript = preload("res://tests/damage_dummy.gd")
 
 func _initialize() -> void:
     call_deferred("_run_runtime_check")
@@ -96,8 +97,7 @@ func _run_runtime_check() -> void:
         quit(1)
         return
 
-    var blast_target = ZombieScript.new()
-    blast_target.setup("Zombie", EnemyCatalog.get_enemy_config("Zombie"), 55.0, 9.0, false)
+    var blast_target = DamageDummyScript.new()
     blast_target.add_to_group("zombies")
     root.add_child(blast_target)
     blast_target.global_position = Vector3.ZERO
