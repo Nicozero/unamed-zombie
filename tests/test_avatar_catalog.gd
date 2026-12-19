@@ -36,6 +36,8 @@ func _run_checks() -> void:
 		failures.append("Cowboy skill lookup did not resolve Scarecrow.")
 	if AvatarCatalogScript.combo_configs.size() != 3 or AvatarCatalogScript.exp_configs.size() != 4:
 		failures.append("Avatar combo or experience progression curves are incomplete.")
+	if not is_equal_approx(float(AvatarCatalogScript.combo_configs[0].get("DmgRatio", 0.0)), 1.1) or not is_equal_approx(float(AvatarCatalogScript.combo_configs[2].get("RateRatio", 0.0)), 1.10):
+		failures.append("Combo damage/fire-rate multipliers differ from source AvatarCombo values.")
 	if not AvatarCatalogScript.global_configs.has("SkillUpPriceCfg"):
 		failures.append("Skill upgrade pricing parameters were not imported.")
 	elif not is_equal_approx(float(AvatarCatalogScript.global_configs.SkillUpPriceCfg.get("ParaA", 0.0)), 3.43069):
