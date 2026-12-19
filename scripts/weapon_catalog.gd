@@ -18,6 +18,8 @@ static func load_all() -> void:
 				active_name = parser.get_named_attribute_value_safe("weapon_name")
 				weapon_configs[active_name] = {
 					"name": active_name,
+					"display_name": parser.get_named_attribute_value_safe("showName"),
+					"price": int(_number(parser, "price", 0.0)),
 					"type": parser.get_named_attribute_value_safe("type"),
 					"damage_ratio": _number(parser, "dmgRatio", 1.0),
 					"initial_bullets": int(_number(parser, "initBullet", 90.0)),
@@ -27,6 +29,7 @@ static func load_all() -> void:
 					"fire_interval": 0.15,
 					"magazine_size": 30,
 					"range": 70.0,
+					"unlock_day": int(_number(parser, "unlockDay", 0.0)),
 					"stretch_max": 0.0
 				}
 			elif not active_name.is_empty():
