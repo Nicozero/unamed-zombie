@@ -140,7 +140,7 @@ func apply_avatar_progression(levels: Dictionary) -> void:
 	var speed_max := float(speed_stats.get("max", speed_base))
 	move_speed = lerpf(speed_base, speed_max, float(avatar_level - 1) / float(maxi(1, max_level - 1)))
 	health = max_health
-	base_weapon_damage = 34.0 * float(weapon_config.get("damage_ratio", 1.0)) * avatar_damage_multiplier
+	base_weapon_damage = WeaponCatalogScript.get_weapon_damage_per_shot(weapon_config, weapon_damage_level) * avatar_damage_multiplier
 	weapon_damage = base_weapon_damage * combo_damage_ratio
 
 func configure_skill(config: Dictionary, level: int = 1) -> void:
