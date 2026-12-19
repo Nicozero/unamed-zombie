@@ -709,24 +709,46 @@ func _upgrade_avatar_skill() -> void:
 func _buy_next_weapon() -> void:
 	var chosen_id := ""
 	var chosen_price := 2147483647
+	var chosen_currency_type := 1
 	for weapon_id in WeaponCatalog.weapon_configs.keys():
 		if owned_weapons.has(str(weapon_id)):
 			continue
 		var config: Dictionary = WeaponCatalog.get_weapon(str(weapon_id))
 		var price := int(config.get("price", 0))
 		var unlock_wave := int(config.get("unlock_day", 0))
-		var currency_type := float(config.get("buy_currency_type", 1.0))
-		if is_equal_approx(currency_type, 1.0) and price > 0 and unlock_wave >= 0 and unlock_wave <= wave and price < chosen_price:
+		var currency_type := int(config.get("buy_currency_type", 1))
+		if currency_type < 1 or currency_type > 3 or price <= 0 or unlock_wave < 0 or unlock_wave > wave:
+			continue
+		if price < chosen_price:
 			chosen_id = str(weapon_id)
 			chosen_price = price
-	if chosen_id.is_empty() or cash < chosen_price:
+			chosen_currency_type = currency_type
+	if chosen_id.is_empty():
 		if is_instance_valid(hud):
-			hud.show_message("NOT ENOUGH CASH / WEAPON LOCKED")
+			hud.show_message("NO AVAILABLE WEAPON")
 		return
-	cash -= chosen_price
+	var balance := cash
+	var currency_name := "CASH"
+	if chosen_currency_type == 2:
+		balance = vouchers
+		currency_name = "VOUCHERS"
+	elif chosen_currency_type == 3:
+		balance = crystals
+		currency_name = "CRYSTALS"
+	if balance < chosen_price:
+		if is_instance_valid(hud):
+			hud.show_message("NEED %d %s FOR WEAPON" % [chosen_price, currency_name])
+		return
+	if chosen_currency_type == 1:
+		cash -= chosen_price
+	elif chosen_currency_type == 2:
+		vouchers -= chosen_price
+	else:
+		crystals -= chosen_price
 	owned_weapons.append(chosen_id)
 	_equip_weapon(chosen_id)
 	_save_progress()
+
 
 func _upgrade_weapon(track: String) -> void:
 	if not is_instance_valid(player):
