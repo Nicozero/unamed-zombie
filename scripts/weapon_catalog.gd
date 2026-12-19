@@ -2,7 +2,9 @@ extends RefCounted
 class_name WeaponCatalog
 
 const WEAPON_CONFIG_PATH := "res://data/WeaponCfg.xml"
+const STANDARD_CONFIG_PATH := "res://data/StandardWeaponCfg.xml"
 static var weapon_configs: Dictionary = {}
+static var standard_weapon_curves: Dictionary = {"StandardWeaponDps": [], "StandardWeaponPrice": [], "StandardWeaponVoucher": []}
 
 static func load_all() -> void:
 	weapon_configs.clear()
@@ -10,6 +12,7 @@ static func load_all() -> void:
 	if parser.open(WEAPON_CONFIG_PATH) != OK:
 		push_error("Unable to open source weapon config: " + WEAPON_CONFIG_PATH)
 		return
+	_load_standard_weapon_curves()
 	var active_name := ""
 	while parser.read() == OK:
 		if parser.get_node_type() == XMLParser.NODE_ELEMENT:
@@ -58,3 +61,51 @@ static func get_weapon(name: String) -> Dictionary:
 static func _number(parser: XMLParser, attribute: String, fallback: float) -> float:
 	var value := parser.get_named_attribute_value_safe(attribute)
 	return value.to_float() if not value.is_empty() else fallback
+
+static func _load_standard_weapon_curves() -> void:
+	standard_weapon_curves = {"StandardWeaponDps": [], "StandardWeaponPrice": [], "StandardWeaponVoucher": []}
+	var parser := XMLParser.new()
+	if parser.open(STANDARD_CONFIG_PATH) != OK:
+		push_error("Unable to open standard weapon config: " + STANDARD_CONFIG_PATH)
+		return
+	while parser.read() == OK:
+		if parser.get_node_type() != XMLParser.NODE_ELEMENT:
+			continue
+		var node_name := parser.get_node_name()
+		if not standard_weapon_curves.has(node_name):
+			continue
+		standard_weapon_curves[node_name].append({
+			"level_range": int(parser.get_named_attribute_value_safe("levelRange")),
+			"base": _number(parser, "base", 0.0),
+			"para": _number(parser, "para", 1.0)
+		})
+	for curve_name in standard_weapon_curves:
+		standard_weapon_curves[curve_name].sort_custom(
+			func(a: Dictionary, b: Dictionary) -> bool:
+				return int(a.level_range) < int(b.level_range)
+		)
+
+static func get_standard_weapon_value(curve_name: String, level: int) -> float:
+	var curve: Array = standard_weapon_curves.get(curve_name, [])
+	if curve.is_empty():
+		return 0.0
+	var selected: Dictionary = {}
+	for entry in curve:
+		if int(entry.get("level_range", 0)) > level:
+			break
+		selected = entry
+	if selected.is_empty():
+		return 0.0
+	return float(selected.get("base", 0.0)) * pow(
+		float(selected.get("para", 1.0)),
+		maxi(0, level - int(selected.get("level_range", 0)))
+	)
+
+static func get_standard_weapon_dps(level: int) -> float:
+	return get_standard_weapon_value("StandardWeaponDps", level)
+
+static func get_standard_weapon_price(level: int) -> float:
+	return get_standard_weapon_value("StandardWeaponPrice", level)
+
+static func get_standard_weapon_voucher_price(level: int) -> float:
+	return get_standard_weapon_value("StandardWeaponVoucher", level)
