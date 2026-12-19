@@ -131,4 +131,9 @@ Added the source range progression track: per-weapon range level is persisted, i
 
 ## Weapon purchase currency parity (2026-12-20)
 
-The next-weapon purchase flow now reads each weapon's BuyCurrencyType and charges the matching cash, voucher, or crystal balance. The selected weapon remains the lowest configured price among currently unlocked, unowned weapons; if its currency balance is insufficient, the purchase is refused without deducting another currency. Ownership and the selected weapon are saved through the existing progression path. This is still a simplified keyboard purchase flow rather than the original shop UI.
+The next-weapon purchase flow now reads each weapon's BuyCurrencyType and charges the matching cash, voucher, or crystal balance. The purchase flow chooses the lowest configured-price weapon among currently unlocked, unowned weapons that the player can afford in that weapon's own currency; if none are affordable, it reports the cheapest eligible weapon's required currency without deducting another balance. Ownership and the selected weapon are saved through the existing progression path. This is still a simplified keyboard purchase flow rather than the original shop UI.
+
+
+## Weapon configuration regression checks (2026-12-20)
+
+Extended `tests/test_weapon_catalog.gd` to verify the exact historical `bulletBalletPrice` XML spelling, battle ammo currency/quantity ratio, and source-derived damage/range upgrade price curves. These checks are part of the Godot 4.7.2 headless workflow; they have been added but have not yet been observed passing in CI.
