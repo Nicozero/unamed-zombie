@@ -35,6 +35,8 @@ func setup(type_name: String, config: Dictionary, standard_hp: float, standard_d
 	reward_value = int(standard_dps * 2.0 * float(config.get("reward_ratio", 1.0)))
 	var extra: Dictionary = config.get("extra", {})
 	explode_range = float(extra.get("explodeRange", 3.0))
+	if enemy_type.begins_with("Clown"):
+		attack_range = maxf(attack_range, float(extra.get("specailAttackRange", attack_range)))
 	_configured = true
 
 func _ready() -> void:
