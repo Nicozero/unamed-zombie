@@ -9,14 +9,18 @@ var lifetime := 5.0
 var owner_rid := RID()
 var homing_target: Node3D
 var blast_color := Color(1.0, 0.42, 0.12)
+var combo_gain := 0.0
+var source_player: Node
 
-func configure(direction: Vector3, base_damage: float, radius: float, speed: float, source_rid: RID, color: Color) -> void:
+func configure(direction: Vector3, base_damage: float, radius: float, speed: float, source_rid: RID, color: Color, combo_value: float = 0.0, player: Node = null) -> void:
 	travel_direction = direction.normalized()
 	damage = base_damage
 	blast_radius = radius
 	travel_speed = speed
 	owner_rid = source_rid
 	blast_color = color
+	combo_gain = combo_value
+	source_player = player
 	var visual := MeshInstance3D.new()
 	var mesh := SphereMesh.new()
 	mesh.radius = 0.16
@@ -51,6 +55,7 @@ func _process(delta: float) -> void:
 
 func explode_at(position: Vector3) -> void:
 	global_position = position
+	var hit_any := false
 	for enemy in get_tree().get_nodes_in_group("zombies"):
 		if not is_instance_valid(enemy) or not enemy.has_method("take_damage"):
 			continue
@@ -59,4 +64,7 @@ func explode_at(position: Vector3) -> void:
 			continue
 		var falloff := 1.0 - (distance / blast_radius) * 0.65
 		enemy.take_damage(damage * maxf(0.35, falloff))
+		hit_any = true
+	if hit_any and is_instance_valid(source_player) and source_player.has_method("add_combo_value"):
+		source_player.add_combo_value(combo_gain)
 	queue_free()
