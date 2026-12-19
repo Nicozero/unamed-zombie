@@ -290,10 +290,6 @@ func _on_boss_summon_requested(minion_type: String, count: int) -> void:
 		spawn_position = Vector3(8.0, 0.0, 8.0)
 	for index in range(count):
 		var minion_name := minion_type
-		if minion_name == "Halloween_Sub":
-			minion_name = "HalloweenSub"
-		elif minion_name == "Halloween_Sub_E":
-			minion_name = "HalloweenSub_E"
 		_spawn_minion(minion_name, spawn_position, index)
 	if is_instance_valid(hud):
 		hud.show_message("BOSS SUMMONED %d MINIONS" % count)
