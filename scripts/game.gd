@@ -710,6 +710,9 @@ func _buy_next_weapon() -> void:
 	var chosen_id := ""
 	var chosen_price := 2147483647
 	var chosen_currency_type := 1
+	var fallback_id := ""
+	var fallback_price := 2147483647
+	var fallback_currency_type := 1
 	for weapon_id in WeaponCatalog.weapon_configs.keys():
 		if owned_weapons.has(str(weapon_id)):
 			continue
@@ -719,25 +722,24 @@ func _buy_next_weapon() -> void:
 		var currency_type := int(config.get("buy_currency_type", 1))
 		if currency_type < 1 or currency_type > 3 or price <= 0 or unlock_wave < 0 or unlock_wave > wave:
 			continue
-		if price < chosen_price:
+		if price < fallback_price:
+			fallback_id = str(weapon_id)
+			fallback_price = price
+			fallback_currency_type = currency_type
+		var balance := cash if currency_type == 1 else (vouchers if currency_type == 2 else crystals)
+		if balance >= price and price < chosen_price:
 			chosen_id = str(weapon_id)
 			chosen_price = price
 			chosen_currency_type = currency_type
 	if chosen_id.is_empty():
+		if fallback_id.is_empty():
+			if is_instance_valid(hud):
+				hud.show_message("NO AVAILABLE WEAPON")
+			return
+		var needed_balance := cash if fallback_currency_type == 1 else (vouchers if fallback_currency_type == 2 else crystals)
+		var needed_name := "CASH" if fallback_currency_type == 1 else ("VOUCHERS" if fallback_currency_type == 2 else "CRYSTALS")
 		if is_instance_valid(hud):
-			hud.show_message("NO AVAILABLE WEAPON")
-		return
-	var balance := cash
-	var currency_name := "CASH"
-	if chosen_currency_type == 2:
-		balance = vouchers
-		currency_name = "VOUCHERS"
-	elif chosen_currency_type == 3:
-		balance = crystals
-		currency_name = "CRYSTALS"
-	if balance < chosen_price:
-		if is_instance_valid(hud):
-			hud.show_message("NEED %d %s FOR WEAPON" % [chosen_price, currency_name])
+			hud.show_message("NEXT WEAPON NEEDS %d %s" % [fallback_price, needed_name])
 		return
 	if chosen_currency_type == 1:
 		cash -= chosen_price
