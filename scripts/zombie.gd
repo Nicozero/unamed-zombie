@@ -267,9 +267,22 @@ func _ranged_attack() -> void:
 
 func _explode() -> void:
 	is_dead = true
-	if is_instance_valid(target) and global_position.distance_to(target.global_position) <= explode_range:
-		if target.has_method("take_damage"):
-			_damage_target(attack_damage)
+	var explosion_targets: Array = []
+	if is_charmed:
+		for enemy in get_tree().get_nodes_in_group("zombies"):
+			if enemy != self and is_instance_valid(enemy) and not enemy.is_dead and not enemy.is_charmed:
+				explosion_targets.append(enemy)
+	else:
+		explosion_targets = get_tree().get_nodes_in_group("player")
+	for victim in explosion_targets:
+		if not is_instance_valid(victim) or not victim.has_method("take_damage"):
+			continue
+		if global_position.distance_to(victim.global_position) > explode_range:
+			continue
+		if victim is ZombieEnemy:
+			victim.take_damage(attack_damage, false)
+		else:
+			victim.take_damage(attack_damage)
 	died.emit(0, false)
 	queue_free()
 
