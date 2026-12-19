@@ -66,8 +66,8 @@ func _run_checks() -> void:
     root.add_child(charmed_attacker)
     charmed_attacker.global_position = Vector3.ZERO
     charmed_attacker._explode()
-    if nearby_charmed_enemy.health >= nearby_charmed_health_before:
-        failures.append("A charmed Boomer must also damage nearby enchanted zombies, matching Enemy_Enchant_Set.")
+    if not is_equal_approx(nearby_charmed_enemy.health, nearby_charmed_health_before):
+        failures.append("A charmed Boomer must not damage enchanted zombies because the source targets Enemy_Set only.")
     nearby_charmed_enemy.queue_free()
     nearby_enemy.queue_free()
     distant_enemy.queue_free()
