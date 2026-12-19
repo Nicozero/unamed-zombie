@@ -325,7 +325,7 @@ func _spawn_zombie(type_name: String, spawn_kind: String, is_boss: bool = false)
 	if is_boss:
 		zombie.died.connect(func(reward: int): _on_boss_died(reward, type_name))
 	add_child(zombie)
-	zombie.global_position = Vector3(spawn_position.x + cos(angle) * jitter, 0.0, spawn_position.z + sin(angle) * jitter)
+	zombie.global_position = Vector3(spawn_position.x + cos(angle) * jitter, spawn_position.y, spawn_position.z + sin(angle) * jitter)
 	alive_zombies += 1
 
 
