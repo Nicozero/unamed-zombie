@@ -86,3 +86,14 @@ This is a parity correction, not a claim that side-quest completion rewards are 
 Imported the original `StandardWeaponCfg` table and added catalog parsing for the standard weapon DPS, cash upgrade-price, and voucher upgrade-price curves. The source `WeaponData.ResetData` computes per-shot damage from `Standard_Weapon_Dps_Info[damage_level] * GetFrequencyWithLevel(damage_level) * config.damage_ratio`; the source config's DPS curve is now available through `WeaponCatalog.get_standard_weapon_dps(level)`. Price curves are also exposed for subsequent weapon upgrade work.
 
 This is a data-layer step only. The current Godot player still uses a prototype hardcoded base damage and does not yet reproduce Unity's independent weapon damage/frequency/clip/range/stretch upgrade levels, currency types, or ammo purchase limits. Those gameplay behaviors must not be considered ported by this import. Godot 4.7.2 runtime validation remains outstanding.
+
+
+## Weapon damage and fire-cadence formula integration (2026-12-20)
+
+The player now consumes the imported StandardWeaponDps curve instead of the prototype's fixed 34-point damage constant. The Unity WeaponData.ResetData formula is reproduced for the current level-1 weapon state:
+
+`damage_val = StandardWeaponDps[damage_level] × GetFrequencyWithLevel(damage_level) × damage_ratio`
+
+The weapon frequency curve is interpolated from each weapon's source Frequency base and max values over its configured maximum level. The current fire cadence uses the independent frequency-level field, while damage uses the damage-level field, matching the source's separate progression tracks and its specific damage formula. Avatar damage scaling and combo scaling are applied after the catalog damage calculation.
+
+This does not yet implement player-facing damage/frequency upgrades, persistence of those levels, or all weapon-property upgrade tracks. The port currently initializes these two weapon levels to 1. The exact Godot 4.7.2 runtime/editor check remains outstanding.
