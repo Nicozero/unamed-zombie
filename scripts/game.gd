@@ -360,18 +360,24 @@ func _spawn_minion(type_name: String, origin: Vector3, index: int) -> void:
 func _on_campaign_started(quest: Dictionary) -> void:
 	if is_instance_valid(hud):
 		hud.show_message("CAMPAIGN: " + str(quest.get("comment", "MISSION")))
+		if campaign.is_boss_mission():
+			hud.update_objective("DEFEAT BOSS: " + campaign.get_boss_to_spawn().to_upper())
+		elif campaign.is_rescue_mission():
+			hud.update_objective("FIND AND RESCUE: " + str(quest.get("avatar", "SURVIVOR")).to_upper())
 	if campaign.is_rescue_mission():
 		_create_extraction_marker()
-		_create_rescue_npc(str(quest.get("avatar", "Survivor")) )
+		_create_rescue_npc(str(quest.get("avatar", "Survivor")))
 
 func _on_campaign_updated(message: String) -> void:
 	if is_instance_valid(hud):
+		hud.update_objective(message)
 		hud.show_message(message)
 
 func _on_campaign_completed(quest: Dictionary, reward: int) -> void:
 	cash += reward
 	var reward_weapon := _unlock_campaign_weapon(str(quest.get("weapon", "")))
 	if is_instance_valid(hud):
+		hud.update_objective("MISSION COMPLETE")
 		var message := "MISSION COMPLETE +$%d" % reward
 		if not reward_weapon.is_empty():
 			message += " — UNLOCKED " + reward_weapon
