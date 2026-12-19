@@ -1,0 +1,46 @@
+extends SceneTree
+
+const MainScene = preload("res://scenes/main.tscn")
+
+func _initialize() -> void:
+    call_deferred("_run_runtime_check")
+
+func _run_runtime_check() -> void:
+    var game = MainScene.instantiate()
+    root.add_child(game)
+    await process_frame
+    await process_frame
+
+    if not is_instance_valid(game.player):
+        push_error("Main scene did not create a player.")
+        quit(1)
+        return
+    if game.spawn_plan.is_empty():
+        push_error("Main scene did not load the source wave plan.")
+        quit(1)
+        return
+
+    await create_timer(1.2).timeout
+    var enemies := get_nodes_in_group("zombies")
+    if enemies.is_empty():
+        push_error("Wave director did not spawn any enemies.")
+        quit(1)
+        return
+
+    var initial_alive: int = game.alive_zombies
+    enemies[0].take_damage(100000.0)
+    await process_frame
+    if game.kills != 1 or game.alive_zombies != initial_alive - 1:
+        push_error("Enemy death signal did not update the wave director.")
+        quit(1)
+        return
+
+    game.player.take_damage(100000.0)
+    if not game.game_over:
+        push_error("Player death did not end the game.")
+        quit(1)
+        return
+
+    print("Gameplay runtime checks passed: scene, player, source wave spawn, enemy death, and game-over.")
+    game.queue_free()
+    quit(0)
