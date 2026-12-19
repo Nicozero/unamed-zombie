@@ -76,6 +76,23 @@ func _run_checks() -> void:
 	loaded = player._transfer_reload_ammo()
 	if loaded != 2 or player.ammo != 5 or player.reserve_ammo != 0:
 		failures.append("Reload did not transfer only the remaining reserve when ammunition was low.")
+	player.avatar_reload_ratio = 1.4
+	if not is_equal_approx(player.get_reload_animation_duration(), player.reload_seconds / 1.4):
+		failures.append("Avatar reloadRatio did not scale the reload animation duration.")
+	player.weapon_type = "RocketLauncher"
+	player.current_weapon_id = "RPG"
+	player.ammo = 0
+	player.reserve_ammo = 5
+	player.rpg_shoot_lock_remaining = 0.5
+	if player.can_start_reload():
+		failures.append("RPG reload should be blocked while the source one-second shooting lock is active.")
+	player.rpg_shoot_lock_remaining = 0.0
+	if not player.can_start_reload():
+		failures.append("RPG reload should become available after its shooting lock expires.")
+	player.is_reloading = true
+	if player.can_start_reload():
+		failures.append("A second reload should be blocked before the 85% reload-animation threshold.")
+	player.is_reloading = false
 	player.free()
 	if failures.is_empty():
 		print("Weapon progression checks passed: range and accuracy upgrades, pricing, and per-weapon persistence.")
