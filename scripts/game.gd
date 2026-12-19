@@ -424,7 +424,7 @@ func _start_next_wave() -> void:
 		if spawn_plan.is_empty():
 			game_over = true
 			if is_instance_valid(hud):
-				hud.show_message("DAILY CHALLENGE DATA UNAVAILABLE")
+				hud.show_message("SIDE QUEST WAVE DATA UNAVAILABLE")
 			return
 	else:
 		var quest_data := QuestCatalog.get_quest(wave)
