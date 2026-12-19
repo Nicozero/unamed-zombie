@@ -411,7 +411,7 @@ func add_combo_value(value: float) -> void:
         _apply_combo_tier()
 
 func _update_combo(delta: float) -> void:
-	if combo_tier <= 0:
+	if combo_value <= 0.0:
 		return
 	combo_value = maxf(0.0, combo_value - delta * ComboProgressionScript.decay_rate(combo_tier))
 	if combo_value <= 0.0:
