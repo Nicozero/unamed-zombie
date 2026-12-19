@@ -30,6 +30,8 @@ var map_spawns: Dictionary = {}
 var bosses_remaining := 0
 var campaign: CampaignDirector
 var extraction_marker: MeshInstance3D
+var rescue_npc: Node3D
+var wave_cleared := false
 var saved_progress: Dictionary = {}
 var save_timer := 0.0
 
@@ -113,6 +115,9 @@ func _process(delta: float) -> void:
 		if intermission <= 0.0:
 			intermission = 4.0
 			_start_next_wave()
+	if is_instance_valid(rescue_npc) and campaign != null and campaign.rescue_person_found and is_instance_valid(player):
+		var follow_point := player.global_position - player.global_transform.basis.z * 1.8
+		rescue_npc.global_position = rescue_npc.global_position.move_toward(follow_point, delta * 4.0)
 	if is_instance_valid(hud) and is_instance_valid(player):
 		hud.update_status(wave, kills, alive_zombies, player.health, player.ammo, player.reserve_ammo, player.weapon_name, cash, owned_weapons.size())
 		hud.update_boss_status(_get_active_boss())
@@ -172,6 +177,7 @@ func _build_world() -> void:
 
 func _start_next_wave() -> void:
 	wave += 1
+	wave_cleared = false
 	spawn_plan = EnemyCatalog.get_wave(wave)
 	var quest := campaign.begin_for_wave(wave)
 	var boss_groups := EnemyCatalog.get_endless_boss_wave(wave)
@@ -253,7 +259,14 @@ func _on_zombie_died(reward: int) -> void:
 	cash += reward
 	alive_zombies = maxi(0, alive_zombies - 1)
 	if alive_zombies == 0 and spawn_group_index >= spawn_plan.size() and spawn_group_remaining <= 0:
-		if campaign != null and campaign.on_wave_cleared():
+		if campaign != null and campaign.is_rescue_mission():
+			wave_cleared = true
+			if campaign.rescue_person_found:
+				campaign.on_wave_cleared()
+			else:
+				_on_campaign_updated("FIND THE SURVIVOR — PRESS E")
+			intermission = 999999.0
+		elif campaign != null and campaign.on_wave_cleared():
 			intermission = 999999.0
 		else:
 			intermission = 3.0
@@ -349,6 +362,7 @@ func _on_campaign_started(quest: Dictionary) -> void:
 		hud.show_message("CAMPAIGN: " + str(quest.get("comment", "MISSION")))
 	if campaign.is_rescue_mission():
 		_create_extraction_marker()
+		_create_rescue_npc(str(quest.get("avatar", "Survivor")) )
 
 func _on_campaign_updated(message: String) -> void:
 	if is_instance_valid(hud):
@@ -365,6 +379,9 @@ func _on_campaign_completed(quest: Dictionary, reward: int) -> void:
 	if is_instance_valid(extraction_marker):
 		extraction_marker.queue_free()
 		extraction_marker = null
+	if is_instance_valid(rescue_npc):
+		rescue_npc.queue_free()
+		rescue_npc = null
 	intermission = 3.0
 	_save_progress()
 
@@ -396,12 +413,49 @@ func _create_extraction_marker() -> void:
 	material.emission_enabled = true
 	material.emission = Color(0.05, 0.8, 0.2)
 	extraction_marker.material_override = material
-	extraction_marker.position = Vector3(-0.52, 1.4, 3.75) # Source NpcResHome anchor from COM2_EASY_1
+	extraction_marker.position = _vector3_from_data(map_spawns.get("rescue_home", [-0.52, 0.16, 3.75])) + Vector3.UP * 1.4
 	extraction_marker.visible = false
 	add_child(extraction_marker)
 
+func _create_rescue_npc(avatar_name: String) -> void:
+	if is_instance_valid(rescue_npc):
+		rescue_npc.queue_free()
+	rescue_npc = Node3D.new()
+	rescue_npc.name = "RescueSurvivor"
+	rescue_npc.position = _vector3_from_data(map_spawns.get("rescue_spawn", [-1.87, 0.16, -20.91]))
+	var body := MeshInstance3D.new()
+	var capsule := CapsuleMesh.new()
+	capsule.radius = 0.34
+	capsule.height = 1.65
+	body.mesh = capsule
+	body.position.y = 0.85
+	var material := StandardMaterial3D.new()
+	material.albedo_color = Color(0.18, 0.62, 0.72)
+	body.material_override = material
+	rescue_npc.add_child(body)
+	var label := Label3D.new()
+	label.text = "SURVIVOR: " + avatar_name.to_upper()
+	label.position.y = 1.9
+	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	label.font_size = 32
+	rescue_npc.add_child(label)
+	add_child(rescue_npc)
+
 func _try_extract() -> void:
-	if campaign == null or not campaign.rescue_ready or not is_instance_valid(extraction_marker):
+	if campaign == null or not campaign.is_rescue_mission():
+		return
+	if not campaign.rescue_person_found:
+		if not is_instance_valid(rescue_npc) or player.global_position.distance_to(rescue_npc.global_position) > 3.0:
+			if is_instance_valid(hud):
+				hud.show_message("FIND THE SURVIVOR")
+			return
+		campaign.rescue_person()
+		if wave_cleared:
+			campaign.on_wave_cleared()
+		return
+	if not campaign.rescue_ready or not is_instance_valid(extraction_marker):
+		if is_instance_valid(hud):
+			hud.show_message("CLEAR THE REMAINING ZOMBIES")
 		return
 	if player.global_position.distance_to(extraction_marker.global_position) > 3.5:
 		if is_instance_valid(hud):
