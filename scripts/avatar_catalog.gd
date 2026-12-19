@@ -167,3 +167,15 @@ static func get_avatar_speed_value(avatar: Dictionary, level: int) -> float:
 	var max_level := maxi(1, int(avatar.get("maxLevel", 60)))
 	var progress := float(clampi(level, 1, max_level) - 1) / float(maxi(1, max_level - 1))
 	return lerpf(base_value, max_value, progress)
+
+static func get_avatar_level_upgrade_price(avatar: Dictionary, current_level: int) -> int:
+	var max_level := maxi(1, int(avatar.get("maxLevel", 60)))
+	if current_level >= max_level:
+		return 0
+	var configs: Array = global_configs.get("AvatarUpCfg", [])
+	if configs.is_empty():
+		return 0
+	var price_config: Dictionary = configs[0]
+	var level_offset := float(current_level - 1)
+	var base_price := float(price_config.get("ParaA", 0.0)) * pow(level_offset, float(price_config.get("ParaK", 1.0))) + float(price_config.get("ParaB", 0.0))
+	return maxi(0, int(base_price * float(avatar.get("upPriceFactor", 1.0))))
