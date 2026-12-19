@@ -32,8 +32,12 @@ func _initialize() -> void:
 	var rescue_quest := director.begin_for_wave(2)
 	if rescue_quest.is_empty() or not director.is_rescue_mission():
 		failures.append("Campaign director did not activate the level 2 rescue objective.")
+	if director.on_wave_cleared() or director.rescue_ready:
+		failures.append("Rescue mission incorrectly unlocked extraction before the survivor was found.")
+	if not director.rescue_person() or not director.rescue_person_found:
+		failures.append("Campaign director did not accept the survivor rescue interaction.")
 	if not director.on_wave_cleared() or not director.rescue_ready:
-		failures.append("Rescue mission did not unlock extraction after the wave was cleared.")
+		failures.append("Rescue mission did not unlock extraction after the survivor and wave objectives were complete.")
 	var completed: Array = []
 	director.mission_completed.connect(func(quest: Dictionary, reward: int): completed.append([quest.get("level", 0), reward]))
 	if not director.extract() or completed != [[2, 1000]]:
