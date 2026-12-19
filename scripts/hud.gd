@@ -33,7 +33,7 @@ func _ready() -> void:
     root.add_child(message_label)
 
     var help := Label.new()
-    help.text = "WASD move  •  Mouse aim  •  LMB fire  •  R reload  •  ESC release cursor"
+    help.text = "WASD move • Mouse aim • LMB fire • R reload • B buy weapon • 1-9 equip • V buy ammo • ESC cursor"
     help.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
     help.position.y = -34
     help.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
