@@ -21,6 +21,7 @@ var weapon_type := "Rifle"
 var weapon_damage := 34.0
 var fire_interval := 0.105
 var weapon_range := 70.0
+var weapon_config: Dictionary = {}
 var camera: Camera3D
 var pivot: Node3D
 
@@ -31,7 +32,8 @@ func _ready() -> void:
     Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func setup_weapon(config: Dictionary) -> void:
-    weapon_name = str(config.get("name", "MP5"))
+    weapon_config = config.duplicate(true)
+    weapon_name = str(config.get("display_name", config.get("name", "MP5")))
     weapon_type = str(config.get("type", "Rifle"))
     magazine_size = int(config.get("magazine_size", magazine_size))
     var total_bullets := int(config.get("initial_bullets", magazine_size + reserve_ammo))
@@ -40,6 +42,14 @@ func setup_weapon(config: Dictionary) -> void:
     fire_interval = maxf(0.05, float(config.get("fire_interval", fire_interval)))
     weapon_range = maxf(70.0, float(config.get("range", weapon_range)))
     weapon_damage = 34.0 * float(config.get("damage_ratio", 1.0))
+
+func add_reserve_ammo(amount: int) -> void:
+    reserve_ammo += maxi(0, amount)
+
+func equip_weapon(config: Dictionary) -> void:
+    setup_weapon(config)
+    is_reloading = false
+    fire_cooldown = 0.0
 
 func _build_character() -> void:
     var collider := CollisionShape3D.new()
