@@ -1032,12 +1032,22 @@ func _complete_side_quest() -> void:
 	game_over = true
 	var finish_reward := EnemyCatalog.get_side_finish_reward(side_quest_level)
 	cash += finish_reward
+	_save_progress()
 	if is_instance_valid(hud):
 		hud.update_objective("SIDE QUEST COMPLETE")
 		hud.show_message("SIDE QUEST CLEARED +$%d" % finish_reward)
 
 func _save_progress() -> void:
-	if daily_challenge_mode or side_quest_mode or not is_instance_valid(player):
+	if not is_instance_valid(player):
+		return
+	if daily_challenge_mode or side_quest_mode:
+		var existing_data := SaveManagerScript.load_progress()
+		existing_data["cash"] = cash
+		existing_data["vouchers"] = vouchers
+		existing_data["crystals"] = crystals
+		var currency_error := SaveManagerScript.save_progress(existing_data)
+		if currency_error != OK:
+			push_warning("Unable to save mission currency progress: %s" % currency_error)
 		return
 	player.weapon_inventory[player.current_weapon_id] = player._current_weapon_save_data()
 	var data := {
