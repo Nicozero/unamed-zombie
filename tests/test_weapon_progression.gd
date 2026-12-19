@@ -30,9 +30,29 @@ func _run_checks() -> void:
 	player.setup_weapon(shotgun)
 	if player.weapon_range_level != 2 or not is_equal_approx(player.weapon_range, expected_range):
 		failures.append("Range upgrade did not persist when switching weapons.")
+	var mp5 := WeaponCatalog.get_weapon("MP5")
+	player.setup_weapon(mp5)
+	var initial_stretch_max := player.weapon_stretch_max
+	var stretch_price := player.get_weapon_upgrade_price("stretch")
+	if stretch_price <= 0:
+		failures.append("MP5 accuracy upgrade price should be positive.")
+	if not player.apply_weapon_upgrade("stretch"):
+		failures.append("MP5 accuracy upgrade should apply.")
+	var expected_stretch_max := float(mp5.get("stretch_max", 0.0)) + (float(mp5.get("stretch_max_max", 0.0)) - float(mp5.get("stretch_max", 0.0))) / float(maxi(1, int(mp5.get("max_level", 1)) - 1))
+	if not is_equal_approx(player.weapon_stretch_max, expected_stretch_max):
+		failures.append("Accuracy upgrade did not interpolate stretchMaxRange to level 2.")
+	if is_equal_approx(player.weapon_stretch_max, initial_stretch_max):
+		failures.append("Accuracy upgrade did not change the source stretch maximum.")
+	var stretch_saved := player._current_weapon_save_data()
+	if int(stretch_saved.get("stretch_level", 0)) != 2:
+		failures.append("Accuracy upgrade level was not included in the weapon save record.")
+	player.setup_weapon(shotgun)
+	player.setup_weapon(mp5)
+	if player.weapon_stretch_level != 2 or not is_equal_approx(player.weapon_stretch_max, expected_stretch_max):
+		failures.append("Accuracy upgrade did not persist when switching weapons.")
 	player.free()
 	if failures.is_empty():
-		print("Weapon progression checks passed: range upgrade, price, and per-weapon persistence.")
+		print("Weapon progression checks passed: range and accuracy upgrades, pricing, and per-weapon persistence.")
 		quit(0)
 	else:
 		for failure in failures:
