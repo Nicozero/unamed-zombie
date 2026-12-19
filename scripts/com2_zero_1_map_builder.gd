@@ -33,7 +33,7 @@ static func _build_upper_route(parent: Node3D) -> void:
 	var ramp := StaticBody3D.new()
 	ramp.name = "ZeroAccessRamp"
 	ramp.position = Vector3(-7.0, -6.35, -3.0)
-	ramp.rotation.z = atan(12.8 / 24.0)
+	ramp.rotation.z = asin(6.4 / 12.0)
 	_add_box_geometry(ramp, Vector3(24.0, 0.8, 6.0), CONCRETE)
 	parent.add_child(ramp)
 	_box(parent, "ZeroLowerCover_A", Vector3(-40.0, LOWER_Y + 0.7, -2.0), Vector3(8.0, 1.4, 1.0), METAL)
