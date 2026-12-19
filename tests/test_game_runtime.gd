@@ -352,6 +352,28 @@ func _run_runtime_check() -> void:
         push_error("Wave director did not append the source day-45 FatCook boss encounter.")
         quit(1)
         return
+    if not game._select_standalone_map("easy2") or not game.active_map_scene.ends_with("/COM2_EASY_2.unity") or game.map_root.get_node_or_null("EasyVariantNest_10") == null:
+        push_error("Standalone COM2 EASY 2 selection did not build all ten source nest anchors.")
+        quit(1)
+        return
+    if game.player.global_position.distance_to(Vector3(21.68729, 0.13769531, 2.396586)) > 0.02:
+        push_error("COM2 EASY 2 player spawn did not use the extracted Unity transform.")
+        quit(1)
+        return
+    var easy2_wall = game.map_root.get_node_or_null("Wall_NorthEast")
+    if easy2_wall == null or easy2_wall.get_child_count() < 2 or easy2_wall.get_child(1) is not CollisionShape3D:
+        push_error("COM2 EASY 2 imported wall anchor is missing collision geometry.")
+        quit(1)
+        return
+    if not game._select_standalone_map("easy3") or not game.active_map_scene.ends_with("/COM2_EASY_3.unity") or game.map_root.get_node_or_null("EasyVariantNest_09") == null:
+        push_error("Standalone COM2 EASY 3 selection did not build all nine source nest anchors.")
+        quit(1)
+        return
+    if game.player.global_position.distance_to(Vector3(19.38311, 0.08105469, 21.752228)) > 0.02:
+        push_error("COM2 EASY 3 player spawn did not use the extracted Unity transform.")
+        quit(1)
+        return
+
     game.player.take_damage(100000.0)
     if not game.game_over:
         push_error("Player death did not end the game.")
