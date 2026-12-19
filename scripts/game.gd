@@ -69,12 +69,12 @@ var supply_cache: MeshInstance3D
 var standalone_map_name := ""
 
 func _ready() -> void:
-	_parse_game_mode_arguments()
 	EnemyCatalog.load_all()
 	WeaponCatalog.load_all()
 	QuestCatalog.load_all()
 	SideQuestCatalogScript.load_all()
 	AvatarCatalogScript.load_all()
+	_parse_game_mode_arguments()
 	saved_progress = SaveManagerScript.load_progress()
 	cash = int(saved_progress.get("cash", 0))
 	kills = int(saved_progress.get("kills", 0))
