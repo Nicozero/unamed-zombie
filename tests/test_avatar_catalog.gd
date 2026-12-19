@@ -16,7 +16,7 @@ func _run_checks() -> void:
 	var mike := AvatarCatalogScript.get_avatar("Mike")
 	var swat := AvatarCatalogScript.get_avatar("Swat")
 	var doctor := AvatarCatalogScript.get_avatar("Doctor")
-	if human.is_empty() or human.get("firstSkill", "") != "Whirlwind":
+	if human.is_empty() or human.get("firstSkill", "") != "Whirlwind" or human.get("showName", "") != "Joe Blo":
 		failures.append("Human starter skill mapping was not imported.")
 	if human.get("showName", "") != "Joe Blo" or int(human.get("maxLevel", 0)) != 60:
 		failures.append("Human display name or level cap differs from source.")
@@ -27,7 +27,7 @@ func _run_checks() -> void:
 	if doctor.get("firstSkill", "") != "Enchant":
 		failures.append("Doctor starter skill mapping was not imported.")
 	var grenade := AvatarCatalogScript.get_skill("Grenade")
-	if grenade.get("owner", "") != "Swat" or int(grenade.get("maxLevel", 0)) != 20:
+	if grenade.get("owner", "") != "Swat" or grenade.get("showName", "") != "Grenade" or int(grenade.get("maxLevel", 0)) != 20:
 		failures.append("Grenade ownership or skill level cap differs from source.")
 	if not is_equal_approx(float(grenade.get("stats", {}).get("range", {}).get("max", 0.0)), 8.0):
 		failures.append("Grenade maximum range differs from source.")
@@ -48,7 +48,7 @@ func _run_checks() -> void:
 		failures.append("Maximum-level skill should not have an upgrade price.")
 	var human_hp_price := AvatarCatalogScript.get_avatar_upgrade_price(human, "hp", 1)
 	var human_damage_price := AvatarCatalogScript.get_avatar_upgrade_price(human, "damage", 1)
-	if human_hp_price != 1 or human_damage_price != 0:
+	if human_hp_price != 1 or human_damage_price != 1:
 		failures.append("Avatar HP/damage upgrade prices do not match source parameter ratios.")
 	if not is_equal_approx(AvatarCatalogScript.get_avatar_stat_value(human, "damage", 60), float(human.get("stats", {}).get("damage", {}).get("max", 0.0))):
 		failures.append("Avatar damage quadratic progression does not reach source maximum.")
