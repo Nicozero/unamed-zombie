@@ -8,7 +8,8 @@ A native Godot reimplementation of the Unity project [COM-Zombies-2-Overhauled](
 - 3D desktop gameplay prototype (keyboard and mouse)
 - Original enemy, normal-wave and weapon tuning XML are preserved under `data/` and parsed at runtime
 - COM2 Easy 1 player/grave/nest spawn markers are extracted from the original Unity scene
-- Procedural COM2 Easy 1 landmarks now render the grave, all ten nest markers, perimeter collision walls and additional concrete cover (geometry is a clearly marked placeholder reconstruction, not imported Unity meshes)
+- COM2 Easy 1 spawn anchors are extracted from the Unity scene hierarchy, including player, grave, ten nests and rescue NPC/home markers
+- Procedural map landmarks follow source transform positions for wall clusters, sewer channels, partition doors, obstacles and pipes; their dimensions remain approximations rather than imported Unity mesh bounds
 
 ## Current gameplay foundation
 - Third-person over-the-shoulder camera with mouse look
@@ -21,6 +22,12 @@ A native Godot reimplementation of the Unity project [COM-Zombies-2-Overhauled](
 - Cash rewards from kills; buy eligible weapons with B, equip owned weapons with 1–9, and buy reserve ammo with V
 - MP5 magazine capacity, starting ammunition and fire interval are initialized from the original `WeaponCfg.txt`
 - Increasing mission waves, enemy health/damage/reward scaling and HUD
+- Boss wave milestones and first-pass FatCook, Halloween, Haoke, Shark and Wrestler mechanics
+- All ten original main-quest milestones imported; rescue and boss objectives run in the wave loop
+- Rescue NPC interaction, survivor-follow behavior and extraction objective
+- Campaign completion cash and configured weapon unlock rewards
+- Procedural weapon silhouettes rebuild when equipping rifles and shotguns
+- Automatic save/restore for wave, kills, cash, health, owned weapons, ammo inventories and completed campaign milestones
 
 ## Controls
 | Action | Input |
@@ -33,7 +40,8 @@ A native Godot reimplementation of the Unity project [COM-Zombies-2-Overhauled](
 | Buy next eligible weapon | B |
 | Equip owned weapon slots | 1–9 |
 | Buy reserve ammunition | V |
-| Release mouse | Escape; click to recapture |
+| Release mouse | Escape; click to recapture
+Rescue / extract | E |
 
 ## Run
 Open this repository in Godot 4.7.2 and run `res://scenes/main.tscn`.
@@ -44,14 +52,15 @@ Run from a terminal with Godot 4.7.2 installed:
 ```sh
 godot --headless --path . --script res://tests/test_enemy_catalog.gd
 godot --headless --path . --script res://tests/test_weapon_catalog.gd
+godot --headless --path . --script res://tests/test_quest_catalog.gd
 godot --headless --path . --script res://tests/test_game_runtime.gd
 ```
 
 ## Porting status
-This is an incremental port, not a claim that every Unity feature has already been recreated. The source contains hundreds of gameplay scripts and Unity scenes. The current branch establishes the runtime foundation and converts enemy, normal-wave and weapon tuning data, plus spawn markers for the COM2 Easy 1 scene. Next work includes per-weapon upgrade progression, ammo pickups, player state/animation logic, mission objectives, boss-specific mechanics, accurate source-mesh map reconstruction, audio and asset migration.
+This remains an incremental reimplementation, not a feature-complete recreation of every Unity mode. Enemy, wave, weapon and main-quest configuration is imported; core endless-wave combat, first-pass boss abilities, rescue/boss campaign objectives, weapon purchases/rewards and persistent progress are implemented. The current campaign flow reuses the COM2 Easy 1 gameplay map; the distinct Unity scenes named by the source quest configuration are not yet converted. Rescue interaction and several boss abilities are functional first-pass approximations, not exact reproductions of the Unity mission controllers and animation timelines.
 
 ## Conversion notes
-Unity `.asset`, `.prefab`, `.unity`, `.anim` and `.mat` files are not directly loadable in Godot. Gameplay behavior is being reimplemented in GDScript; scene geometry, models, textures, animation and audio require separate conversion or replacement. The current arena and characters use procedural placeholder meshes.
+Unity `.asset`, `.prefab`, `.unity`, `.anim` and `.mat` files are not directly loadable in Godot. Gameplay behavior is being reimplemented in GDScript; scene geometry, models, textures, animation and audio require separate conversion or replacement. The current map structures, survivor and weapon models use procedural placeholder meshes. Original character models, source map meshes, animation clips, textures, effects and audio have not yet been converted.
 
 ## Attribution and licensing
 The source repository includes an MIT license. The original enemy and wave configuration files were ported from that repository. See [LICENSE](LICENSE). Third-party Call of Mini Zombies 2 art, audio, names and other game assets may have separate rights and are not included in this prototype.
