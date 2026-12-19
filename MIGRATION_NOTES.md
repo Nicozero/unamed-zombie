@@ -97,3 +97,8 @@ The player now consumes the imported StandardWeaponDps curve instead of the prot
 The weapon frequency curve is interpolated from each weapon's source Frequency base and max values over its configured maximum level. The current fire cadence uses the independent frequency-level field, while damage uses the damage-level field, matching the source's separate progression tracks and its specific damage formula. Avatar damage scaling and combo scaling are applied after the catalog damage calculation.
 
 This does not yet implement player-facing damage/frequency upgrades, persistence of those levels, or all weapon-property upgrade tracks. The port currently initializes these two weapon levels to 1. The exact Godot 4.7.2 runtime/editor check remains outstanding.
+
+
+## Ammo inventory cap parity (2026-12-20)
+
+The Unity WeaponData.BuyBulletShop path rejects a purchase when total ammunition plus the configured purchase amount would exceed 19,999. The Godot player now exposes the same capacity check, and the cash ammo-shop action checks capacity before charging the player. A full inventory therefore cannot consume cash for an ammo purchase that the source implementation would reject. The battle-ammo purchase path, its separate currency/price settings, and exact reload interruption/timing behavior are not yet ported.
