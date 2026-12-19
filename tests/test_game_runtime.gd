@@ -463,6 +463,24 @@ func _run_runtime_check() -> void:
             quit(1)
             return
 
+    if not game._select_standalone_map("street"):
+        push_error("Standalone Street selection failed.")
+        quit(1)
+        return
+    if not game.active_map_scene.ends_with("/Street.unity") or game.map_spawns.get("nest_spawns", []).size() != 27:
+        push_error("Street did not load its extracted source spawn layout.")
+        quit(1)
+        return
+    if game.map_root.get_node_or_null("StreetNest_27") == null:
+        push_error("Street blockout is missing its final extracted nest.")
+        quit(1)
+        return
+    var street_spawn := Vector3(game.map_spawns["player_spawn"][0], game.map_spawns["player_spawn"][1], game.map_spawns["player_spawn"][2])
+    if game.player.global_position.distance_to(street_spawn) > 0.02:
+        push_error("Street player did not use its extracted spawn transform.")
+        quit(1)
+        return
+
     game.player.take_damage(100000.0)
     if not game.game_over:
         push_error("Player death did not end the game.")
