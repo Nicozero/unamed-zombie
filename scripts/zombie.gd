@@ -279,12 +279,26 @@ func _explode() -> void:
 			continue
 		if global_position.distance_to(victim.global_position) > explode_range:
 			continue
+		if not _has_clear_explosion_path(victim):
+			continue
 		if victim is ZombieEnemy:
 			victim.take_damage(attack_damage, false)
 		else:
 			victim.take_damage(attack_damage)
 	died.emit(0, false)
 	queue_free()
+
+func _has_clear_explosion_path(victim: Node3D) -> bool:
+	var world := get_world_3d()
+	if world == null:
+		return true
+	var ray_start := global_position + Vector3.UP * 0.85
+	var ray_end := victim.global_position + Vector3.UP * 0.85
+	var query := PhysicsRayQueryParameters3D.create(ray_start, ray_end)
+	query.exclude = [get_rid()]
+	query.collision_mask = 1
+	var hit := world.direct_space_state.intersect_ray(query)
+	return hit.is_empty() or hit.get("collider") == victim
 
 func charm_for_duration(duration: float) -> void:
 	if is_dead or duration <= 0.0:
