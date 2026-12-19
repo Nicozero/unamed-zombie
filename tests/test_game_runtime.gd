@@ -103,7 +103,7 @@ func _run_runtime_check() -> void:
         return
 
     var boss_probe = ZombieScript.new()
-    boss_probe.setup("FatCook", EnemyCatalog.get_enemy_config("FatCook"), 55.0, 9.0, true)
+    boss_probe.setup("FatCook", EnemyCatalog.get_enemy_config("FatCook"), 55.0, 9.0, 10.0, true)
     var summon_events: Array = []
     boss_probe.summon_minions_requested.connect(func(minion_type: String, count: int, _origin: Vector3): summon_events.append([minion_type, count]))
     boss_probe.take_damage(boss_probe.max_health * 0.51)
@@ -112,7 +112,7 @@ func _run_runtime_check() -> void:
         quit(1)
         return
     var halloween_probe = ZombieScript.new()
-    halloween_probe.setup("Halloween_E", EnemyCatalog.get_enemy_config("Halloween_E"), 55.0, 9.0, true)
+    halloween_probe.setup("Halloween_E", EnemyCatalog.get_enemy_config("Halloween_E"), 55.0, 9.0, 10.0, true)
     var halloween_events: Array = []
     halloween_probe.summon_minions_requested.connect(func(minion_type: String, count: int, _origin: Vector3): halloween_events.append([minion_type, count]))
     halloween_probe.take_damage(halloween_probe.max_health * 0.51)
@@ -121,14 +121,14 @@ func _run_runtime_check() -> void:
         quit(1)
         return
     var haoke_probe = ZombieScript.new()
-    haoke_probe.setup("Haoke_A", EnemyCatalog.get_enemy_config("Haoke_A"), 55.0, 9.0, true)
+    haoke_probe.setup("Haoke_A", EnemyCatalog.get_enemy_config("Haoke_A"), 55.0, 9.0, 10.0, true)
     haoke_probe._start_boss_rush(Vector3.FORWARD)
     if not haoke_probe._boss_rushing:
         push_error("Haoke boss charge attack did not enter its rush state.")
         quit(1)
         return
     var ice_probe = ZombieScript.new()
-    ice_probe.setup("Zombie", EnemyCatalog.get_enemy_config("Zombie"), 55.0, 9.0, false)
+    ice_probe.setup("Zombie", EnemyCatalog.get_enemy_config("Zombie"), 55.0, 9.0, 10.0, false)
     var unfrozen_speed: float = ice_probe.move_speed
     ice_probe.apply_freeze(2.5)
     if ice_probe.move_speed != 0.0 or ice_probe._freeze_timer != 2.5:
@@ -140,7 +140,7 @@ func _run_runtime_check() -> void:
         quit(1)
         return
     var wrestler_probe = ZombieScript.new()
-    wrestler_probe.setup("Wrestler", EnemyCatalog.get_enemy_config("Wrestler"), 55.0, 9.0, true)
+    wrestler_probe.setup("Wrestler", EnemyCatalog.get_enemy_config("Wrestler"), 55.0, 9.0, 10.0, true)
     wrestler_probe._start_wrestler_wind()
     if not is_equal_approx(wrestler_probe._boss_wind_timer, 14.0):
         push_error("Wrestler wind attack did not load its source cooldown.")
