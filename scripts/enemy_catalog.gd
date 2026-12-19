@@ -4,20 +4,24 @@ class_name EnemyCatalog
 const ENEMY_CONFIG_PATH := "res://data/EnemyCfg.xml"
 const NORMAL_WAVE_PATH := "res://data/EnemyWaveNormalCfg.xml"
 const ENDLESS_BOSS_WAVE_PATH := "res://data/EnemyWaveEndlessBossCfg.xml"
+const CAMPAIGN_BOSS_WAVE_PATH := "res://data/EnemyWaveBossCfg.xml"
 
 static var enemy_configs: Dictionary = {}
 static var normal_waves: Dictionary = {}
 static var endless_waves: Array = []
 static var endless_boss_waves: Dictionary = {}
+static var campaign_boss_waves: Dictionary = {}
 
 static func load_all() -> void:
 	enemy_configs.clear()
 	normal_waves.clear()
 	endless_waves.clear()
 	endless_boss_waves.clear()
+	campaign_boss_waves.clear()
 	_load_enemy_configs()
 	_load_normal_waves()
 	_load_endless_boss_waves()
+	_load_campaign_boss_waves()
 
 static func _load_enemy_configs() -> void:
 	var parser := XMLParser.new()
@@ -103,6 +107,35 @@ static func _load_endless_boss_waves() -> void:
 				endless_boss_waves[current_level] = current_groups.duplicate(true)
 			current_level = 0
 			current_groups = []
+
+
+static func _load_campaign_boss_waves() -> void:
+	var parser := XMLParser.new()
+	if parser.open(CAMPAIGN_BOSS_WAVE_PATH) != OK:
+		push_error("Unable to open source campaign boss wave config: " + CAMPAIGN_BOSS_WAVE_PATH)
+		return
+	var current_level := 0
+	var current_groups: Array = []
+	while parser.read() == OK:
+		if parser.get_node_type() == XMLParser.NODE_ELEMENT:
+			var node_name := parser.get_node_name()
+			if node_name == "WaveBoss":
+				current_level = int(parser.get_named_attribute_value_safe("level"))
+				current_groups = []
+			elif node_name == "enemy" and current_level > 0:
+				current_groups.append({
+					"type": parser.get_named_attribute_value_safe("type"),
+						"count": maxi(1, int(parser.get_named_attribute_value_safe("count"))),
+					"spawn": parser.get_named_attribute_value_safe("spawn")
+				})
+		elif parser.get_node_type() == XMLParser.NODE_ELEMENT_END and parser.get_node_name() == "WaveBoss":
+			if current_level > 0:
+				campaign_boss_waves[current_level] = current_groups.duplicate(true)
+			current_level = 0
+			current_groups = []
+
+static func get_campaign_boss_wave(level: int) -> Array:
+	return campaign_boss_waves.get(level, []).duplicate(true)
 
 static func get_endless_boss_wave(level: int) -> Array:
 	return endless_boss_waves.get(level, []).duplicate(true)
