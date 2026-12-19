@@ -6,6 +6,7 @@ const NORMAL_WAVE_PATH := "res://data/EnemyWaveNormalCfg.xml"
 const ENDLESS_BOSS_WAVE_PATH := "res://data/EnemyWaveEndlessBossCfg.xml"
 const CAMPAIGN_BOSS_WAVE_PATH := "res://data/EnemyWaveBossCfg.xml"
 const DAILY_WAVE_PATH := "res://data/EnemyWaveDailyCfg.xml"
+const MAIN_DIFFICULTY_PATH := "res://data/MainQuestDifficultyCfg.xml"
 
 static var enemy_configs: Dictionary = {}
 static var normal_waves: Dictionary = {}
@@ -15,6 +16,8 @@ static var campaign_boss_waves: Dictionary = {}
 static var daily_waves: Dictionary = {}
 static var standard_reward_parameters: Dictionary = {"para_a": -13875.70021, "para_b": -48.37001713, "para_c": 50.0, "para_k": -1.5}
 static var mission_reward_ratios: Dictionary = {"main": 0.0, "side": 1.0, "daily_a": 0.7, "daily_b": 2.0}
+static var standard_enemy_counts: Array[Dictionary] = []
+static var main_difficulty: Dictionary = {}
 
 static func load_all() -> void:
 	enemy_configs.clear()
@@ -25,7 +28,10 @@ static func load_all() -> void:
 	daily_waves.clear()
 	standard_reward_parameters = {"para_a": -13875.70021, "para_b": -48.37001713, "para_c": 50.0, "para_k": -1.5}
 	mission_reward_ratios = {"main": 0.0, "side": 1.0, "daily_a": 0.7, "daily_b": 2.0}
+	standard_enemy_counts.clear()
+	main_difficulty.clear()
 	_load_enemy_configs()
+	_load_main_difficulty()
 	_load_normal_waves()
 	_load_endless_boss_waves()
 	_load_campaign_boss_waves()
@@ -54,6 +60,12 @@ static func _load_enemy_configs() -> void:
 					"daily_a": _number(parser, "ratioDailyA", 0.7),
 					"daily_b": _number(parser, "ratioDailyB", 2.0)
 				}
+			elif node_name == "StandardMonsterCount":
+				standard_enemy_counts.append({
+					"level": int(parser.get_named_attribute_value_safe("levelRange")),
+					"base": _number(parser, "base", 30.0),
+					"para": _number(parser, "para", 0.0)
+				})
 			elif node_name == "Monster":
 				active_name = parser.get_named_attribute_value_safe("name")
 				enemy_configs[active_name] = {
@@ -197,6 +209,48 @@ static func get_campaign_wave(level: int, boss_mission: bool = false) -> Array:
 
 static func get_endless_boss_wave(level: int) -> Array:
 	return endless_boss_waves.get(level, []).duplicate(true)
+
+static func _load_main_difficulty() -> void:
+	var parser := XMLParser.new()
+	if parser.open(MAIN_DIFFICULTY_PATH) != OK:
+		push_error("Unable to open main quest difficulty config: " + MAIN_DIFFICULTY_PATH)
+		return
+	while parser.read() == OK:
+		if parser.get_node_type() == XMLParser.NODE_ELEMENT and parser.get_node_name() == "MainQuestDifficulty":
+			var level := int(parser.get_named_attribute_value_safe("level"))
+			if level > 0:
+				main_difficulty[level] = {
+					"reward": _number(parser, "reward", 0.0),
+					"finish_reward": _number(parser, "finishReward", 0.0),
+					"player_hp": _number(parser, "playerHp", 0.0),
+					"player_dps": _number(parser, "playerDps", 0.0),
+					"weapon_dps": _number(parser, "weaponDps", 0.0),
+					"kill_time": _number(parser, "killTime", 0.0),
+					"death_time": _number(parser, "deathTime", 0.0),
+					"combo_value": _number(parser, "comboVal", 1.0)
+				}
+
+static func get_standard_enemy_count(day_level: int) -> float:
+	var selected: Dictionary = {}
+	for entry in standard_enemy_counts:
+		if day_level >= int(entry.get("level", 0)) and (selected.is_empty() or int(entry.level) > int(selected.level)):
+			selected = entry
+	if selected.is_empty():
+		return 0.0
+	return float(selected.base) + float(selected.para) * float(day_level - int(selected.level))
+
+static func get_main_standard_reward(day_level: int) -> float:
+	var selected: Dictionary = {}
+	for key in main_difficulty.keys():
+		if day_level >= int(key) and (selected.is_empty() or int(key) > int(selected.get("level", 0))):
+			selected = main_difficulty[key].duplicate(true)
+			selected["level"] = int(key)
+	if selected.is_empty():
+		return 0.0
+	var enemy_count := get_standard_enemy_count(day_level)
+	if enemy_count <= 0.0:
+		return 0.0
+	return float(selected.get("reward", 0.0)) / enemy_count * float(mission_reward_ratios.get("side", 1.0))
 
 static func get_side_standard_reward(day_level: int) -> float:
 	var level := maxf(1.0, float(day_level))
