@@ -373,7 +373,6 @@ func _fire_ice_beam(direction: Vector3) -> void:
         add_combo_value(float(weapon_config.get("combo_base", 0.0)))
 
 func _fire_piercing_beam(direction: Vector3) -> void:
-    var hit_any := false
     var targets: Array[Dictionary] = []
     for enemy in get_tree().get_nodes_in_group("zombies"):
         if not is_instance_valid(enemy) or not enemy.has_method("take_damage"):
@@ -397,8 +396,6 @@ func _fire_piercing_beam(direction: Vector3) -> void:
         if not hit.is_empty() and hit.get("collider") != enemy:
             continue
         enemy.take_damage(weapon_damage)
-        hit_any = true
-    if hit_any:
         add_combo_value(float(weapon_config.get("combo_base", 0.0)))
 
 func add_combo_value(value: float) -> void:
