@@ -156,13 +156,13 @@ static func get_weapon_upgrade_price(config: Dictionary, track: String, current_
 	var weapon_type := str(config.get("type", "")).to_lower()
 	var normalized_track := track.to_lower()
 	if normalized_track == "damage" and weapon_type == "medicine":
-		var base_price := float(config.get("extra_price_base", 0.0))
-		var max_price := float(config.get("extra_price_max", 0.0))
-		return int(base_price + float(current_level) * (max_price - base_price) / float(max_level - 1))
+		var medicine_price_base := float(config.get("extra_price_base", 0.0))
+		var medicine_price_max := float(config.get("extra_price_max", 0.0))
+		return int(medicine_price_base + float(current_level) * (medicine_price_max - medicine_price_base) / float(max_level - 1))
 	if normalized_track == "clip" and weapon_type == "shield":
-		var base_price := float(config.get("extra_price_base", 0.0))
-		var max_price := float(config.get("extra_price_max", 0.0))
-		return int(base_price + float(current_level) * (max_price - base_price) / float(max_level - 1))
+		var shield_price_base := float(config.get("extra_price_base", 0.0))
+		var shield_price_max := float(config.get("extra_price_max", 0.0))
+		return int(shield_price_base + float(current_level) * (shield_price_max - shield_price_base) / float(max_level - 1))
 	var ratio_key := "damage_price_ratio"
 	match normalized_track:
 		"frequency":
