@@ -26,6 +26,14 @@ func _run_checks() -> void:
     if boss.reward_value != int(10.0 * float(boss_config.get("reward_ratio", 1.0))):
         failures.append("Boss cash reward must use the source rewardRatio.")
     boss.free()
+    var boomer = load("res://scripts/zombie.gd").new()
+    boomer.setup("Boomer", EnemyCatalog.get_enemy_config("Boomer"), 55.0, 9.0, 17.0, false)
+    var boomer_death_events: Array = []
+    boomer.died.connect(func(reward: int, counts_as_player_kill: bool): boomer_death_events.append([reward, counts_as_player_kill]))
+    boomer._explode()
+    if boomer_death_events.size() != 1 or int(boomer_death_events[0][0]) != 0 or bool(boomer_death_events[0][1]):
+        failures.append("Boomer self-destruction must not grant a player-kill reward.")
+    boomer.free()
     if not EnemyCatalog.normal_waves.has(1):
         failures.append("Normal mission wave 1 missing.")
     else:
