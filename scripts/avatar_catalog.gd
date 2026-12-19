@@ -99,3 +99,15 @@ static func _attributes(parser: XMLParser, numeric_keys: Array) -> Dictionary:
 static func _number(parser: XMLParser, attribute: String, fallback: float) -> float:
 	var value := parser.get_named_attribute_value_safe(attribute)
 	return value.to_float() if not value.is_empty() else fallback
+
+static func get_skill_upgrade_price(skill: Dictionary, current_level: int) -> int:
+	var max_level := maxi(1, int(skill.get("maxLevel", 20)))
+	if current_level >= max_level:
+		return 0
+	var cfg: Dictionary = global_configs.get("SkillUpPriceCfg", {})
+	var para_a := float(cfg.get("ParaA", 3.43069))
+	var para_b := float(cfg.get("ParaB", 5.0))
+	var para_k := float(cfg.get("ParaK", 1.8))
+	var ratio := maxf(1.0, float(skill.get("upPriceRatio", 1.1)))
+	var base_price := para_a * pow(float(maxi(1, current_level)), para_k) + para_b
+	return maxi(1, int(ceil(base_price * pow(ratio, float(maxi(0, current_level - 1))))))
