@@ -500,11 +500,20 @@ func _advance_spawn_plan() -> void:
 	if spawn_group_index >= spawn_plan.size() and alive_zombies == 0:
 		intermission = 3.0
 
+func _get_standard_enemy_reward() -> int:
+	if daily_challenge_mode:
+		return EnemyCatalog.get_daily_standard_reward(daily_challenge_level, daily_challenge_crazy)
+	if side_quest_mode:
+		return EnemyCatalog.get_side_standard_reward(side_quest_level)
+	if campaign != null and not campaign.active_quest.is_empty():
+		return EnemyCatalog.get_main_standard_reward(int(campaign.active_quest.get("level", wave)))
+	return EnemyCatalog.get_side_standard_reward(wave)
+
 func _spawn_zombie(type_name: String, spawn_kind: String, is_boss: bool = false) -> void:
 	var zombie = ZombieScript.new()
 	zombie.name = "%s_%d" % [type_name, kills + alive_zombies + spawn_group_index]
 	var config := EnemyCatalog.get_enemy_config(type_name)
-	zombie.setup(type_name, config, STANDARD_ENEMY_HP, STANDARD_ENEMY_DPS, EnemyCatalog.get_daily_standard_reward(daily_challenge_level, daily_challenge_crazy) if daily_challenge_mode else (EnemyCatalog.get_side_standard_reward(wave) if side_quest_mode else (EnemyCatalog.get_main_standard_reward(int(campaign.active_quest.get("level", wave))) if campaign != null and not campaign.active_quest.is_empty() else EnemyCatalog.get_side_standard_reward(wave))), is_boss)
+	zombie.setup(type_name, config, STANDARD_ENEMY_HP, STANDARD_ENEMY_DPS, _get_standard_enemy_reward(), is_boss)
 	var angle := randf() * TAU
 	var spawn_position := Vector3.ZERO
 	var points: Array = map_spawns.get("nest_spawns", [])
@@ -750,7 +759,7 @@ func _spawn_minion(type_name: String, origin: Vector3, index: int) -> void:
 	var minion = ZombieScript.new()
 	minion.name = "%s_Summoned_%d" % [type_name, index]
 	var config := EnemyCatalog.get_enemy_config(type_name)
-	minion.setup(type_name, config, STANDARD_ENEMY_HP, STANDARD_ENEMY_DPS, EnemyCatalog.get_daily_standard_reward(daily_challenge_level, daily_challenge_crazy) if daily_challenge_mode else EnemyCatalog.get_side_standard_reward(wave), false)
+	minion.setup(type_name, config, STANDARD_ENEMY_HP, STANDARD_ENEMY_DPS, _get_standard_enemy_reward(), false)
 	minion.target = player
 	minion.add_to_group("zombies")
 	minion.died.connect(_on_zombie_died)
@@ -911,16 +920,18 @@ func _try_extract() -> void:
 		if is_instance_valid(hud):
 			hud.show_message("MOVE CLOSER TO EXTRACTION")
 		return
-	campaign.extract()
+	if side_quest_mode:
+		_complete_side_quest()
+	else:
+		campaign.extract()
 
 func _complete_side_quest() -> void:
 	if game_over or active_side_quest.is_empty():
 		return
 	game_over = true
-	cash += 500
 	if is_instance_valid(hud):
 		hud.update_objective("SIDE QUEST COMPLETE")
-		hud.show_message("SIDE QUEST CLEARED +$500")
+		hud.show_message("SIDE QUEST CLEARED")
 
 func _save_progress() -> void:
 	if daily_challenge_mode or side_quest_mode or not is_instance_valid(player):
