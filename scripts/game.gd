@@ -39,6 +39,7 @@ var hud: CanvasLayer
 var wave := 0
 var kills := 0
 var cash := 0
+var vouchers := 0
 var owned_weapons: Array[String] = ["MP5"]
 var alive_zombies := 0
 var spawn_plan: Array = []
@@ -82,6 +83,7 @@ func _ready() -> void:
 	_parse_game_mode_arguments()
 	saved_progress = SaveManagerScript.load_progress()
 	cash = int(saved_progress.get("cash", 0))
+	vouchers = int(saved_progress.get("vouchers", 0))
 	saved_skill_levels = saved_progress.get("skill_levels", {}).duplicate(true) if saved_progress.get("skill_levels", {}) is Dictionary else {}
 	saved_avatar_progress = saved_progress.get("avatar_progress", {}).duplicate(true) if saved_progress.get("avatar_progress", {}) is Dictionary else {}
 	if not skill_level_was_overridden:
@@ -173,6 +175,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		_upgrade_avatar_level()
 	elif event.keycode == KEY_V:
 		_buy_ammo()
+	elif event.keycode == KEY_O:
+		_upgrade_weapon("damage")
+	elif event.keycode == KEY_P:
+		_upgrade_weapon("frequency")
+	elif event.keycode == KEY_C:
+		_upgrade_weapon("clip")
 	elif event.keycode == KEY_E:
 		_try_extract()
 	elif event.keycode >= KEY_1 and event.keycode <= KEY_9:
@@ -714,6 +722,39 @@ func _buy_next_weapon() -> void:
 	_equip_weapon(chosen_id)
 	_save_progress()
 
+func _upgrade_weapon(track: String) -> void:
+	if not is_instance_valid(player):
+		return
+	var currency_type := int(player.weapon_config.get("upgrade_currency_type", 1))
+	var price := player.get_weapon_upgrade_price(track)
+	if price <= 0:
+		if is_instance_valid(hud):
+			hud.show_message("UPGRADE MAXED OR UNAVAILABLE")
+		return
+	if currency_type == 1:
+		if cash < price:
+			if is_instance_valid(hud):
+				hud.show_message("NEED $%d TO UPGRADE" % price)
+			return
+	elif currency_type == 2:
+		if vouchers < price:
+			if is_instance_valid(hud):
+				hud.show_message("NEED %d VOUCHERS TO UPGRADE" % price)
+			return
+	else:
+		if is_instance_valid(hud):
+			hud.show_message("THIS UPGRADE USES UNSUPPORTED CURRENCY")
+		return
+	if not player.apply_weapon_upgrade(track):
+		return
+	if currency_type == 1:
+		cash -= price
+	else:
+		vouchers -= price
+	_save_progress()
+	if is_instance_valid(hud):
+		hud.show_message("%s UPGRADED — %d %s" % [track.to_upper(), price, "CASH" if currency_type == 1 else "VOUCHERS"])
+
 func _buy_ammo() -> void:
 	if not is_instance_valid(player):
 		return
@@ -940,11 +981,12 @@ func _complete_side_quest() -> void:
 func _save_progress() -> void:
 	if daily_challenge_mode or side_quest_mode or not is_instance_valid(player):
 		return
-	player.weapon_inventory[player.current_weapon_id] = {"ammo": player.ammo, "reserve": player.reserve_ammo}
+	player.weapon_inventory[player.current_weapon_id] = player._current_weapon_save_data()
 	var data := {
 		"wave": wave,
 		"kills": kills,
 		"cash": cash,
+		"vouchers": vouchers,
 		"owned_weapons": owned_weapons.duplicate(),
 		"current_weapon": player.current_weapon_id,
 		"health": player.health,
