@@ -8,6 +8,7 @@ signal mission_completed(quest: Dictionary, reward: int)
 var active_quest: Dictionary = {}
 var completed_levels: Array[int] = []
 var rescue_ready := false
+var rescue_person_found := false
 var reward_cash := 0
 
 func begin_for_wave(wave: int) -> Dictionary:
@@ -15,9 +16,11 @@ func begin_for_wave(wave: int) -> Dictionary:
 	if quest.is_empty() or completed_levels.has(wave):
 		active_quest = {}
 		rescue_ready = false
+		rescue_person_found = false
 		return {}
 	active_quest = quest
 	rescue_ready = false
+	rescue_person_found = false
 	mission_started.emit(active_quest)
 	return active_quest.duplicate(true)
 
@@ -36,8 +39,15 @@ func on_boss_defeated(enemy_type: String) -> bool:
 	_complete_active(1500)
 	return true
 
+func rescue_person() -> bool:
+	if not is_rescue_mission() or rescue_person_found:
+		return false
+	rescue_person_found = true
+	mission_updated.emit("SURVIVOR FOUND — CLEAR THE REMAINING ZOMBIES")
+	return true
+
 func on_wave_cleared() -> bool:
-	if not is_rescue_mission() or rescue_ready:
+	if not is_rescue_mission() or rescue_ready or not rescue_person_found:
 		return false
 	rescue_ready = true
 	mission_updated.emit("EXTRACTION OPEN — REACH THE BEACON AND PRESS E")
