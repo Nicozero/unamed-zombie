@@ -1,0 +1,34 @@
+extends SceneTree
+
+const SideQuestCatalogScript = preload("res://scripts/side_quest_catalog.gd")
+
+func _initialize() -> void:
+	SideQuestCatalogScript.load_all()
+	var failures: Array[String] = []
+	if SideQuestCatalogScript.orders.size() != 35:
+		failures.append("Expected 35 scheduled side quests; got %d." % SideQuestCatalogScript.orders.size())
+	if SideQuestCatalogScript.spare_orders.size() != 50:
+		failures.append("Expected 50 spare side quests; got %d." % SideQuestCatalogScript.spare_orders.size())
+	var first := SideQuestCatalogScript.get_order(1)
+	if first.get("scene", "") != "COM2_KILL_1" or first.get("mode", 0) != 1:
+		failures.append("First scheduled side quest does not match source config.")
+	var boss := SideQuestCatalogScript.get_order(30)
+	if boss.get("boss", "") != "FatCook_E" or boss.get("mode", 0) != 5:
+		failures.append("Scheduled boss side quest 30 does not preserve FatCook_E.")
+	var spare_boss := SideQuestCatalogScript.get_order(50, true)
+	if spare_boss.get("boss", "") != "Shark_E" or spare_boss.get("scene", "") != "Lab_Boss_02":
+		failures.append("Spare side quest 50 does not preserve the elite Shark encounter.")
+	var hp_low := SideQuestCatalogScript.get_difficulty(1)
+	var hp_high := SideQuestCatalogScript.get_difficulty(200)
+	var damage_high := SideQuestCatalogScript.get_difficulty(200, true)
+	if hp_low.get("hpN", 0.0) != 1.0 or hp_high.get("hpN", 0.0) != 7.0:
+		failures.append("Side quest HP difficulty tiers do not match source boundaries.")
+	if damage_high.get("dmgN", 0.0) != 7.0:
+		failures.append("Side quest damage difficulty tiers do not match source boundaries.")
+	if failures.is_empty():
+		print("SideQuestCatalog checks passed: 35 scheduled, 50 spare orders, and HP/damage curves.")
+		quit(0)
+	else:
+		for failure in failures:
+			push_error(failure)
+		quit(1)
