@@ -2,7 +2,7 @@ extends CharacterBody3D
 class_name ZombieEnemy
 
 signal died(reward: int)
-signal summon_minions_requested(minion_type: String, count: int)
+signal summon_minions_requested(minion_type: String, count: int, origin: Vector3)
 
 const BASE_HP := 55.0
 const BASE_DAMAGE := 9.0
@@ -214,7 +214,7 @@ func _trigger_boss_phase() -> void:
 	if enemy_type in ["FatCook", "FatCook_E"]:
 		var minion_type := "BoomerTimer_E" if enemy_type.ends_with("_E") else "BoomerTimer"
 		var minion_count := 12 if enemy_type.ends_with("_E") else 8
-		summon_minions_requested.emit(minion_type, minion_count)
+		summon_minions_requested.emit(minion_type, minion_count, global_position)
 	elif enemy_type in ["Halloween", "Halloween_E"]:
 		var minion_type := "HalloweenSub_E" if enemy_type.ends_with("_E") else "HalloweenSub"
 		var minion_count := 3 if enemy_type.ends_with("_E") else 2
