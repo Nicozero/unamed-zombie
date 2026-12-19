@@ -79,8 +79,16 @@ func _run_runtime_check() -> void:
         push_error("Haoke boss charge attack did not enter its rush state.")
         quit(1)
         return
+    var wrestler_probe = ZombieScript.new()
+    wrestler_probe.setup("Wrestler", EnemyCatalog.get_enemy_config("Wrestler"), 55.0, 9.0, true)
+    wrestler_probe._start_wrestler_wind()
+    if not is_equal_approx(wrestler_probe._boss_wind_timer, 14.0):
+        push_error("Wrestler wind attack did not load its source cooldown.")
+        quit(1)
+        return
     boss_probe.free()
     haoke_probe.free()
+    wrestler_probe.free()
 
     game.wave = 44
     game._start_next_wave()
