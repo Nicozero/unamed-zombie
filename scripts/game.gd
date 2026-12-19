@@ -78,6 +78,7 @@ func _process(delta: float) -> void:
 			_start_next_wave()
 	if is_instance_valid(hud) and is_instance_valid(player):
 		hud.update_status(wave, kills, alive_zombies, player.health, player.ammo, player.reserve_ammo, player.weapon_name, cash, owned_weapons.size())
+		hud.update_boss_status(_get_active_boss())
 
 func _load_map_spawns() -> void:
 	if not FileAccess.file_exists(MAP_SPAWNS_PATH):
@@ -198,6 +199,8 @@ func _spawn_zombie(type_name: String, spawn_kind: String, is_boss: bool = false)
 	var jitter := randf_range(1.0, 3.0)
 	zombie.target = player
 	zombie.add_to_group("zombies")
+	if is_boss:
+		zombie.add_to_group("bosses")
 	zombie.died.connect(_on_zombie_died)
 	if is_boss:
 		zombie.died.connect(_on_boss_died)
@@ -205,6 +208,12 @@ func _spawn_zombie(type_name: String, spawn_kind: String, is_boss: bool = false)
 	zombie.global_position = Vector3(spawn_position.x + cos(angle) * jitter, 0.0, spawn_position.z + sin(angle) * jitter)
 	alive_zombies += 1
 
+
+func _get_active_boss() -> Node:
+	for boss in get_tree().get_nodes_in_group("bosses"):
+		if is_instance_valid(boss) and not boss.is_dead:
+			return boss
+	return null
 
 func _on_boss_died(_reward: int) -> void:
 	bosses_remaining = maxi(0, bosses_remaining - 1)
