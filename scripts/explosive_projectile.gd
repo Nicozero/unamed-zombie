@@ -1,0 +1,57 @@
+extends Node3D
+class_name ExplosiveProjectile
+
+var travel_direction := Vector3.FORWARD
+var travel_speed := 22.0
+var damage := 120.0
+var blast_radius := 4.0
+var lifetime := 5.0
+var owner_rid := RID()
+var blast_color := Color(1.0, 0.42, 0.12)
+
+func configure(direction: Vector3, base_damage: float, radius: float, speed: float, source_rid: RID, color: Color) -> void:
+	travel_direction = direction.normalized()
+	damage = base_damage
+	blast_radius = radius
+	travel_speed = speed
+	owner_rid = source_rid
+	blast_color = color
+	var visual := MeshInstance3D.new()
+	var mesh := SphereMesh.new()
+	mesh.radius = 0.16
+	mesh.height = 0.32
+	visual.mesh = mesh
+	var material := StandardMaterial3D.new()
+	material.albedo_color = blast_color
+	material.emission_enabled = true
+	material.emission = blast_color
+	material.emission_energy_multiplier = 1.2
+	visual.material_override = material
+	add_child(visual)
+
+func _process(delta: float) -> void:
+	lifetime -= delta
+	if lifetime <= 0.0:
+		explode_at(global_position)
+		return
+	var next_position := global_position + travel_direction * travel_speed * delta
+	var query := PhysicsRayQueryParameters3D.create(global_position, next_position)
+	query.exclude = [owner_rid]
+	query.collision_mask = 1
+	var hit := get_world_3d().direct_space_state.intersect_ray(query)
+	if not hit.is_empty():
+		explode_at(hit.get("position", next_position))
+	else:
+		global_position = next_position
+
+func explode_at(position: Vector3) -> void:
+	global_position = position
+	for enemy in get_tree().get_nodes_in_group("zombies"):
+		if not is_instance_valid(enemy) or not enemy.has_method("take_damage"):
+			continue
+		var distance := enemy.global_position.distance_to(position)
+		if distance > blast_radius:
+			continue
+		var falloff := 1.0 - (distance / blast_radius) * 0.65
+		enemy.take_damage(damage * maxf(0.35, falloff))
+	queue_free()
