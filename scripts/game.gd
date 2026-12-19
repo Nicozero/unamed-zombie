@@ -4,6 +4,7 @@ const PlayerScript = preload("res://scripts/player.gd")
 const ZombieScript = preload("res://scripts/zombie.gd")
 const HudScript = preload("res://scripts/hud.gd")
 const EnemyCatalog = preload("res://scripts/enemy_catalog.gd")
+const WeaponCatalog = preload("res://scripts/weapon_catalog.gd")
 const MAP_SPAWNS_PATH := "res://data/maps/com2_easy_1_spawns.json"
 
 const STANDARD_ENEMY_HP := 55.0
@@ -24,12 +25,14 @@ var map_spawns: Dictionary = {}
 
 func _ready() -> void:
 	EnemyCatalog.load_all()
+	WeaponCatalog.load_all()
 	_load_map_spawns()
 	_build_world()
 	player = PlayerScript.new()
 	player.name = "Player"
 	add_child(player)
 	player.global_position = _vector3_from_data(map_spawns.get("player_spawn", [0.0, 0.0, 5.0]))
+	player.setup_weapon(WeaponCatalog.get_weapon("MP5"))
 	player.died.connect(_on_player_died)
 	hud = HudScript.new()
 	add_child(hud)
@@ -56,7 +59,7 @@ func _process(delta: float) -> void:
 			intermission = 4.0
 			_start_next_wave()
 	if is_instance_valid(hud) and is_instance_valid(player):
-		hud.update_status(wave, kills, alive_zombies, player.health, player.ammo, player.reserve_ammo)
+		hud.update_status(wave, kills, alive_zombies, player.health, player.ammo, player.reserve_ammo, player.weapon_name)
 
 func _load_map_spawns() -> void:
 	if not FileAccess.file_exists(MAP_SPAWNS_PATH):
