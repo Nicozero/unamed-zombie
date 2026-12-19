@@ -40,6 +40,13 @@ func _run_checks() -> void:
         var expected_range_price := int(WeaponCatalog.get_standard_weapon_price(2) * float(shotgun.get("upgrade_price_ratio", 1.0)) * float(shotgun.get("range_price_ratio", 1.0)))
         if WeaponCatalog.get_weapon_upgrade_price(shotgun, "range", 1) != expected_range_price:
             failures.append("Shotgun range upgrade price does not match source range price ratio.")
+        var expected_stretch_price := int(WeaponCatalog.get_standard_weapon_price(2) * float(mp5.get("upgrade_price_ratio", 1.0)) * float(mp5.get("stretch_price_ratio", 1.0)))
+        if WeaponCatalog.get_weapon_upgrade_price(mp5, "stretch", 1) != expected_stretch_price:
+            failures.append("MP5 accuracy upgrade price does not match source stretch price ratio.")
+        if not is_equal_approx(float(mp5.get("stretch_max", 0.0)), 20.0) or not is_equal_approx(float(mp5.get("stretch_max_max", 0.0)), 10.0):
+            failures.append("MP5 stretch maximum base/max values were not imported.")
+        if not is_equal_approx(float(mp5.get("recoil", 0.0)), 10.0):
+            failures.append("MP5 recoil was not imported from source WeaponCfg.")
         if not is_equal_approx(float(mp5.get("fire_interval", 0.0)), 0.13):
             failures.append("MP5 fire interval does not match source config.")
     if not is_equal_approx(float(shotgun.get("buy_currency_type", 0.0)), 1.0):
