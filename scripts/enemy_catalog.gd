@@ -260,21 +260,19 @@ static func get_main_standard_reward(day_level: int) -> float:
 		return 0.0
 	return float(difficulty.get("reward", 0.0)) / enemy_count * float(mission_reward_ratios.get("side", 1.0))
 
-static func get_side_standard_reward(day_level: int) -> float:
+static func get_raw_side_standard_reward(day_level: int) -> float:
 	var level := maxf(1.0, float(day_level))
 	var para_a := float(standard_reward_parameters.get("para_a", -13875.70021))
 	var para_b := float(standard_reward_parameters.get("para_b", -48.37001713))
 	var para_c := float(standard_reward_parameters.get("para_c", 50.0))
 	var para_k := float(standard_reward_parameters.get("para_k", -1.5))
-	var base_reward := para_a * pow(level - para_b, para_k) + para_c
-	return maxf(0.0, base_reward * float(mission_reward_ratios.get("side", 1.0)))
+	return para_a * pow(level - para_b, para_k) + para_c
+
+static func get_side_standard_reward(day_level: int) -> float:
+	return get_raw_side_standard_reward(day_level) * float(mission_reward_ratios.get("side", 1.0))
 
 static func get_side_standard_reward_total(day_level: int) -> float:
-	var side_ratio := float(mission_reward_ratios.get("side", 1.0))
-	if is_zero_approx(side_ratio):
-		return 0.0
-	var raw_standard_reward := get_side_standard_reward(day_level) / side_ratio
-	return raw_standard_reward * get_standard_enemy_count(day_level)
+	return get_raw_side_standard_reward(day_level) * get_standard_enemy_count(day_level)
 
 static func get_side_finish_reward(day_level: int) -> int:
 	var total := get_side_standard_reward_total(day_level)
@@ -293,13 +291,9 @@ static func get_daily_finish_reward(day_level: int, crazy_daily: bool = false) -
 	return int(ratio * get_side_standard_reward_total(day_level))
 
 static func get_daily_standard_reward(day_level: int, crazy_daily: bool = false) -> float:
-	var side_reward := get_side_standard_reward(day_level)
-	var side_ratio := float(mission_reward_ratios.get("side", 1.0))
 	var daily_ratio_key := "daily_b" if crazy_daily else "daily_a"
 	var daily_ratio := float(mission_reward_ratios.get(daily_ratio_key, 0.7 if not crazy_daily else 2.0))
-	if is_zero_approx(side_ratio):
-		return 0.0
-	return side_reward / side_ratio * daily_ratio
+	return get_raw_side_standard_reward(day_level) * daily_ratio
 
 static func get_enemy_config(enemy_name: String) -> Dictionary:
 	if enemy_configs.has(enemy_name):
