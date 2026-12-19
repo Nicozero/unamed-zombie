@@ -22,6 +22,12 @@ The Unity source is a Unity 2017.4.40f1 project. Relevant systems include:
 | Unity UI | Control scene tree |
 | Unity audio | AudioStreamPlayer3D |
 
+
+## Weapon data extraction (2026-12-20)
+Inspected upstream `Assets/Resources/config/WeaponCfg.txt`, `WeaponConfig.cs`, and `WeaponData.cs`. Added `scripts/weapon_catalog.gd` as a first-pass data translation for MP5, Winchester 1200, M16, XM-1014, AK-47, Gatling and FN2000, including fire interval, magazine, reserve ammo, spread/pellet count and unlock-day fields.
+
+Important: the catalog is currently a data scaffold and is **not yet connected to player firing, weapon switching, shop ownership, or persistent upgrades**. Damage values for this initial pass are provisional interpretations of upstream `dmgRatio` and must be checked against the original damage calculation before claiming numerical parity. The upstream 1.4.1 changelog also contains balance changes that may supersede the base config.
+
 ## Work remaining
 1. Convert the original player rig, weapon models and animation clips to glTF/GLB where licensing and source formats permit.
 2. Implement weapon definitions, per-weapon fire cadence, recoil, spread, reload animation and hit effects.
