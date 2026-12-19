@@ -77,8 +77,9 @@ func _process(delta: float) -> void:
         if message_timer <= 0.0:
             message_label.text = ""
 
-func update_status(wave: int, kills: int, alive: int, hp: float, ammo: int, reserve: int, weapon: String, cash: int, weapon_slots: int) -> void:
-    status_label.text = "WAVE %02d    KILLS %03d    ZOMBIES %02d    CASH $%d\nHP %03d    %s    AMMO %03d / %03d    OWNED %d" % [wave, kills, alive, cash, int(hp), weapon, ammo, reserve, weapon_slots]
+func update_status(wave: int, kills: int, alive: int, hp: float, ammo: int, reserve: int, weapon: String, cash: int, weapon_slots: int, skill_name: String = "", skill_level: int = 1, skill_max_level: int = 20, skill_cooldown: float = 0.0) -> void:
+    var skill_state := "READY" if skill_cooldown <= 0.0 else "%.1fs" % skill_cooldown
+    status_label.text = "WAVE %02d    KILLS %03d    ZOMBIES %02d    CASH $%d\nHP %03d    %s    AMMO %03d / %03d    OWNED %d\nSKILL %s  LV %02d/%02d  %s" % [wave, kills, alive, cash, int(hp), weapon, ammo, reserve, weapon_slots, skill_name.to_upper(), skill_level, skill_max_level, skill_state]
 
 func update_boss_status(boss: Node) -> void:
     var has_boss := is_instance_valid(boss)
