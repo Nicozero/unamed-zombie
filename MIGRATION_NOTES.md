@@ -419,3 +419,10 @@ The full Godot 4.7.2 workflow now passes all 32 steps, including asset import, t
 The asset importer now inspects file signatures and corrects mislabeled media extensions. It found 26 Unity texture files stored as JPEG data but named `.png`; these are now imported with `.jpg` destinations and recorded in the manifest, avoiding Godot PNG decode errors. The GUID map still points back to each original Unity source path.
 
 Player hits now play imported surface-aware impact sounds: body, wood, metal, or dirt. The player audio regression checks these mappings and their resources. Godot 4.7.2 re-imports the corrected media and the full 32-step workflow passes on commit `7129f39abc71be471527aaf392022180e0361a20`: https://github.com/Nicozero/unamed-zombie/actions/runs/50593458491.
+
+
+## Runtime Unity GUID registry (2026-12-20)
+
+Added `scripts/unity_asset_registry.gd`, which reads the generated manifest and resolves original Unity GUIDs to the corrected Godot resource paths. It can load imported resources directly, exposes source paths, and reports unresolved GUIDs. The title screen now resolves its cover texture and menu soundtrack through their original Unity GUIDs rather than relying only on hardcoded file paths. The registry test also verifies a misnamed source PNG resolves to its corrected JPEG destination.
+
+The complete Godot 4.7.2 workflow passes all 33 steps on commit `a475b6b5438b640c1678690edc51e61cf04adcfa`: https://github.com/Nicozero/unamed-zombie/actions/runs/50593750223.
