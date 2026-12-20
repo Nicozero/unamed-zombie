@@ -155,7 +155,7 @@ func _test_animation_scene(path: String) -> bool:
         instance.free()
         return false
     print("PASS: Arrows02 Unity clip 01 imported with "
-        + str(track_count) + " Godot tracks covering all four bones.")
+        + str(track_count) + " Godot tracks for both non-constant source curves.")
     instance.free()
     return true
 
