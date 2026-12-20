@@ -215,7 +215,7 @@ The full Godot 4.7.2 CI suite passes on commit 9ea5f50788562b376bd2e13c767cbee2c
 
 The port now creates a Godot NavigationRegion3D for each active gameplay map before wave spawning. RuntimeNavigationBuilder parses the map's layer-1 static collision geometry into NavigationMeshSourceGeometryData3D and bakes a navigation mesh with an NPC-sized agent radius/height. RescueFollower owns a NavigationAgent3D and refreshes its target every 0.25 seconds, matching the Unity ControllerNavPath destination update cadence. When a usable path is present it follows the agent's next waypoint with CharacterBody3D movement and floor gravity; when a path is not yet available it falls back to collision-aware tangent steering. The runtime test confirms the Church map bake produces polygons and that the resource worker can query a route from its spawn to the supply pickup.
 
-This is a Godot-side navigation bake from the converted collision blockout, not a direct conversion of Unity's binary NavMesh.asset data. Exact Unity navmesh topology, custom off-mesh jump traversal (source jump height 2), and complete route parity on all map elevations remain outstanding. The Depot resource drop-off is elevated, so its route must be validated against the final navmesh/geometry rather than assumed complete.
+This is a Godot-side navigation bake from the converted collision blockout, not a direct conversion of Unity's binary NavMesh.asset data. Exact Unity navmesh topology, custom off-mesh jump traversal (source jump height 2), and complete route parity on all map elevations remain outstanding. The resource-route integration test verifies that each of the four maps has connected worker-spawn-to-pickup and pickup-to-home paths, with every anchor snapping to the baked navigation surface within 1 world unit.
 
 The full Godot 4.7.2 CI suite passes on commit 5030c6ee116ca3b41c0e71e7c6dbfc2286e50e97. Workflow: https://github.com/Nicozero/unamed-zombie/actions/runs/50567923696.
 
@@ -226,3 +226,10 @@ Enemy movement on NPC-enabled maps now uses the same NavigationAgent3D route whe
 ## Navigation bake coverage expanded to all active maps (2026-12-20)
 
 RuntimeNavigationBuilder is now invoked when each gameplay wave starts, not only when a rescue/resource NPC is created. This makes NavigationAgent pathfinding available to enemies on ordinary campaign, daily, side-quest, and standalone maps whenever their imported collision geometry produces a usable mesh. The existing full Godot 4.7.2 suite passes after this change on commit b1726556b6fb1bcfa572eff51267e1cc1c21fa40. Workflow: https://github.com/Nicozero/unamed-zombie/actions/runs/50568151593.
+
+
+## Depot elevated resource route geometry (2026-12-20)
+
+The Depot resource-home anchor is elevated. The original map's six terrace meshes (terrace_01 through terrace_06) were therefore imported from the Unity Mesh assets, including vertex and triangle-index data, and added to the Godot Depot map builder. Their rendered mesh uses the imported triangles; a convex collision hull is used for stable static collision and navigation baking. The resource-route test now validates both path segments and anchor-to-navmesh snap distances (maximum 1 unit) on Church, Depot, Junkyard, and COM2_KILL_3. The Depot elevated drop-off is now connected in the baked navigation path test.
+
+The full Godot 4.7.2 suite passes on commit b12abe50aa1777bb3db0c666583e2b3ac73a8043. Workflow: https://github.com/Nicozero/unamed-zombie/actions/runs/50568770599.
