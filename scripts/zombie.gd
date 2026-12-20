@@ -622,7 +622,7 @@ func _ray_distance(origin: Vector3, direction: Vector3, length: float) -> float:
 	return origin.distance_to(hit.get("position", origin))
 
 func _is_ranged_type() -> bool:
-	return enemy_type.begins_with("Nurse") or enemy_type.begins_with("Clown")
+	return enemy_type.begins_with("Nurse")
 
 func _face_target() -> void:
 	if not is_instance_valid(target):
