@@ -119,9 +119,7 @@ def _validate_glb(data: bytes, expected_vertices: int, expected_joints: int) -> 
     }
 
 
-def export_arrows(source_root: Path, glb_path: Path, report_path: Path) -> dict[str, Any]:
-    mesh_relative = "Assets/Mesh/Arrows.asset"
-    renderer_relative = "Assets/Resources/prefabs/npc/Res_Home.prefab"
+def export_mesh(source_root: Path, mesh_relative: str, renderer_relative: str, glb_path: Path, report_path: Path) -> dict[str, Any]:
     report = build_pilot_report(source_root, mesh_relative, renderer_relative)
     if not report["bind_pose_matrix_audit"]["matches_inverse_joint_global_times_mesh_global"]:
         raise ValueError("source bind poses do not match resolved prefab transform hierarchy")
@@ -325,12 +323,14 @@ def export_arrows(source_root: Path, glb_path: Path, report_path: Path) -> dict[
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-root", type=Path, required=True)
+    parser.add_argument("--mesh", default="Assets/Mesh/Arrows.asset", help="Unity Mesh YAML path relative to source root")
+    parser.add_argument("--renderer", default="Assets/Resources/prefabs/npc/Res_Home.prefab", help="Prefab or scene containing the matching SkinnedMeshRenderer")
     parser.add_argument("--output", type=Path, required=True, help="Output GLB file")
     parser.add_argument("--report", type=Path, required=True, help="Output pilot audit JSON")
     args = parser.parse_args()
-    result = export_arrows(args.source_root, args.output, args.report)
+    result = export_mesh(args.source_root, args.mesh, args.renderer, args.output, args.report)
     print(
-        f"Exported skinned Arrows GLB: {result['vertex_count']} vertices, "
+        f"Exported skinned GLB: {result['vertex_count']} vertices, "
         f"{result['joint_count']} joints, {result['primitive_count']} primitives."
     )
     return 0
