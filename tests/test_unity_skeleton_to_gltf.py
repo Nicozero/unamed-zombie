@@ -108,6 +108,7 @@ class UnitySkeletonToGltfTests(unittest.TestCase):
             gltf = read_glb(output)
             root_index = gltf["asset"]["extras"]["unityAnimationRootNode"]
             self.assertEqual(gltf["nodes"][root_index]["name"], "Bip01")
+            self.assertNotIn("buffers", gltf)
             self.assertEqual(report["root_bone_name"], "Bip01")
             self.assertEqual(report["transform_node_count"], 3)
             names = [node.get("name") for node in gltf["nodes"]]
@@ -223,6 +224,8 @@ AnimationClip:
             self.assertEqual(report["key_count"], 2)
             self.assertEqual(report["glb_validation"]["has_skin"], False)
             self.assertTrue(animated_glb.is_file())
+            animated_document = read_glb(animated_glb)
+            self.assertGreater(animated_document["buffers"][0]["byteLength"], 0)
 
     def test_rejects_unknown_renderer_component(self):
         with tempfile.TemporaryDirectory() as temp:
