@@ -356,18 +356,18 @@ func take_damage(amount: float, caused_by_player: bool = true) -> void:
 		queue_free()
 
 func _trigger_boss_phase() -> void:
+	# Crossing half health enters the source phase/skill state. The summon
+	# itself is dispatched later by the boss animation event.
 	_boss_skill_timer = 5.0
-	# FatCook's source half-HP summon state invokes SummonTimerBoomer.
+
+func trigger_boss_summon() -> void:
+	# Mirrors FatCook.SummonTimerBoomer and Halloween.OnReplicationCast,
+	# both called by their respective summon animation events.
 	match enemy_type:
 		"FatCook":
 			summon_minions_requested.emit("BoomerTimer", 8, global_position)
 		"FatCook_E":
 			summon_minions_requested.emit("BoomerTimer_E", 12, global_position)
-
-func trigger_boss_summon() -> void:
-	# Halloween invokes OnReplicationCast from its summon animation event;
-	# callers should use this only when that skill event is reached.
-	match enemy_type:
 		"Halloween":
 			summon_minions_requested.emit("HalloweenSub", 2, global_position)
 		"Halloween_E":
