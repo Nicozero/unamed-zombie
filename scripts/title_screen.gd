@@ -42,6 +42,7 @@ func _ready() -> void:
     add_child(menu_panel)
 
     var menu_layout := VBoxContainer.new()
+    menu_layout.name = "MenuLayout"
     menu_layout.add_theme_constant_override("separation", 14)
     menu_panel.add_child(menu_layout)
 
@@ -66,6 +67,7 @@ func _ready() -> void:
     add_child(options_panel)
 
     var options_layout := VBoxContainer.new()
+    options_layout.name = "OptionsLayout"
     options_layout.add_theme_constant_override("separation", 18)
     options_panel.add_child(options_layout)
 
