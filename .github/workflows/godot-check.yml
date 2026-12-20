@@ -22,6 +22,9 @@ jobs:
       - name: Test Unity asset import helper
         run: python3 -m unittest discover -s tests -p 'test_unity_asset_importer.py'
 
+      - name: Test Unity static mesh GLB converter
+        run: python3 -m unittest discover -s tests -p 'test_unity_mesh_converter.py'
+
       - name: Install Godot 4.7.2
         shell: bash
         run: |
