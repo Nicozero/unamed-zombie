@@ -163,10 +163,14 @@ func _run_checks() -> void:
         failures.append("Endless wave/line intervals differ from source config.")
     var haoke_config: Dictionary = EnemyCatalog.get_enemy_config("Haoke_A")
     var haoke_extra: Dictionary = haoke_config.get("extra", {})
-    if not is_equal_approx(float(haoke_extra.get("summonRange", 0.0)), 10.0) or not is_equal_approx(float(haoke_extra.get("summonCDTime", 0.0)), 6.0):
-        failures.append("Haoke summon range/cooldown differs from source EnemyCfg.")
-    if not is_equal_approx(float(haoke_extra.get("rushSpeedRatio", 0.0)), 5.0) or not is_equal_approx(float(haoke_extra.get("tankRange", 0.0)), 10.0):
-        failures.append("Haoke rush/tank tuning differs from source EnemyCfg.")
+    if not is_equal_approx(float(haoke_extra.get("summonRange", 0.0)), 12.0) or not is_equal_approx(float(haoke_extra.get("summonCDTime", 0.0)), 10.0):
+        failures.append("Haoke_A summon range/cooldown differs from source EnemyCfg.")
+    if not is_equal_approx(float(haoke_extra.get("rushSpeedRatio", 0.0)), 5.0) or not is_equal_approx(float(haoke_extra.get("rushRange", 0.0)), 15.0) or not is_equal_approx(float(haoke_extra.get("tankRange", 0.0)), 10.0):
+        failures.append("Haoke_A rush/tank tuning differs from source EnemyCfg.")
+    var haoke_b_config: Dictionary = EnemyCatalog.get_enemy_config("Haoke_B")
+    var haoke_b_extra: Dictionary = haoke_b_config.get("extra", {})
+    if not is_equal_approx(float(haoke_b_extra.get("summonRange", 0.0)), 10.0) or not is_equal_approx(float(haoke_b_extra.get("summonCDTime", 0.0)), 6.0) or not is_equal_approx(float(haoke_b_extra.get("tankRange", 0.0)), 20.0):
+        failures.append("Haoke_B summon/tank tuning differs from source EnemyCfg.")
     if EnemyCatalog.endless_boss_waves.size() != 25:
         failures.append("Expected 25 source Endless boss milestones; got %d." % EnemyCatalog.endless_boss_waves.size())
     var first_boss_wave: Array = EnemyCatalog.get_endless_boss_wave(45)
