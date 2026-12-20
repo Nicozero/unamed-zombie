@@ -1,0 +1,60 @@
+extends SceneTree
+
+const ZombieScript = preload("res://scripts/zombie.gd")
+
+class DummyTarget:
+	extends Node3D
+	var health := 100.0
+	func take_damage(amount: float) -> void:
+		health = maxf(0.0, health - amount)
+
+func _initialize() -> void:
+	call_deferred("_run")
+
+func _run() -> void:
+	var boss = ZombieScript.new()
+	boss.setup("Wrestler", {"extra": {
+		"windSpeedRatio": 1.3, "windRange": 12.0, "windCDTime": 14.0,
+		"windDmgRatio": 0.4, "windDmgRange": 5.0, "windTime": 3.0,
+		"bellowCDTime": 16.0, "bellowDmgRatio": 0.3, "bellowDmgRange": 9.0,
+		"bellowTime": 2.5, "rushRange": 25.0, "rushRangeMin": 12.0
+	}}, 100.0, 10.0, 1.0, true)
+	root.add_child(boss)
+	var target := DummyTarget.new()
+	target.add_to_group("player")
+	root.add_child(target)
+	target.global_position = Vector3(4.0, 0.0, 0.0)
+	boss.target = target
+
+	if not boss.call("_update_wrestler_special", 0.01) or boss.get("_wrestler_skill") != "bellow":
+		push_error("Wrestler must enter Bellow first, matching Unity's skill priority.")
+		quit(1)
+		return
+	if not is_equal_approx(float(boss.get("_wrestler_bellow_cooldown")), 16.0):
+		push_error("Wrestler Bellow must use its configured 16-second cooldown.")
+		quit(1)
+		return
+	boss.set("_wrestler_skill", "")
+	boss.set("_wrestler_bellow_cooldown", 5.0)
+	boss.set("_boss_skill_timer", 20.0)
+	if not boss.call("_update_wrestler_special", 0.01) or boss.get("_wrestler_skill") != "wind":
+		push_error("Wrestler should enter Wind when in range and Rush is not ready.")
+		quit(1)
+		return
+	var expected_speed := float(boss.move_speed) * 1.3
+	boss.call("_update_wrestler_special", 0.1)
+	if not is_equal_approx(Vector2(boss.velocity.x, boss.velocity.z).length(), expected_speed):
+		push_error("Wrestler Wind must apply the configured movement-speed multiplier.")
+		quit(1)
+		return
+	boss.set("_wrestler_skill", "bellow")
+	boss.set("_wrestler_skill_elapsed", 0.7)
+	boss.set("_wrestler_skill_tick", 0.3)
+	var health_before := target.health
+	boss.call("_damage_wrestler_skill_targets", 9.0, 3.0)
+	if not is_equal_approx(target.health, health_before - 3.0):
+		push_error("Wrestler Bellow must apply configured area damage to a nearby player.")
+		quit(1)
+		return
+	print("Wrestler skill checks passed: Bellow priority/cooldown, Wind speed, and area damage.")
+	quit(0)
