@@ -37,6 +37,12 @@ func _run() -> void:
 		push_error("NPC resource mission failed to select its source wave.")
 		quit(1)
 		return
+	NpcCatalog.load_all()
+	var worker_config := NpcCatalog.get_npc_config("worker")
+	if worker_config.is_empty() or not is_equal_approx(float(worker_config.get("move_speed", 0.0)), 3.2) or not is_equal_approx(float(worker_config.get("hp_ratio", 0.0)), 2.0):
+		push_error("Worker NPC config did not preserve source speed and health ratio.")
+		quit(1)
+		return
 	var worker := ResourceWorker.new()
 	root.add_child(worker)
 	var resource_node := Node3D.new()
@@ -46,7 +52,7 @@ func _run() -> void:
 	home_node.position = Vector3(-2.0, 0.0, 0.0)
 	root.add_child(home_node)
 	worker.global_position = Vector3(2.0, 0.0, 0.0)
-	worker.configure_routes(resource_node, home_node, mission, 400.0, 3.2, 2)
+	worker.configure_routes(resource_node, home_node, mission, 200.0 * float(worker_config.hp_ratio), float(worker_config.move_speed), 2)
 	worker.global_position = resource_node.global_position
 	worker._deliver_resource()
 	if mission.current_resources != 1 or mission.is_finished:
