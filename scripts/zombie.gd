@@ -215,6 +215,9 @@ func _physics_process(delta: float) -> void:
 		_boss_skill_timer = maxf(0.0, _boss_skill_timer - delta)
 		_boss_wind_timer = maxf(0.0, _boss_wind_timer - delta)
 		_boss_rush_timer = maxf(0.0, _boss_rush_timer - delta)
+		if enemy_type in ["Haoke_A", "Haoke_B"]:
+			_haoke_summon_cooldown = maxf(0.0, _haoke_summon_cooldown - delta)
+			_haoke_tank_cooldown = maxf(0.0, _haoke_tank_cooldown - delta)
 		if _boss_rushing:
 			velocity.x = _boss_rush_direction.x * move_speed * _boss_rush_speed_ratio
 			velocity.z = _boss_rush_direction.z * move_speed * _boss_rush_speed_ratio
@@ -574,7 +577,8 @@ func _has_clear_target_line() -> bool:
 	return hit.is_empty() or hit.get("collider") == target
 
 func _update_haoke_summon(delta: float) -> bool:
-	_haoke_summon_cooldown = maxf(0.0, _haoke_summon_cooldown - delta)
+	if _haoke_tank_active:
+		return false
 	if not _haoke_summon_active:
 		var distance := global_position.distance_to(target.global_position)
 		var summon_range := float(_boss_config_extra.get("summonRange", 10.0))
@@ -597,7 +601,8 @@ func _update_haoke_summon(delta: float) -> bool:
 	return true
 
 func _update_haoke_tank(delta: float) -> bool:
-	_haoke_tank_cooldown = maxf(0.0, _haoke_tank_cooldown - delta)
+	if _haoke_summon_active:
+		return false
 	if not _haoke_tank_active:
 		var distance := global_position.distance_to(target.global_position)
 		var tank_range := float(_boss_config_extra.get("tankRange", 10.0))
