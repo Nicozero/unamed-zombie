@@ -1181,13 +1181,14 @@ func take_weapon_damage(amount: float, weapon_kind: String, freeze_duration: flo
 	if (enemy_type in ["Haoke_A", "Haoke_B"] and _haoke_tank_active) or (enemy_type in ["Shark", "Shark_E"] and _shark_dive_active):
 		return
 	if weapon_kind.to_lower() == "icegun":
-		take_damage(amount, caused_by_player, attacker, true)
+		var already_frozen := _freeze_timer > 0.0
+		take_damage(amount, caused_by_player, attacker, already_frozen)
 		if is_dead:
 			_play_status_sound("Weap_freeze_burst01.wav")
 			# Unity ZombieController.OnIceBodyCrash breaks the ice-covered body on lethal Ice Gun hits.
 			if is_instance_valid(_freeze_break_particles):
 				_freeze_break_particles.restart()
-		else:
+		elif not already_frozen:
 			apply_freeze(freeze_duration)
 		return
 	take_damage(amount, caused_by_player, attacker)

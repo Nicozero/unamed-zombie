@@ -402,9 +402,10 @@ func _run_checks() -> void:
         failures.append("A non-lethal Ice Gun hit must apply damage and enter the configured frozen state.")
     if not is_instance_valid(icegun_probe._status_audio_player) or icegun_probe._status_audio_player.stream == null or not str(icegun_probe._status_audio_player.stream.resource_path).ends_with("Weap_freeze_hit01.wav"):
         failures.append("Entering the frozen state must play the imported Unity freeze-hit sound.")
+    var freeze_time_before_repeat: float = icegun_probe._freeze_timer
     icegun_probe.take_weapon_damage(1.0, "icegun", 3.0, true, icegun_attacker)
-    if not is_equal_approx(icegun_probe._freeze_timer, 3.0) or not icegun_probe._freeze_shell.visible or not is_zero_approx(icegun_probe._injured_timer):
-        failures.append("A follow-up Ice Gun hit must refresh the existing frozen state without exiting it.")
+    if not is_equal_approx(icegun_probe._freeze_timer, freeze_time_before_repeat) or not icegun_probe._freeze_shell.visible or not is_zero_approx(icegun_probe._injured_timer):
+        failures.append("A follow-up Ice Gun hit must not restart the active frozen state; Unity SetState ignores an already-active state type.")
     var health_before_invalid_damage: float = icegun_probe.health
     icegun_probe.take_damage(-10.0)
     if not is_equal_approx(icegun_probe.health, health_before_invalid_damage):
