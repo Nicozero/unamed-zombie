@@ -75,6 +75,23 @@ func _run() -> void:
 		push_error("Wrestler Rush charge must use the configured rush speed ratio.")
 		quit(1)
 		return
+	var blocker := StaticBody3D.new()
+	var blocker_shape := CollisionShape3D.new()
+	var blocker_box := BoxShape3D.new()
+	blocker_box.size = Vector3(1.0, 2.0, 2.0)
+	blocker_shape.shape = blocker_box
+	blocker.add_child(blocker_shape)
+	root.add_child(blocker)
+	blocker.global_position = Vector3(2.5, 1.0, 0.0)
+	target.global_position = Vector3(5.0, 0.0, 0.0)
+	await physics_frame
+	boss.call("_update_wrestler_special", 0.1)
+	if int(boss.get("_wrestler_rush_stage")) != 2:
+		push_error("Wrestler must not abort a too-close Rush when a wall blocks the target.")
+		quit(1)
+		return
+	blocker.queue_free()
+	await physics_frame
 	target.global_position = Vector3(7.0, 0.0, 0.0)
 	boss.call("_update_wrestler_special", 0.1)
 	if int(boss.get("_wrestler_rush_stage")) != 3:
