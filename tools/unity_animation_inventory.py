@@ -88,6 +88,7 @@ def parse_animation_clip(path: Path, source_root: Path) -> dict[str, Any]:
         raise ValueError(f"not a serialized Unity AnimationClip: {path}")
     name_match = re.search(r"(?m)^  m_Name:\s*(.*)$", text)
     sample_match = re.search(r"(?m)^  m_SampleRate:\s*([-+0-9.eE]+)\s*$", text)
+    wrap_match = re.search(r"(?m)^  m_WrapMode:\s*(-?\d+)\s*$", text)
     guid_match = GUID_RE.search(Path(str(path) + ".meta").read_text(
         encoding="utf-8", errors="ignore"
     )) if Path(str(path) + ".meta").is_file() else None
