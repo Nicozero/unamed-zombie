@@ -116,3 +116,11 @@ Animation-only outputs:
 - Strengthened the Carry01 visual regression to require at least two shared H01 bone poses to change, rather than accepting a single changed bone.
 - Commits: `330e67ff7cf36dded6b4182a776a07b6625cd6f2` (runtime hierarchy sync), `c08a4b239b8bafe90745fd32ddf0b5ca45b5fd49` (multi-bone regression).
 - **Verification:** source hierarchy and code path inspected; Godot runtime tests have not been executed in this session. The change is committed but not yet runtime-validated.
+
+
+## NPCSwat unbound animation-path audit (2026-12-20)
+
+- Reviewed all ten per-clip NPCSwat pilot reports. Carry02, Fear01, PutDown01, TakeUp01 and Take_Damage01 have no unbound curves. Damage01, Death01, Forward01, Forward02 and Idle01 report 27–33 curves each for helper children named `Bip01` beneath the left/right clavicle branches or `Head_0`; those child paths are absent from the NPCSwat prefab's 42-Transform rig.
+- The converter already preserves these as explicit unbound-curve records instead of silently binding them to the wrong node. Added regression checks that the report's unbound count matches its full curve list, opt-in is explicit, every unbound path belongs to the reviewed missing-helper set, and each record retains a supported transform property and positive source key count.
+- Commit: `a6e73571d84324640081b66e2d08c3914052a8cf`.
+- **Remaining parity gap:** the missing helper nodes' source rest transforms are not present in the NPCSwat prefab rig export. Their curves remain unbound pending identification of the correct source rig/prefab variant; they are not fabricated or discarded. The Godot regression has not been executed in this session.
