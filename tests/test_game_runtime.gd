@@ -202,6 +202,17 @@ func _run_runtime_check() -> void:
     wrestler_probe.free()
     ice_probe.free()
 
+    var alive_before_summon: int = game.alive_zombies
+    game._on_boss_summon_requested("BoomerTimer", 2, game.player.global_position)
+    var summoned_minions: Array = get_nodes_in_group("zombies").filter(func(enemy): return str(enemy.name).begins_with("BoomerTimer_Summoned_"))
+    if summoned_minions.size() != 2 or game.alive_zombies != alive_before_summon + 2:
+        push_error("Boss summon signal did not spawn and register the requested BoomerTimer minions.")
+        quit(1)
+        return
+    for summoned_minion in summoned_minions:
+        summoned_minion.queue_free()
+    game.alive_zombies = alive_before_summon
+
     game.wave = 1
     game._start_next_wave()
     if game.wave != 2 or not game.campaign.is_rescue_mission() or not is_instance_valid(game.extraction_marker) or not is_instance_valid(game.rescue_npc):
