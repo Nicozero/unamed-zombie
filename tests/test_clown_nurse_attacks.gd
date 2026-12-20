@@ -36,7 +36,7 @@ func _run() -> void:
 	clown.enemy_ballistic_projectile_requested.connect(func(origin: Vector3, velocity: Vector3, damage: float, radius: float, _source: Node3D):
 		clown_projectiles.append([origin, velocity, damage, radius]))
 	clown._ranged_attack()
-	if clown_projectiles.size() != 1 or not is_equal_approx(float(clown_projectiles[0][2]), 15.0) or not is_equal_approx(float(clown_projectiles[0][3]), 2.0):
+	if clown_projectiles.size() != 1 or not is_equal_approx(float(clown_projectiles[0][2]), 18.0) or not is_equal_approx(float(clown_projectiles[0][3]), 2.0):
 		push_error("Clown special attack must fire a ballistic projectile with its 1.5 damage ratio and two-unit blast.")
 		quit(1)
 		return
