@@ -231,8 +231,8 @@ func _test_skinned_scene(asset_case: Dictionary) -> void:
         assert(actual_names.has(expected_name),
             asset_case["label"] + " imported skeleton is missing joint: " + expected_name)
     for helper_name in asset_case.get("required_helper_bones", []):
-        assert(actual_names.has(helper_name),
-            asset_case["label"] + " imported skeleton is missing helper Transform: " + helper_name)
+        assert(_find_named_node(instance, helper_name) != null,
+            asset_case["label"] + " imported hierarchy is missing helper Transform: " + helper_name)
 
     var mesh_instance := meshes[0]
     assert(mesh_instance.mesh != null,
@@ -245,6 +245,16 @@ func _test_skinned_scene(asset_case: Dictionary) -> void:
     print("PASS: " + asset_case["label"] + " imported with "
         + str(expected_bones.size()) + " joints, a mesh surface, and a Skin resource.")
     instance.free()
+
+
+func _find_named_node(node: Node, target_name: String) -> Node:
+    if node.name == target_name:
+        return node
+    for child in node.get_children():
+        var found := _find_named_node(child, target_name)
+        if found != null:
+            return found
+    return null
 
 
 func _collect_nodes(node: Node, skeletons: Array[Skeleton3D],
