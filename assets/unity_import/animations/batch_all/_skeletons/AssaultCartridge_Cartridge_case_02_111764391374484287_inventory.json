@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/PrefabInstance/AssaultCartridge.prefab",
+      "component_file_id": "111764391374484287",
+      "game_object_file_id": "1169348598200096",
+      "game_object_name": "Cartridge_case_02",
+      "enabled": true,
+      "play_automatically": false,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 0,
+      "default_clip": null,
+      "available_clip_count": 3,
+      "clip_references": [
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "daa487d88903cc742bea149acc2306a8",
+          "source": "Assets/AnimationClip/0/01.anim",
+          "name": "01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "8d1aa7007b1c6b84cad21e4635740933",
+          "source": "Assets/AnimationClip/02.anim",
+          "name": "02"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "35e95faa3f50a6b45a6a1b4b21ef739c",
+          "source": "Assets/AnimationClip/03.anim",
+          "name": "03"
+        }
+      ]
+    }
+  ]
+}

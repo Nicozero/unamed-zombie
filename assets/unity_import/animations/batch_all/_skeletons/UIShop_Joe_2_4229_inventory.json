@@ -1,0 +1,47 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/Scene/Projects/UINew/Scenes/UIShop.unity",
+      "component_file_id": "4229",
+      "game_object_file_id": "414",
+      "game_object_name": "Joe_2",
+      "enabled": true,
+      "play_automatically": true,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 1,
+      "default_clip": null,
+      "available_clip_count": 4,
+      "clip_references": [
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "0b6102e0dc89c0641803e84d77abdfd1",
+          "source": "Assets/AnimationClip/Idle01.anim",
+          "name": "Idle01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "c5fcd1ef0bc9166489e11e4cb3c42365",
+          "source": "Assets/AnimationClip/Idle02.anim",
+          "name": "Idle02"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "bcad3da075b575d4ba70a21c7d984bdb",
+          "source": "Assets/AnimationClip/3/Idle03.anim",
+          "name": "Idle03"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "13d4ba231a2ab104e80c42a809fdc30c",
+          "source": "Assets/AnimationClip/Idle04.anim",
+          "name": "Idle04"
+        }
+      ]
+    }
+  ]
+}

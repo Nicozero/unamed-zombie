@@ -1,0 +1,26 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/PrefabInstance/SceneBaseCoop.prefab",
+      "component_file_id": "111765010955575525",
+      "game_object_file_id": "1051602479308618",
+      "game_object_name": "wait_server_label",
+      "enabled": true,
+      "play_automatically": true,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 0,
+      "default_clip": null,
+      "available_clip_count": 1,
+      "clip_references": [
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "abf839d0895fb1f4ba181eea8420dcb3",
+          "source": "Assets/AnimationClip/bullet_button_label_eff.anim",
+          "name": "bullet_button_label_eff"
+        }
+      ]
+    }
+  ]
+}

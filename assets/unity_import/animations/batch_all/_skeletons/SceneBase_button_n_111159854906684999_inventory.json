@@ -1,0 +1,26 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/PrefabInstance/SceneBase.prefab",
+      "component_file_id": "111159854906684999",
+      "game_object_file_id": "1427237396868916",
+      "game_object_name": "button_n",
+      "enabled": true,
+      "play_automatically": true,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 0,
+      "default_clip": null,
+      "available_clip_count": 1,
+      "clip_references": [
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "b5be0e89413d61e4a98b177d0d7012ff",
+          "source": "Assets/AnimationClip/bullet_button_eff.anim",
+          "name": "bullet_button_eff"
+        }
+      ]
+    }
+  ]
+}

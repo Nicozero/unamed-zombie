@@ -1,0 +1,26 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/Scene/Scenes/COM2_NORMAL_2.unity",
+      "component_file_id": "1126",
+      "game_object_file_id": "274",
+      "game_object_name": "Channel_3-limb tube_B_water_pipe_anmation",
+      "enabled": true,
+      "play_automatically": true,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 1,
+      "default_clip": null,
+      "available_clip_count": 1,
+      "clip_references": [
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "f87dce9f3a163884b848c013360b523c",
+          "source": "Assets/AnimationClip/0/Take 001.anim",
+          "name": "Take 001"
+        }
+      ]
+    }
+  ]
+}

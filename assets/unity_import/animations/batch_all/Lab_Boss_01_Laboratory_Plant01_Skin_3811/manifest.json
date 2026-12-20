@@ -1,0 +1,26 @@
+{
+  "source_asset": "Assets/Scene/Scenes/Lab_Boss_01.unity",
+  "game_object": "Laboratory_Plant01_Skin",
+  "component_file_id": "3811",
+  "skeleton_glb": "assets/unity_import/animations/batch_all/_skeletons/Lab_Boss_01_Laboratory_Plant01_Skin_3811.glb",
+  "allow_unbound_curves": true,
+  "clip_count": 1,
+  "converted_count": 1,
+  "failure_count": 0,
+  "exports": [
+    {
+      "name": "Idle01",
+      "guid": "4f76c1f22971ff942af517d798c11190",
+      "source": "Assets/AnimationClip/5/Idle01.anim",
+      "output": "assets/unity_import/animations/batch_all/Lab_Boss_01_Laboratory_Plant01_Skin_3811/Laboratory_Plant01_Skin_Idle01.glb",
+      "report": "assets/unity_import/animations/batch_all/Lab_Boss_01_Laboratory_Plant01_Skin_3811/laboratory_plant01_skin_idle01_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 24,
+      "event_count": 0,
+      "duration": 12.000001
+    }
+  ],
+  "failures": []
+}

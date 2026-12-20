@@ -1,0 +1,71 @@
+{
+  "source_asset": "Assets/PrefabInstance/Zombie_Little_Cook.prefab",
+  "game_object": "Zombie_Little_Cook",
+  "component_file_id": "111021362548872182",
+  "skeleton_glb": "assets/unity_import/animations/batch_all/_skeletons/Zombie_Little_Cook_Zombie_Little_Cook_111021362548872182.glb",
+  "allow_unbound_curves": true,
+  "clip_count": 5,
+  "converted_count": 4,
+  "failure_count": 1,
+  "exports": [
+    {
+      "name": "Damage01",
+      "guid": "24343292e34fe964d8785aa4a6bbab51",
+      "source": "Assets/AnimationClip/1/Damage01.anim",
+      "output": "assets/unity_import/animations/batch_all/Zombie_Little_Cook_Zombie_Little_Cook_111021362548872182/Zombie_Little_Cook_Damage01.glb",
+      "report": "assets/unity_import/animations/batch_all/Zombie_Little_Cook_Zombie_Little_Cook_111021362548872182/zombie_little_cook_damage01_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 78,
+      "event_count": 0,
+      "duration": 1.0
+    },
+    {
+      "name": "Explode01",
+      "guid": "74b1f5467ecd08a489482f8a836b35db",
+      "source": "Assets/AnimationClip/0/Explode01.anim",
+      "output": "assets/unity_import/animations/batch_all/Zombie_Little_Cook_Zombie_Little_Cook_111021362548872182/Zombie_Little_Cook_Explode01.glb",
+      "report": "assets/unity_import/animations/batch_all/Zombie_Little_Cook_Zombie_Little_Cook_111021362548872182/zombie_little_cook_explode01_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 63,
+      "event_count": 1,
+      "duration": 1.0
+    },
+    {
+      "name": "Forward01",
+      "guid": "959720b404f63e54382daa1906b73a9b",
+      "source": "Assets/AnimationClip/0/Forward01.anim",
+      "output": "assets/unity_import/animations/batch_all/Zombie_Little_Cook_Zombie_Little_Cook_111021362548872182/Zombie_Little_Cook_Forward01.glb",
+      "report": "assets/unity_import/animations/batch_all/Zombie_Little_Cook_Zombie_Little_Cook_111021362548872182/zombie_little_cook_forward01_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 78,
+      "event_count": 0,
+      "duration": 1.0
+    },
+    {
+      "name": "Show01",
+      "guid": "6499f03ef03dc5242b0bcfc6cde0ff77",
+      "source": "Assets/AnimationClip/0/Show01.anim",
+      "output": "assets/unity_import/animations/batch_all/Zombie_Little_Cook_Zombie_Little_Cook_111021362548872182/Zombie_Little_Cook_Show01.glb",
+      "report": "assets/unity_import/animations/batch_all/Zombie_Little_Cook_Zombie_Little_Cook_111021362548872182/zombie_little_cook_show01_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 78,
+      "event_count": 0,
+      "duration": 1.0
+    }
+  ],
+  "failures": [
+    {
+      "name": "Death01",
+      "source": "Assets/AnimationClip/1/Death01.anim",
+      "error": "animation pilot does not support non-empty m_FloatCurves"
+    }
+  ]
+}

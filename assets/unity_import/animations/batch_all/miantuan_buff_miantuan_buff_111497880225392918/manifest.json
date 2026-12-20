@@ -1,0 +1,26 @@
+{
+  "source_asset": "Assets/PrefabInstance/miantuan_buff.prefab",
+  "game_object": "miantuan_buff",
+  "component_file_id": "111497880225392918",
+  "skeleton_glb": "assets/unity_import/animations/batch_all/_skeletons/miantuan_buff_miantuan_buff_111497880225392918.glb",
+  "allow_unbound_curves": true,
+  "clip_count": 1,
+  "converted_count": 1,
+  "failure_count": 0,
+  "exports": [
+    {
+      "name": "miantuan_buff",
+      "guid": "5c2ca2e7f7e266a449b8d7fdb3f6c1ca",
+      "source": "Assets/AnimationClip/miantuan_buff.anim",
+      "output": "assets/unity_import/animations/batch_all/miantuan_buff_miantuan_buff_111497880225392918/miantuan_buff_miantuan_buff.glb",
+      "report": "assets/unity_import/animations/batch_all/miantuan_buff_miantuan_buff_111497880225392918/miantuan_buff_miantuan_buff_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 3,
+      "event_count": 0,
+      "duration": 3.0000002
+    }
+  ],
+  "failures": []
+}

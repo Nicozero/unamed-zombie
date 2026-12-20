@@ -1,0 +1,47 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/PrefabInstance/CowboyTrapCoop.prefab",
+      "component_file_id": "111561564277414120",
+      "game_object_file_id": "1764507251303393",
+      "game_object_name": "CowboyTrapCoop",
+      "enabled": true,
+      "play_automatically": false,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 0,
+      "default_clip": null,
+      "available_clip_count": 4,
+      "clip_references": [
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "28697266623c1a84eac65298b8b947bd",
+          "source": "Assets/AnimationClip/Attack01.anim",
+          "name": "Attack01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "7e2ad83cb0d21c54da5c230d6e0ce234",
+          "source": "Assets/AnimationClip/Damage01.anim",
+          "name": "Damage01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "c2b9160621b3d0f45ab8b7775a8f212c",
+          "source": "Assets/AnimationClip/6/Idle01.anim",
+          "name": "Idle01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "f75a907679991c94ab7b0b71b2019f22",
+          "source": "Assets/AnimationClip/Place01.anim",
+          "name": "Place01"
+        }
+      ]
+    }
+  ]
+}

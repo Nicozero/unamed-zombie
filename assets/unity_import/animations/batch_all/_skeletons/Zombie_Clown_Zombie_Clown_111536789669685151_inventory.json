@@ -1,0 +1,117 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/PrefabInstance/Zombie_Clown.prefab",
+      "component_file_id": "111536789669685151",
+      "game_object_file_id": "1363501550707696",
+      "game_object_name": "Zombie_Clown",
+      "enabled": true,
+      "play_automatically": false,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 0,
+      "default_clip": null,
+      "available_clip_count": 14,
+      "clip_references": [
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "a09a28e419cca054ea371c2acfbbaeca",
+          "source": "Assets/AnimationClip/0/Attack01.anim",
+          "name": "Attack01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "2ca236379e4739945936eeaf1a4ab087",
+          "source": "Assets/AnimationClip/Attack02.anim",
+          "name": "Attack02"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "8a3105edb13d0944496560adee8aaac9",
+          "source": "Assets/AnimationClip/2/damage01.anim",
+          "name": "damage01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "a1e716340258a3a42b7bc94041fbcf5a",
+          "source": "Assets/AnimationClip/damage02.anim",
+          "name": "damage02"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "3d091377415e58747a273df84922595c",
+          "source": "Assets/AnimationClip/damage03.anim",
+          "name": "damage03"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "749abd56b3b545147b5a68237e4dd295",
+          "source": "Assets/AnimationClip/Damage04.anim",
+          "name": "Damage04"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "46127503ba12b344aa09ff558e07b900",
+          "source": "Assets/AnimationClip/0/damage_OT01.anim",
+          "name": "damage_OT01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "2f2915d694581e44f92e38dbd3ce4f5d",
+          "source": "Assets/AnimationClip/2/Death01.anim",
+          "name": "Death01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "fbe8e68d8360b7a4ea518afe5464622f",
+          "source": "Assets/AnimationClip/Death02.anim",
+          "name": "Death02"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "13869add808229b48a90fac384199e71",
+          "source": "Assets/AnimationClip/Death03.anim",
+          "name": "Death03"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "af0dc18052eb7dd40a75e2397a3e42ad",
+          "source": "Assets/AnimationClip/Death04.anim",
+          "name": "Death04"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "ad70bbbfd2a4a5e45a7994080ff01e25",
+          "source": "Assets/AnimationClip/1/Forward01.anim",
+          "name": "Forward01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "1c7bb0839dab7e147b75abdb16efb98b",
+          "source": "Assets/AnimationClip/1/Show01.anim",
+          "name": "Show01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "59b962040db83014ea677c3ee88ac7e3",
+          "source": "Assets/AnimationClip/Walk01.anim",
+          "name": "Walk01"
+        }
+      ]
+    }
+  ]
+}

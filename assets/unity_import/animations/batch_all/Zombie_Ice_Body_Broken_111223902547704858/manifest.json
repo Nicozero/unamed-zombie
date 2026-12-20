@@ -1,0 +1,26 @@
+{
+  "source_asset": "Assets/PrefabInstance/Zombie.prefab",
+  "game_object": "Ice_Body_Broken",
+  "component_file_id": "111223902547704858",
+  "skeleton_glb": "assets/unity_import/animations/batch_all/_skeletons/Zombie_Ice_Body_Broken_111223902547704858.glb",
+  "allow_unbound_curves": true,
+  "clip_count": 1,
+  "converted_count": 1,
+  "failure_count": 0,
+  "exports": [
+    {
+      "name": "Broken01",
+      "guid": "ba7863ae3b9f32c48af8cad9ef7e5534",
+      "source": "Assets/AnimationClip/Broken01.anim",
+      "output": "assets/unity_import/animations/batch_all/Zombie_Ice_Body_Broken_111223902547704858/Ice_Body_Broken_Broken01.glb",
+      "report": "assets/unity_import/animations/batch_all/Zombie_Ice_Body_Broken_111223902547704858/ice_body_broken_broken01_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 21,
+      "event_count": 0,
+      "duration": 1.0
+    }
+  ],
+  "failures": []
+}

@@ -1,0 +1,47 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/PrefabInstance/Cowboy_2_0.prefab",
+      "component_file_id": "111843854008957634",
+      "game_object_file_id": "1892692507810481",
+      "game_object_name": "Cowboy01_Low",
+      "enabled": true,
+      "play_automatically": false,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 0,
+      "default_clip": null,
+      "available_clip_count": 4,
+      "clip_references": [
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "33c340c3774e39d46aa1a09d201ee731",
+          "source": "Assets/AnimationClip/Magnum_Shooting01.anim",
+          "name": "Magnum_Shooting01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "4a1cb0fbabbbdb24eb3c1ef4c2907abc",
+          "source": "Assets/AnimationClip/RPG_Reload01.anim",
+          "name": "RPG_Reload01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "cbd51848132210143bb70fe674c80ac8",
+          "source": "Assets/AnimationClip/RPG_Shooting01.anim",
+          "name": "RPG_Shooting01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "d03ee17632160ca49ac7d2bcdca57144",
+          "source": "Assets/AnimationClip/Run01.anim",
+          "name": "Run01"
+        }
+      ]
+    }
+  ]
+}

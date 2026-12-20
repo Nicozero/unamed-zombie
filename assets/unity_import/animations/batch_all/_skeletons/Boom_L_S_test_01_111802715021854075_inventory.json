@@ -1,0 +1,26 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/PrefabInstance/Boom_L_S.prefab",
+      "component_file_id": "111802715021854075",
+      "game_object_file_id": "1139551111509911",
+      "game_object_name": "test_01",
+      "enabled": false,
+      "play_automatically": false,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 0,
+      "default_clip": null,
+      "available_clip_count": 1,
+      "clip_references": [
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "332786197daba1a448b40245ac33c792",
+          "source": "Assets/AnimationClip/test_01.anim",
+          "name": "test_01"
+        }
+      ]
+    }
+  ]
+}

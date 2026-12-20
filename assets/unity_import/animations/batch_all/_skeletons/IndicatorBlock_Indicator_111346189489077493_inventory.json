@@ -1,0 +1,36 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/Resources/tui/IndicatorBlock.prefab",
+      "component_file_id": "111346189489077493",
+      "game_object_file_id": "1563094761595997",
+      "game_object_name": "Indicator",
+      "enabled": true,
+      "play_automatically": true,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 0,
+      "default_clip": {
+        "file_id": 7400000,
+        "guid": "a26a7a2d7ef210c4e8376c3a8852f343"
+      },
+      "available_clip_count": 1,
+      "clip_references": [
+        {
+          "role": "default_clip",
+          "file_id": 7400000,
+          "guid": "a26a7a2d7ef210c4e8376c3a8852f343",
+          "source": "Assets/AnimationClip/IndicatorRot.anim",
+          "name": "IndicatorRot"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "a26a7a2d7ef210c4e8376c3a8852f343",
+          "source": "Assets/AnimationClip/IndicatorRot.anim",
+          "name": "IndicatorRot"
+        }
+      ]
+    }
+  ]
+}

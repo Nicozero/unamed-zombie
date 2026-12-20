@@ -1,0 +1,159 @@
+{
+  "source_clip": "Assets/AnimationClip/5/Idle01.anim",
+  "clip_guid": "4f76c1f22971ff942af517d798c11190",
+  "clip_name": "Idle01",
+  "duration": 12.000001,
+  "sample_rate": 30.0,
+  "clip_wrap_mode": 2,
+  "loop_time": false,
+  "event_count": 0,
+  "events": [],
+  "track_count": 0,
+  "source_curve_count": 24,
+  "source_key_count": 8664,
+  "key_count": 0,
+  "unbound_curve_count": 24,
+  "unbound_key_count": 8664,
+  "constant_curve_count": 0,
+  "animated_curve_count": 0,
+  "animated_path_count": 0,
+  "animated_paths": [],
+  "unbound_curves": [
+    {
+      "unity_path": "ALL",
+      "target_path": "translation",
+      "source_key_count": 361
+    },
+    {
+      "unity_path": "ALL/Body",
+      "target_path": "translation",
+      "source_key_count": 361
+    },
+    {
+      "unity_path": "ALL/Hand_Down_01",
+      "target_path": "translation",
+      "source_key_count": 361
+    },
+    {
+      "unity_path": "ALL/Hand_Down_01/Hand_Down_02",
+      "target_path": "translation",
+      "source_key_count": 361
+    },
+    {
+      "unity_path": "ALL/Hand_Down_01/Hand_Down_02/Hand_Down_03",
+      "target_path": "translation",
+      "source_key_count": 361
+    },
+    {
+      "unity_path": "ALL/Hand_Up_01",
+      "target_path": "translation",
+      "source_key_count": 361
+    },
+    {
+      "unity_path": "ALL/Hand_Up_01/Hand_Up_02",
+      "target_path": "translation",
+      "source_key_count": 361
+    },
+    {
+      "unity_path": "ALL/Hand_Up_01/Hand_Up_02/Hand_Up_03",
+      "target_path": "translation",
+      "source_key_count": 361
+    },
+    {
+      "unity_path": "ALL",
+      "target_path": "rotation",
+      "source_key_count": 361
+    },
+    {
+      "unity_path": "ALL/Body",
+      "target_path": "rotation",
+      "source_key_count": 361
+    },
+    {
+      "unity_path": "ALL/Hand_Down_01",
+      "target_path": "rotation",
+      "source_key_count": 361
+    },
+    {
+      "unity_path": "ALL/Hand_Down_01/Hand_Down_02",
+      "target_path": "rotation",
+      "source_key_count": 361
+    },
+    {
+      "unity_path": "ALL/Hand_Down_01/Hand_Down_02/Hand_Down_03",
+      "target_path": "rotation",
+      "source_key_count": 361
+    },
+    {
+      "unity_path": "ALL/Hand_Up_01",
+      "target_path": "rotation",
+      "source_key_count": 361
+    },
+    {
+      "unity_path": "ALL/Hand_Up_01/Hand_Up_02",
+      "target_path": "rotation",
+      "source_key_count": 361
+    },
+    {
+      "unity_path": "ALL/Hand_Up_01/Hand_Up_02/Hand_Up_03",
+      "target_path": "rotation",
+      "source_key_count": 361
+    },
+    {
+      "unity_path": "ALL",
+      "target_path": "scale",
+      "source_key_count": 361
+    },
+    {
+      "unity_path": "ALL/Body",
+      "target_path": "scale",
+      "source_key_count": 361
+    },
+    {
+      "unity_path": "ALL/Hand_Down_01",
+      "target_path": "scale",
+      "source_key_count": 361
+    },
+    {
+      "unity_path": "ALL/Hand_Down_01/Hand_Down_02",
+      "target_path": "scale",
+      "source_key_count": 361
+    },
+    {
+      "unity_path": "ALL/Hand_Down_01/Hand_Down_02/Hand_Down_03",
+      "target_path": "scale",
+      "source_key_count": 361
+    },
+    {
+      "unity_path": "ALL/Hand_Up_01",
+      "target_path": "scale",
+      "source_key_count": 361
+    },
+    {
+      "unity_path": "ALL/Hand_Up_01/Hand_Up_02",
+      "target_path": "scale",
+      "source_key_count": 361
+    },
+    {
+      "unity_path": "ALL/Hand_Up_01/Hand_Up_02/Hand_Up_03",
+      "target_path": "scale",
+      "source_key_count": 361
+    }
+  ],
+  "allow_unbound_curves": true,
+  "interpolation_counts": {
+    "CUBICSPLINE": 0,
+    "LINEAR": 0
+  },
+  "node_path_bindings": [],
+  "glb_validation": {
+    "glb_bytes": 5468,
+    "animation_count": 1,
+    "track_count": 0,
+    "node_count": 12,
+    "animation_root_node": 1,
+    "has_skin": false,
+    "animation_channels_valid": true
+  },
+  "output": "assets/unity_import/animations/batch_all/Lab_Kill_01_Laboratory_Plant01_Skin_2686/Laboratory_Plant01_Skin_Idle01.glb"
+}

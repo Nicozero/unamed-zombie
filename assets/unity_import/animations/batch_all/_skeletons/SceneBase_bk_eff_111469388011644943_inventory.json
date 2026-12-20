@@ -1,0 +1,26 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/PrefabInstance/SceneBase.prefab",
+      "component_file_id": "111469388011644943",
+      "game_object_file_id": "1380252899640545",
+      "game_object_name": "bk_eff",
+      "enabled": true,
+      "play_automatically": false,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 0,
+      "default_clip": null,
+      "available_clip_count": 1,
+      "clip_references": [
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "419ae5ae36bf6624690042851b5a6658",
+          "source": "Assets/AnimationClip/mubiao.anim",
+          "name": "mubiao"
+        }
+      ]
+    }
+  ]
+}

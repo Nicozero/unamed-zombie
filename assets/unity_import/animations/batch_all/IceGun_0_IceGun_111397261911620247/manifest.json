@@ -1,0 +1,26 @@
+{
+  "source_asset": "Assets/PrefabInstance/IceGun_0.prefab",
+  "game_object": "IceGun",
+  "component_file_id": "111397261911620247",
+  "skeleton_glb": "assets/unity_import/animations/batch_all/_skeletons/IceGun_0_IceGun_111397261911620247.glb",
+  "allow_unbound_curves": true,
+  "clip_count": 1,
+  "converted_count": 1,
+  "failure_count": 0,
+  "exports": [
+    {
+      "name": "Weapon_CryoGun_Skin_Attack01",
+      "guid": "a8ab881433c3ffe448767eff0c8ba853",
+      "source": "Assets/AnimationClip/Weapon_CryoGun_Skin_Attack01.anim",
+      "output": "assets/unity_import/animations/batch_all/IceGun_0_IceGun_111397261911620247/IceGun_Weapon_CryoGun_Skin_Attack01.glb",
+      "report": "assets/unity_import/animations/batch_all/IceGun_0_IceGun_111397261911620247/icegun_weapon_cryogun_skin_attack01_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 9,
+      "event_count": 0,
+      "duration": 1.2666668
+    }
+  ],
+  "failures": []
+}

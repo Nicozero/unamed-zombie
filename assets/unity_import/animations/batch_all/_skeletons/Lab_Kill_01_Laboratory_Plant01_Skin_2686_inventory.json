@@ -1,0 +1,26 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/Scene/Scenes/Lab_Kill_01.unity",
+      "component_file_id": "2686",
+      "game_object_file_id": "433",
+      "game_object_name": "Laboratory_Plant01_Skin",
+      "enabled": true,
+      "play_automatically": true,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 0,
+      "default_clip": null,
+      "available_clip_count": 1,
+      "clip_references": [
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "4f76c1f22971ff942af517d798c11190",
+          "source": "Assets/AnimationClip/5/Idle01.anim",
+          "name": "Idle01"
+        }
+      ]
+    }
+  ]
+}

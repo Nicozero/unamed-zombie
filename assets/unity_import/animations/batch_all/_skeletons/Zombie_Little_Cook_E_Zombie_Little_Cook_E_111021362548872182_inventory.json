@@ -1,0 +1,54 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/PrefabInstance/Zombie_Little_Cook_E.prefab",
+      "component_file_id": "111021362548872182",
+      "game_object_file_id": "1924019790773985",
+      "game_object_name": "Zombie_Little_Cook_E",
+      "enabled": true,
+      "play_automatically": false,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 0,
+      "default_clip": null,
+      "available_clip_count": 5,
+      "clip_references": [
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "24343292e34fe964d8785aa4a6bbab51",
+          "source": "Assets/AnimationClip/1/Damage01.anim",
+          "name": "Damage01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "356218520c2a17c458bc278d3037e272",
+          "source": "Assets/AnimationClip/1/Death01.anim",
+          "name": "Death01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "74b1f5467ecd08a489482f8a836b35db",
+          "source": "Assets/AnimationClip/0/Explode01.anim",
+          "name": "Explode01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "959720b404f63e54382daa1906b73a9b",
+          "source": "Assets/AnimationClip/0/Forward01.anim",
+          "name": "Forward01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "6499f03ef03dc5242b0bcfc6cde0ff77",
+          "source": "Assets/AnimationClip/0/Show01.anim",
+          "name": "Show01"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/Scene/Projects/UINew/Scenes/UIShop.unity",
+      "component_file_id": "4232",
+      "game_object_file_id": "550",
+      "game_object_name": "LotteryTip",
+      "enabled": true,
+      "play_automatically": true,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 0,
+      "default_clip": null,
+      "available_clip_count": 1,
+      "clip_references": [
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "7ea15c267c7a4cf4bb9e2914e8b26ff9",
+          "source": "Assets/AnimationClip/fontRotAni.anim",
+          "name": "fontRotAni"
+        }
+      ]
+    }
+  ]
+}

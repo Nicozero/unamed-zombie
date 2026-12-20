@@ -1,0 +1,26 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/PrefabInstance/miantuan_buff.prefab",
+      "component_file_id": "111497880225392918",
+      "game_object_file_id": "1650687081734958",
+      "game_object_name": "miantuan_buff",
+      "enabled": true,
+      "play_automatically": true,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 1,
+      "default_clip": null,
+      "available_clip_count": 1,
+      "clip_references": [
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "5c2ca2e7f7e266a449b8d7fdb3f6c1ca",
+          "source": "Assets/AnimationClip/miantuan_buff.anim",
+          "name": "miantuan_buff"
+        }
+      ]
+    }
+  ]
+}

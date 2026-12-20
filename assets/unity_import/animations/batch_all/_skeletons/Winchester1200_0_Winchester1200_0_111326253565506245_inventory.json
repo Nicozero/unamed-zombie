@@ -1,0 +1,33 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/PrefabInstance/Winchester1200_0.prefab",
+      "component_file_id": "111326253565506245",
+      "game_object_file_id": "1702413581139082",
+      "game_object_name": "Winchester1200_0",
+      "enabled": true,
+      "play_automatically": true,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 1,
+      "default_clip": null,
+      "available_clip_count": 2,
+      "clip_references": [
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "01a726cf19661b44ea49c5f55f675022",
+          "source": "Assets/AnimationClip/Shiftweapon01.anim",
+          "name": "Shiftweapon01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "11b421d3b238bda42a45868fa74c7edd",
+          "source": "Assets/AnimationClip/Shooting01.anim",
+          "name": "Shooting01"
+        }
+      ]
+    }
+  ]
+}

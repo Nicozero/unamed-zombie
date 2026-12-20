@@ -1,0 +1,47 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/Scene/Projects/UINew/Scenes/UIShop.unity",
+      "component_file_id": "4243",
+      "game_object_file_id": "1166",
+      "game_object_name": "Avatar_Cowboy_01_H_Skin",
+      "enabled": true,
+      "play_automatically": true,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 1,
+      "default_clip": null,
+      "available_clip_count": 4,
+      "clip_references": [
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "54698df398ae1ec4688159609caacf6b",
+          "source": "Assets/AnimationClip/2/Idle01.anim",
+          "name": "Idle01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "92e019c3f44039945a953195d355da8b",
+          "source": "Assets/AnimationClip/0/Idle02.anim",
+          "name": "Idle02"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "e15be26da2ca948498f3dd50a7d69901",
+          "source": "Assets/AnimationClip/5/Idle03.anim",
+          "name": "Idle03"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "8a43232356ba2a641a39280c3cc8c31d",
+          "source": "Assets/AnimationClip/3/Idle04.anim",
+          "name": "Idle04"
+        }
+      ]
+    }
+  ]
+}

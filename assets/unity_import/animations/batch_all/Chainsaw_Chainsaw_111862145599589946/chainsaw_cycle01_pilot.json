@@ -1,0 +1,414 @@
+{
+  "source_clip": "Assets/AnimationClip/Cycle01.anim",
+  "clip_guid": "ff245e23f0decb84284ed4c2b14e9250",
+  "clip_name": "Cycle01",
+  "duration": 1.0,
+  "sample_rate": 30.0,
+  "clip_wrap_mode": 2,
+  "loop_time": false,
+  "event_count": 0,
+  "events": [],
+  "track_count": 0,
+  "source_curve_count": 75,
+  "source_key_count": 1200,
+  "key_count": 0,
+  "unbound_curve_count": 75,
+  "unbound_key_count": 1200,
+  "constant_curve_count": 0,
+  "animated_curve_count": 0,
+  "animated_path_count": 0,
+  "animated_paths": [],
+  "unbound_curves": [
+    {
+      "unity_path": "Saw_Root",
+      "target_path": "translation",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03",
+      "target_path": "translation",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone01",
+      "target_path": "translation",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone02",
+      "target_path": "translation",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone03",
+      "target_path": "translation",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone04",
+      "target_path": "translation",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone05",
+      "target_path": "translation",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone06",
+      "target_path": "translation",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone07",
+      "target_path": "translation",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone08",
+      "target_path": "translation",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone09",
+      "target_path": "translation",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone10",
+      "target_path": "translation",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone11",
+      "target_path": "translation",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone12",
+      "target_path": "translation",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone13",
+      "target_path": "translation",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone14",
+      "target_path": "translation",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone15",
+      "target_path": "translation",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone16",
+      "target_path": "translation",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone17",
+      "target_path": "translation",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone18",
+      "target_path": "translation",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone19",
+      "target_path": "translation",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone20",
+      "target_path": "translation",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone21",
+      "target_path": "translation",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone22",
+      "target_path": "translation",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone23",
+      "target_path": "translation",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root",
+      "target_path": "rotation",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03",
+      "target_path": "rotation",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone01",
+      "target_path": "rotation",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone02",
+      "target_path": "rotation",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone03",
+      "target_path": "rotation",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone04",
+      "target_path": "rotation",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone05",
+      "target_path": "rotation",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone06",
+      "target_path": "rotation",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone07",
+      "target_path": "rotation",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone08",
+      "target_path": "rotation",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone09",
+      "target_path": "rotation",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone10",
+      "target_path": "rotation",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone11",
+      "target_path": "rotation",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone12",
+      "target_path": "rotation",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone13",
+      "target_path": "rotation",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone14",
+      "target_path": "rotation",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone15",
+      "target_path": "rotation",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone16",
+      "target_path": "rotation",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone17",
+      "target_path": "rotation",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone18",
+      "target_path": "rotation",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone19",
+      "target_path": "rotation",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone20",
+      "target_path": "rotation",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone21",
+      "target_path": "rotation",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone22",
+      "target_path": "rotation",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone23",
+      "target_path": "rotation",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root",
+      "target_path": "scale",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03",
+      "target_path": "scale",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone01",
+      "target_path": "scale",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone02",
+      "target_path": "scale",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone03",
+      "target_path": "scale",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone04",
+      "target_path": "scale",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone05",
+      "target_path": "scale",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone06",
+      "target_path": "scale",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone07",
+      "target_path": "scale",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone08",
+      "target_path": "scale",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone09",
+      "target_path": "scale",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone10",
+      "target_path": "scale",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone11",
+      "target_path": "scale",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone12",
+      "target_path": "scale",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone13",
+      "target_path": "scale",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone14",
+      "target_path": "scale",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone15",
+      "target_path": "scale",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone16",
+      "target_path": "scale",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone17",
+      "target_path": "scale",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone18",
+      "target_path": "scale",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone19",
+      "target_path": "scale",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone20",
+      "target_path": "scale",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone21",
+      "target_path": "scale",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone22",
+      "target_path": "scale",
+      "source_key_count": 16
+    },
+    {
+      "unity_path": "Saw_Root/Line03/Bone23",
+      "target_path": "scale",
+      "source_key_count": 16
+    }
+  ],
+  "allow_unbound_curves": true,
+  "interpolation_counts": {
+    "CUBICSPLINE": 0,
+    "LINEAR": 0
+  },
+  "node_path_bindings": [],
+  "glb_validation": {
+    "glb_bytes": 13556,
+    "animation_count": 1,
+    "track_count": 0,
+    "node_count": 29,
+    "animation_root_node": 1,
+    "has_skin": false,
+    "animation_channels_valid": true
+  },
+  "output": "assets/unity_import/animations/batch_all/Chainsaw_Chainsaw_111862145599589946/Chainsaw_Cycle01.glb"
+}

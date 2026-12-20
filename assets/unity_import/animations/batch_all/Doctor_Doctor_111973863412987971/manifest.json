@@ -1,0 +1,26 @@
+{
+  "source_asset": "Assets/PrefabInstance/Doctor.prefab",
+  "game_object": "Doctor",
+  "component_file_id": "111973863412987971",
+  "skeleton_glb": "assets/unity_import/animations/batch_all/_skeletons/Doctor_Doctor_111973863412987971.glb",
+  "allow_unbound_curves": true,
+  "clip_count": 1,
+  "converted_count": 1,
+  "failure_count": 0,
+  "exports": [
+    {
+      "name": "Idle04",
+      "guid": "d104002ae2b53e4438bd1e4c853bbc37",
+      "source": "Assets/AnimationClip/6/Idle04.anim",
+      "output": "assets/unity_import/animations/batch_all/Doctor_Doctor_111973863412987971/Doctor_Idle04.glb",
+      "report": "assets/unity_import/animations/batch_all/Doctor_Doctor_111973863412987971/doctor_idle04_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 66,
+      "event_count": 0,
+      "duration": 1.3333334
+    }
+  ],
+  "failures": []
+}

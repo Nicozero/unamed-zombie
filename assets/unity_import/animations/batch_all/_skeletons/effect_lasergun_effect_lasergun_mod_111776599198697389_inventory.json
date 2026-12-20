@@ -1,0 +1,26 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/PrefabInstance/effect_lasergun.prefab",
+      "component_file_id": "111776599198697389",
+      "game_object_file_id": "1741830961956610",
+      "game_object_name": "effect_lasergun_mod",
+      "enabled": true,
+      "play_automatically": true,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 0,
+      "default_clip": null,
+      "available_clip_count": 1,
+      "clip_references": [
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "a33ff4b8af560b445b3fd3eb6e4090e0",
+          "source": "Assets/AnimationClip/effect_lasergun.anim",
+          "name": "effect_lasergun"
+        }
+      ]
+    }
+  ]
+}

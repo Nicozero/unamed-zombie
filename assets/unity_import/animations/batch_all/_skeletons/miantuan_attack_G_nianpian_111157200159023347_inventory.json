@@ -1,0 +1,26 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/PrefabInstance/miantuan_attack_G.prefab",
+      "component_file_id": "111157200159023347",
+      "game_object_file_id": "1340134295503844",
+      "game_object_name": "nianpian",
+      "enabled": true,
+      "play_automatically": true,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 0,
+      "default_clip": null,
+      "available_clip_count": 1,
+      "clip_references": [
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "0d5998de439d9c64083c6b1387c53217",
+          "source": "Assets/AnimationClip/nianpian.anim",
+          "name": "nianpian"
+        }
+      ]
+    }
+  ]
+}

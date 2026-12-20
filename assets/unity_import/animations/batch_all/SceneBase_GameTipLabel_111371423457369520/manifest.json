@@ -1,0 +1,18 @@
+{
+  "source_asset": "Assets/PrefabInstance/SceneBase.prefab",
+  "game_object": "GameTipLabel",
+  "component_file_id": "111371423457369520",
+  "skeleton_glb": "assets/unity_import/animations/batch_all/_skeletons/SceneBase_GameTipLabel_111371423457369520.glb",
+  "allow_unbound_curves": true,
+  "clip_count": 1,
+  "converted_count": 0,
+  "failure_count": 1,
+  "exports": [],
+  "failures": [
+    {
+      "name": "bullet_button_label_eff",
+      "source": "Assets/AnimationClip/bullet_button_label_eff.anim",
+      "error": "animation pilot does not support non-empty m_FloatCurves"
+    }
+  ]
+}

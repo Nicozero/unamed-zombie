@@ -1,0 +1,18 @@
+{
+  "source_asset": "Assets/PrefabInstance/unlock.prefab",
+  "game_object": "suo",
+  "component_file_id": "111628389150729262",
+  "skeleton_glb": "assets/unity_import/animations/batch_all/_skeletons/unlock_suo_111628389150729262.glb",
+  "allow_unbound_curves": true,
+  "clip_count": 1,
+  "converted_count": 0,
+  "failure_count": 1,
+  "exports": [],
+  "failures": [
+    {
+      "name": "suo",
+      "source": "Assets/AnimationClip/suo.anim",
+      "error": "animation pilot does not support non-empty m_FloatCurves"
+    }
+  ]
+}

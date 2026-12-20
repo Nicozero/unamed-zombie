@@ -1,0 +1,18 @@
+{
+  "source_asset": "Assets/Scene/Projects/UINew/Scenes/UILottery.unity",
+  "game_object": "StateNormal",
+  "component_file_id": "827",
+  "skeleton_glb": "assets/unity_import/animations/batch_all/_skeletons/UILottery_StateNormal_827.glb",
+  "allow_unbound_curves": true,
+  "clip_count": 1,
+  "converted_count": 0,
+  "failure_count": 1,
+  "exports": [],
+  "failures": [
+    {
+      "name": "buttonScale",
+      "source": "Assets/AnimationClip/buttonScale.anim",
+      "error": "m_ScaleCurves curve 0 has an empty transform path"
+    }
+  ]
+}

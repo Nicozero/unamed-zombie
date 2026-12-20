@@ -1,0 +1,26 @@
+{
+  "source_asset": "Assets/PrefabInstance/Zombie_Cowboy_E.prefab",
+  "game_object": "Ice_Skin_Broken",
+  "component_file_id": "111816843172773364",
+  "skeleton_glb": "assets/unity_import/animations/batch_all/_skeletons/Zombie_Cowboy_E_Ice_Skin_Broken_111816843172773364.glb",
+  "allow_unbound_curves": true,
+  "clip_count": 1,
+  "converted_count": 1,
+  "failure_count": 0,
+  "exports": [
+    {
+      "name": "Broken01",
+      "guid": "96bc55daea82a0a43affdcb291d228f7",
+      "source": "Assets/AnimationClip/0/Broken01.anim",
+      "output": "assets/unity_import/animations/batch_all/Zombie_Cowboy_E_Ice_Skin_Broken_111816843172773364/Ice_Skin_Broken_Broken01.glb",
+      "report": "assets/unity_import/animations/batch_all/Zombie_Cowboy_E_Ice_Skin_Broken_111816843172773364/ice_skin_broken_broken01_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 21,
+      "event_count": 0,
+      "duration": 1.0
+    }
+  ],
+  "failures": []
+}

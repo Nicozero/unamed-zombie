@@ -1,0 +1,54 @@
+{
+  "source_clip": "Assets/AnimationClip/0/Take 001.anim",
+  "clip_guid": "f87dce9f3a163884b848c013360b523c",
+  "clip_name": "Take 001",
+  "duration": 1.0666667,
+  "sample_rate": 30.0,
+  "clip_wrap_mode": 0,
+  "loop_time": false,
+  "event_count": 0,
+  "events": [],
+  "track_count": 0,
+  "source_curve_count": 3,
+  "source_key_count": 99,
+  "key_count": 0,
+  "unbound_curve_count": 3,
+  "unbound_key_count": 99,
+  "constant_curve_count": 0,
+  "animated_curve_count": 0,
+  "animated_path_count": 0,
+  "animated_paths": [],
+  "unbound_curves": [
+    {
+      "unity_path": "water_pipe_09_ROOT",
+      "target_path": "translation",
+      "source_key_count": 33
+    },
+    {
+      "unity_path": "water_pipe_09_ROOT",
+      "target_path": "rotation",
+      "source_key_count": 33
+    },
+    {
+      "unity_path": "water_pipe_09_ROOT",
+      "target_path": "scale",
+      "source_key_count": 33
+    }
+  ],
+  "allow_unbound_curves": true,
+  "interpolation_counts": {
+    "CUBICSPLINE": 0,
+    "LINEAR": 0
+  },
+  "node_path_bindings": [],
+  "glb_validation": {
+    "glb_bytes": 1892,
+    "animation_count": 1,
+    "track_count": 0,
+    "node_count": 5,
+    "animation_root_node": 1,
+    "has_skin": false,
+    "animation_channels_valid": true
+  },
+  "output": "assets/unity_import/animations/batch_all/COM2_KILL_3_Channel_3-limb_tube_B_water_pipe_anmation_1106/Channel_3-limb_tube_B_water_pipe_anmation_Take_001.glb"
+}

@@ -1,0 +1,36 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/PrefabInstance/Mike.prefab",
+      "component_file_id": "111631981997922277",
+      "game_object_file_id": "1330863301031224",
+      "game_object_name": "Mike",
+      "enabled": true,
+      "play_automatically": true,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 0,
+      "default_clip": {
+        "file_id": 7400000,
+        "guid": "7d2e1d40f2d34b34490e9b1a6b716c58"
+      },
+      "available_clip_count": 1,
+      "clip_references": [
+        {
+          "role": "default_clip",
+          "file_id": 7400000,
+          "guid": "7d2e1d40f2d34b34490e9b1a6b716c58",
+          "source": "Assets/AnimationClip/7/Idle04.anim",
+          "name": "Idle04"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "7d2e1d40f2d34b34490e9b1a6b716c58",
+          "source": "Assets/AnimationClip/7/Idle04.anim",
+          "name": "Idle04"
+        }
+      ]
+    }
+  ]
+}

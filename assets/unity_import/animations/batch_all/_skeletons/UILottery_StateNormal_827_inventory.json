@@ -1,0 +1,26 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/Scene/Projects/UINew/Scenes/UILottery.unity",
+      "component_file_id": "827",
+      "game_object_file_id": "269",
+      "game_object_name": "StateNormal",
+      "enabled": true,
+      "play_automatically": true,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 0,
+      "default_clip": null,
+      "available_clip_count": 1,
+      "clip_references": [
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "5a65a3b8154300848a26ff37605dacf1",
+          "source": "Assets/AnimationClip/buttonScale.anim",
+          "name": "buttonScale"
+        }
+      ]
+    }
+  ]
+}

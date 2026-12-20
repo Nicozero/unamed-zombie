@@ -1,0 +1,159 @@
+{
+  "source_clip": "Assets/AnimationClip/Zombie_Haoke02.anim",
+  "clip_guid": "60eb08d996b2f67428e4142b34f092be",
+  "clip_name": "Zombie_Haoke02",
+  "duration": 5.8666677,
+  "sample_rate": 30.0,
+  "clip_wrap_mode": 0,
+  "loop_time": false,
+  "event_count": 0,
+  "events": [],
+  "track_count": 0,
+  "source_curve_count": 24,
+  "source_key_count": 4248,
+  "key_count": 0,
+  "unbound_curve_count": 24,
+  "unbound_key_count": 4248,
+  "constant_curve_count": 0,
+  "animated_curve_count": 0,
+  "animated_path_count": 0,
+  "animated_paths": [],
+  "unbound_curves": [
+    {
+      "unity_path": "ROOT",
+      "target_path": "translation",
+      "source_key_count": 177
+    },
+    {
+      "unity_path": "ROOT/Cranny_Dummy01",
+      "target_path": "translation",
+      "source_key_count": 177
+    },
+    {
+      "unity_path": "ROOT/Cranny_Dummy02",
+      "target_path": "translation",
+      "source_key_count": 177
+    },
+    {
+      "unity_path": "ROOT/Cranny_Dummy03",
+      "target_path": "translation",
+      "source_key_count": 177
+    },
+    {
+      "unity_path": "ROOT/Cranny_Dummy04",
+      "target_path": "translation",
+      "source_key_count": 177
+    },
+    {
+      "unity_path": "ROOT/Cranny_Dummy05",
+      "target_path": "translation",
+      "source_key_count": 177
+    },
+    {
+      "unity_path": "ROOT/Cranny_Dummy06",
+      "target_path": "translation",
+      "source_key_count": 177
+    },
+    {
+      "unity_path": "ROOT/Cranny_Dummy07",
+      "target_path": "translation",
+      "source_key_count": 177
+    },
+    {
+      "unity_path": "ROOT",
+      "target_path": "rotation",
+      "source_key_count": 177
+    },
+    {
+      "unity_path": "ROOT/Cranny_Dummy01",
+      "target_path": "rotation",
+      "source_key_count": 177
+    },
+    {
+      "unity_path": "ROOT/Cranny_Dummy02",
+      "target_path": "rotation",
+      "source_key_count": 177
+    },
+    {
+      "unity_path": "ROOT/Cranny_Dummy03",
+      "target_path": "rotation",
+      "source_key_count": 177
+    },
+    {
+      "unity_path": "ROOT/Cranny_Dummy04",
+      "target_path": "rotation",
+      "source_key_count": 177
+    },
+    {
+      "unity_path": "ROOT/Cranny_Dummy05",
+      "target_path": "rotation",
+      "source_key_count": 177
+    },
+    {
+      "unity_path": "ROOT/Cranny_Dummy06",
+      "target_path": "rotation",
+      "source_key_count": 177
+    },
+    {
+      "unity_path": "ROOT/Cranny_Dummy07",
+      "target_path": "rotation",
+      "source_key_count": 177
+    },
+    {
+      "unity_path": "ROOT",
+      "target_path": "scale",
+      "source_key_count": 177
+    },
+    {
+      "unity_path": "ROOT/Cranny_Dummy01",
+      "target_path": "scale",
+      "source_key_count": 177
+    },
+    {
+      "unity_path": "ROOT/Cranny_Dummy02",
+      "target_path": "scale",
+      "source_key_count": 177
+    },
+    {
+      "unity_path": "ROOT/Cranny_Dummy03",
+      "target_path": "scale",
+      "source_key_count": 177
+    },
+    {
+      "unity_path": "ROOT/Cranny_Dummy04",
+      "target_path": "scale",
+      "source_key_count": 177
+    },
+    {
+      "unity_path": "ROOT/Cranny_Dummy05",
+      "target_path": "scale",
+      "source_key_count": 177
+    },
+    {
+      "unity_path": "ROOT/Cranny_Dummy06",
+      "target_path": "scale",
+      "source_key_count": 177
+    },
+    {
+      "unity_path": "ROOT/Cranny_Dummy07",
+      "target_path": "scale",
+      "source_key_count": 177
+    }
+  ],
+  "allow_unbound_curves": true,
+  "interpolation_counts": {
+    "CUBICSPLINE": 0,
+    "LINEAR": 0
+  },
+  "node_path_bindings": [],
+  "glb_validation": {
+    "glb_bytes": 4860,
+    "animation_count": 1,
+    "track_count": 0,
+    "node_count": 12,
+    "animation_root_node": 1,
+    "has_skin": false,
+    "animation_channels_valid": true
+  },
+  "output": "assets/unity_import/animations/batch_all/Groud_Cranny_Boss_Groud_Cranny_Boss_111201295564848624/Groud_Cranny_Boss_Zombie_Haoke02.glb"
+}

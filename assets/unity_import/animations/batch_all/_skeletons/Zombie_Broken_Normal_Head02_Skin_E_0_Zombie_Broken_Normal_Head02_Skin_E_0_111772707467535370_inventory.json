@@ -1,0 +1,33 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/PrefabInstance/Zombie_Broken_Normal_Head02_Skin_E_0.prefab",
+      "component_file_id": "111772707467535370",
+      "game_object_file_id": "1732981713936382",
+      "game_object_name": "Zombie_Broken_Normal_Head02_Skin_E_0",
+      "enabled": true,
+      "play_automatically": false,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 0,
+      "default_clip": null,
+      "available_clip_count": 2,
+      "clip_references": [
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "03c718616442e4b4d931c8c261b92339",
+          "source": "Assets/AnimationClip/Zombie_Broken_Head02_01.anim",
+          "name": "Zombie_Broken_Head02_01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "35ab1c1d0b880b944984e64d6fe023c9",
+          "source": "Assets/AnimationClip/Zombie_Broken_Head02_02.anim",
+          "name": "Zombie_Broken_Head02_02"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,424 @@
+{
+  "source_clip": "Assets/AnimationClip/Attack01.anim",
+  "clip_guid": "28697266623c1a84eac65298b8b947bd",
+  "clip_name": "Attack01",
+  "duration": 1.0,
+  "sample_rate": 30.0,
+  "clip_wrap_mode": 0,
+  "loop_time": false,
+  "event_count": 1,
+  "events": [
+    {
+      "time": 0.13333334,
+      "function_name": "PlayAudio",
+      "data": "SkillCowboy04",
+      "object_reference_file_id": 0,
+      "float_parameter": 0.0,
+      "int_parameter": 0,
+      "message_options": 0
+    }
+  ],
+  "track_count": 0,
+  "source_curve_count": 75,
+  "source_key_count": 525,
+  "key_count": 0,
+  "unbound_curve_count": 75,
+  "unbound_key_count": 525,
+  "constant_curve_count": 0,
+  "animated_curve_count": 0,
+  "animated_path_count": 0,
+  "animated_paths": [],
+  "unbound_curves": [
+    {
+      "unity_path": "Dummy_All",
+      "target_path": "translation",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Bip01",
+      "target_path": "translation",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Bip01/Bip02",
+      "target_path": "translation",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Bip01/Bip02/Bip01 Spine",
+      "target_path": "translation",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Bip01/Bip02/Bip01 Spine/Bip01 Spine1",
+      "target_path": "translation",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Bip01/Bip02/Bip01 Spine/Bip01 Spine1/Bip01 Neck",
+      "target_path": "translation",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Bip01/Bip02/Bip01 Spine/Bip01 Spine1/Bip01 Neck/Head_0",
+      "target_path": "translation",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Bip01/Bip02/Bip01 Spine/Bip01 Spine1/Bip01 Neck/Head_0/Bip01 Head",
+      "target_path": "translation",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Bip01/Bip02/Bip01 Spine/Bip01 Spine1/Bip01 L Clavicle",
+      "target_path": "translation",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Bip01/Bip02/Bip01 Spine/Bip01 Spine1/Bip01 L Clavicle/Bip01 L UpperArm",
+      "target_path": "translation",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Bip01/Bip02/Bip01 Spine/Bip01 Spine1/Bip01 L Clavicle/Bip01 L UpperArm/Bip01 L Forearm",
+      "target_path": "translation",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Bip01/Bip02/Bip01 Spine/Bip01 Spine1/Bip01 R Clavicle",
+      "target_path": "translation",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Bip01/Bip02/Bip01 Spine/Bip01 Spine1/Bip01 R Clavicle/Bip01 R UpperArm",
+      "target_path": "translation",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Bip01/Bip02/Bip01 Spine/Bip01 Spine1/Bip01 R Clavicle/Bip01 R UpperArm/Bip01 R Forearm",
+      "target_path": "translation",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Bip01/Bip02/Bip01 Spine/Bip01 Spine1/Dummy/Ik_L_Hand",
+      "target_path": "translation",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Bip01/Bip02/Bip01 Spine/Bip01 Spine1/Dummy/Ik_L_Hand/Swivel_Angle_L_Hand",
+      "target_path": "translation",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Bip01/Bip02/Bip01 Spine/Bip01 Spine1/Dummy/Ik_L_Hand/IK_L_Hand",
+      "target_path": "translation",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Bip01/Bip02/Bip01 Spine/Bip01 Spine1/Dummy/Ik_R_Hand",
+      "target_path": "translation",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Bip01/Bip02/Bip01 Spine/Bip01 Spine1/Dummy/Ik_R_Hand/Swivel_Angle_R_Hand",
+      "target_path": "translation",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Bip01/Bip02/Bip01 Spine/Bip01 Spine1/Dummy/Ik_R_Hand/IK_R_Hand",
+      "target_path": "translation",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Dummy_Trap_All",
+      "target_path": "translation",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Dummy_Trap_All/Dummy_Trap_01",
+      "target_path": "translation",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Dummy_Trap_All/Dummy_Trap_L_R",
+      "target_path": "translation",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Dummy_Trap_All/Dummy_Trap_L_R/Bone_Trap_L",
+      "target_path": "translation",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Dummy_Trap_All/Dummy_Trap_L_R/Bone_Trap_R",
+      "target_path": "translation",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All",
+      "target_path": "rotation",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Bip01",
+      "target_path": "rotation",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Bip01/Bip02",
+      "target_path": "rotation",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Bip01/Bip02/Bip01 Spine",
+      "target_path": "rotation",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Bip01/Bip02/Bip01 Spine/Bip01 Spine1",
+      "target_path": "rotation",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Bip01/Bip02/Bip01 Spine/Bip01 Spine1/Bip01 Neck",
+      "target_path": "rotation",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Bip01/Bip02/Bip01 Spine/Bip01 Spine1/Bip01 Neck/Head_0",
+      "target_path": "rotation",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Bip01/Bip02/Bip01 Spine/Bip01 Spine1/Bip01 Neck/Head_0/Bip01 Head",
+      "target_path": "rotation",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Bip01/Bip02/Bip01 Spine/Bip01 Spine1/Bip01 L Clavicle",
+      "target_path": "rotation",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Bip01/Bip02/Bip01 Spine/Bip01 Spine1/Bip01 L Clavicle/Bip01 L UpperArm",
+      "target_path": "rotation",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Bip01/Bip02/Bip01 Spine/Bip01 Spine1/Bip01 L Clavicle/Bip01 L UpperArm/Bip01 L Forearm",
+      "target_path": "rotation",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Bip01/Bip02/Bip01 Spine/Bip01 Spine1/Bip01 R Clavicle",
+      "target_path": "rotation",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Bip01/Bip02/Bip01 Spine/Bip01 Spine1/Bip01 R Clavicle/Bip01 R UpperArm",
+      "target_path": "rotation",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Bip01/Bip02/Bip01 Spine/Bip01 Spine1/Bip01 R Clavicle/Bip01 R UpperArm/Bip01 R Forearm",
+      "target_path": "rotation",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Bip01/Bip02/Bip01 Spine/Bip01 Spine1/Dummy/Ik_L_Hand",
+      "target_path": "rotation",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Bip01/Bip02/Bip01 Spine/Bip01 Spine1/Dummy/Ik_L_Hand/Swivel_Angle_L_Hand",
+      "target_path": "rotation",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Bip01/Bip02/Bip01 Spine/Bip01 Spine1/Dummy/Ik_L_Hand/IK_L_Hand",
+      "target_path": "rotation",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Bip01/Bip02/Bip01 Spine/Bip01 Spine1/Dummy/Ik_R_Hand",
+      "target_path": "rotation",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Bip01/Bip02/Bip01 Spine/Bip01 Spine1/Dummy/Ik_R_Hand/Swivel_Angle_R_Hand",
+      "target_path": "rotation",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Bip01/Bip02/Bip01 Spine/Bip01 Spine1/Dummy/Ik_R_Hand/IK_R_Hand",
+      "target_path": "rotation",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Dummy_Trap_All",
+      "target_path": "rotation",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Dummy_Trap_All/Dummy_Trap_01",
+      "target_path": "rotation",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Dummy_Trap_All/Dummy_Trap_L_R",
+      "target_path": "rotation",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Dummy_Trap_All/Dummy_Trap_L_R/Bone_Trap_L",
+      "target_path": "rotation",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Dummy_Trap_All/Dummy_Trap_L_R/Bone_Trap_R",
+      "target_path": "rotation",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All",
+      "target_path": "scale",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Bip01",
+      "target_path": "scale",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Bip01/Bip02",
+      "target_path": "scale",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Bip01/Bip02/Bip01 Spine",
+      "target_path": "scale",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Bip01/Bip02/Bip01 Spine/Bip01 Spine1",
+      "target_path": "scale",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Bip01/Bip02/Bip01 Spine/Bip01 Spine1/Bip01 Neck",
+      "target_path": "scale",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Bip01/Bip02/Bip01 Spine/Bip01 Spine1/Bip01 Neck/Head_0",
+      "target_path": "scale",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Bip01/Bip02/Bip01 Spine/Bip01 Spine1/Bip01 Neck/Head_0/Bip01 Head",
+      "target_path": "scale",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Bip01/Bip02/Bip01 Spine/Bip01 Spine1/Bip01 L Clavicle",
+      "target_path": "scale",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Bip01/Bip02/Bip01 Spine/Bip01 Spine1/Bip01 L Clavicle/Bip01 L UpperArm",
+      "target_path": "scale",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Bip01/Bip02/Bip01 Spine/Bip01 Spine1/Bip01 L Clavicle/Bip01 L UpperArm/Bip01 L Forearm",
+      "target_path": "scale",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Bip01/Bip02/Bip01 Spine/Bip01 Spine1/Bip01 R Clavicle",
+      "target_path": "scale",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Bip01/Bip02/Bip01 Spine/Bip01 Spine1/Bip01 R Clavicle/Bip01 R UpperArm",
+      "target_path": "scale",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Bip01/Bip02/Bip01 Spine/Bip01 Spine1/Bip01 R Clavicle/Bip01 R UpperArm/Bip01 R Forearm",
+      "target_path": "scale",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Bip01/Bip02/Bip01 Spine/Bip01 Spine1/Dummy/Ik_L_Hand",
+      "target_path": "scale",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Bip01/Bip02/Bip01 Spine/Bip01 Spine1/Dummy/Ik_L_Hand/Swivel_Angle_L_Hand",
+      "target_path": "scale",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Bip01/Bip02/Bip01 Spine/Bip01 Spine1/Dummy/Ik_L_Hand/IK_L_Hand",
+      "target_path": "scale",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Bip01/Bip02/Bip01 Spine/Bip01 Spine1/Dummy/Ik_R_Hand",
+      "target_path": "scale",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Bip01/Bip02/Bip01 Spine/Bip01 Spine1/Dummy/Ik_R_Hand/Swivel_Angle_R_Hand",
+      "target_path": "scale",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Bip01/Bip02/Bip01 Spine/Bip01 Spine1/Dummy/Ik_R_Hand/IK_R_Hand",
+      "target_path": "scale",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Dummy_Trap_All",
+      "target_path": "scale",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Dummy_Trap_All/Dummy_Trap_01",
+      "target_path": "scale",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Dummy_Trap_All/Dummy_Trap_L_R",
+      "target_path": "scale",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Dummy_Trap_All/Dummy_Trap_L_R/Bone_Trap_L",
+      "target_path": "scale",
+      "source_key_count": 7
+    },
+    {
+      "unity_path": "Dummy_All/Dummy_Trap_All/Dummy_Trap_L_R/Bone_Trap_R",
+      "target_path": "scale",
+      "source_key_count": 7
+    }
+  ],
+  "allow_unbound_curves": true,
+  "interpolation_counts": {
+    "CUBICSPLINE": 0,
+    "LINEAR": 0
+  },
+  "node_path_bindings": [],
+  "glb_validation": {
+    "glb_bytes": 17140,
+    "animation_count": 1,
+    "track_count": 0,
+    "node_count": 33,
+    "animation_root_node": 1,
+    "has_skin": false,
+    "animation_channels_valid": true
+  },
+  "output": "assets/unity_import/animations/batch_all/CowboyTrap_CowboyTrap_111714886042525502/CowboyTrap_Attack01.glb"
+}

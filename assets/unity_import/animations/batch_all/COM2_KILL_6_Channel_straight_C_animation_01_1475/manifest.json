@@ -1,0 +1,18 @@
+{
+  "source_asset": "Assets/Scene/Scenes/COM2_KILL_6.unity",
+  "game_object": "Channel_straight_C_animation_01",
+  "component_file_id": "1475",
+  "skeleton_glb": "assets/unity_import/animations/batch_all/_skeletons/COM2_KILL_6_Channel_straight_C_animation_01_1475.glb",
+  "allow_unbound_curves": true,
+  "clip_count": 1,
+  "converted_count": 0,
+  "failure_count": 1,
+  "exports": [],
+  "failures": [
+    {
+      "name": "Take 001",
+      "source": "Assets/AnimationClip/3/Take 001.anim",
+      "error": "duplicate glTF joint path 'Channel_straight_C_animation_01/Channel_straight_C_light/Point light'"
+    }
+  ]
+}

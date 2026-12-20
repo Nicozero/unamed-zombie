@@ -1,0 +1,65 @@
+{
+  "source_asset": "Assets/PrefabInstance/CowboyTrapCoop.prefab",
+  "game_object": "CowboyTrapCoop",
+  "component_file_id": "111561564277414120",
+  "skeleton_glb": "assets/unity_import/animations/batch_all/_skeletons/CowboyTrapCoop_CowboyTrapCoop_111561564277414120.glb",
+  "allow_unbound_curves": true,
+  "clip_count": 4,
+  "converted_count": 4,
+  "failure_count": 0,
+  "exports": [
+    {
+      "name": "Attack01",
+      "guid": "28697266623c1a84eac65298b8b947bd",
+      "source": "Assets/AnimationClip/Attack01.anim",
+      "output": "assets/unity_import/animations/batch_all/CowboyTrapCoop_CowboyTrapCoop_111561564277414120/CowboyTrapCoop_Attack01.glb",
+      "report": "assets/unity_import/animations/batch_all/CowboyTrapCoop_CowboyTrapCoop_111561564277414120/cowboytrapcoop_attack01_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 75,
+      "event_count": 1,
+      "duration": 1.0
+    },
+    {
+      "name": "Damage01",
+      "guid": "7e2ad83cb0d21c54da5c230d6e0ce234",
+      "source": "Assets/AnimationClip/Damage01.anim",
+      "output": "assets/unity_import/animations/batch_all/CowboyTrapCoop_CowboyTrapCoop_111561564277414120/CowboyTrapCoop_Damage01.glb",
+      "report": "assets/unity_import/animations/batch_all/CowboyTrapCoop_CowboyTrapCoop_111561564277414120/cowboytrapcoop_damage01_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 75,
+      "event_count": 0,
+      "duration": 1.0
+    },
+    {
+      "name": "Idle01",
+      "guid": "c2b9160621b3d0f45ab8b7775a8f212c",
+      "source": "Assets/AnimationClip/6/Idle01.anim",
+      "output": "assets/unity_import/animations/batch_all/CowboyTrapCoop_CowboyTrapCoop_111561564277414120/CowboyTrapCoop_Idle01.glb",
+      "report": "assets/unity_import/animations/batch_all/CowboyTrapCoop_CowboyTrapCoop_111561564277414120/cowboytrapcoop_idle01_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 81,
+      "event_count": 0,
+      "duration": 2.5
+    },
+    {
+      "name": "Place01",
+      "guid": "f75a907679991c94ab7b0b71b2019f22",
+      "source": "Assets/AnimationClip/Place01.anim",
+      "output": "assets/unity_import/animations/batch_all/CowboyTrapCoop_CowboyTrapCoop_111561564277414120/CowboyTrapCoop_Place01.glb",
+      "report": "assets/unity_import/animations/batch_all/CowboyTrapCoop_CowboyTrapCoop_111561564277414120/cowboytrapcoop_place01_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 72,
+      "event_count": 3,
+      "duration": 1.6333334
+    }
+  ],
+  "failures": []
+}

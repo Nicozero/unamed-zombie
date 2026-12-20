@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/PrefabInstance/ShotgunCartridge.prefab",
+      "component_file_id": "111725444226293409",
+      "game_object_file_id": "1943774180989679",
+      "game_object_name": "Cartridge_case_01",
+      "enabled": true,
+      "play_automatically": false,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 0,
+      "default_clip": null,
+      "available_clip_count": 3,
+      "clip_references": [
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "2254b49fbd9d59f4796f313ee6c578cf",
+          "source": "Assets/AnimationClip/3/01.anim",
+          "name": "01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "60c9206c126da004080037466dd24a70",
+          "source": "Assets/AnimationClip/0/02.anim",
+          "name": "02"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "42334df4c19de4842a7f981161172ede",
+          "source": "Assets/AnimationClip/0/03.anim",
+          "name": "03"
+        }
+      ]
+    }
+  ]
+}

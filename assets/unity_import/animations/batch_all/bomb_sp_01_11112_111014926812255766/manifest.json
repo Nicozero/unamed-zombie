@@ -1,0 +1,18 @@
+{
+  "source_asset": "Assets/PrefabInstance/bomb_sp_01.prefab",
+  "game_object": "11112",
+  "component_file_id": "111014926812255766",
+  "skeleton_glb": "assets/unity_import/animations/batch_all/_skeletons/bomb_sp_01_11112_111014926812255766.glb",
+  "allow_unbound_curves": true,
+  "clip_count": 1,
+  "converted_count": 0,
+  "failure_count": 1,
+  "exports": [],
+  "failures": [
+    {
+      "name": "bomb",
+      "source": "Assets/AnimationClip/bomb.anim",
+      "error": "animation pilot does not support non-empty m_FloatCurves"
+    }
+  ]
+}

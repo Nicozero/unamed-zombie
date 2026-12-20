@@ -1,0 +1,103 @@
+{
+  "source_asset": "Assets/PrefabInstance/Zombie_Nurse.prefab",
+  "game_object": "Zombie_Nurse",
+  "component_file_id": "111179204522355080",
+  "skeleton_glb": "assets/unity_import/animations/batch_all/_skeletons/Zombie_Nurse_Zombie_Nurse_111179204522355080.glb",
+  "allow_unbound_curves": true,
+  "clip_count": 18,
+  "converted_count": 0,
+  "failure_count": 18,
+  "exports": [],
+  "failures": [
+    {
+      "name": "Attack00",
+      "source": "Assets/AnimationClip/Attack00.anim",
+      "error": "duplicate glTF joint path 'Zombie_Nurse/venom_03/venom_intro'"
+    },
+    {
+      "name": "Attack01",
+      "source": "Assets/AnimationClip/3/Attack01.anim",
+      "error": "duplicate glTF joint path 'Zombie_Nurse/venom_03/venom_intro'"
+    },
+    {
+      "name": "Attack02_01",
+      "source": "Assets/AnimationClip/Attack02_01.anim",
+      "error": "duplicate glTF joint path 'Zombie_Nurse/venom_03/venom_intro'"
+    },
+    {
+      "name": "Attack02_02",
+      "source": "Assets/AnimationClip/Attack02_02.anim",
+      "error": "duplicate glTF joint path 'Zombie_Nurse/venom_03/venom_intro'"
+    },
+    {
+      "name": "Attack02_03",
+      "source": "Assets/AnimationClip/Attack02_03.anim",
+      "error": "duplicate glTF joint path 'Zombie_Nurse/venom_03/venom_intro'"
+    },
+    {
+      "name": "Damage01",
+      "source": "Assets/AnimationClip/4/Damage01.anim",
+      "error": "duplicate glTF joint path 'Zombie_Nurse/venom_03/venom_intro'"
+    },
+    {
+      "name": "Damage02",
+      "source": "Assets/AnimationClip/2/Damage02.anim",
+      "error": "duplicate glTF joint path 'Zombie_Nurse/venom_03/venom_intro'"
+    },
+    {
+      "name": "Damage03",
+      "source": "Assets/AnimationClip/1/Damage03.anim",
+      "error": "duplicate glTF joint path 'Zombie_Nurse/venom_03/venom_intro'"
+    },
+    {
+      "name": "Damage04",
+      "source": "Assets/AnimationClip/0/Damage04.anim",
+      "error": "duplicate glTF joint path 'Zombie_Nurse/venom_03/venom_intro'"
+    },
+    {
+      "name": "Damage_OT01",
+      "source": "Assets/AnimationClip/1/Damage_OT01.anim",
+      "error": "duplicate glTF joint path 'Zombie_Nurse/venom_03/venom_intro'"
+    },
+    {
+      "name": "Death01",
+      "source": "Assets/AnimationClip/5/Death01.anim",
+      "error": "duplicate glTF joint path 'Zombie_Nurse/venom_03/venom_intro'"
+    },
+    {
+      "name": "Death02",
+      "source": "Assets/AnimationClip/0/Death02.anim",
+      "error": "duplicate glTF joint path 'Zombie_Nurse/venom_03/venom_intro'"
+    },
+    {
+      "name": "Death03",
+      "source": "Assets/AnimationClip/0/Death03.anim",
+      "error": "duplicate glTF joint path 'Zombie_Nurse/venom_03/venom_intro'"
+    },
+    {
+      "name": "Death04",
+      "source": "Assets/AnimationClip/0/Death04.anim",
+      "error": "duplicate glTF joint path 'Zombie_Nurse/venom_03/venom_intro'"
+    },
+    {
+      "name": "Forward01",
+      "source": "Assets/AnimationClip/2/Forward01.anim",
+      "error": "duplicate glTF joint path 'Zombie_Nurse/venom_03/venom_intro'"
+    },
+    {
+      "name": "Forward02",
+      "source": "Assets/AnimationClip/Forward02.anim",
+      "error": "duplicate glTF joint path 'Zombie_Nurse/venom_03/venom_intro'"
+    },
+    {
+      "name": "Idle01",
+      "source": "Assets/AnimationClip/9/Idle01.anim",
+      "error": "duplicate glTF joint path 'Zombie_Nurse/venom_03/venom_intro'"
+    },
+    {
+      "name": "Show01",
+      "source": "Assets/AnimationClip/4/Show01.anim",
+      "error": "duplicate glTF joint path 'Zombie_Nurse/venom_03/venom_intro'"
+    }
+  ]
+}

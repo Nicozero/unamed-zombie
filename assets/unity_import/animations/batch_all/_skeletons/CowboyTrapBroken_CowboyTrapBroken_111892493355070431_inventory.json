@@ -1,0 +1,36 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/PrefabInstance/CowboyTrapBroken.prefab",
+      "component_file_id": "111892493355070431",
+      "game_object_file_id": "1981502375931018",
+      "game_object_name": "CowboyTrapBroken",
+      "enabled": true,
+      "play_automatically": true,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 0,
+      "default_clip": {
+        "file_id": 7400000,
+        "guid": "56c795270bff2644d9cb2ac70f24e603"
+      },
+      "available_clip_count": 1,
+      "clip_references": [
+        {
+          "role": "default_clip",
+          "file_id": 7400000,
+          "guid": "56c795270bff2644d9cb2ac70f24e603",
+          "source": "Assets/AnimationClip/Skill_Cowboy_01_Broken.anim",
+          "name": "Skill_Cowboy_01_Broken"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "56c795270bff2644d9cb2ac70f24e603",
+          "source": "Assets/AnimationClip/Skill_Cowboy_01_Broken.anim",
+          "name": "Skill_Cowboy_01_Broken"
+        }
+      ]
+    }
+  ]
+}

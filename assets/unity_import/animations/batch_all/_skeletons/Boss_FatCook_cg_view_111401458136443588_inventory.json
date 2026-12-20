@@ -1,0 +1,26 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/PrefabInstance/Boss_FatCook.prefab",
+      "component_file_id": "111401458136443588",
+      "game_object_file_id": "1584626483378944",
+      "game_object_name": "cg_view",
+      "enabled": true,
+      "play_automatically": false,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 0,
+      "default_clip": null,
+      "available_clip_count": 1,
+      "clip_references": [
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "5b988f82ca8037e4982e162b5e8cdaa2",
+          "source": "Assets/AnimationClip/OT_Saw_Camera00.anim",
+          "name": "OT_Saw_Camera00"
+        }
+      ]
+    }
+  ]
+}

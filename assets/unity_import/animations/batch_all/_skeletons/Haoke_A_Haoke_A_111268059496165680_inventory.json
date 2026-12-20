@@ -1,0 +1,145 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/PrefabInstance/Haoke_A.prefab",
+      "component_file_id": "111268059496165680",
+      "game_object_file_id": "1318266854723304",
+      "game_object_name": "Haoke_A",
+      "enabled": true,
+      "play_automatically": true,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 0,
+      "default_clip": null,
+      "available_clip_count": 18,
+      "clip_references": [
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "d9eb0af7cbd61e04ba3013f434c22178",
+          "source": "Assets/AnimationClip/2/Attack01.anim",
+          "name": "Attack01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "b12a1f281fa56d34aabb1b645d1ba30d",
+          "source": "Assets/AnimationClip/Attack02_a.anim",
+          "name": "Attack02_a"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "0c2e9e59bf60a264091570aeacefec1a",
+          "source": "Assets/AnimationClip/Attack02_b.anim",
+          "name": "Attack02_b"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "4b1c002f22c8ef04b819160628dff758",
+          "source": "Assets/AnimationClip/Attack02_c1.anim",
+          "name": "Attack02_c1"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "0f52765d874b61c49bd2e76405d27b8e",
+          "source": "Assets/AnimationClip/Attack02_c2.anim",
+          "name": "Attack02_c2"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "f85a852833c00004a85e8ba508237fbf",
+          "source": "Assets/AnimationClip/Attack03.anim",
+          "name": "Attack03"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "8270073c29aa210428d75ff5e8b3a9bf",
+          "source": "Assets/AnimationClip/Attack04_a.anim",
+          "name": "Attack04_a"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "6175735737bb65d4fbdf62275cff0a28",
+          "source": "Assets/AnimationClip/Attack04_b.anim",
+          "name": "Attack04_b"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "af7c13a226db26343a463e27f19f5ca5",
+          "source": "Assets/AnimationClip/Attack04_c1.anim",
+          "name": "Attack04_c1"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "35ab3930db9260547a80a9d6a48b10ac",
+          "source": "Assets/AnimationClip/Attack04_c2.anim",
+          "name": "Attack04_c2"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "7b747e2440bc5774cb2d1e50231201d4",
+          "source": "Assets/AnimationClip/3/Damage01.anim",
+          "name": "Damage01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "c3141483ee8a4d74aa1792ffcb02faf9",
+          "source": "Assets/AnimationClip/1/Damage02.anim",
+          "name": "Damage02"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "3e54d2826fa3a4d438c00d6507008cf1",
+          "source": "Assets/AnimationClip/4/Death01.anim",
+          "name": "Death01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "858efad6c8db62348bfbd82152595c70",
+          "source": "Assets/AnimationClip/8/Idle01.anim",
+          "name": "Idle01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "964bff769e2570d4ab2e3c6c89b441e5",
+          "source": "Assets/AnimationClip/1/Run01.anim",
+          "name": "Run01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "55db8b4fefdb1984f8433d6b501dbd05",
+          "source": "Assets/AnimationClip/3/Show01.anim",
+          "name": "Show01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "9e63d3155294de84ca1ff1d172e2d5a3",
+          "source": "Assets/AnimationClip/0/Show02.anim",
+          "name": "Show02"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "783339d7e71f69c41ad142450a1696f7",
+          "source": "Assets/AnimationClip/0/Bellow01.anim",
+          "name": "Bellow01"
+        }
+      ]
+    }
+  ]
+}

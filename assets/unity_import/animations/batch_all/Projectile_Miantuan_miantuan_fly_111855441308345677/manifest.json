@@ -1,0 +1,18 @@
+{
+  "source_asset": "Assets/PrefabInstance/Projectile_Miantuan.prefab",
+  "game_object": "miantuan_fly",
+  "component_file_id": "111855441308345677",
+  "skeleton_glb": "assets/unity_import/animations/batch_all/_skeletons/Projectile_Miantuan_miantuan_fly_111855441308345677.glb",
+  "allow_unbound_curves": true,
+  "clip_count": 1,
+  "converted_count": 0,
+  "failure_count": 1,
+  "exports": [],
+  "failures": [
+    {
+      "name": "Take 001",
+      "source": "Assets/AnimationClip/1/Take 001.anim",
+      "error": "animation pilot does not support non-empty m_FloatCurves"
+    }
+  ]
+}

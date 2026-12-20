@@ -1,0 +1,65 @@
+{
+  "source_asset": "Assets/Scene/Projects/UINew/Scenes/UIShop.unity",
+  "game_object": "Avatar_Cowboy_01_H_Skin",
+  "component_file_id": "4243",
+  "skeleton_glb": "assets/unity_import/animations/batch_all/_skeletons/UIShop_Avatar_Cowboy_01_H_Skin_4243.glb",
+  "allow_unbound_curves": true,
+  "clip_count": 4,
+  "converted_count": 4,
+  "failure_count": 0,
+  "exports": [
+    {
+      "name": "Idle01",
+      "guid": "54698df398ae1ec4688159609caacf6b",
+      "source": "Assets/AnimationClip/2/Idle01.anim",
+      "output": "assets/unity_import/animations/batch_all/UIShop_Avatar_Cowboy_01_H_Skin_4243/Avatar_Cowboy_01_H_Skin_Idle01.glb",
+      "report": "assets/unity_import/animations/batch_all/UIShop_Avatar_Cowboy_01_H_Skin_4243/avatar_cowboy_01_h_skin_idle01_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 12,
+      "event_count": 0,
+      "duration": 1.9666667
+    },
+    {
+      "name": "Idle02",
+      "guid": "92e019c3f44039945a953195d355da8b",
+      "source": "Assets/AnimationClip/0/Idle02.anim",
+      "output": "assets/unity_import/animations/batch_all/UIShop_Avatar_Cowboy_01_H_Skin_4243/Avatar_Cowboy_01_H_Skin_Idle02.glb",
+      "report": "assets/unity_import/animations/batch_all/UIShop_Avatar_Cowboy_01_H_Skin_4243/avatar_cowboy_01_h_skin_idle02_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 6,
+      "event_count": 0,
+      "duration": 3.1000004
+    },
+    {
+      "name": "Idle03",
+      "guid": "e15be26da2ca948498f3dd50a7d69901",
+      "source": "Assets/AnimationClip/5/Idle03.anim",
+      "output": "assets/unity_import/animations/batch_all/UIShop_Avatar_Cowboy_01_H_Skin_4243/Avatar_Cowboy_01_H_Skin_Idle03.glb",
+      "report": "assets/unity_import/animations/batch_all/UIShop_Avatar_Cowboy_01_H_Skin_4243/avatar_cowboy_01_h_skin_idle03_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 12,
+      "event_count": 0,
+      "duration": 5.333334
+    },
+    {
+      "name": "Idle04",
+      "guid": "8a43232356ba2a641a39280c3cc8c31d",
+      "source": "Assets/AnimationClip/3/Idle04.anim",
+      "output": "assets/unity_import/animations/batch_all/UIShop_Avatar_Cowboy_01_H_Skin_4243/Avatar_Cowboy_01_H_Skin_Idle04.glb",
+      "report": "assets/unity_import/animations/batch_all/UIShop_Avatar_Cowboy_01_H_Skin_4243/avatar_cowboy_01_h_skin_idle04_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 9,
+      "event_count": 0,
+      "duration": 1.4333344
+    }
+  ],
+  "failures": []
+}

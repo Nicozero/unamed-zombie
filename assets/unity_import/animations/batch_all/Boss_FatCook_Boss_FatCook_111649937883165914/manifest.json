@@ -1,0 +1,123 @@
+{
+  "source_asset": "Assets/PrefabInstance/Boss_FatCook.prefab",
+  "game_object": "Boss_FatCook",
+  "component_file_id": "111649937883165914",
+  "skeleton_glb": "assets/unity_import/animations/batch_all/_skeletons/Boss_FatCook_Boss_FatCook_111649937883165914.glb",
+  "allow_unbound_curves": true,
+  "clip_count": 22,
+  "converted_count": 0,
+  "failure_count": 22,
+  "exports": [],
+  "failures": [
+    {
+      "name": "Attack01",
+      "source": "Assets/AnimationClip/1/Attack01.anim",
+      "error": "duplicate glTF joint path 'Boss_FatCook/fatcook_houjiao/miantuan_intro_01'"
+    },
+    {
+      "name": "Damage01_01",
+      "source": "Assets/AnimationClip/Damage01_01.anim",
+      "error": "duplicate glTF joint path 'Boss_FatCook/fatcook_houjiao/miantuan_intro_01'"
+    },
+    {
+      "name": "Damage01_02",
+      "source": "Assets/AnimationClip/Damage01_02.anim",
+      "error": "duplicate glTF joint path 'Boss_FatCook/fatcook_houjiao/miantuan_intro_01'"
+    },
+    {
+      "name": "Damage01_03",
+      "source": "Assets/AnimationClip/Damage01_03.anim",
+      "error": "duplicate glTF joint path 'Boss_FatCook/fatcook_houjiao/miantuan_intro_01'"
+    },
+    {
+      "name": "Damage02",
+      "source": "Assets/AnimationClip/0/Damage02.anim",
+      "error": "duplicate glTF joint path 'Boss_FatCook/fatcook_houjiao/miantuan_intro_01'"
+    },
+    {
+      "name": "Damage03",
+      "source": "Assets/AnimationClip/0/Damage03.anim",
+      "error": "duplicate glTF joint path 'Boss_FatCook/fatcook_houjiao/miantuan_intro_01'"
+    },
+    {
+      "name": "Death01",
+      "source": "Assets/AnimationClip/3/Death01.anim",
+      "error": "duplicate glTF joint path 'Boss_FatCook/fatcook_houjiao/miantuan_intro_01'"
+    },
+    {
+      "name": "Fall_Back01",
+      "source": "Assets/AnimationClip/Fall_Back01.anim",
+      "error": "duplicate glTF joint path 'Boss_FatCook/fatcook_houjiao/miantuan_intro_01'"
+    },
+    {
+      "name": "Idle01",
+      "source": "Assets/AnimationClip/7/Idle01.anim",
+      "error": "duplicate glTF joint path 'Boss_FatCook/fatcook_houjiao/miantuan_intro_01'"
+    },
+    {
+      "name": "Idle02",
+      "source": "Assets/AnimationClip/5/Idle02.anim",
+      "error": "duplicate glTF joint path 'Boss_FatCook/fatcook_houjiao/miantuan_intro_01'"
+    },
+    {
+      "name": "Run01",
+      "source": "Assets/AnimationClip/0/Run01.anim",
+      "error": "duplicate glTF joint path 'Boss_FatCook/fatcook_houjiao/miantuan_intro_01'"
+    },
+    {
+      "name": "Show01",
+      "source": "Assets/AnimationClip/2/Show01.anim",
+      "error": "duplicate glTF joint path 'Boss_FatCook/fatcook_houjiao/miantuan_intro_01'"
+    },
+    {
+      "name": "Show02",
+      "source": "Assets/AnimationClip/Show02.anim",
+      "error": "duplicate glTF joint path 'Boss_FatCook/fatcook_houjiao/miantuan_intro_01'"
+    },
+    {
+      "name": "Skill01_01",
+      "source": "Assets/AnimationClip/Skill01_01.anim",
+      "error": "duplicate glTF joint path 'Boss_FatCook/fatcook_houjiao/miantuan_intro_01'"
+    },
+    {
+      "name": "Skill01_02",
+      "source": "Assets/AnimationClip/Skill01_02.anim",
+      "error": "duplicate glTF joint path 'Boss_FatCook/fatcook_houjiao/miantuan_intro_01'"
+    },
+    {
+      "name": "Skill01_03",
+      "source": "Assets/AnimationClip/Skill01_03.anim",
+      "error": "duplicate glTF joint path 'Boss_FatCook/fatcook_houjiao/miantuan_intro_01'"
+    },
+    {
+      "name": "Skill01_04",
+      "source": "Assets/AnimationClip/Skill01_04.anim",
+      "error": "duplicate glTF joint path 'Boss_FatCook/fatcook_houjiao/miantuan_intro_01'"
+    },
+    {
+      "name": "Skill02",
+      "source": "Assets/AnimationClip/Skill02.anim",
+      "error": "duplicate glTF joint path 'Boss_FatCook/fatcook_houjiao/miantuan_intro_01'"
+    },
+    {
+      "name": "Skill03",
+      "source": "Assets/AnimationClip/Skill03.anim",
+      "error": "duplicate glTF joint path 'Boss_FatCook/fatcook_houjiao/miantuan_intro_01'"
+    },
+    {
+      "name": "SkillAttack01",
+      "source": "Assets/AnimationClip/SkillAttack01.anim",
+      "error": "duplicate glTF joint path 'Boss_FatCook/fatcook_houjiao/miantuan_intro_01'"
+    },
+    {
+      "name": "FatDamage",
+      "source": "Assets/AnimationClip/FatDamage.anim",
+      "error": "duplicate glTF joint path 'Boss_FatCook/fatcook_houjiao/miantuan_intro_01'"
+    },
+    {
+      "name": "Bellow01",
+      "source": "Assets/AnimationClip/Bellow01.anim",
+      "error": "duplicate glTF joint path 'Boss_FatCook/fatcook_houjiao/miantuan_intro_01'"
+    }
+  ]
+}

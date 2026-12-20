@@ -1,0 +1,26 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/Scene/Scenes/COM2_KILL_5.unity",
+      "component_file_id": "1475",
+      "game_object_file_id": "89",
+      "game_object_name": "Channel_straight_C_animation_01",
+      "enabled": true,
+      "play_automatically": true,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 1,
+      "default_clip": null,
+      "available_clip_count": 1,
+      "clip_references": [
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "27c54b5102efeb74f9f26cdd59687a52",
+          "source": "Assets/AnimationClip/3/Take 001.anim",
+          "name": "Take 001"
+        }
+      ]
+    }
+  ]
+}

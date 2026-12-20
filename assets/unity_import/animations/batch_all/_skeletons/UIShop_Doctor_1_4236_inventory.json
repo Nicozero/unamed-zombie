@@ -1,0 +1,47 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/Scene/Projects/UINew/Scenes/UIShop.unity",
+      "component_file_id": "4236",
+      "game_object_file_id": "979",
+      "game_object_name": "Doctor_1",
+      "enabled": true,
+      "play_automatically": true,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 1,
+      "default_clip": null,
+      "available_clip_count": 4,
+      "clip_references": [
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "0ea0dabd660ace7428169879cb61552d",
+          "source": "Assets/AnimationClip/3/Idle01.anim",
+          "name": "Idle01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "2e23ab2084ca435419c5f272fa3b5fae",
+          "source": "Assets/AnimationClip/3/Idle02.anim",
+          "name": "Idle02"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "f770e05d5724a46409e1e3a06e1e07e3",
+          "source": "Assets/AnimationClip/2/Idle03.anim",
+          "name": "Idle03"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "4a7ee6a19e1df814d86700bd56fad10b",
+          "source": "Assets/AnimationClip/1/Idle04.anim",
+          "name": "Idle04"
+        }
+      ]
+    }
+  ]
+}

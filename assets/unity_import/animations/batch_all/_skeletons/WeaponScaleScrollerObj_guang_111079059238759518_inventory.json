@@ -1,0 +1,26 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/Resources/prefab/WeaponScaleScrollerObj.prefab",
+      "component_file_id": "111079059238759518",
+      "game_object_file_id": "1039654416318497",
+      "game_object_name": "guang",
+      "enabled": true,
+      "play_automatically": false,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 0,
+      "default_clip": null,
+      "available_clip_count": 1,
+      "clip_references": [
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "3f455e4ca00fd7f4a8b1c5d4b3a2fe91",
+          "source": "Assets/AnimationClip/guang.anim",
+          "name": "guang"
+        }
+      ]
+    }
+  ]
+}

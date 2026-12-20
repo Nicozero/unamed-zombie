@@ -1,0 +1,18 @@
+{
+  "source_asset": "Assets/PrefabInstance/Boss_FatCook_E.prefab",
+  "game_object": "light_04",
+  "component_file_id": "111499295441849266",
+  "skeleton_glb": "assets/unity_import/animations/batch_all/_skeletons/Boss_FatCook_E_light_04_111499295441849266.glb",
+  "allow_unbound_curves": true,
+  "clip_count": 1,
+  "converted_count": 0,
+  "failure_count": 1,
+  "exports": [],
+  "failures": [
+    {
+      "name": "light_04",
+      "source": "Assets/AnimationClip/light_04.anim",
+      "error": "animation pilot does not support non-empty m_FloatCurves"
+    }
+  ]
+}

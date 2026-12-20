@@ -1,0 +1,39 @@
+{
+  "source_asset": "Assets/PrefabInstance/Zombie_Broken_Self_Head02_Skin.prefab",
+  "game_object": "Zombie_Broken_Self_Head02_Skin",
+  "component_file_id": "111958149316936868",
+  "skeleton_glb": "assets/unity_import/animations/batch_all/_skeletons/Zombie_Broken_Self_Head02_Skin_Zombie_Broken_Self_Head02_Skin_111958149316936868.glb",
+  "allow_unbound_curves": true,
+  "clip_count": 2,
+  "converted_count": 2,
+  "failure_count": 0,
+  "exports": [
+    {
+      "name": "Zombie_Broken_Head02_01",
+      "guid": "03c718616442e4b4d931c8c261b92339",
+      "source": "Assets/AnimationClip/Zombie_Broken_Head02_01.anim",
+      "output": "assets/unity_import/animations/batch_all/Zombie_Broken_Self_Head02_Skin_Zombie_Broken_Self_Head02_Skin_111958149316936868/Zombie_Broken_Self_Head02_Skin_Zombie_Broken_Head02_01.glb",
+      "report": "assets/unity_import/animations/batch_all/Zombie_Broken_Self_Head02_Skin_Zombie_Broken_Self_Head02_Skin_111958149316936868/zombie_broken_self_head02_skin_zombie_broken_head02_01_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 15,
+      "event_count": 0,
+      "duration": 1.0
+    },
+    {
+      "name": "Zombie_Broken_Head02_02",
+      "guid": "35ab1c1d0b880b944984e64d6fe023c9",
+      "source": "Assets/AnimationClip/Zombie_Broken_Head02_02.anim",
+      "output": "assets/unity_import/animations/batch_all/Zombie_Broken_Self_Head02_Skin_Zombie_Broken_Self_Head02_Skin_111958149316936868/Zombie_Broken_Self_Head02_Skin_Zombie_Broken_Head02_02.glb",
+      "report": "assets/unity_import/animations/batch_all/Zombie_Broken_Self_Head02_Skin_Zombie_Broken_Self_Head02_Skin_111958149316936868/zombie_broken_self_head02_skin_zombie_broken_head02_02_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 15,
+      "event_count": 0,
+      "duration": 1.0
+    }
+  ],
+  "failures": []
+}

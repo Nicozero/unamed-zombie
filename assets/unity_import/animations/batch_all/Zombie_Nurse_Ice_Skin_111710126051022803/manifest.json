@@ -1,0 +1,26 @@
+{
+  "source_asset": "Assets/PrefabInstance/Zombie_Nurse.prefab",
+  "game_object": "Ice_Skin",
+  "component_file_id": "111710126051022803",
+  "skeleton_glb": "assets/unity_import/animations/batch_all/_skeletons/Zombie_Nurse_Ice_Skin_111710126051022803.glb",
+  "allow_unbound_curves": true,
+  "clip_count": 1,
+  "converted_count": 1,
+  "failure_count": 0,
+  "exports": [
+    {
+      "name": "Shake01",
+      "guid": "d5fb37f00950c3b4d956d762e94e50d6",
+      "source": "Assets/AnimationClip/Shake01.anim",
+      "output": "assets/unity_import/animations/batch_all/Zombie_Nurse_Ice_Skin_111710126051022803/Ice_Skin_Shake01.glb",
+      "report": "assets/unity_import/animations/batch_all/Zombie_Nurse_Ice_Skin_111710126051022803/ice_skin_shake01_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 18,
+      "event_count": 0,
+      "duration": 3.766667
+    }
+  ],
+  "failures": []
+}

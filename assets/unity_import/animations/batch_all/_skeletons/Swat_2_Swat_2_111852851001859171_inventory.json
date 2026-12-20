@@ -1,0 +1,677 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/PrefabInstance/Swat_2.prefab",
+      "component_file_id": "111852851001859171",
+      "game_object_file_id": "1461709760835990",
+      "game_object_name": "Swat_2",
+      "enabled": true,
+      "play_automatically": false,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 0,
+      "default_clip": null,
+      "available_clip_count": 94,
+      "clip_references": [
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "e28377da51e80184b974a72775ef2528",
+          "source": "Assets/AnimationClip/AK_LowerBody_Idle01.anim",
+          "name": "AK_LowerBody_Idle01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "d0efe68ed8eefd44b9c6ed870da4251a",
+          "source": "Assets/AnimationClip/AK_LowerBody_Reload01.anim",
+          "name": "AK_LowerBody_Reload01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "0c49d59026c30104c81ae0ba96ea743d",
+          "source": "Assets/AnimationClip/AK_LowerBody_Shiftweapon01.anim",
+          "name": "AK_LowerBody_Shiftweapon01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "03db7defeb584b2459dcf788d3420842",
+          "source": "Assets/AnimationClip/AK_LowerBody_Shooting01.anim",
+          "name": "AK_LowerBody_Shooting01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "5509d2323b9a7934a830d4b017c4b4e7",
+          "source": "Assets/AnimationClip/AK_UpperBody_Idle01.anim",
+          "name": "AK_UpperBody_Idle01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "c8247f178b22e4846a494eea06fb65d9",
+          "source": "Assets/AnimationClip/AK_UpperBody_Reload01.anim",
+          "name": "AK_UpperBody_Reload01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "00f310cd3b1e91846bac33c4c195a846",
+          "source": "Assets/AnimationClip/AK_UpperBody_Run01.anim",
+          "name": "AK_UpperBody_Run01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "7f98915065ec71545a845cc45716f814",
+          "source": "Assets/AnimationClip/AK_UpperBody_Shiftweapon01.anim",
+          "name": "AK_UpperBody_Shiftweapon01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "0c880e2e174acf8459ca1d8dd3e27abc",
+          "source": "Assets/AnimationClip/AK_UpperBody_Shooting01.anim",
+          "name": "AK_UpperBody_Shooting01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "9501b404c43e95146945932c5d631714",
+          "source": "Assets/AnimationClip/Avatar_Cowboy_Skill01.anim",
+          "name": "Avatar_Cowboy_Skill01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "f4e9e61b8c837a842b6fcb6fa8428253",
+          "source": "Assets/AnimationClip/Avatar_Mike_Skill01.anim",
+          "name": "Avatar_Mike_Skill01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "f95937a6e92217b4194f9b0f95a46607",
+          "source": "Assets/AnimationClip/Avatar_Swat_Skill01.anim",
+          "name": "Avatar_Swat_Skill01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "cf2dfb54d97ad7447aef4a8a1862abc1",
+          "source": "Assets/AnimationClip/Death01.anim",
+          "name": "Death01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "fd55714feec6bfc4aaba9a630bc2b974",
+          "source": "Assets/AnimationClip/Electric_saw_Skill01.anim",
+          "name": "Electric_saw_Skill01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "3641a4289a627f444a1f6e436cdd7aca",
+          "source": "Assets/AnimationClip/Flame_LowerBody_Idle01.anim",
+          "name": "Flame_LowerBody_Idle01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "cf1811c5679edfb4eb53c30a205d57db",
+          "source": "Assets/AnimationClip/Flame_LowerBody_Shooting01.anim",
+          "name": "Flame_LowerBody_Shooting01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "4e5178d8676b8e34381c0f1972d6a5d4",
+          "source": "Assets/AnimationClip/Flame_UpperBody_Idle01.anim",
+          "name": "Flame_UpperBody_Idle01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "c41ad67147e72144b8b3b8c13313ab28",
+          "source": "Assets/AnimationClip/Flame_UpperBody_Run01.anim",
+          "name": "Flame_UpperBody_Run01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "98d3f926528bca54b9c5df210c2526c7",
+          "source": "Assets/AnimationClip/Flame_UpperBody_Shiftweapon01.anim",
+          "name": "Flame_UpperBody_Shiftweapon01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "e4e276971ebf1d84baedb7d9275980ed",
+          "source": "Assets/AnimationClip/Flame_UpperBody_Shooting01.anim",
+          "name": "Flame_UpperBody_Shooting01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "12692ca16a6ea3f4c9f828a098514631",
+          "source": "Assets/AnimationClip/GyoGun_LowerBody_Reload01.anim",
+          "name": "GyoGun_LowerBody_Reload01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "f698a7ab15189f34e943271d9ea0d0de",
+          "source": "Assets/AnimationClip/GyoGun_LowerBody_Shooting01.anim",
+          "name": "GyoGun_LowerBody_Shooting01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "9f717c788d54d98469a35b00633020a7",
+          "source": "Assets/AnimationClip/GyoGun_UpperBody_Idle01.anim",
+          "name": "GyoGun_UpperBody_Idle01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "72e40fc6863071245b512f0e387d4d97",
+          "source": "Assets/AnimationClip/GyoGun_UpperBody_Reload01.anim",
+          "name": "GyoGun_UpperBody_Reload01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "286f2840ac9d78745b03ea9443fdbaa2",
+          "source": "Assets/AnimationClip/GyoGun_UpperBody_Run01.anim",
+          "name": "GyoGun_UpperBody_Run01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "a048befe7a2794947b26c6d8ff22d5d0",
+          "source": "Assets/AnimationClip/GyoGun_UpperBody_Shiftweapon01.anim",
+          "name": "GyoGun_UpperBody_Shiftweapon01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "4d1d83e7a0e33924fa922809b7636368",
+          "source": "Assets/AnimationClip/GyoGun_UpperBody_Shooting01.anim",
+          "name": "GyoGun_UpperBody_Shooting01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "8484dbe435894b743b53a6b21103b46c",
+          "source": "Assets/AnimationClip/LaserGun_LowerBody_Idle01.anim",
+          "name": "LaserGun_LowerBody_Idle01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "4b5c5e7f34a83ac4dbf76708a9cbd105",
+          "source": "Assets/AnimationClip/LaserGun_LowerBody_Reload01.anim",
+          "name": "LaserGun_LowerBody_Reload01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "31b84b3ab9ef120489c1b35a8dd25f54",
+          "source": "Assets/AnimationClip/LaserGun_LowerBody_ShiftWeapon01.anim",
+          "name": "LaserGun_LowerBody_ShiftWeapon01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "28c63795c93a4624ab9a3abeb4dec684",
+          "source": "Assets/AnimationClip/LaserGun_LowerBody_Shooting01.anim",
+          "name": "LaserGun_LowerBody_Shooting01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "f55ce04208297774eb7f297ac0e1d998",
+          "source": "Assets/AnimationClip/LaserGun_LowerBody_Shooting02.anim",
+          "name": "LaserGun_LowerBody_Shooting02"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "cea7a14ef5da30942bab2a730acfd3cc",
+          "source": "Assets/AnimationClip/LaserGun_UpperBody_Idle01.anim",
+          "name": "LaserGun_UpperBody_Idle01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "844a40317b801a4478cd82a65d8b0e40",
+          "source": "Assets/AnimationClip/LaserGun_UpperBody_Reload01.anim",
+          "name": "LaserGun_UpperBody_Reload01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "59d39cb1d9e4b4f4a908b30d3894bd46",
+          "source": "Assets/AnimationClip/LaserGun_UpperBody_Run01.anim",
+          "name": "LaserGun_UpperBody_Run01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "8f370ae4b31e9494782ec20d4e9aeb9b",
+          "source": "Assets/AnimationClip/LaserGun_UpperBody_Shiftweapon01.anim",
+          "name": "LaserGun_UpperBody_Shiftweapon01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "9517e304a5671524bbd59f2d934deee2",
+          "source": "Assets/AnimationClip/LaserGun_UpperBody_Shooting01.anim",
+          "name": "LaserGun_UpperBody_Shooting01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "2f03a763ffa660042b0edc0fa8fd8466",
+          "source": "Assets/AnimationClip/LaserGun_UpperBody_Shooting02.anim",
+          "name": "LaserGun_UpperBody_Shooting02"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "79a50abf2afb34e4781d8f7b2d9e899c",
+          "source": "Assets/AnimationClip/Lower_body_Run01.anim",
+          "name": "Lower_body_Run01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "31ea0e5e71d13ba43b31839e69d5fd79",
+          "source": "Assets/AnimationClip/Lower_body_Run02.anim",
+          "name": "Lower_body_Run02"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "2b7f033498f134b4689e5deb99f18cec",
+          "source": "Assets/AnimationClip/Lower_body_Run03.anim",
+          "name": "Lower_body_Run03"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "05235449f3a3eff4897dd7273c8fff15",
+          "source": "Assets/AnimationClip/Lower_body_Run04.anim",
+          "name": "Lower_body_Run04"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "3c40c9eea8f56224a8f3c38594e6c85c",
+          "source": "Assets/AnimationClip/LowerBody_Avatar_Swat_Skill01.anim",
+          "name": "LowerBody_Avatar_Swat_Skill01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "7c4104636eaa8094aa8a9401fa85f7fc",
+          "source": "Assets/AnimationClip/LowerBody_Idle01.anim",
+          "name": "LowerBody_Idle01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "e65128c5ed2754046ae2d8db4c584066",
+          "source": "Assets/AnimationClip/MP5_LowerBody_Idle01.anim",
+          "name": "MP5_LowerBody_Idle01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "04298083084bc20409c09d10497e06f5",
+          "source": "Assets/AnimationClip/MP5_LowerBody_Reload01.anim",
+          "name": "MP5_LowerBody_Reload01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "abc054e3d375cbc49909438c49849fd8",
+          "source": "Assets/AnimationClip/MP5_LowerBody_Shooting01.anim",
+          "name": "MP5_LowerBody_Shooting01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "1fb419b8ebd27d448915c36437dcdb36",
+          "source": "Assets/AnimationClip/MP5_UpperBody_Idle01.anim",
+          "name": "MP5_UpperBody_Idle01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "065a27fa99ef2e34eaff77ea66bbbf67",
+          "source": "Assets/AnimationClip/MP5_UpperBody_Reload01.anim",
+          "name": "MP5_UpperBody_Reload01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "b6e6ec09ffe3bcf4abf4f39c3ae1651b",
+          "source": "Assets/AnimationClip/MP5_UpperBody_Run01.anim",
+          "name": "MP5_UpperBody_Run01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "9caf092d4ea9c3647b84e6f3872f3467",
+          "source": "Assets/AnimationClip/MP5_UpperBody_Shiftweapon01.anim",
+          "name": "MP5_UpperBody_Shiftweapon01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "2eecf99e594064042a1a5d79f09ccb7e",
+          "source": "Assets/AnimationClip/MP5_UpperBody_Shooting01.anim",
+          "name": "MP5_UpperBody_Shooting01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "027a1e725c876c243a2796f5e1c68d62",
+          "source": "Assets/AnimationClip/Rifle_Gatlin_LowerBody_Idle01.anim",
+          "name": "Rifle_Gatlin_LowerBody_Idle01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "0325404da1c848e4296819f6b678bf5c",
+          "source": "Assets/AnimationClip/Rifle_Gatlin_LowerBody_Reload01.anim",
+          "name": "Rifle_Gatlin_LowerBody_Reload01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "4e40a2546ffdf5e4f929304058ace2c0",
+          "source": "Assets/AnimationClip/Rifle_Gatlin_LowerBody_Shooting01_a.anim",
+          "name": "Rifle_Gatlin_LowerBody_Shooting01_a"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "c5e74afa9e6370a44838b8c8519db587",
+          "source": "Assets/AnimationClip/Rifle_Gatlin_LowerBody_Shooting01_b.anim",
+          "name": "Rifle_Gatlin_LowerBody_Shooting01_b"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "62f6e08bce33a3441aaf2b3379adba16",
+          "source": "Assets/AnimationClip/Rifle_Gatlin_LowerBody_Shooting01_c.anim",
+          "name": "Rifle_Gatlin_LowerBody_Shooting01_c"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "c9fbb65111052054db9b7947b4ad5b8a",
+          "source": "Assets/AnimationClip/Rifle_Gatlin_UpperBody_Idle01.anim",
+          "name": "Rifle_Gatlin_UpperBody_Idle01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "e93b3f106bbf55c4f96aa53b94752585",
+          "source": "Assets/AnimationClip/Rifle_Gatlin_UpperBody_Reload01.anim",
+          "name": "Rifle_Gatlin_UpperBody_Reload01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "254a15785bccbc642877170a00c6c3e4",
+          "source": "Assets/AnimationClip/Rifle_Gatlin_UpperBody_Run01.anim",
+          "name": "Rifle_Gatlin_UpperBody_Run01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "61a755e11eb46534eae9f0e641dd531b",
+          "source": "Assets/AnimationClip/Rifle_Gatlin_UpperBody_Shiftweapon01.anim",
+          "name": "Rifle_Gatlin_UpperBody_Shiftweapon01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "79ea78675c5f8364a8bcf9f2cc28603a",
+          "source": "Assets/AnimationClip/Rifle_Gatlin_UpperBody_Shooting01.anim",
+          "name": "Rifle_Gatlin_UpperBody_Shooting01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "3ada603e07f939c4a95cb0b70c6a4a3d",
+          "source": "Assets/AnimationClip/Rifle_Gatlin_UpperBody_Shooting01_a.anim",
+          "name": "Rifle_Gatlin_UpperBody_Shooting01_a"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "147eb6d268d3f5b4c9496118c38d4ab9",
+          "source": "Assets/AnimationClip/Rifle_Gatlin_UpperBody_Shooting01_b.anim",
+          "name": "Rifle_Gatlin_UpperBody_Shooting01_b"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "a14a9f2c5146e0b408c782df20e7de9e",
+          "source": "Assets/AnimationClip/Rifle_Gatlin_UpperBody_Shooting01_c.anim",
+          "name": "Rifle_Gatlin_UpperBody_Shooting01_c"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "2995f01034f33c640b6393c2c074fb61",
+          "source": "Assets/AnimationClip/RPG_LowerBody_Idle01.anim",
+          "name": "RPG_LowerBody_Idle01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "cd378a420f0747547ad6c00eae89dd6e",
+          "source": "Assets/AnimationClip/RPG_LowerBody_Reload01.anim",
+          "name": "RPG_LowerBody_Reload01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "61dcf363779676040b01dfe020068be4",
+          "source": "Assets/AnimationClip/RPG_LowerBody_Shooting01.anim",
+          "name": "RPG_LowerBody_Shooting01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "b0e508e3544a8da40b565191688818de",
+          "source": "Assets/AnimationClip/RPG_UpperBody_Idle01.anim",
+          "name": "RPG_UpperBody_Idle01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "80a70268460e8044985dfeb79e64a027",
+          "source": "Assets/AnimationClip/RPG_UpperBody_Reload01.anim",
+          "name": "RPG_UpperBody_Reload01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "bacb55f881c0b8341978463e15f2a53f",
+          "source": "Assets/AnimationClip/RPG_UpperBody_Run01.anim",
+          "name": "RPG_UpperBody_Run01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "6de35f25c8fc88e48aa442c662f8d8c5",
+          "source": "Assets/AnimationClip/RPG_UpperBody_Shiftweapon01.anim",
+          "name": "RPG_UpperBody_Shiftweapon01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "d958b69590e5148439232e03604685d7",
+          "source": "Assets/AnimationClip/RPG_UpperBody_Shooting01.anim",
+          "name": "RPG_UpperBody_Shooting01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "06269a594432c8741b41c03e3f9ddf85",
+          "source": "Assets/AnimationClip/UpperBody_Avatar_Doctor_Skill01.anim",
+          "name": "UpperBody_Avatar_Doctor_Skill01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "7714519f65bd69847a8862ca65b2c320",
+          "source": "Assets/AnimationClip/UpperBody_Avatar_Swat_Skill01.anim",
+          "name": "UpperBody_Avatar_Swat_Skill01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "f810390b5245a2e4e8ef497cb1c98d98",
+          "source": "Assets/AnimationClip/W1200_LowerBody_Idle01.anim",
+          "name": "W1200_LowerBody_Idle01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "1c55ad34a237c9746bbe82764b598827",
+          "source": "Assets/AnimationClip/W1200_LowerBody_Reload01.anim",
+          "name": "W1200_LowerBody_Reload01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "e74d5f2d404fe7e4abe934f45a36d655",
+          "source": "Assets/AnimationClip/W1200_LowerBody_Shooting01.anim",
+          "name": "W1200_LowerBody_Shooting01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "b14cd7bb6de21344bb3f0d013159f1ac",
+          "source": "Assets/AnimationClip/W1200_LowerBody_Shooting02.anim",
+          "name": "W1200_LowerBody_Shooting02"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "0ccc31acbd4f3f543a6f68820234abe4",
+          "source": "Assets/AnimationClip/W1200_UpperBody_Idle01.anim",
+          "name": "W1200_UpperBody_Idle01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "7074da72bbf848e4a80e15f2d3c780a2",
+          "source": "Assets/AnimationClip/W1200_UpperBody_Reload01.anim",
+          "name": "W1200_UpperBody_Reload01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "15ea5e1853246c441a5081f4617d56bf",
+          "source": "Assets/AnimationClip/W1200_UpperBody_Run01.anim",
+          "name": "W1200_UpperBody_Run01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "57df773f219e1e541ae0881f19172a01",
+          "source": "Assets/AnimationClip/W1200_UpperBody_Shiftweapon01.anim",
+          "name": "W1200_UpperBody_Shiftweapon01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "9d2f018c7775884448c4566ec232f2bb",
+          "source": "Assets/AnimationClip/W1200_UpperBody_Shooting01.anim",
+          "name": "W1200_UpperBody_Shooting01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "f90c482ac8b75f243bbb093e286dd50b",
+          "source": "Assets/AnimationClip/W1200_UpperBody_Shooting02.anim",
+          "name": "W1200_UpperBody_Shooting02"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "7242d294fcdaa7c488a536b783beafc3",
+          "source": "Assets/AnimationClip/W1200_UpperBody_FireReady.anim",
+          "name": "W1200_UpperBody_FireReady"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "7d89eeba755e84747997ba20c7dfd3f0",
+          "source": "Assets/AnimationClip/MP5_UpperBody_FireReady.anim",
+          "name": "MP5_UpperBody_FireReady"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "f74cccb1490c59145b05a677b1c4407f",
+          "source": "Assets/AnimationClip/AK_UpperBody_FireReady.anim",
+          "name": "AK_UpperBody_FireReady"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "76e1ed08aae934444a34eaf93e39abe7",
+          "source": "Assets/AnimationClip/LaserGun_UpperBody_Reload.anim",
+          "name": "LaserGun_UpperBody_Reload"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "e797664981a37b043a975d782b57d678",
+          "source": "Assets/AnimationClip/M32_UpperBody_Shooting02.anim",
+          "name": "M32_UpperBody_Shooting02"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "cdcd49e847f07a249a0afaf0dcdb1789",
+          "source": "Assets/AnimationClip/M32_UpperBody_Reload01.anim",
+          "name": "M32_UpperBody_Reload01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "4b19363365f06d24b98cae7123608b80",
+          "source": "Assets/AnimationClip/IonCannon_UpperBody_Reload01.anim",
+          "name": "IonCannon_UpperBody_Reload01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "b58e3b9d7211ab845bd39b3985c0560e",
+          "source": "Assets/AnimationClip/IonCannon_UpperBody_Shooting01.anim",
+          "name": "IonCannon_UpperBody_Shooting01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "43f2deed7517aa949b82506bc3cf84f3",
+          "source": "Assets/AnimationClip/GyoGun_UpperBody_FireReady.anim",
+          "name": "GyoGun_UpperBody_FireReady"
+        }
+      ]
+    }
+  ]
+}

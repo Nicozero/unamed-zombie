@@ -1,0 +1,36 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/PrefabInstance/Zombie_New_Broken_0.prefab",
+      "component_file_id": "111683672934821977",
+      "game_object_file_id": "1597425739756941",
+      "game_object_name": "Zombie_New_Broken_0",
+      "enabled": true,
+      "play_automatically": true,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 0,
+      "default_clip": {
+        "file_id": 7400000,
+        "guid": "9b91e0ee0e5ccb148a8557adc042a682"
+      },
+      "available_clip_count": 1,
+      "clip_references": [
+        {
+          "role": "default_clip",
+          "file_id": 7400000,
+          "guid": "9b91e0ee0e5ccb148a8557adc042a682",
+          "source": "Assets/AnimationClip/Zombie_Broken_Body.anim",
+          "name": "Zombie_Broken_Body"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "9b91e0ee0e5ccb148a8557adc042a682",
+          "source": "Assets/AnimationClip/Zombie_Broken_Body.anim",
+          "name": "Zombie_Broken_Body"
+        }
+      ]
+    }
+  ]
+}

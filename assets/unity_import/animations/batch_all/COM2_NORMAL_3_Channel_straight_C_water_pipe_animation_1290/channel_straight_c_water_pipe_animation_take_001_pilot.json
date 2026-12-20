@@ -1,0 +1,99 @@
+{
+  "source_clip": "Assets/AnimationClip/2/Take 001.anim",
+  "clip_guid": "4bc03b50d1912534c94f8dc1413d3008",
+  "clip_name": "Take 001",
+  "duration": 2.966667,
+  "sample_rate": 30.0,
+  "clip_wrap_mode": 0,
+  "loop_time": false,
+  "event_count": 0,
+  "events": [],
+  "track_count": 0,
+  "source_curve_count": 12,
+  "source_key_count": 1080,
+  "key_count": 0,
+  "unbound_curve_count": 12,
+  "unbound_key_count": 1080,
+  "constant_curve_count": 0,
+  "animated_curve_count": 0,
+  "animated_path_count": 0,
+  "animated_paths": [],
+  "unbound_curves": [
+    {
+      "unity_path": "water_pipe_26_ROOT",
+      "target_path": "translation",
+      "source_key_count": 90
+    },
+    {
+      "unity_path": "water_pipe_26_ROOT/water_pipe_26_C1",
+      "target_path": "translation",
+      "source_key_count": 90
+    },
+    {
+      "unity_path": "water_pipe_26_ROOT/water_pipe_26_C1/water_pipe_26_C2",
+      "target_path": "translation",
+      "source_key_count": 90
+    },
+    {
+      "unity_path": "water_pipe_26_ROOT/water_pipe_26_C1/water_pipe_26_C2/water_pipe_26_C3",
+      "target_path": "translation",
+      "source_key_count": 90
+    },
+    {
+      "unity_path": "water_pipe_26_ROOT",
+      "target_path": "rotation",
+      "source_key_count": 90
+    },
+    {
+      "unity_path": "water_pipe_26_ROOT/water_pipe_26_C1",
+      "target_path": "rotation",
+      "source_key_count": 90
+    },
+    {
+      "unity_path": "water_pipe_26_ROOT/water_pipe_26_C1/water_pipe_26_C2",
+      "target_path": "rotation",
+      "source_key_count": 90
+    },
+    {
+      "unity_path": "water_pipe_26_ROOT/water_pipe_26_C1/water_pipe_26_C2/water_pipe_26_C3",
+      "target_path": "rotation",
+      "source_key_count": 90
+    },
+    {
+      "unity_path": "water_pipe_26_ROOT",
+      "target_path": "scale",
+      "source_key_count": 90
+    },
+    {
+      "unity_path": "water_pipe_26_ROOT/water_pipe_26_C1",
+      "target_path": "scale",
+      "source_key_count": 90
+    },
+    {
+      "unity_path": "water_pipe_26_ROOT/water_pipe_26_C1/water_pipe_26_C2",
+      "target_path": "scale",
+      "source_key_count": 90
+    },
+    {
+      "unity_path": "water_pipe_26_ROOT/water_pipe_26_C1/water_pipe_26_C2/water_pipe_26_C3",
+      "target_path": "scale",
+      "source_key_count": 90
+    }
+  ],
+  "allow_unbound_curves": true,
+  "interpolation_counts": {
+    "CUBICSPLINE": 0,
+    "LINEAR": 0
+  },
+  "node_path_bindings": [],
+  "glb_validation": {
+    "glb_bytes": 3756,
+    "animation_count": 1,
+    "track_count": 0,
+    "node_count": 8,
+    "animation_root_node": 1,
+    "has_skin": false,
+    "animation_channels_valid": true
+  },
+  "output": "assets/unity_import/animations/batch_all/COM2_NORMAL_3_Channel_straight_C_water_pipe_animation_1290/Channel_straight_C_water_pipe_animation_Take_001.glb"
+}

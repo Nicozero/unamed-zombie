@@ -1,0 +1,39 @@
+{
+  "source_asset": "Assets/PrefabInstance/Winchester1200_0.prefab",
+  "game_object": "Winchester1200_0",
+  "component_file_id": "111326253565506245",
+  "skeleton_glb": "assets/unity_import/animations/batch_all/_skeletons/Winchester1200_0_Winchester1200_0_111326253565506245.glb",
+  "allow_unbound_curves": true,
+  "clip_count": 2,
+  "converted_count": 2,
+  "failure_count": 0,
+  "exports": [
+    {
+      "name": "Shiftweapon01",
+      "guid": "01a726cf19661b44ea49c5f55f675022",
+      "source": "Assets/AnimationClip/Shiftweapon01.anim",
+      "output": "assets/unity_import/animations/batch_all/Winchester1200_0_Winchester1200_0_111326253565506245/Winchester1200_0_Shiftweapon01.glb",
+      "report": "assets/unity_import/animations/batch_all/Winchester1200_0_Winchester1200_0_111326253565506245/winchester1200_0_shiftweapon01_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 3,
+      "event_count": 0,
+      "duration": 1.0
+    },
+    {
+      "name": "Shooting01",
+      "guid": "11b421d3b238bda42a45868fa74c7edd",
+      "source": "Assets/AnimationClip/Shooting01.anim",
+      "output": "assets/unity_import/animations/batch_all/Winchester1200_0_Winchester1200_0_111326253565506245/Winchester1200_0_Shooting01.glb",
+      "report": "assets/unity_import/animations/batch_all/Winchester1200_0_Winchester1200_0_111326253565506245/winchester1200_0_shooting01_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 6,
+      "event_count": 0,
+      "duration": 1.3000001
+    }
+  ],
+  "failures": []
+}

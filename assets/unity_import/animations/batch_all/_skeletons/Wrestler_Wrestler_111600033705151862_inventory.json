@@ -1,0 +1,159 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/PrefabInstance/Wrestler.prefab",
+      "component_file_id": "111600033705151862",
+      "game_object_file_id": "1068877577610962",
+      "game_object_name": "Wrestler",
+      "enabled": true,
+      "play_automatically": false,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 0,
+      "default_clip": null,
+      "available_clip_count": 20,
+      "clip_references": [
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "5840250f5860d554084461f4738d0aca",
+          "source": "Assets/AnimationClip/Zombie_Wrestler_Attack01_01.anim",
+          "name": "Zombie_Wrestler_Attack01_01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "c2ac5bbfc31eff040b3299c4080cdfa8",
+          "source": "Assets/AnimationClip/Zombie_Wrestler_Attack01_02.anim",
+          "name": "Zombie_Wrestler_Attack01_02"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "e3c7db30cc3600348b50147697eb60cf",
+          "source": "Assets/AnimationClip/Zombie_Wrestler_Attack01_03.anim",
+          "name": "Zombie_Wrestler_Attack01_03"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "b995604c33cf1f8458bbf084d876cc50",
+          "source": "Assets/AnimationClip/Zombie_Wrestler_Attack01_04.anim",
+          "name": "Zombie_Wrestler_Attack01_04"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "c70a1a5bf44c0714d9760fad851d78ae",
+          "source": "Assets/AnimationClip/Zombie_Wrestler_Attack01_05.anim",
+          "name": "Zombie_Wrestler_Attack01_05"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "74d474228494ec448af271788b00a6b5",
+          "source": "Assets/AnimationClip/Zombie_Wrestler_Attack02_01.anim",
+          "name": "Zombie_Wrestler_Attack02_01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "29ecd1511649b814a989fc9497b31de1",
+          "source": "Assets/AnimationClip/Zombie_Wrestler_Attack02_02.anim",
+          "name": "Zombie_Wrestler_Attack02_02"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "128d95354d7c2a74fa97e5d2e371053d",
+          "source": "Assets/AnimationClip/Zombie_Wrestler_Attack02_03.anim",
+          "name": "Zombie_Wrestler_Attack02_03"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "dc4ca481af0122c47baff4871c636ab3",
+          "source": "Assets/AnimationClip/Zombie_Wrestler_Attack03_01.anim",
+          "name": "Zombie_Wrestler_Attack03_01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "8c49e6699434c364bab025d0ca2b83fd",
+          "source": "Assets/AnimationClip/Zombie_Wrestler_Attack03_02.anim",
+          "name": "Zombie_Wrestler_Attack03_02"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "e381a96011ca1b2448750fad1a5acd1d",
+          "source": "Assets/AnimationClip/Zombie_Wrestler_Attack03_03.anim",
+          "name": "Zombie_Wrestler_Attack03_03"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "6959ea2080dbd9a4b88b2e17cf90aafb",
+          "source": "Assets/AnimationClip/Zombie_Wrestler_Bellow01.anim",
+          "name": "Zombie_Wrestler_Bellow01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "2d6dd5e9a8e591f438235d372f2708c0",
+          "source": "Assets/AnimationClip/Zombie_Wrestler_Damage01.anim",
+          "name": "Zombie_Wrestler_Damage01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "ea50128d2c210d74ca6c1165e5c875ef",
+          "source": "Assets/AnimationClip/Zombie_Wrestler_Damage02.anim",
+          "name": "Zombie_Wrestler_Damage02"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "a004a05bab41fa646886ebcac329906e",
+          "source": "Assets/AnimationClip/Zombie_Wrestler_Damage03.anim",
+          "name": "Zombie_Wrestler_Damage03"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "fd220a046d9b94d408fc085b48c8f539",
+          "source": "Assets/AnimationClip/Zombie_Wrestler_Death01.anim",
+          "name": "Zombie_Wrestler_Death01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "a2af6aa9f45e22044813c3bfcbb88512",
+          "source": "Assets/AnimationClip/Zombie_Wrestler_Idle01.anim",
+          "name": "Zombie_Wrestler_Idle01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "10cb9d02bce682a439db8ecebaef4bf0",
+          "source": "Assets/AnimationClip/Zombie_Wrestler_Run01.anim",
+          "name": "Zombie_Wrestler_Run01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "70ce2744950a20a42a5af482fd3cb05f",
+          "source": "Assets/AnimationClip/Zombie_Wrestler_Show01.anim",
+          "name": "Zombie_Wrestler_Show01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "dd54d1cd15a61a448b8af3fca2c3e0a5",
+          "source": "Assets/AnimationClip/Zombie_Wrestler_Show02.anim",
+          "name": "Zombie_Wrestler_Show02"
+        }
+      ]
+    }
+  ]
+}

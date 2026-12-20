@@ -1,0 +1,54 @@
+{
+  "source_clip": "Assets/AnimationClip/Boss_FatCook_Camera_Bellow01.anim",
+  "clip_guid": "8d1546b73746d9442a895cd1ee6ef221",
+  "clip_name": "Boss_FatCook_Camera_Bellow01",
+  "duration": 3.6333334,
+  "sample_rate": 30.0,
+  "clip_wrap_mode": 0,
+  "loop_time": false,
+  "event_count": 0,
+  "events": [],
+  "track_count": 0,
+  "source_curve_count": 3,
+  "source_key_count": 330,
+  "key_count": 0,
+  "unbound_curve_count": 3,
+  "unbound_key_count": 330,
+  "constant_curve_count": 0,
+  "animated_curve_count": 0,
+  "animated_path_count": 0,
+  "animated_paths": [],
+  "unbound_curves": [
+    {
+      "unity_path": "Dummy_Root_Camera_FatCook_Bellow01/Dummy_Camera_FatCook_Bellow01",
+      "target_path": "translation",
+      "source_key_count": 110
+    },
+    {
+      "unity_path": "Dummy_Root_Camera_FatCook_Bellow01/Dummy_Camera_FatCook_Bellow01",
+      "target_path": "rotation",
+      "source_key_count": 110
+    },
+    {
+      "unity_path": "Dummy_Root_Camera_FatCook_Bellow01/Dummy_Camera_FatCook_Bellow01",
+      "target_path": "scale",
+      "source_key_count": 110
+    }
+  ],
+  "allow_unbound_curves": true,
+  "interpolation_counts": {
+    "CUBICSPLINE": 0,
+    "LINEAR": 0
+  },
+  "node_path_bindings": [],
+  "glb_validation": {
+    "glb_bytes": 24060,
+    "animation_count": 1,
+    "track_count": 0,
+    "node_count": 85,
+    "animation_root_node": 1,
+    "has_skin": false,
+    "animation_channels_valid": true
+  },
+  "output": "assets/unity_import/animations/batch_all/Lab_Boss_01_Camera_view_obj_3818/Camera_view_obj_Boss_FatCook_Camera_Bellow01.glb"
+}

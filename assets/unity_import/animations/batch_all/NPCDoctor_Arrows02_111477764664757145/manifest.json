@@ -1,0 +1,26 @@
+{
+  "source_asset": "Assets/PrefabInstance/NPCDoctor.prefab",
+  "game_object": "Arrows02",
+  "component_file_id": "111477764664757145",
+  "skeleton_glb": "assets/unity_import/animations/batch_all/_skeletons/NPCDoctor_Arrows02_111477764664757145.glb",
+  "allow_unbound_curves": true,
+  "clip_count": 1,
+  "converted_count": 1,
+  "failure_count": 0,
+  "exports": [
+    {
+      "name": "01",
+      "guid": "def846e05887f144c84c07557a7dbf34",
+      "source": "Assets/AnimationClip/7/01.anim",
+      "output": "assets/unity_import/animations/batch_all/NPCDoctor_Arrows02_111477764664757145/Arrows02_01.glb",
+      "report": "assets/unity_import/animations/batch_all/NPCDoctor_Arrows02_111477764664757145/arrows02_01_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 12,
+      "event_count": 0,
+      "duration": 1.0
+    }
+  ],
+  "failures": []
+}

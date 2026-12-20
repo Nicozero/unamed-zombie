@@ -1,0 +1,26 @@
+{
+  "source_asset": "Assets/Scene/Scenes/COM2_EASY_1.unity",
+  "game_object": "Channel_3-limb tube_B_water_pipe_anmation",
+  "component_file_id": "714",
+  "skeleton_glb": "assets/unity_import/animations/batch_all/_skeletons/COM2_EASY_1_Channel_3-limb_tube_B_water_pipe_anmation_714.glb",
+  "allow_unbound_curves": true,
+  "clip_count": 1,
+  "converted_count": 1,
+  "failure_count": 0,
+  "exports": [
+    {
+      "name": "Take 001",
+      "guid": "f87dce9f3a163884b848c013360b523c",
+      "source": "Assets/AnimationClip/0/Take 001.anim",
+      "output": "assets/unity_import/animations/batch_all/COM2_EASY_1_Channel_3-limb_tube_B_water_pipe_anmation_714/Channel_3-limb_tube_B_water_pipe_anmation_Take_001.glb",
+      "report": "assets/unity_import/animations/batch_all/COM2_EASY_1_Channel_3-limb_tube_B_water_pipe_anmation_714/channel_3-limb_tube_b_water_pipe_anmation_take_001_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 3,
+      "event_count": 0,
+      "duration": 1.0666667
+    }
+  ],
+  "failures": []
+}

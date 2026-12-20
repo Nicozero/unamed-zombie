@@ -1,0 +1,26 @@
+{
+  "source_asset": "Assets/PrefabInstance/Swat.prefab",
+  "game_object": "Swat",
+  "component_file_id": "111756494231181833",
+  "skeleton_glb": "assets/unity_import/animations/batch_all/_skeletons/Swat_Swat_111756494231181833.glb",
+  "allow_unbound_curves": true,
+  "clip_count": 1,
+  "converted_count": 1,
+  "failure_count": 0,
+  "exports": [
+    {
+      "name": "Idle04",
+      "guid": "8f9a23040ff7e2f47bfe2535c793dd4c",
+      "source": "Assets/AnimationClip/8/Idle04.anim",
+      "output": "assets/unity_import/animations/batch_all/Swat_Swat_111756494231181833/Swat_Idle04.glb",
+      "report": "assets/unity_import/animations/batch_all/Swat_Swat_111756494231181833/swat_idle04_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 66,
+      "event_count": 0,
+      "duration": 1.0
+    }
+  ],
+  "failures": []
+}

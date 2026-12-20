@@ -1,0 +1,65 @@
+{
+  "source_asset": "Assets/Scene/Projects/UINew/Scenes/UIShop.unity",
+  "game_object": "Joe_1",
+  "component_file_id": "4252",
+  "skeleton_glb": "assets/unity_import/animations/batch_all/_skeletons/UIShop_Joe_1_4252.glb",
+  "allow_unbound_curves": true,
+  "clip_count": 4,
+  "converted_count": 4,
+  "failure_count": 0,
+  "exports": [
+    {
+      "name": "Idle01",
+      "guid": "0b6102e0dc89c0641803e84d77abdfd1",
+      "source": "Assets/AnimationClip/Idle01.anim",
+      "output": "assets/unity_import/animations/batch_all/UIShop_Joe_1_4252/Joe_1_Idle01.glb",
+      "report": "assets/unity_import/animations/batch_all/UIShop_Joe_1_4252/joe_1_idle01_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 66,
+      "event_count": 0,
+      "duration": 2.3333335
+    },
+    {
+      "name": "Idle02",
+      "guid": "c5fcd1ef0bc9166489e11e4cb3c42365",
+      "source": "Assets/AnimationClip/Idle02.anim",
+      "output": "assets/unity_import/animations/batch_all/UIShop_Joe_1_4252/Joe_1_Idle02.glb",
+      "report": "assets/unity_import/animations/batch_all/UIShop_Joe_1_4252/joe_1_idle02_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 66,
+      "event_count": 0,
+      "duration": 9.066668
+    },
+    {
+      "name": "Idle03",
+      "guid": "bcad3da075b575d4ba70a21c7d984bdb",
+      "source": "Assets/AnimationClip/3/Idle03.anim",
+      "output": "assets/unity_import/animations/batch_all/UIShop_Joe_1_4252/Joe_1_Idle03.glb",
+      "report": "assets/unity_import/animations/batch_all/UIShop_Joe_1_4252/joe_1_idle03_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 66,
+      "event_count": 0,
+      "duration": 2.9
+    },
+    {
+      "name": "Idle04",
+      "guid": "13d4ba231a2ab104e80c42a809fdc30c",
+      "source": "Assets/AnimationClip/Idle04.anim",
+      "output": "assets/unity_import/animations/batch_all/UIShop_Joe_1_4252/Joe_1_Idle04.glb",
+      "report": "assets/unity_import/animations/batch_all/UIShop_Joe_1_4252/joe_1_idle04_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 66,
+      "event_count": 0,
+      "duration": 2.3333335
+    }
+  ],
+  "failures": []
+}

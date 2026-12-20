@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/PrefabInstance/Groud_Stone_Boss.prefab",
+      "component_file_id": "111708647640979895",
+      "game_object_file_id": "1911136477145998",
+      "game_object_name": "Groud_Stone_Boss",
+      "enabled": true,
+      "play_automatically": false,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 0,
+      "default_clip": null,
+      "available_clip_count": 3,
+      "clip_references": [
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "a00c8bf874cf12641b7899dfb4b3094d",
+          "source": "Assets/AnimationClip/6/01.anim",
+          "name": "01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "71be8b42086ad2340b3c8a218c481833",
+          "source": "Assets/AnimationClip/0/Zombie_FatCook01.anim",
+          "name": "Zombie_FatCook01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "e8946f6b4ba880c43a2ed15c3bac20a1",
+          "source": "Assets/AnimationClip/0/Zombie_Haoke02.anim",
+          "name": "Zombie_Haoke02"
+        }
+      ]
+    }
+  ]
+}

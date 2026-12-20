@@ -1,0 +1,18 @@
+{
+  "source_asset": "Assets/PrefabInstance/Human_3_0.prefab",
+  "game_object": "c_01",
+  "component_file_id": "111645832193735552",
+  "skeleton_glb": "assets/unity_import/animations/batch_all/_skeletons/Human_3_0_c_01_111645832193735552.glb",
+  "allow_unbound_curves": true,
+  "clip_count": 1,
+  "converted_count": 0,
+  "failure_count": 1,
+  "exports": [],
+  "failures": [
+    {
+      "name": "c_01",
+      "source": "Assets/AnimationClip/c_01.anim",
+      "error": "m_RotationCurves curve 0 has an empty transform path"
+    }
+  ]
+}

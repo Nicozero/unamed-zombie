@@ -1,0 +1,26 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/Scene/Projects/UINew/Scenes/UIShop.unity",
+      "component_file_id": "4231",
+      "game_object_file_id": "483",
+      "game_object_name": "AvatarPanel",
+      "enabled": true,
+      "play_automatically": false,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 0,
+      "default_clip": null,
+      "available_clip_count": 1,
+      "clip_references": [
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "ae4849f8a7b937e40b172de8f53f92f5",
+          "source": "Assets/AnimationClip/AvatarPanelIn.anim",
+          "name": "AvatarPanelIn"
+        }
+      ]
+    }
+  ]
+}

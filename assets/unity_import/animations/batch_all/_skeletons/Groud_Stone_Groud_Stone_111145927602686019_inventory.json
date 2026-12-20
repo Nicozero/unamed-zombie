@@ -1,0 +1,26 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/PrefabInstance/Groud_Stone.prefab",
+      "component_file_id": "111145927602686019",
+      "game_object_file_id": "1880118827285839",
+      "game_object_name": "Groud_Stone",
+      "enabled": true,
+      "play_automatically": false,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 1,
+      "default_clip": null,
+      "available_clip_count": 1,
+      "clip_references": [
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "e2bf405ff866b1b468eef1a459435110",
+          "source": "Assets/AnimationClip/2/01.anim",
+          "name": "01"
+        }
+      ]
+    }
+  ]
+}

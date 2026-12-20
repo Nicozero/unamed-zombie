@@ -1,0 +1,39 @@
+{
+  "source_asset": "Assets/PrefabInstance/Weapon_IonCannon.prefab",
+  "game_object": "Weapon_IonCannon",
+  "component_file_id": "111189957558177866",
+  "skeleton_glb": "assets/unity_import/animations/batch_all/_skeletons/Weapon_IonCannon_Weapon_IonCannon_111189957558177866.glb",
+  "allow_unbound_curves": true,
+  "clip_count": 2,
+  "converted_count": 2,
+  "failure_count": 0,
+  "exports": [
+    {
+      "name": "Weapon_IonCannon_Attack01",
+      "guid": "6acf18919344f65448a1a827d4a400fb",
+      "source": "Assets/AnimationClip/Weapon_IonCannon_Attack01.anim",
+      "output": "assets/unity_import/animations/batch_all/Weapon_IonCannon_Weapon_IonCannon_111189957558177866/Weapon_IonCannon_Weapon_IonCannon_Attack01.glb",
+      "report": "assets/unity_import/animations/batch_all/Weapon_IonCannon_Weapon_IonCannon_111189957558177866/weapon_ioncannon_weapon_ioncannon_attack01_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 9,
+      "event_count": 0,
+      "duration": 1.9666668
+    },
+    {
+      "name": "Weapon_IonCannon_Idle01",
+      "guid": "028402f2c9bf8cf43a15c0d4fde1d1b6",
+      "source": "Assets/AnimationClip/Weapon_IonCannon_Idle01.anim",
+      "output": "assets/unity_import/animations/batch_all/Weapon_IonCannon_Weapon_IonCannon_111189957558177866/Weapon_IonCannon_Weapon_IonCannon_Idle01.glb",
+      "report": "assets/unity_import/animations/batch_all/Weapon_IonCannon_Weapon_IonCannon_111189957558177866/weapon_ioncannon_weapon_ioncannon_idle01_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 9,
+      "event_count": 0,
+      "duration": 1.9666668
+    }
+  ],
+  "failures": []
+}

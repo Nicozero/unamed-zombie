@@ -1,0 +1,26 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/Scene/Scenes/COM2_HARD_1.unity",
+      "component_file_id": "1334",
+      "game_object_file_id": "223",
+      "game_object_name": "Channel_straight_C_water_pipe_animation",
+      "enabled": true,
+      "play_automatically": true,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 1,
+      "default_clip": null,
+      "available_clip_count": 1,
+      "clip_references": [
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "4bc03b50d1912534c94f8dc1413d3008",
+          "source": "Assets/AnimationClip/2/Take 001.anim",
+          "name": "Take 001"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "source_clip": "Assets/AnimationClip/Weapon_IonCannon_Idle01.anim",
+  "clip_guid": "028402f2c9bf8cf43a15c0d4fde1d1b6",
+  "clip_name": "Weapon_IonCannon_Idle01",
+  "duration": 1.9666668,
+  "sample_rate": 30.0,
+  "clip_wrap_mode": 0,
+  "loop_time": false,
+  "event_count": 0,
+  "events": [],
+  "track_count": 0,
+  "source_curve_count": 9,
+  "source_key_count": 540,
+  "key_count": 0,
+  "unbound_curve_count": 9,
+  "unbound_key_count": 540,
+  "constant_curve_count": 0,
+  "animated_curve_count": 0,
+  "animated_path_count": 0,
+  "animated_paths": [],
+  "unbound_curves": [
+    {
+      "unity_path": "Dummy_Weapon_IonCannon_All/Dummy_Weapon_IonCannon_02",
+      "target_path": "translation",
+      "source_key_count": 60
+    },
+    {
+      "unity_path": "Dummy_Weapon_IonCannon_All/Dummy_Weapon_IonCannon_01",
+      "target_path": "translation",
+      "source_key_count": 60
+    },
+    {
+      "unity_path": "Dummy_Weapon_IonCannon_All/Dummy_Weapon_IonCannon_03",
+      "target_path": "translation",
+      "source_key_count": 60
+    },
+    {
+      "unity_path": "Dummy_Weapon_IonCannon_All/Dummy_Weapon_IonCannon_02",
+      "target_path": "rotation",
+      "source_key_count": 60
+    },
+    {
+      "unity_path": "Dummy_Weapon_IonCannon_All/Dummy_Weapon_IonCannon_01",
+      "target_path": "rotation",
+      "source_key_count": 60
+    },
+    {
+      "unity_path": "Dummy_Weapon_IonCannon_All/Dummy_Weapon_IonCannon_03",
+      "target_path": "rotation",
+      "source_key_count": 60
+    },
+    {
+      "unity_path": "Dummy_Weapon_IonCannon_All/Dummy_Weapon_IonCannon_02",
+      "target_path": "scale",
+      "source_key_count": 60
+    },
+    {
+      "unity_path": "Dummy_Weapon_IonCannon_All/Dummy_Weapon_IonCannon_01",
+      "target_path": "scale",
+      "source_key_count": 60
+    },
+    {
+      "unity_path": "Dummy_Weapon_IonCannon_All/Dummy_Weapon_IonCannon_03",
+      "target_path": "scale",
+      "source_key_count": 60
+    }
+  ],
+  "allow_unbound_curves": true,
+  "interpolation_counts": {
+    "CUBICSPLINE": 0,
+    "LINEAR": 0
+  },
+  "node_path_bindings": [],
+  "glb_validation": {
+    "glb_bytes": 4008,
+    "animation_count": 1,
+    "track_count": 0,
+    "node_count": 11,
+    "animation_root_node": 1,
+    "has_skin": false,
+    "animation_channels_valid": true
+  },
+  "output": "assets/unity_import/animations/batch_all/Weapon_IonCannon_Weapon_IonCannon_111189957558177866/Weapon_IonCannon_Weapon_IonCannon_Idle01.glb"
+}

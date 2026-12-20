@@ -1,0 +1,103 @@
+{
+  "source_asset": "Assets/PrefabInstance/Haoke_B.prefab",
+  "game_object": "Haoke_B",
+  "component_file_id": "111920309371778266",
+  "skeleton_glb": "assets/unity_import/animations/batch_all/_skeletons/Haoke_B_Haoke_B_111920309371778266.glb",
+  "allow_unbound_curves": true,
+  "clip_count": 18,
+  "converted_count": 0,
+  "failure_count": 18,
+  "exports": [],
+  "failures": [
+    {
+      "name": "Attack01",
+      "source": "Assets/AnimationClip/2/Attack01.anim",
+      "error": "duplicate glTF joint path 'Haoke_B/fatcook_houjiao/Particle System'"
+    },
+    {
+      "name": "Attack02_a",
+      "source": "Assets/AnimationClip/Attack02_a.anim",
+      "error": "duplicate glTF joint path 'Haoke_B/fatcook_houjiao/Particle System'"
+    },
+    {
+      "name": "Attack02_b",
+      "source": "Assets/AnimationClip/Attack02_b.anim",
+      "error": "duplicate glTF joint path 'Haoke_B/fatcook_houjiao/Particle System'"
+    },
+    {
+      "name": "Attack02_c1",
+      "source": "Assets/AnimationClip/Attack02_c1.anim",
+      "error": "duplicate glTF joint path 'Haoke_B/fatcook_houjiao/Particle System'"
+    },
+    {
+      "name": "Attack02_c2",
+      "source": "Assets/AnimationClip/Attack02_c2.anim",
+      "error": "duplicate glTF joint path 'Haoke_B/fatcook_houjiao/Particle System'"
+    },
+    {
+      "name": "Attack03",
+      "source": "Assets/AnimationClip/Attack03.anim",
+      "error": "duplicate glTF joint path 'Haoke_B/fatcook_houjiao/Particle System'"
+    },
+    {
+      "name": "Attack04_a",
+      "source": "Assets/AnimationClip/Attack04_a.anim",
+      "error": "duplicate glTF joint path 'Haoke_B/fatcook_houjiao/Particle System'"
+    },
+    {
+      "name": "Attack04_b",
+      "source": "Assets/AnimationClip/Attack04_b.anim",
+      "error": "duplicate glTF joint path 'Haoke_B/fatcook_houjiao/Particle System'"
+    },
+    {
+      "name": "Attack04_c1",
+      "source": "Assets/AnimationClip/Attack04_c1.anim",
+      "error": "duplicate glTF joint path 'Haoke_B/fatcook_houjiao/Particle System'"
+    },
+    {
+      "name": "Attack04_c2",
+      "source": "Assets/AnimationClip/Attack04_c2.anim",
+      "error": "duplicate glTF joint path 'Haoke_B/fatcook_houjiao/Particle System'"
+    },
+    {
+      "name": "Damage01",
+      "source": "Assets/AnimationClip/3/Damage01.anim",
+      "error": "duplicate glTF joint path 'Haoke_B/fatcook_houjiao/Particle System'"
+    },
+    {
+      "name": "Damage02",
+      "source": "Assets/AnimationClip/1/Damage02.anim",
+      "error": "duplicate glTF joint path 'Haoke_B/fatcook_houjiao/Particle System'"
+    },
+    {
+      "name": "Death01",
+      "source": "Assets/AnimationClip/4/Death01.anim",
+      "error": "duplicate glTF joint path 'Haoke_B/fatcook_houjiao/Particle System'"
+    },
+    {
+      "name": "Idle01",
+      "source": "Assets/AnimationClip/8/Idle01.anim",
+      "error": "duplicate glTF joint path 'Haoke_B/fatcook_houjiao/Particle System'"
+    },
+    {
+      "name": "Run01",
+      "source": "Assets/AnimationClip/1/Run01.anim",
+      "error": "duplicate glTF joint path 'Haoke_B/fatcook_houjiao/Particle System'"
+    },
+    {
+      "name": "Show01",
+      "source": "Assets/AnimationClip/3/Show01.anim",
+      "error": "duplicate glTF joint path 'Haoke_B/fatcook_houjiao/Particle System'"
+    },
+    {
+      "name": "Show02",
+      "source": "Assets/AnimationClip/0/Show02.anim",
+      "error": "duplicate glTF joint path 'Haoke_B/fatcook_houjiao/Particle System'"
+    },
+    {
+      "name": "Bellow01",
+      "source": "Assets/AnimationClip/0/Bellow01.anim",
+      "error": "duplicate glTF joint path 'Haoke_B/fatcook_houjiao/Particle System'"
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "source_clip": "Assets/AnimationClip/2/01.anim",
+  "clip_guid": "e2bf405ff866b1b468eef1a459435110",
+  "clip_name": "01",
+  "duration": 1.0,
+  "sample_rate": 30.0,
+  "clip_wrap_mode": 0,
+  "loop_time": false,
+  "event_count": 0,
+  "events": [],
+  "track_count": 0,
+  "source_curve_count": 24,
+  "source_key_count": 720,
+  "key_count": 0,
+  "unbound_curve_count": 24,
+  "unbound_key_count": 720,
+  "constant_curve_count": 0,
+  "animated_curve_count": 0,
+  "animated_path_count": 0,
+  "animated_paths": [],
+  "unbound_curves": [
+    {
+      "unity_path": "ROOT",
+      "target_path": "translation",
+      "source_key_count": 30
+    },
+    {
+      "unity_path": "ROOT/Stone_Dummy01",
+      "target_path": "translation",
+      "source_key_count": 30
+    },
+    {
+      "unity_path": "ROOT/Stone_Dummy02",
+      "target_path": "translation",
+      "source_key_count": 30
+    },
+    {
+      "unity_path": "ROOT/Stone_Dummy03",
+      "target_path": "translation",
+      "source_key_count": 30
+    },
+    {
+      "unity_path": "ROOT/Stone_Dummy04",
+      "target_path": "translation",
+      "source_key_count": 30
+    },
+    {
+      "unity_path": "ROOT/Stone_Dummy05",
+      "target_path": "translation",
+      "source_key_count": 30
+    },
+    {
+      "unity_path": "ROOT/Stone_Dummy06",
+      "target_path": "translation",
+      "source_key_count": 30
+    },
+    {
+      "unity_path": "ROOT/Stone_Dummy07",
+      "target_path": "translation",
+      "source_key_count": 30
+    },
+    {
+      "unity_path": "ROOT",
+      "target_path": "rotation",
+      "source_key_count": 30
+    },
+    {
+      "unity_path": "ROOT/Stone_Dummy01",
+      "target_path": "rotation",
+      "source_key_count": 30
+    },
+    {
+      "unity_path": "ROOT/Stone_Dummy02",
+      "target_path": "rotation",
+      "source_key_count": 30
+    },
+    {
+      "unity_path": "ROOT/Stone_Dummy03",
+      "target_path": "rotation",
+      "source_key_count": 30
+    },
+    {
+      "unity_path": "ROOT/Stone_Dummy04",
+      "target_path": "rotation",
+      "source_key_count": 30
+    },
+    {
+      "unity_path": "ROOT/Stone_Dummy05",
+      "target_path": "rotation",
+      "source_key_count": 30
+    },
+    {
+      "unity_path": "ROOT/Stone_Dummy06",
+      "target_path": "rotation",
+      "source_key_count": 30
+    },
+    {
+      "unity_path": "ROOT/Stone_Dummy07",
+      "target_path": "rotation",
+      "source_key_count": 30
+    },
+    {
+      "unity_path": "ROOT",
+      "target_path": "scale",
+      "source_key_count": 30
+    },
+    {
+      "unity_path": "ROOT/Stone_Dummy01",
+      "target_path": "scale",
+      "source_key_count": 30
+    },
+    {
+      "unity_path": "ROOT/Stone_Dummy02",
+      "target_path": "scale",
+      "source_key_count": 30
+    },
+    {
+      "unity_path": "ROOT/Stone_Dummy03",
+      "target_path": "scale",
+      "source_key_count": 30
+    },
+    {
+      "unity_path": "ROOT/Stone_Dummy04",
+      "target_path": "scale",
+      "source_key_count": 30
+    },
+    {
+      "unity_path": "ROOT/Stone_Dummy05",
+      "target_path": "scale",
+      "source_key_count": 30
+    },
+    {
+      "unity_path": "ROOT/Stone_Dummy06",
+      "target_path": "scale",
+      "source_key_count": 30
+    },
+    {
+      "unity_path": "ROOT/Stone_Dummy07",
+      "target_path": "scale",
+      "source_key_count": 30
+    }
+  ],
+  "allow_unbound_curves": true,
+  "interpolation_counts": {
+    "CUBICSPLINE": 0,
+    "LINEAR": 0
+  },
+  "node_path_bindings": [],
+  "glb_validation": {
+    "glb_bytes": 4800,
+    "animation_count": 1,
+    "track_count": 0,
+    "node_count": 12,
+    "animation_root_node": 1,
+    "has_skin": false,
+    "animation_channels_valid": true
+  },
+  "output": "assets/unity_import/animations/batch_all/Groud_Stone_Groud_Stone_111145927602686019/Groud_Stone_01.glb"
+}

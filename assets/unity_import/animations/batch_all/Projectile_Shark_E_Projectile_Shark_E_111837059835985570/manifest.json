@@ -1,0 +1,65 @@
+{
+  "source_asset": "Assets/PrefabInstance/Projectile_Shark_E.prefab",
+  "game_object": "Projectile_Shark_E",
+  "component_file_id": "111837059835985570",
+  "skeleton_glb": "assets/unity_import/animations/batch_all/_skeletons/Projectile_Shark_E_Projectile_Shark_E_111837059835985570.glb",
+  "allow_unbound_curves": true,
+  "clip_count": 4,
+  "converted_count": 4,
+  "failure_count": 0,
+  "exports": [
+    {
+      "name": "Zombie_Guter_Trennung_Weapon_Attack01",
+      "guid": "36896ae319cf07a489db5346a64f2b26",
+      "source": "Assets/AnimationClip/Zombie_Guter_Trennung_Weapon_Attack01.anim",
+      "output": "assets/unity_import/animations/batch_all/Projectile_Shark_E_Projectile_Shark_E_111837059835985570/Projectile_Shark_E_Zombie_Guter_Trennung_Weapon_Attack01.glb",
+      "report": "assets/unity_import/animations/batch_all/Projectile_Shark_E_Projectile_Shark_E_111837059835985570/projectile_shark_e_zombie_guter_trennung_weapon_attack01_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 21,
+      "event_count": 0,
+      "duration": 1.0
+    },
+    {
+      "name": "Zombie_Guter_Trennung_Weapon_Bellow01",
+      "guid": "34f3dcd9ce7babf45a78e6941e2196b4",
+      "source": "Assets/AnimationClip/Zombie_Guter_Trennung_Weapon_Bellow01.anim",
+      "output": "assets/unity_import/animations/batch_all/Projectile_Shark_E_Projectile_Shark_E_111837059835985570/Projectile_Shark_E_Zombie_Guter_Trennung_Weapon_Bellow01.glb",
+      "report": "assets/unity_import/animations/batch_all/Projectile_Shark_E_Projectile_Shark_E_111837059835985570/projectile_shark_e_zombie_guter_trennung_weapon_bellow01_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 21,
+      "event_count": 0,
+      "duration": 3.9
+    },
+    {
+      "name": "Zombie_Guter_Trennung_Weapon_Show01",
+      "guid": "613d10bc11ac33847a1fd568ad2a1f15",
+      "source": "Assets/AnimationClip/Zombie_Guter_Trennung_Weapon_Show01.anim",
+      "output": "assets/unity_import/animations/batch_all/Projectile_Shark_E_Projectile_Shark_E_111837059835985570/Projectile_Shark_E_Zombie_Guter_Trennung_Weapon_Show01.glb",
+      "report": "assets/unity_import/animations/batch_all/Projectile_Shark_E_Projectile_Shark_E_111837059835985570/projectile_shark_e_zombie_guter_trennung_weapon_show01_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 21,
+      "event_count": 0,
+      "duration": 4.7000003
+    },
+    {
+      "name": "Zombie_Guter_Trennung_Weapon_Show02",
+      "guid": "bacb54dead0d35b44bbc89f847ffa403",
+      "source": "Assets/AnimationClip/Zombie_Guter_Trennung_Weapon_Show02.anim",
+      "output": "assets/unity_import/animations/batch_all/Projectile_Shark_E_Projectile_Shark_E_111837059835985570/Projectile_Shark_E_Zombie_Guter_Trennung_Weapon_Show02.glb",
+      "report": "assets/unity_import/animations/batch_all/Projectile_Shark_E_Projectile_Shark_E_111837059835985570/projectile_shark_e_zombie_guter_trennung_weapon_show02_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 21,
+      "event_count": 0,
+      "duration": 7.666667
+    }
+  ],
+  "failures": []
+}

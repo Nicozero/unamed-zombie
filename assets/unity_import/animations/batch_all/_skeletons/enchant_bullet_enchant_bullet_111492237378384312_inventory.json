@@ -1,0 +1,26 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/PrefabInstance/enchant_bullet.prefab",
+      "component_file_id": "111492237378384312",
+      "game_object_file_id": "1503926394140932",
+      "game_object_name": "enchant_bullet",
+      "enabled": true,
+      "play_automatically": true,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 0,
+      "default_clip": null,
+      "available_clip_count": 1,
+      "clip_references": [
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "8ae442e91bcea324b8a932d0ca786c2f",
+          "source": "Assets/AnimationClip/bullet_love_01.anim",
+          "name": "bullet_love_01"
+        }
+      ]
+    }
+  ]
+}

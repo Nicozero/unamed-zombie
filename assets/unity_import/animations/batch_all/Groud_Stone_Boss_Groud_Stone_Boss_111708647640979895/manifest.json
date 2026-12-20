@@ -1,0 +1,52 @@
+{
+  "source_asset": "Assets/PrefabInstance/Groud_Stone_Boss.prefab",
+  "game_object": "Groud_Stone_Boss",
+  "component_file_id": "111708647640979895",
+  "skeleton_glb": "assets/unity_import/animations/batch_all/_skeletons/Groud_Stone_Boss_Groud_Stone_Boss_111708647640979895.glb",
+  "allow_unbound_curves": true,
+  "clip_count": 3,
+  "converted_count": 3,
+  "failure_count": 0,
+  "exports": [
+    {
+      "name": "01",
+      "guid": "a00c8bf874cf12641b7899dfb4b3094d",
+      "source": "Assets/AnimationClip/6/01.anim",
+      "output": "assets/unity_import/animations/batch_all/Groud_Stone_Boss_Groud_Stone_Boss_111708647640979895/Groud_Stone_Boss_01.glb",
+      "report": "assets/unity_import/animations/batch_all/Groud_Stone_Boss_Groud_Stone_Boss_111708647640979895/groud_stone_boss_01_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 24,
+      "event_count": 0,
+      "duration": 1.333334
+    },
+    {
+      "name": "Zombie_FatCook01",
+      "guid": "71be8b42086ad2340b3c8a218c481833",
+      "source": "Assets/AnimationClip/0/Zombie_FatCook01.anim",
+      "output": "assets/unity_import/animations/batch_all/Groud_Stone_Boss_Groud_Stone_Boss_111708647640979895/Groud_Stone_Boss_Zombie_FatCook01.glb",
+      "report": "assets/unity_import/animations/batch_all/Groud_Stone_Boss_Groud_Stone_Boss_111708647640979895/groud_stone_boss_zombie_fatcook01_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 24,
+      "event_count": 0,
+      "duration": 4.3333335
+    },
+    {
+      "name": "Zombie_Haoke02",
+      "guid": "e8946f6b4ba880c43a2ed15c3bac20a1",
+      "source": "Assets/AnimationClip/0/Zombie_Haoke02.anim",
+      "output": "assets/unity_import/animations/batch_all/Groud_Stone_Boss_Groud_Stone_Boss_111708647640979895/Groud_Stone_Boss_Zombie_Haoke02.glb",
+      "report": "assets/unity_import/animations/batch_all/Groud_Stone_Boss_Groud_Stone_Boss_111708647640979895/groud_stone_boss_zombie_haoke02_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 24,
+      "event_count": 0,
+      "duration": 5.8666677
+    }
+  ],
+  "failures": []
+}

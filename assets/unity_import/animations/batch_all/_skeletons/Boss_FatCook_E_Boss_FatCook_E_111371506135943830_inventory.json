@@ -1,0 +1,173 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/PrefabInstance/Boss_FatCook_E.prefab",
+      "component_file_id": "111371506135943830",
+      "game_object_file_id": "1533245998061096",
+      "game_object_name": "Boss_FatCook_E",
+      "enabled": true,
+      "play_automatically": true,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 0,
+      "default_clip": null,
+      "available_clip_count": 22,
+      "clip_references": [
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "69c6e9516b85f724c9c8a1664b5bcade",
+          "source": "Assets/AnimationClip/1/Attack01.anim",
+          "name": "Attack01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "e776600589a17784bbabd89dc5d96ce2",
+          "source": "Assets/AnimationClip/Damage01_01.anim",
+          "name": "Damage01_01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "75fb6c9e44988bf47a2fe239ff73d673",
+          "source": "Assets/AnimationClip/Damage01_02.anim",
+          "name": "Damage01_02"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "62dc8eae8eecb8a4b995d45e0cf3d352",
+          "source": "Assets/AnimationClip/Damage01_03.anim",
+          "name": "Damage01_03"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "539d5e347154085409e60545160db6d0",
+          "source": "Assets/AnimationClip/0/Damage02.anim",
+          "name": "Damage02"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "cb881f6799e00314d984b0c1e7ed84df",
+          "source": "Assets/AnimationClip/0/Damage03.anim",
+          "name": "Damage03"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "a900c2784b51c3d4e906aaa276ee9c1c",
+          "source": "Assets/AnimationClip/3/Death01.anim",
+          "name": "Death01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "fd5a4b57196b4a9409f7b5ae37c83a24",
+          "source": "Assets/AnimationClip/Fall_Back01.anim",
+          "name": "Fall_Back01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "67b1152e42948714585b5507215a484e",
+          "source": "Assets/AnimationClip/7/Idle01.anim",
+          "name": "Idle01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "f7097907e6e5fca42bf2c181906245c0",
+          "source": "Assets/AnimationClip/5/Idle02.anim",
+          "name": "Idle02"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "3f3280a8e1be88e46a00ee5a673db498",
+          "source": "Assets/AnimationClip/0/Run01.anim",
+          "name": "Run01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "8fb22203fe704f248a7a653fde8650c1",
+          "source": "Assets/AnimationClip/2/Show01.anim",
+          "name": "Show01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "af8cd05e523c2d94b934297ff24ac836",
+          "source": "Assets/AnimationClip/Show02.anim",
+          "name": "Show02"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "ed0270ee85215544b8d81f1cbdb50ea0",
+          "source": "Assets/AnimationClip/Skill01_01.anim",
+          "name": "Skill01_01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "e1928e1d847dbf645a6ebaddd91c572b",
+          "source": "Assets/AnimationClip/Skill01_02.anim",
+          "name": "Skill01_02"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "b4cd06adb6b17c24e957947a43e1e3c2",
+          "source": "Assets/AnimationClip/Skill01_03.anim",
+          "name": "Skill01_03"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "b1779c168e2978d4189760e6c45b01e8",
+          "source": "Assets/AnimationClip/Skill01_04.anim",
+          "name": "Skill01_04"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "507d467957a8fa24cb773c87fbbb88ea",
+          "source": "Assets/AnimationClip/Skill02.anim",
+          "name": "Skill02"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "459ac7996ff11974e94129a49b7b146a",
+          "source": "Assets/AnimationClip/Skill03.anim",
+          "name": "Skill03"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "75a2c63e05c9eff4eadedc79a9d779fe",
+          "source": "Assets/AnimationClip/SkillAttack01.anim",
+          "name": "SkillAttack01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "d065f5ea4283be24b9ccbf6bb83844a8",
+          "source": "Assets/AnimationClip/FatDamage.anim",
+          "name": "FatDamage"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "01627ea0d1224cd4eae3eb4c7134309f",
+          "source": "Assets/AnimationClip/Bellow01.anim",
+          "name": "Bellow01"
+        }
+      ]
+    }
+  ]
+}

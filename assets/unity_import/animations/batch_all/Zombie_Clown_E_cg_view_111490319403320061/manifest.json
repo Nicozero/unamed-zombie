@@ -1,0 +1,18 @@
+{
+  "source_asset": "Assets/PrefabInstance/Zombie_Clown_E.prefab",
+  "game_object": "cg_view",
+  "component_file_id": "111490319403320061",
+  "skeleton_glb": "assets/unity_import/animations/batch_all/_skeletons/Zombie_Clown_E_cg_view_111490319403320061.glb",
+  "allow_unbound_curves": true,
+  "clip_count": 1,
+  "converted_count": 0,
+  "failure_count": 1,
+  "exports": [],
+  "failures": [
+    {
+      "name": "OT_Saw_Camera00",
+      "source": "Assets/AnimationClip/OT_Saw_Camera00.anim",
+      "error": "m_PositionCurves curve 0 has an empty transform path"
+    }
+  ]
+}

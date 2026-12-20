@@ -1,0 +1,145 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/PrefabInstance/Zombie_Nurse.prefab",
+      "component_file_id": "111179204522355080",
+      "game_object_file_id": "1392477047350194",
+      "game_object_name": "Zombie_Nurse",
+      "enabled": true,
+      "play_automatically": false,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 0,
+      "default_clip": null,
+      "available_clip_count": 18,
+      "clip_references": [
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "1fc7e348e1a0e7b408769afe0d2325fa",
+          "source": "Assets/AnimationClip/Attack00.anim",
+          "name": "Attack00"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "e4851812bca05294d9cf7c0058e417f1",
+          "source": "Assets/AnimationClip/3/Attack01.anim",
+          "name": "Attack01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "5a3f699a4044e4443b98e94ffcd588fa",
+          "source": "Assets/AnimationClip/Attack02_01.anim",
+          "name": "Attack02_01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "6bcc0f2006bf5f04184bfeab9d88b526",
+          "source": "Assets/AnimationClip/Attack02_02.anim",
+          "name": "Attack02_02"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "b976e382b5d61ba42831a24b68274591",
+          "source": "Assets/AnimationClip/Attack02_03.anim",
+          "name": "Attack02_03"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "87f0cd4f87f4cf14c8147994f10079d5",
+          "source": "Assets/AnimationClip/4/Damage01.anim",
+          "name": "Damage01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "173070847ef0d994aa7f25a71907266d",
+          "source": "Assets/AnimationClip/2/Damage02.anim",
+          "name": "Damage02"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "9e061cc2ea8dd084f91106708187c234",
+          "source": "Assets/AnimationClip/1/Damage03.anim",
+          "name": "Damage03"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "c0cca372677bbba438660afd1256300f",
+          "source": "Assets/AnimationClip/0/Damage04.anim",
+          "name": "Damage04"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "b9db2cf8c2581d9419ac667a9089d7eb",
+          "source": "Assets/AnimationClip/1/Damage_OT01.anim",
+          "name": "Damage_OT01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "bb95d32aef3e36f4899460fdbb0759a0",
+          "source": "Assets/AnimationClip/5/Death01.anim",
+          "name": "Death01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "19558363db154524182b70b436d25b31",
+          "source": "Assets/AnimationClip/0/Death02.anim",
+          "name": "Death02"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "69a5c47bf62fe714fb7519966c972a38",
+          "source": "Assets/AnimationClip/0/Death03.anim",
+          "name": "Death03"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "fbc3af3f80c618149a6406e1021c0827",
+          "source": "Assets/AnimationClip/0/Death04.anim",
+          "name": "Death04"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "11df75cd40194884893a0323b5a14a9e",
+          "source": "Assets/AnimationClip/2/Forward01.anim",
+          "name": "Forward01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "8df4cae2e5f1c1f48b5704861d70e367",
+          "source": "Assets/AnimationClip/Forward02.anim",
+          "name": "Forward02"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "68b3fc4041d4ddd40a8a88070cf9e1ee",
+          "source": "Assets/AnimationClip/9/Idle01.anim",
+          "name": "Idle01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "f4ba7f3fe25a077429a97accd58a2837",
+          "source": "Assets/AnimationClip/4/Show01.anim",
+          "name": "Show01"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "source_clip": "Assets/AnimationClip/Zombie_Guter_Trennung_Weapon_Show01.anim",
+  "clip_guid": "613d10bc11ac33847a1fd568ad2a1f15",
+  "clip_name": "Zombie_Guter_Trennung_Weapon_Show01",
+  "duration": 4.7000003,
+  "sample_rate": 30.0,
+  "clip_wrap_mode": 0,
+  "loop_time": false,
+  "event_count": 0,
+  "events": [],
+  "track_count": 0,
+  "source_curve_count": 21,
+  "source_key_count": 2979,
+  "key_count": 0,
+  "unbound_curve_count": 21,
+  "unbound_key_count": 2979,
+  "constant_curve_count": 0,
+  "animated_curve_count": 0,
+  "animated_path_count": 0,
+  "animated_paths": [],
+  "unbound_curves": [
+    {
+      "unity_path": "Weapon_Dummy_All",
+      "target_path": "translation",
+      "source_key_count": 141
+    },
+    {
+      "unity_path": "Weapon_Dummy_All/Weapon_Bone01",
+      "target_path": "translation",
+      "source_key_count": 142
+    },
+    {
+      "unity_path": "Weapon_Dummy_All/Weapon_Bone01/Weapon_Bone02",
+      "target_path": "translation",
+      "source_key_count": 142
+    },
+    {
+      "unity_path": "Weapon_Dummy_All/Weapon_Bone01/Fin_Bone01",
+      "target_path": "translation",
+      "source_key_count": 142
+    },
+    {
+      "unity_path": "Weapon_Dummy_All/Weapon_Bone01/Fin_Bone02",
+      "target_path": "translation",
+      "source_key_count": 142
+    },
+    {
+      "unity_path": "Weapon_Dummy_All/Weapon_Bone03",
+      "target_path": "translation",
+      "source_key_count": 142
+    },
+    {
+      "unity_path": "Weapon_Dummy_All/Weapon_Bone03/Fin_Bone03",
+      "target_path": "translation",
+      "source_key_count": 142
+    },
+    {
+      "unity_path": "Weapon_Dummy_All",
+      "target_path": "rotation",
+      "source_key_count": 141
+    },
+    {
+      "unity_path": "Weapon_Dummy_All/Weapon_Bone01",
+      "target_path": "rotation",
+      "source_key_count": 142
+    },
+    {
+      "unity_path": "Weapon_Dummy_All/Weapon_Bone01/Weapon_Bone02",
+      "target_path": "rotation",
+      "source_key_count": 142
+    },
+    {
+      "unity_path": "Weapon_Dummy_All/Weapon_Bone01/Fin_Bone01",
+      "target_path": "rotation",
+      "source_key_count": 142
+    },
+    {
+      "unity_path": "Weapon_Dummy_All/Weapon_Bone01/Fin_Bone02",
+      "target_path": "rotation",
+      "source_key_count": 142
+    },
+    {
+      "unity_path": "Weapon_Dummy_All/Weapon_Bone03",
+      "target_path": "rotation",
+      "source_key_count": 142
+    },
+    {
+      "unity_path": "Weapon_Dummy_All/Weapon_Bone03/Fin_Bone03",
+      "target_path": "rotation",
+      "source_key_count": 142
+    },
+    {
+      "unity_path": "Weapon_Dummy_All",
+      "target_path": "scale",
+      "source_key_count": 141
+    },
+    {
+      "unity_path": "Weapon_Dummy_All/Weapon_Bone01",
+      "target_path": "scale",
+      "source_key_count": 142
+    },
+    {
+      "unity_path": "Weapon_Dummy_All/Weapon_Bone01/Weapon_Bone02",
+      "target_path": "scale",
+      "source_key_count": 142
+    },
+    {
+      "unity_path": "Weapon_Dummy_All/Weapon_Bone01/Fin_Bone01",
+      "target_path": "scale",
+      "source_key_count": 142
+    },
+    {
+      "unity_path": "Weapon_Dummy_All/Weapon_Bone01/Fin_Bone02",
+      "target_path": "scale",
+      "source_key_count": 142
+    },
+    {
+      "unity_path": "Weapon_Dummy_All/Weapon_Bone03",
+      "target_path": "scale",
+      "source_key_count": 142
+    },
+    {
+      "unity_path": "Weapon_Dummy_All/Weapon_Bone03/Fin_Bone03",
+      "target_path": "scale",
+      "source_key_count": 142
+    }
+  ],
+  "allow_unbound_curves": true,
+  "interpolation_counts": {
+    "CUBICSPLINE": 0,
+    "LINEAR": 0
+  },
+  "node_path_bindings": [],
+  "glb_validation": {
+    "glb_bytes": 5540,
+    "animation_count": 1,
+    "track_count": 0,
+    "node_count": 11,
+    "animation_root_node": 1,
+    "has_skin": false,
+    "animation_channels_valid": true
+  },
+  "output": "assets/unity_import/animations/batch_all/Projectile_Shark_Projectile_Shark_111134974325963177/Projectile_Shark_Zombie_Guter_Trennung_Weapon_Show01.glb"
+}

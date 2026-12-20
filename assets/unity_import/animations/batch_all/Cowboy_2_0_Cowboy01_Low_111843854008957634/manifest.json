@@ -1,0 +1,65 @@
+{
+  "source_asset": "Assets/PrefabInstance/Cowboy_2_0.prefab",
+  "game_object": "Cowboy01_Low",
+  "component_file_id": "111843854008957634",
+  "skeleton_glb": "assets/unity_import/animations/batch_all/_skeletons/Cowboy_2_0_Cowboy01_Low_111843854008957634.glb",
+  "allow_unbound_curves": true,
+  "clip_count": 4,
+  "converted_count": 4,
+  "failure_count": 0,
+  "exports": [
+    {
+      "name": "Magnum_Shooting01",
+      "guid": "33c340c3774e39d46aa1a09d201ee731",
+      "source": "Assets/AnimationClip/Magnum_Shooting01.anim",
+      "output": "assets/unity_import/animations/batch_all/Cowboy_2_0_Cowboy01_Low_111843854008957634/Cowboy01_Low_Magnum_Shooting01.glb",
+      "report": "assets/unity_import/animations/batch_all/Cowboy_2_0_Cowboy01_Low_111843854008957634/cowboy01_low_magnum_shooting01_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 6,
+      "event_count": 0,
+      "duration": 1.1666667
+    },
+    {
+      "name": "RPG_Reload01",
+      "guid": "4a1cb0fbabbbdb24eb3c1ef4c2907abc",
+      "source": "Assets/AnimationClip/RPG_Reload01.anim",
+      "output": "assets/unity_import/animations/batch_all/Cowboy_2_0_Cowboy01_Low_111843854008957634/Cowboy01_Low_RPG_Reload01.glb",
+      "report": "assets/unity_import/animations/batch_all/Cowboy_2_0_Cowboy01_Low_111843854008957634/cowboy01_low_rpg_reload01_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 6,
+      "event_count": 0,
+      "duration": 1.9333335
+    },
+    {
+      "name": "RPG_Shooting01",
+      "guid": "cbd51848132210143bb70fe674c80ac8",
+      "source": "Assets/AnimationClip/RPG_Shooting01.anim",
+      "output": "assets/unity_import/animations/batch_all/Cowboy_2_0_Cowboy01_Low_111843854008957634/Cowboy01_Low_RPG_Shooting01.glb",
+      "report": "assets/unity_import/animations/batch_all/Cowboy_2_0_Cowboy01_Low_111843854008957634/cowboy01_low_rpg_shooting01_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 6,
+      "event_count": 0,
+      "duration": 1.1333334
+    },
+    {
+      "name": "Run01",
+      "guid": "d03ee17632160ca49ac7d2bcdca57144",
+      "source": "Assets/AnimationClip/Run01.anim",
+      "output": "assets/unity_import/animations/batch_all/Cowboy_2_0_Cowboy01_Low_111843854008957634/Cowboy01_Low_Run01.glb",
+      "report": "assets/unity_import/animations/batch_all/Cowboy_2_0_Cowboy01_Low_111843854008957634/cowboy01_low_run01_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 6,
+      "event_count": 0,
+      "duration": 1.0
+    }
+  ],
+  "failures": []
+}

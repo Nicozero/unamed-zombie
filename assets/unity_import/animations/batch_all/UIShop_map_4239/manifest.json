@@ -1,0 +1,18 @@
+{
+  "source_asset": "Assets/Scene/Projects/UINew/Scenes/UIShop.unity",
+  "game_object": "map",
+  "component_file_id": "4239",
+  "skeleton_glb": "assets/unity_import/animations/batch_all/_skeletons/UIShop_map_4239.glb",
+  "allow_unbound_curves": true,
+  "clip_count": 1,
+  "converted_count": 0,
+  "failure_count": 1,
+  "exports": [],
+  "failures": [
+    {
+      "name": "map_flash",
+      "source": "Assets/AnimationClip/map_flash.anim",
+      "error": "animation pilot does not support non-empty m_FloatCurves"
+    }
+  ]
+}

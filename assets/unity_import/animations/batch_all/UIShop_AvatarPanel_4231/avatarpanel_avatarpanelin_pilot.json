@@ -1,0 +1,99 @@
+{
+  "source_clip": "Assets/AnimationClip/AvatarPanelIn.anim",
+  "clip_guid": "ae4849f8a7b937e40b172de8f53f92f5",
+  "clip_name": "AvatarPanelIn",
+  "duration": 1.0,
+  "sample_rate": 60.0,
+  "clip_wrap_mode": 0,
+  "loop_time": false,
+  "event_count": 0,
+  "events": [],
+  "track_count": 0,
+  "source_curve_count": 12,
+  "source_key_count": 25,
+  "key_count": 0,
+  "unbound_curve_count": 12,
+  "unbound_key_count": 25,
+  "constant_curve_count": 0,
+  "animated_curve_count": 0,
+  "animated_path_count": 0,
+  "animated_paths": [],
+  "unbound_curves": [
+    {
+      "unity_path": "AvatarInfo",
+      "target_path": "translation",
+      "source_key_count": 3
+    },
+    {
+      "unity_path": "PrimaryWeapon",
+      "target_path": "translation",
+      "source_key_count": 3
+    },
+    {
+      "unity_path": "SecondaryWeapon",
+      "target_path": "translation",
+      "source_key_count": 3
+    },
+    {
+      "unity_path": "ViewBuyAva",
+      "target_path": "translation",
+      "source_key_count": 2
+    },
+    {
+      "unity_path": "UnlockAvatar",
+      "target_path": "translation",
+      "source_key_count": 2
+    },
+    {
+      "unity_path": "BuyAvatar",
+      "target_path": "translation",
+      "source_key_count": 2
+    },
+    {
+      "unity_path": "AvatarSkill",
+      "target_path": "translation",
+      "source_key_count": 3
+    },
+    {
+      "unity_path": "AvatarInfo",
+      "target_path": "rotation",
+      "source_key_count": 2
+    },
+    {
+      "unity_path": "AvatarInfo",
+      "target_path": "scale",
+      "source_key_count": 2
+    },
+    {
+      "unity_path": "PrimaryWeapon",
+      "target_path": "scale",
+      "source_key_count": 1
+    },
+    {
+      "unity_path": "SecondaryWeapon",
+      "target_path": "scale",
+      "source_key_count": 1
+    },
+    {
+      "unity_path": "ViewBuyAva",
+      "target_path": "scale",
+      "source_key_count": 1
+    }
+  ],
+  "allow_unbound_curves": true,
+  "interpolation_counts": {
+    "CUBICSPLINE": 0,
+    "LINEAR": 0
+  },
+  "node_path_bindings": [],
+  "glb_validation": {
+    "glb_bytes": 12928,
+    "animation_count": 1,
+    "track_count": 0,
+    "node_count": 87,
+    "animation_root_node": 1,
+    "has_skin": false,
+    "animation_channels_valid": true
+  },
+  "output": "assets/unity_import/animations/batch_all/UIShop_AvatarPanel_4231/AvatarPanel_AvatarPanelIn.glb"
+}

@@ -1,0 +1,39 @@
+{
+  "source_asset": "Assets/PrefabInstance/BaseballRobot.prefab",
+  "game_object": "BaseballRobot",
+  "component_file_id": "111182881080125976",
+  "skeleton_glb": "assets/unity_import/animations/batch_all/_skeletons/BaseballRobot_BaseballRobot_111182881080125976.glb",
+  "allow_unbound_curves": true,
+  "clip_count": 2,
+  "converted_count": 2,
+  "failure_count": 0,
+  "exports": [
+    {
+      "name": "Skill_Mike_01_01_Attack01",
+      "guid": "69550c54ea5741d4b83b4e6f74f1065a",
+      "source": "Assets/AnimationClip/Skill_Mike_01_01_Attack01.anim",
+      "output": "assets/unity_import/animations/batch_all/BaseballRobot_BaseballRobot_111182881080125976/BaseballRobot_Skill_Mike_01_01_Attack01.glb",
+      "report": "assets/unity_import/animations/batch_all/BaseballRobot_BaseballRobot_111182881080125976/baseballrobot_skill_mike_01_01_attack01_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 27,
+      "event_count": 1,
+      "duration": 1.0
+    },
+    {
+      "name": "Skill_Mike_01_01_Place01",
+      "guid": "740766b67f720494da83981ae4f7d804",
+      "source": "Assets/AnimationClip/Skill_Mike_01_01_Place01.anim",
+      "output": "assets/unity_import/animations/batch_all/BaseballRobot_BaseballRobot_111182881080125976/BaseballRobot_Skill_Mike_01_01_Place01.glb",
+      "report": "assets/unity_import/animations/batch_all/BaseballRobot_BaseballRobot_111182881080125976/baseballrobot_skill_mike_01_01_place01_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 30,
+      "event_count": 1,
+      "duration": 1.0
+    }
+  ],
+  "failures": []
+}

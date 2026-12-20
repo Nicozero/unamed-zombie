@@ -1,0 +1,26 @@
+{
+  "source_asset": "Assets/PrefabInstance/Chainsaw.prefab",
+  "game_object": "Chainsaw",
+  "component_file_id": "111862145599589946",
+  "skeleton_glb": "assets/unity_import/animations/batch_all/_skeletons/Chainsaw_Chainsaw_111862145599589946.glb",
+  "allow_unbound_curves": true,
+  "clip_count": 1,
+  "converted_count": 1,
+  "failure_count": 0,
+  "exports": [
+    {
+      "name": "Cycle01",
+      "guid": "ff245e23f0decb84284ed4c2b14e9250",
+      "source": "Assets/AnimationClip/Cycle01.anim",
+      "output": "assets/unity_import/animations/batch_all/Chainsaw_Chainsaw_111862145599589946/Chainsaw_Cycle01.glb",
+      "report": "assets/unity_import/animations/batch_all/Chainsaw_Chainsaw_111862145599589946/chainsaw_cycle01_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 75,
+      "event_count": 0,
+      "duration": 1.0
+    }
+  ],
+  "failures": []
+}

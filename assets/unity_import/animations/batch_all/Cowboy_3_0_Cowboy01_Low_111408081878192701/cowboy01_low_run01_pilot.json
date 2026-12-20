@@ -1,0 +1,69 @@
+{
+  "source_clip": "Assets/AnimationClip/Run01.anim",
+  "clip_guid": "d03ee17632160ca49ac7d2bcdca57144",
+  "clip_name": "Run01",
+  "duration": 1.0,
+  "sample_rate": 30.0,
+  "clip_wrap_mode": 0,
+  "loop_time": false,
+  "event_count": 0,
+  "events": [],
+  "track_count": 0,
+  "source_curve_count": 6,
+  "source_key_count": 102,
+  "key_count": 0,
+  "unbound_curve_count": 6,
+  "unbound_key_count": 102,
+  "constant_curve_count": 0,
+  "animated_curve_count": 0,
+  "animated_path_count": 0,
+  "animated_paths": [],
+  "unbound_curves": [
+    {
+      "unity_path": "Cowboy_01_All/Cowboy_01_Root/Cowboy_01_C00",
+      "target_path": "translation",
+      "source_key_count": 17
+    },
+    {
+      "unity_path": "Cowboy_01_All/Cowboy_01_Root/Cowboy_01_C00/Cowboy_01_C01",
+      "target_path": "translation",
+      "source_key_count": 17
+    },
+    {
+      "unity_path": "Cowboy_01_All/Cowboy_01_Root/Cowboy_01_C00",
+      "target_path": "rotation",
+      "source_key_count": 17
+    },
+    {
+      "unity_path": "Cowboy_01_All/Cowboy_01_Root/Cowboy_01_C00/Cowboy_01_C01",
+      "target_path": "rotation",
+      "source_key_count": 17
+    },
+    {
+      "unity_path": "Cowboy_01_All/Cowboy_01_Root/Cowboy_01_C00",
+      "target_path": "scale",
+      "source_key_count": 17
+    },
+    {
+      "unity_path": "Cowboy_01_All/Cowboy_01_Root/Cowboy_01_C00/Cowboy_01_C01",
+      "target_path": "scale",
+      "source_key_count": 17
+    }
+  ],
+  "allow_unbound_curves": true,
+  "interpolation_counts": {
+    "CUBICSPLINE": 0,
+    "LINEAR": 0
+  },
+  "node_path_bindings": [],
+  "glb_validation": {
+    "glb_bytes": 3824,
+    "animation_count": 1,
+    "track_count": 0,
+    "node_count": 9,
+    "animation_root_node": 1,
+    "has_skin": false,
+    "animation_channels_valid": true
+  },
+  "output": "assets/unity_import/animations/batch_all/Cowboy_3_0_Cowboy01_Low_111408081878192701/Cowboy01_Low_Run01.glb"
+}

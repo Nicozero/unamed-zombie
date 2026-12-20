@@ -1,0 +1,187 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/PrefabInstance/Zombie_0.prefab",
+      "component_file_id": "111674696912937661",
+      "game_object_file_id": "1940378318228748",
+      "game_object_name": "Zombie_0",
+      "enabled": true,
+      "play_automatically": false,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 0,
+      "default_clip": null,
+      "available_clip_count": 24,
+      "clip_references": [
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "c6443c75357524d4db30b07eebfc54fb",
+          "source": "Assets/AnimationClip/4/Attack01.anim",
+          "name": "Attack01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "13638804cb21e7c40a46974f310ce47f",
+          "source": "Assets/AnimationClip/0/Attack02.anim",
+          "name": "Attack02"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "7a177d9dce9b247449407658f658f088",
+          "source": "Assets/AnimationClip/0/Attack03.anim",
+          "name": "Attack03"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "ba1abae514d39fc478ca2433778ceaf9",
+          "source": "Assets/AnimationClip/5/Damage01.anim",
+          "name": "Damage01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "02fce4257682b7745833cace0dd29532",
+          "source": "Assets/AnimationClip/3/Damage02.anim",
+          "name": "Damage02"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "86988f46165e8154e8cc2b04c661cdc2",
+          "source": "Assets/AnimationClip/2/Damage03.anim",
+          "name": "Damage03"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "06eb5767976f1344fb5a4b708047759b",
+          "source": "Assets/AnimationClip/1/Damage04.anim",
+          "name": "Damage04"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "5eb00add559feec4abc840873c9265cd",
+          "source": "Assets/AnimationClip/2/Damage_OT01.anim",
+          "name": "Damage_OT01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "1421858dfba46074e9ad035157f61683",
+          "source": "Assets/AnimationClip/6/Death01.anim",
+          "name": "Death01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "5d2f96c39cfb73740857b7d7d2964909",
+          "source": "Assets/AnimationClip/1/Death02.anim",
+          "name": "Death02"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "a9a6da633d4d37444aa978be7a36f812",
+          "source": "Assets/AnimationClip/1/Death03.anim",
+          "name": "Death03"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "edb911ca5de663140a29c54172523904",
+          "source": "Assets/AnimationClip/1/Death04.anim",
+          "name": "Death04"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "42a2a2b169a35c54692613e9e4591ec6",
+          "source": "Assets/AnimationClip/3/Forward01.anim",
+          "name": "Forward01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "7244bd38b3f4b3b48aab7b331c26a12e",
+          "source": "Assets/AnimationClip/0/Forward02.anim",
+          "name": "Forward02"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "0f57f603c4748b544b16a42b2f64518b",
+          "source": "Assets/AnimationClip/Forward03.anim",
+          "name": "Forward03"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "bd3eb8243dbf76f46a96f53d1822e0ca",
+          "source": "Assets/AnimationClip/Forward04.anim",
+          "name": "Forward04"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "04997e5c3c307634192b05440974e4e4",
+          "source": "Assets/AnimationClip/0/Forward_speedup01.anim",
+          "name": "Forward_speedup01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "3bd54c0f2d74eff4cadcaf5af20f8ae7",
+          "source": "Assets/AnimationClip/Forward_speedup02.anim",
+          "name": "Forward_speedup02"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "8d9cad0c57790514a9abebad03c7e83f",
+          "source": "Assets/AnimationClip/10/Idle01.anim",
+          "name": "Idle01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "5166d6e8db9f4984c84b7f32f112eaf8",
+          "source": "Assets/AnimationClip/5/Show01.anim",
+          "name": "Show01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "807cf13635346e8448a8a0e054e5c7e4",
+          "source": "Assets/AnimationClip/TurnRound01.anim",
+          "name": "TurnRound01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "a84a8fbb6a2a4944e9aeaeaa8dc59e73",
+          "source": "Assets/AnimationClip/TurnRound02.anim",
+          "name": "TurnRound02"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "5a92104540fd6414ba211147925472fb",
+          "source": "Assets/AnimationClip/weilan01.anim",
+          "name": "weilan01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "fac722a90a192c148842e018edca884b",
+          "source": "Assets/AnimationClip/weilan02.anim",
+          "name": "weilan02"
+        }
+      ]
+    }
+  ]
+}

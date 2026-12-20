@@ -1,0 +1,18 @@
+{
+  "source_asset": "Assets/PrefabInstance/Teammate_bar.prefab",
+  "game_object": "eff",
+  "component_file_id": "111201301140511584",
+  "skeleton_glb": "assets/unity_import/animations/batch_all/_skeletons/Teammate_bar_eff_111201301140511584.glb",
+  "allow_unbound_curves": true,
+  "clip_count": 1,
+  "converted_count": 0,
+  "failure_count": 1,
+  "exports": [],
+  "failures": [
+    {
+      "name": "HELP_eff1",
+      "source": "Assets/AnimationClip/HELP_eff1.anim",
+      "error": "animation pilot does not support non-empty m_FloatCurves"
+    }
+  ]
+}

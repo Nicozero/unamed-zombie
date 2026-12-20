@@ -1,0 +1,18 @@
+{
+  "source_asset": "Assets/Scene/Projects/UINew/Scenes/UIShop.unity",
+  "game_object": "LotteryTip",
+  "component_file_id": "4232",
+  "skeleton_glb": "assets/unity_import/animations/batch_all/_skeletons/UIShop_LotteryTip_4232.glb",
+  "allow_unbound_curves": true,
+  "clip_count": 1,
+  "converted_count": 0,
+  "failure_count": 1,
+  "exports": [],
+  "failures": [
+    {
+      "name": "fontRotAni",
+      "source": "Assets/AnimationClip/fontRotAni.anim",
+      "error": "m_PositionCurves curve 0 has an empty transform path"
+    }
+  ]
+}

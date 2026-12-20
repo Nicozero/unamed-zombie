@@ -1,0 +1,65 @@
+{
+  "source_asset": "Assets/Scene/Projects/UINew/Scenes/UIShop.unity",
+  "game_object": "Cowboy_1",
+  "component_file_id": "4241",
+  "skeleton_glb": "assets/unity_import/animations/batch_all/_skeletons/UIShop_Cowboy_1_4241.glb",
+  "allow_unbound_curves": true,
+  "clip_count": 4,
+  "converted_count": 4,
+  "failure_count": 0,
+  "exports": [
+    {
+      "name": "Idle01",
+      "guid": "7ee02dbc682e97845b1a72f0548ae2bb",
+      "source": "Assets/AnimationClip/0/Idle01.anim",
+      "output": "assets/unity_import/animations/batch_all/UIShop_Cowboy_1_4241/Cowboy_1_Idle01.glb",
+      "report": "assets/unity_import/animations/batch_all/UIShop_Cowboy_1_4241/cowboy_1_idle01_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 81,
+      "event_count": 0,
+      "duration": 1.9666667
+    },
+    {
+      "name": "Idle02",
+      "guid": "99762956398356d4ca0c2880385bfc54",
+      "source": "Assets/AnimationClip/4/Idle02.anim",
+      "output": "assets/unity_import/animations/batch_all/UIShop_Cowboy_1_4241/Cowboy_1_Idle02.glb",
+      "report": "assets/unity_import/animations/batch_all/UIShop_Cowboy_1_4241/cowboy_1_idle02_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 81,
+      "event_count": 0,
+      "duration": 3.1000004
+    },
+    {
+      "name": "Idle03",
+      "guid": "6592b4c45c114f149a6b8eb6756e46e7",
+      "source": "Assets/AnimationClip/4/Idle03.anim",
+      "output": "assets/unity_import/animations/batch_all/UIShop_Cowboy_1_4241/Cowboy_1_Idle03.glb",
+      "report": "assets/unity_import/animations/batch_all/UIShop_Cowboy_1_4241/cowboy_1_idle03_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 81,
+      "event_count": 0,
+      "duration": 5.366667
+    },
+    {
+      "name": "Idle04",
+      "guid": "afb732c84fb145046a833bbe7d618241",
+      "source": "Assets/AnimationClip/2/Idle04.anim",
+      "output": "assets/unity_import/animations/batch_all/UIShop_Cowboy_1_4241/Cowboy_1_Idle04.glb",
+      "report": "assets/unity_import/animations/batch_all/UIShop_Cowboy_1_4241/cowboy_1_idle04_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 63,
+      "event_count": 0,
+      "duration": 1.4666681
+    }
+  ],
+  "failures": []
+}

@@ -1,0 +1,18 @@
+{
+  "source_asset": "Assets/Scene/Scenes/COM2_KILL_4.unity",
+  "game_object": "Channel_3-limb tube_B_animation_01",
+  "component_file_id": "1203",
+  "skeleton_glb": "assets/unity_import/animations/batch_all/_skeletons/COM2_KILL_4_Channel_3-limb_tube_B_animation_01_1203.glb",
+  "allow_unbound_curves": true,
+  "clip_count": 1,
+  "converted_count": 0,
+  "failure_count": 1,
+  "exports": [],
+  "failures": [
+    {
+      "name": "Take 001",
+      "source": "Assets/AnimationClip/Take 001.anim",
+      "error": "duplicate glTF joint path 'Channel_3-limb tube_B_animation_01/Channel_3-limb tube_B_light/Point light'"
+    }
+  ]
+}

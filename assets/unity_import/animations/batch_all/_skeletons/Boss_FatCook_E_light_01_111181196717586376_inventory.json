@@ -1,0 +1,26 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/PrefabInstance/Boss_FatCook_E.prefab",
+      "component_file_id": "111181196717586376",
+      "game_object_file_id": "1816019902001908",
+      "game_object_name": "light_01",
+      "enabled": true,
+      "play_automatically": false,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 0,
+      "default_clip": null,
+      "available_clip_count": 1,
+      "clip_references": [
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "f386e2bc5f7ce32458c12cd9d254f2e9",
+          "source": "Assets/AnimationClip/light_01.anim",
+          "name": "light_01"
+        }
+      ]
+    }
+  ]
+}

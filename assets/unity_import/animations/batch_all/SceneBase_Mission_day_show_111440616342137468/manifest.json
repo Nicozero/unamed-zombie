@@ -1,0 +1,18 @@
+{
+  "source_asset": "Assets/PrefabInstance/SceneBase.prefab",
+  "game_object": "Mission_day_show",
+  "component_file_id": "111440616342137468",
+  "skeleton_glb": "assets/unity_import/animations/batch_all/_skeletons/SceneBase_Mission_day_show_111440616342137468.glb",
+  "allow_unbound_curves": true,
+  "clip_count": 1,
+  "converted_count": 0,
+  "failure_count": 1,
+  "exports": [],
+  "failures": [
+    {
+      "name": "Mission_day_ani",
+      "source": "Assets/AnimationClip/Mission_day_ani.anim",
+      "error": "animation pilot does not support non-empty m_FloatCurves"
+    }
+  ]
+}

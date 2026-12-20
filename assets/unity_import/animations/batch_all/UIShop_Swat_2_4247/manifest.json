@@ -1,0 +1,65 @@
+{
+  "source_asset": "Assets/Scene/Projects/UINew/Scenes/UIShop.unity",
+  "game_object": "Swat_2",
+  "component_file_id": "4247",
+  "skeleton_glb": "assets/unity_import/animations/batch_all/_skeletons/UIShop_Swat_2_4247.glb",
+  "allow_unbound_curves": true,
+  "clip_count": 4,
+  "converted_count": 4,
+  "failure_count": 0,
+  "exports": [
+    {
+      "name": "Idle01",
+      "guid": "92deb692a1e0e3d4b8e6e9dd606128e4",
+      "source": "Assets/AnimationClip/4/Idle01.anim",
+      "output": "assets/unity_import/animations/batch_all/UIShop_Swat_2_4247/Swat_2_Idle01.glb",
+      "report": "assets/unity_import/animations/batch_all/UIShop_Swat_2_4247/swat_2_idle01_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 66,
+      "event_count": 0,
+      "duration": 2.0
+    },
+    {
+      "name": "Idle02",
+      "guid": "694b78553b4b9e64da5b6d1c6971791f",
+      "source": "Assets/AnimationClip/2/Idle02.anim",
+      "output": "assets/unity_import/animations/batch_all/UIShop_Swat_2_4247/Swat_2_Idle02.glb",
+      "report": "assets/unity_import/animations/batch_all/UIShop_Swat_2_4247/swat_2_idle02_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 66,
+      "event_count": 0,
+      "duration": 6.666667
+    },
+    {
+      "name": "Idle03",
+      "guid": "effaf5360bf0c3946b36110e54b54335",
+      "source": "Assets/AnimationClip/Idle03.anim",
+      "output": "assets/unity_import/animations/batch_all/UIShop_Swat_2_4247/Swat_2_Idle03.glb",
+      "report": "assets/unity_import/animations/batch_all/UIShop_Swat_2_4247/swat_2_idle03_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 66,
+      "event_count": 1,
+      "duration": 1.5000001
+    },
+    {
+      "name": "Idle04",
+      "guid": "6245be29692617344a927ecb1a64351f",
+      "source": "Assets/AnimationClip/4/Idle04.anim",
+      "output": "assets/unity_import/animations/batch_all/UIShop_Swat_2_4247/Swat_2_Idle04.glb",
+      "report": "assets/unity_import/animations/batch_all/UIShop_Swat_2_4247/swat_2_idle04_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 66,
+      "event_count": 0,
+      "duration": 1.0
+    }
+  ],
+  "failures": []
+}

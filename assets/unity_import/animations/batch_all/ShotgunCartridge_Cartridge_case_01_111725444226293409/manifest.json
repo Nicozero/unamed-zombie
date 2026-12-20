@@ -1,0 +1,52 @@
+{
+  "source_asset": "Assets/PrefabInstance/ShotgunCartridge.prefab",
+  "game_object": "Cartridge_case_01",
+  "component_file_id": "111725444226293409",
+  "skeleton_glb": "assets/unity_import/animations/batch_all/_skeletons/ShotgunCartridge_Cartridge_case_01_111725444226293409.glb",
+  "allow_unbound_curves": true,
+  "clip_count": 3,
+  "converted_count": 3,
+  "failure_count": 0,
+  "exports": [
+    {
+      "name": "01",
+      "guid": "2254b49fbd9d59f4796f313ee6c578cf",
+      "source": "Assets/AnimationClip/3/01.anim",
+      "output": "assets/unity_import/animations/batch_all/ShotgunCartridge_Cartridge_case_01_111725444226293409/Cartridge_case_01_01.glb",
+      "report": "assets/unity_import/animations/batch_all/ShotgunCartridge_Cartridge_case_01_111725444226293409/cartridge_case_01_01_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 6,
+      "event_count": 0,
+      "duration": 1.0
+    },
+    {
+      "name": "02",
+      "guid": "60c9206c126da004080037466dd24a70",
+      "source": "Assets/AnimationClip/0/02.anim",
+      "output": "assets/unity_import/animations/batch_all/ShotgunCartridge_Cartridge_case_01_111725444226293409/Cartridge_case_01_02.glb",
+      "report": "assets/unity_import/animations/batch_all/ShotgunCartridge_Cartridge_case_01_111725444226293409/cartridge_case_01_02_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 6,
+      "event_count": 0,
+      "duration": 1.0
+    },
+    {
+      "name": "03",
+      "guid": "42334df4c19de4842a7f981161172ede",
+      "source": "Assets/AnimationClip/0/03.anim",
+      "output": "assets/unity_import/animations/batch_all/ShotgunCartridge_Cartridge_case_01_111725444226293409/Cartridge_case_01_03.glb",
+      "report": "assets/unity_import/animations/batch_all/ShotgunCartridge_Cartridge_case_01_111725444226293409/cartridge_case_01_03_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 6,
+      "event_count": 0,
+      "duration": 1.0
+    }
+  ],
+  "failures": []
+}

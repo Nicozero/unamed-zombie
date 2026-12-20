@@ -1,0 +1,47 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/Scene/Projects/UINew/Scenes/UIShop.unity",
+      "component_file_id": "4251",
+      "game_object_file_id": "1612",
+      "game_object_name": "Swat_3",
+      "enabled": true,
+      "play_automatically": true,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 1,
+      "default_clip": null,
+      "available_clip_count": 4,
+      "clip_references": [
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "92deb692a1e0e3d4b8e6e9dd606128e4",
+          "source": "Assets/AnimationClip/4/Idle01.anim",
+          "name": "Idle01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "694b78553b4b9e64da5b6d1c6971791f",
+          "source": "Assets/AnimationClip/2/Idle02.anim",
+          "name": "Idle02"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "effaf5360bf0c3946b36110e54b54335",
+          "source": "Assets/AnimationClip/Idle03.anim",
+          "name": "Idle03"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "6245be29692617344a927ecb1a64351f",
+          "source": "Assets/AnimationClip/4/Idle04.anim",
+          "name": "Idle04"
+        }
+      ]
+    }
+  ]
+}

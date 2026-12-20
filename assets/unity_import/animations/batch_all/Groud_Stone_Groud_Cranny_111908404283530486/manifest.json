@@ -1,0 +1,26 @@
+{
+  "source_asset": "Assets/PrefabInstance/Groud_Stone.prefab",
+  "game_object": "Groud_Cranny",
+  "component_file_id": "111908404283530486",
+  "skeleton_glb": "assets/unity_import/animations/batch_all/_skeletons/Groud_Stone_Groud_Cranny_111908404283530486.glb",
+  "allow_unbound_curves": true,
+  "clip_count": 1,
+  "converted_count": 1,
+  "failure_count": 0,
+  "exports": [
+    {
+      "name": "01",
+      "guid": "f21f9dc8601a84d449b1b34df0d2678f",
+      "source": "Assets/AnimationClip/1/01.anim",
+      "output": "assets/unity_import/animations/batch_all/Groud_Stone_Groud_Cranny_111908404283530486/Groud_Cranny_01.glb",
+      "report": "assets/unity_import/animations/batch_all/Groud_Stone_Groud_Cranny_111908404283530486/groud_cranny_01_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 24,
+      "event_count": 0,
+      "duration": 1.0
+    }
+  ],
+  "failures": []
+}

@@ -1,0 +1,18 @@
+{
+  "source_asset": "Assets/PrefabInstance/SceneBaseCoop.prefab",
+  "game_object": "button_n",
+  "component_file_id": "111841131891852606",
+  "skeleton_glb": "assets/unity_import/animations/batch_all/_skeletons/SceneBaseCoop_button_n_111841131891852606.glb",
+  "allow_unbound_curves": true,
+  "clip_count": 1,
+  "converted_count": 0,
+  "failure_count": 1,
+  "exports": [],
+  "failures": [
+    {
+      "name": "bullet_button_eff",
+      "source": "Assets/AnimationClip/bullet_button_eff.anim",
+      "error": "animation pilot does not support non-empty m_FloatCurves"
+    }
+  ]
+}

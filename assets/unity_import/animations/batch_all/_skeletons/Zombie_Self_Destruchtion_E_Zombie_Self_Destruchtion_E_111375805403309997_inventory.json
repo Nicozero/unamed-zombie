@@ -1,0 +1,68 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/PrefabInstance/Zombie_Self_Destruchtion_E.prefab",
+      "component_file_id": "111375805403309997",
+      "game_object_file_id": "1865939485205114",
+      "game_object_name": "Zombie_Self_Destruchtion_E",
+      "enabled": true,
+      "play_automatically": false,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 0,
+      "default_clip": null,
+      "available_clip_count": 7,
+      "clip_references": [
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "8f38ef6cc211bba4aa2c89617bff4489",
+          "source": "Assets/AnimationClip/0/Damage01.anim",
+          "name": "Damage01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "815576d314036874d9a76e1d0ce518c9",
+          "source": "Assets/AnimationClip/Damage_OT01.anim",
+          "name": "Damage_OT01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "05ea0c1d90735ab4288d881f176ab53f",
+          "source": "Assets/AnimationClip/0/Death01.anim",
+          "name": "Death01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "a5fca95336bab1e4abd96d952b8574b9",
+          "source": "Assets/AnimationClip/Explode01.anim",
+          "name": "Explode01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "8e80b1410779524418c5bb2a4e9c372b",
+          "source": "Assets/AnimationClip/Forward01.anim",
+          "name": "Forward01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "65a29b9611456ef49b91872cdb162d19",
+          "source": "Assets/AnimationClip/Forward_SpeedUP01.anim",
+          "name": "Forward_SpeedUP01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "d5e59f037c5f1ba4b89f88ac071aeee8",
+          "source": "Assets/AnimationClip/Show01.anim",
+          "name": "Show01"
+        }
+      ]
+    }
+  ]
+}

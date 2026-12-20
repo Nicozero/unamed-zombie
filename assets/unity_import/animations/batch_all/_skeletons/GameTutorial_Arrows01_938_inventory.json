@@ -1,0 +1,26 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/Scene/Scenes/GameTutorial.unity",
+      "component_file_id": "938",
+      "game_object_file_id": "29",
+      "game_object_name": "Arrows01",
+      "enabled": true,
+      "play_automatically": true,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 0,
+      "default_clip": null,
+      "available_clip_count": 1,
+      "clip_references": [
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "5004e3557097012409ca5e059e328416",
+          "source": "Assets/AnimationClip/01.anim",
+          "name": "01"
+        }
+      ]
+    }
+  ]
+}

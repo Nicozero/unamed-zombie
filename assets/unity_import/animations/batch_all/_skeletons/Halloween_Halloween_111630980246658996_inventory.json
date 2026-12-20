@@ -1,0 +1,103 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/PrefabInstance/Halloween.prefab",
+      "component_file_id": "111630980246658996",
+      "game_object_file_id": "1864583468083862",
+      "game_object_name": "Halloween",
+      "enabled": true,
+      "play_automatically": true,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 0,
+      "default_clip": null,
+      "available_clip_count": 12,
+      "clip_references": [
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "afde1396e5a761549bea9afb16e8880c",
+          "source": "Assets/AnimationClip/Zombie_Hook_Demon_Attack01.anim",
+          "name": "Zombie_Hook_Demon_Attack01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "4103b2cda97866742967447b68a1734f",
+          "source": "Assets/AnimationClip/Zombie_Hook_Demon_Attack02_01.anim",
+          "name": "Zombie_Hook_Demon_Attack02_01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "8b2ada03870eec34780b8d7dcd24dae7",
+          "source": "Assets/AnimationClip/Zombie_Hook_Demon_Attack03.anim",
+          "name": "Zombie_Hook_Demon_Attack03"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "92d06d0a815a3b843b3562bf648e581a",
+          "source": "Assets/AnimationClip/Zombie_Hook_Demon_Bellow01.anim",
+          "name": "Zombie_Hook_Demon_Bellow01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "ac241e3ddfdd26e40aa5e23ef198c295",
+          "source": "Assets/AnimationClip/Zombie_Hook_Demon_Damage01.anim",
+          "name": "Zombie_Hook_Demon_Damage01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "5c2f241003d2ebe49be4f34ea83a78f5",
+          "source": "Assets/AnimationClip/Zombie_Hook_Demon_Damage02.anim",
+          "name": "Zombie_Hook_Demon_Damage02"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "6757a0c8cb7618240b0206b3e8ba432b",
+          "source": "Assets/AnimationClip/Zombie_Hook_Demon_Damage03.anim",
+          "name": "Zombie_Hook_Demon_Damage03"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "b70aadb42b0a2084f9f1dba6e59c9988",
+          "source": "Assets/AnimationClip/Zombie_Hook_Demon_Death01.anim",
+          "name": "Zombie_Hook_Demon_Death01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "6d59e3ba2e6cb5843910fc5c2ae24ba2",
+          "source": "Assets/AnimationClip/Zombie_Hook_Demon_Idle01.anim",
+          "name": "Zombie_Hook_Demon_Idle01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "f1575f7f8600fbe4b8ec62e7c5a7774b",
+          "source": "Assets/AnimationClip/Zombie_Hook_Demon_Run01.anim",
+          "name": "Zombie_Hook_Demon_Run01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "a99d397bd8dbd4a48bb7fb8cb04b3474",
+          "source": "Assets/AnimationClip/Zombie_Hook_Demon_Show01.anim",
+          "name": "Zombie_Hook_Demon_Show01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "953c046d5d04d3a45926e574c425ba7e",
+          "source": "Assets/AnimationClip/Zombie_Hook_Demon_Show02.anim",
+          "name": "Zombie_Hook_Demon_Show02"
+        }
+      ]
+    }
+  ]
+}

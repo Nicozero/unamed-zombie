@@ -1,0 +1,26 @@
+{
+  "source_asset": "Assets/Scene/Projects/UINew/Scenes/UIShop.unity",
+  "game_object": "Avatar_Swat_02_H_C_Skin",
+  "component_file_id": "4240",
+  "skeleton_glb": "assets/unity_import/animations/batch_all/_skeletons/UIShop_Avatar_Swat_02_H_C_Skin_4240.glb",
+  "allow_unbound_curves": true,
+  "clip_count": 1,
+  "converted_count": 1,
+  "failure_count": 0,
+  "exports": [
+    {
+      "name": "Idle03",
+      "guid": "f653969012406d1448d7ed94e5bae56f",
+      "source": "Assets/AnimationClip/0/Idle03.anim",
+      "output": "assets/unity_import/animations/batch_all/UIShop_Avatar_Swat_02_H_C_Skin_4240/Avatar_Swat_02_H_C_Skin_Idle03.glb",
+      "report": "assets/unity_import/animations/batch_all/UIShop_Avatar_Swat_02_H_C_Skin_4240/avatar_swat_02_h_c_skin_idle03_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 3,
+      "event_count": 0,
+      "duration": 1.0
+    }
+  ],
+  "failures": []
+}

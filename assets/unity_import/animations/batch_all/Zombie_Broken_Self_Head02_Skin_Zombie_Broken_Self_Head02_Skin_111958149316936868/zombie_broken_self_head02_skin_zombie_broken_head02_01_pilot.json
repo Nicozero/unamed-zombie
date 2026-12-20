@@ -1,0 +1,114 @@
+{
+  "source_clip": "Assets/AnimationClip/Zombie_Broken_Head02_01.anim",
+  "clip_guid": "03c718616442e4b4d931c8c261b92339",
+  "clip_name": "Zombie_Broken_Head02_01",
+  "duration": 1.0,
+  "sample_rate": 30.0,
+  "clip_wrap_mode": 0,
+  "loop_time": false,
+  "event_count": 0,
+  "events": [],
+  "track_count": 0,
+  "source_curve_count": 15,
+  "source_key_count": 285,
+  "key_count": 0,
+  "unbound_curve_count": 15,
+  "unbound_key_count": 285,
+  "constant_curve_count": 0,
+  "animated_curve_count": 0,
+  "animated_path_count": 0,
+  "animated_paths": [],
+  "unbound_curves": [
+    {
+      "unity_path": "Dummy_Head_Broken_ALL/Dummy_Head_Broken_01",
+      "target_path": "translation",
+      "source_key_count": 19
+    },
+    {
+      "unity_path": "Dummy_Head_Broken_ALL/Dummy_Head_Broken_02",
+      "target_path": "translation",
+      "source_key_count": 19
+    },
+    {
+      "unity_path": "Dummy_Head_Broken_ALL/Dummy_Head_Broken_03",
+      "target_path": "translation",
+      "source_key_count": 19
+    },
+    {
+      "unity_path": "Dummy_Head_Broken_ALL/Dummy_Head_Broken_04",
+      "target_path": "translation",
+      "source_key_count": 19
+    },
+    {
+      "unity_path": "Dummy_Head_Broken_ALL/Dummy_Head_Broken_05",
+      "target_path": "translation",
+      "source_key_count": 19
+    },
+    {
+      "unity_path": "Dummy_Head_Broken_ALL/Dummy_Head_Broken_01",
+      "target_path": "rotation",
+      "source_key_count": 19
+    },
+    {
+      "unity_path": "Dummy_Head_Broken_ALL/Dummy_Head_Broken_02",
+      "target_path": "rotation",
+      "source_key_count": 19
+    },
+    {
+      "unity_path": "Dummy_Head_Broken_ALL/Dummy_Head_Broken_03",
+      "target_path": "rotation",
+      "source_key_count": 19
+    },
+    {
+      "unity_path": "Dummy_Head_Broken_ALL/Dummy_Head_Broken_04",
+      "target_path": "rotation",
+      "source_key_count": 19
+    },
+    {
+      "unity_path": "Dummy_Head_Broken_ALL/Dummy_Head_Broken_05",
+      "target_path": "rotation",
+      "source_key_count": 19
+    },
+    {
+      "unity_path": "Dummy_Head_Broken_ALL/Dummy_Head_Broken_01",
+      "target_path": "scale",
+      "source_key_count": 19
+    },
+    {
+      "unity_path": "Dummy_Head_Broken_ALL/Dummy_Head_Broken_02",
+      "target_path": "scale",
+      "source_key_count": 19
+    },
+    {
+      "unity_path": "Dummy_Head_Broken_ALL/Dummy_Head_Broken_03",
+      "target_path": "scale",
+      "source_key_count": 19
+    },
+    {
+      "unity_path": "Dummy_Head_Broken_ALL/Dummy_Head_Broken_04",
+      "target_path": "scale",
+      "source_key_count": 19
+    },
+    {
+      "unity_path": "Dummy_Head_Broken_ALL/Dummy_Head_Broken_05",
+      "target_path": "scale",
+      "source_key_count": 19
+    }
+  ],
+  "allow_unbound_curves": true,
+  "interpolation_counts": {
+    "CUBICSPLINE": 0,
+    "LINEAR": 0
+  },
+  "node_path_bindings": [],
+  "glb_validation": {
+    "glb_bytes": 5212,
+    "animation_count": 1,
+    "track_count": 0,
+    "node_count": 14,
+    "animation_root_node": 1,
+    "has_skin": false,
+    "animation_channels_valid": true
+  },
+  "output": "assets/unity_import/animations/batch_all/Zombie_Broken_Self_Head02_Skin_Zombie_Broken_Self_Head02_Skin_111958149316936868/Zombie_Broken_Self_Head02_Skin_Zombie_Broken_Head02_01.glb"
+}

@@ -1,0 +1,36 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/PrefabInstance/Zombie_Nurse_Broken.prefab",
+      "component_file_id": "111193589772699284",
+      "game_object_file_id": "1042258610843575",
+      "game_object_name": "Zombie_Nurse_Broken",
+      "enabled": true,
+      "play_automatically": true,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 0,
+      "default_clip": {
+        "file_id": 7400000,
+        "guid": "9b91e0ee0e5ccb148a8557adc042a682"
+      },
+      "available_clip_count": 1,
+      "clip_references": [
+        {
+          "role": "default_clip",
+          "file_id": 7400000,
+          "guid": "9b91e0ee0e5ccb148a8557adc042a682",
+          "source": "Assets/AnimationClip/Zombie_Broken_Body.anim",
+          "name": "Zombie_Broken_Body"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "9b91e0ee0e5ccb148a8557adc042a682",
+          "source": "Assets/AnimationClip/Zombie_Broken_Body.anim",
+          "name": "Zombie_Broken_Body"
+        }
+      ]
+    }
+  ]
+}

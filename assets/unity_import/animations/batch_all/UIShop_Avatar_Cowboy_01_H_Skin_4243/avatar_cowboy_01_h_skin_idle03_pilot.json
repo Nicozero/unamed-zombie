@@ -1,0 +1,99 @@
+{
+  "source_clip": "Assets/AnimationClip/5/Idle03.anim",
+  "clip_guid": "e15be26da2ca948498f3dd50a7d69901",
+  "clip_name": "Idle03",
+  "duration": 5.333334,
+  "sample_rate": 30.0,
+  "clip_wrap_mode": 0,
+  "loop_time": false,
+  "event_count": 0,
+  "events": [],
+  "track_count": 0,
+  "source_curve_count": 12,
+  "source_key_count": 1932,
+  "key_count": 0,
+  "unbound_curve_count": 12,
+  "unbound_key_count": 1932,
+  "constant_curve_count": 0,
+  "animated_curve_count": 0,
+  "animated_path_count": 0,
+  "animated_paths": [],
+  "unbound_curves": [
+    {
+      "unity_path": "Cowboy_01_All",
+      "target_path": "translation",
+      "source_key_count": 161
+    },
+    {
+      "unity_path": "Cowboy_01_All/Cowboy_01_Root",
+      "target_path": "translation",
+      "source_key_count": 161
+    },
+    {
+      "unity_path": "Cowboy_01_All/Cowboy_01_Root/Cowboy_01_C00",
+      "target_path": "translation",
+      "source_key_count": 161
+    },
+    {
+      "unity_path": "Cowboy_01_All/Cowboy_01_Root/Cowboy_01_C00/Cowboy_01_C01",
+      "target_path": "translation",
+      "source_key_count": 161
+    },
+    {
+      "unity_path": "Cowboy_01_All",
+      "target_path": "rotation",
+      "source_key_count": 161
+    },
+    {
+      "unity_path": "Cowboy_01_All/Cowboy_01_Root",
+      "target_path": "rotation",
+      "source_key_count": 161
+    },
+    {
+      "unity_path": "Cowboy_01_All/Cowboy_01_Root/Cowboy_01_C00",
+      "target_path": "rotation",
+      "source_key_count": 161
+    },
+    {
+      "unity_path": "Cowboy_01_All/Cowboy_01_Root/Cowboy_01_C00/Cowboy_01_C01",
+      "target_path": "rotation",
+      "source_key_count": 161
+    },
+    {
+      "unity_path": "Cowboy_01_All",
+      "target_path": "scale",
+      "source_key_count": 161
+    },
+    {
+      "unity_path": "Cowboy_01_All/Cowboy_01_Root",
+      "target_path": "scale",
+      "source_key_count": 161
+    },
+    {
+      "unity_path": "Cowboy_01_All/Cowboy_01_Root/Cowboy_01_C00",
+      "target_path": "scale",
+      "source_key_count": 161
+    },
+    {
+      "unity_path": "Cowboy_01_All/Cowboy_01_Root/Cowboy_01_C00/Cowboy_01_C01",
+      "target_path": "scale",
+      "source_key_count": 161
+    }
+  ],
+  "allow_unbound_curves": true,
+  "interpolation_counts": {
+    "CUBICSPLINE": 0,
+    "LINEAR": 0
+  },
+  "node_path_bindings": [],
+  "glb_validation": {
+    "glb_bytes": 4376,
+    "animation_count": 1,
+    "track_count": 0,
+    "node_count": 9,
+    "animation_root_node": 1,
+    "has_skin": false,
+    "animation_channels_valid": true
+  },
+  "output": "assets/unity_import/animations/batch_all/UIShop_Avatar_Cowboy_01_H_Skin_4243/Avatar_Cowboy_01_H_Skin_Idle03.glb"
+}

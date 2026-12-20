@@ -1,0 +1,39 @@
+{
+  "source_asset": "Assets/PrefabInstance/Boss_FatCook.prefab",
+  "game_object": "Zombie_FatCook_H_Scart_Skin",
+  "component_file_id": "111201228190693384",
+  "skeleton_glb": "assets/unity_import/animations/batch_all/_skeletons/Boss_FatCook_Zombie_FatCook_H_Scart_Skin_111201228190693384.glb",
+  "allow_unbound_curves": true,
+  "clip_count": 2,
+  "converted_count": 2,
+  "failure_count": 0,
+  "exports": [
+    {
+      "name": "Fast",
+      "guid": "8eccaf9ad739f1e4297fc630db9d500d",
+      "source": "Assets/AnimationClip/Fast.anim",
+      "output": "assets/unity_import/animations/batch_all/Boss_FatCook_Zombie_FatCook_H_Scart_Skin_111201228190693384/Zombie_FatCook_H_Scart_Skin_Fast.glb",
+      "report": "assets/unity_import/animations/batch_all/Boss_FatCook_Zombie_FatCook_H_Scart_Skin_111201228190693384/zombie_fatcook_h_scart_skin_fast_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 15,
+      "event_count": 0,
+      "duration": 1.0
+    },
+    {
+      "name": "Slow",
+      "guid": "6f172e930edcd564d8a0c3776cd0bd0b",
+      "source": "Assets/AnimationClip/Slow.anim",
+      "output": "assets/unity_import/animations/batch_all/Boss_FatCook_Zombie_FatCook_H_Scart_Skin_111201228190693384/Zombie_FatCook_H_Scart_Skin_Slow.glb",
+      "report": "assets/unity_import/animations/batch_all/Boss_FatCook_Zombie_FatCook_H_Scart_Skin_111201228190693384/zombie_fatcook_h_scart_skin_slow_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 15,
+      "event_count": 0,
+      "duration": 1.3000001
+    }
+  ],
+  "failures": []
+}

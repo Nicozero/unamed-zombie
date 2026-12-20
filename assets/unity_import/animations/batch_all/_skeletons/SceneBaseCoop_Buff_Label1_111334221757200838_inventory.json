@@ -1,0 +1,26 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/PrefabInstance/SceneBaseCoop.prefab",
+      "component_file_id": "111334221757200838",
+      "game_object_file_id": "1501968936793657",
+      "game_object_name": "Buff_Label1",
+      "enabled": true,
+      "play_automatically": false,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 0,
+      "default_clip": null,
+      "available_clip_count": 1,
+      "clip_references": [
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "3237f0f3a553f674daaced634aa927db",
+          "source": "Assets/AnimationClip/buff_label_eff.anim",
+          "name": "buff_label_eff"
+        }
+      ]
+    }
+  ]
+}

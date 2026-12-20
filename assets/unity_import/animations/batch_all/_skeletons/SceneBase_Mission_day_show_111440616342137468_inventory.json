@@ -1,0 +1,26 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/PrefabInstance/SceneBase.prefab",
+      "component_file_id": "111440616342137468",
+      "game_object_file_id": "1626577814675313",
+      "game_object_name": "Mission_day_show",
+      "enabled": true,
+      "play_automatically": false,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 0,
+      "default_clip": null,
+      "available_clip_count": 1,
+      "clip_references": [
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "126fca96ca126fa43a2efd942b1debee",
+          "source": "Assets/AnimationClip/Mission_day_ani.anim",
+          "name": "Mission_day_ani"
+        }
+      ]
+    }
+  ]
+}

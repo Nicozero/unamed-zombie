@@ -1,0 +1,113 @@
+{
+  "source_asset": "Assets/PrefabInstance/Wrestler_E.prefab",
+  "game_object": "Wrestler_E",
+  "component_file_id": "111756896657387028",
+  "skeleton_glb": "assets/unity_import/animations/batch_all/_skeletons/Wrestler_E_Wrestler_E_111756896657387028.glb",
+  "allow_unbound_curves": true,
+  "clip_count": 20,
+  "converted_count": 0,
+  "failure_count": 20,
+  "exports": [],
+  "failures": [
+    {
+      "name": "Zombie_Wrestler_Attack01_01",
+      "source": "Assets/AnimationClip/Zombie_Wrestler_Attack01_01.anim",
+      "error": "duplicate glTF joint path 'Wrestler_E/fatcook_houjiao/Particle System'"
+    },
+    {
+      "name": "Zombie_Wrestler_Attack01_02",
+      "source": "Assets/AnimationClip/Zombie_Wrestler_Attack01_02.anim",
+      "error": "duplicate glTF joint path 'Wrestler_E/fatcook_houjiao/Particle System'"
+    },
+    {
+      "name": "Zombie_Wrestler_Attack01_03",
+      "source": "Assets/AnimationClip/Zombie_Wrestler_Attack01_03.anim",
+      "error": "duplicate glTF joint path 'Wrestler_E/fatcook_houjiao/Particle System'"
+    },
+    {
+      "name": "Zombie_Wrestler_Attack01_04",
+      "source": "Assets/AnimationClip/Zombie_Wrestler_Attack01_04.anim",
+      "error": "animation pilot does not support non-empty m_FloatCurves"
+    },
+    {
+      "name": "Zombie_Wrestler_Attack01_05",
+      "source": "Assets/AnimationClip/Zombie_Wrestler_Attack01_05.anim",
+      "error": "duplicate glTF joint path 'Wrestler_E/fatcook_houjiao/Particle System'"
+    },
+    {
+      "name": "Zombie_Wrestler_Attack02_01",
+      "source": "Assets/AnimationClip/Zombie_Wrestler_Attack02_01.anim",
+      "error": "duplicate glTF joint path 'Wrestler_E/fatcook_houjiao/Particle System'"
+    },
+    {
+      "name": "Zombie_Wrestler_Attack02_02",
+      "source": "Assets/AnimationClip/Zombie_Wrestler_Attack02_02.anim",
+      "error": "duplicate glTF joint path 'Wrestler_E/fatcook_houjiao/Particle System'"
+    },
+    {
+      "name": "Zombie_Wrestler_Attack02_03",
+      "source": "Assets/AnimationClip/Zombie_Wrestler_Attack02_03.anim",
+      "error": "duplicate glTF joint path 'Wrestler_E/fatcook_houjiao/Particle System'"
+    },
+    {
+      "name": "Zombie_Wrestler_Attack03_01",
+      "source": "Assets/AnimationClip/Zombie_Wrestler_Attack03_01.anim",
+      "error": "duplicate glTF joint path 'Wrestler_E/fatcook_houjiao/Particle System'"
+    },
+    {
+      "name": "Zombie_Wrestler_Attack03_02",
+      "source": "Assets/AnimationClip/Zombie_Wrestler_Attack03_02.anim",
+      "error": "duplicate glTF joint path 'Wrestler_E/fatcook_houjiao/Particle System'"
+    },
+    {
+      "name": "Zombie_Wrestler_Attack03_03",
+      "source": "Assets/AnimationClip/Zombie_Wrestler_Attack03_03.anim",
+      "error": "duplicate glTF joint path 'Wrestler_E/fatcook_houjiao/Particle System'"
+    },
+    {
+      "name": "Zombie_Wrestler_Bellow01",
+      "source": "Assets/AnimationClip/Zombie_Wrestler_Bellow01.anim",
+      "error": "duplicate glTF joint path 'Wrestler_E/fatcook_houjiao/Particle System'"
+    },
+    {
+      "name": "Zombie_Wrestler_Damage01",
+      "source": "Assets/AnimationClip/Zombie_Wrestler_Damage01.anim",
+      "error": "duplicate glTF joint path 'Wrestler_E/fatcook_houjiao/Particle System'"
+    },
+    {
+      "name": "Zombie_Wrestler_Damage02",
+      "source": "Assets/AnimationClip/Zombie_Wrestler_Damage02.anim",
+      "error": "duplicate glTF joint path 'Wrestler_E/fatcook_houjiao/Particle System'"
+    },
+    {
+      "name": "Zombie_Wrestler_Damage03",
+      "source": "Assets/AnimationClip/Zombie_Wrestler_Damage03.anim",
+      "error": "duplicate glTF joint path 'Wrestler_E/fatcook_houjiao/Particle System'"
+    },
+    {
+      "name": "Zombie_Wrestler_Death01",
+      "source": "Assets/AnimationClip/Zombie_Wrestler_Death01.anim",
+      "error": "duplicate glTF joint path 'Wrestler_E/fatcook_houjiao/Particle System'"
+    },
+    {
+      "name": "Zombie_Wrestler_Idle01",
+      "source": "Assets/AnimationClip/Zombie_Wrestler_Idle01.anim",
+      "error": "duplicate glTF joint path 'Wrestler_E/fatcook_houjiao/Particle System'"
+    },
+    {
+      "name": "Zombie_Wrestler_Run01",
+      "source": "Assets/AnimationClip/Zombie_Wrestler_Run01.anim",
+      "error": "duplicate glTF joint path 'Wrestler_E/fatcook_houjiao/Particle System'"
+    },
+    {
+      "name": "Zombie_Wrestler_Show01",
+      "source": "Assets/AnimationClip/Zombie_Wrestler_Show01.anim",
+      "error": "duplicate glTF joint path 'Wrestler_E/fatcook_houjiao/Particle System'"
+    },
+    {
+      "name": "Zombie_Wrestler_Show02",
+      "source": "Assets/AnimationClip/Zombie_Wrestler_Show02.anim",
+      "error": "duplicate glTF joint path 'Wrestler_E/fatcook_houjiao/Particle System'"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/PrefabInstance/BaseballRobot.prefab",
+      "component_file_id": "111182881080125976",
+      "game_object_file_id": "1931435089573888",
+      "game_object_name": "BaseballRobot",
+      "enabled": true,
+      "play_automatically": false,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 0,
+      "default_clip": null,
+      "available_clip_count": 2,
+      "clip_references": [
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "69550c54ea5741d4b83b4e6f74f1065a",
+          "source": "Assets/AnimationClip/Skill_Mike_01_01_Attack01.anim",
+          "name": "Skill_Mike_01_01_Attack01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "740766b67f720494da83981ae4f7d804",
+          "source": "Assets/AnimationClip/Skill_Mike_01_01_Place01.anim",
+          "name": "Skill_Mike_01_01_Place01"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/PrefabInstance/Zombie_Cowboy_E.prefab",
+      "component_file_id": "111744483610777570",
+      "game_object_file_id": "1247782970307376",
+      "game_object_name": "Ice_Body_Broken",
+      "enabled": true,
+      "play_automatically": false,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 0,
+      "default_clip": null,
+      "available_clip_count": 1,
+      "clip_references": [
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "ba7863ae3b9f32c48af8cad9ef7e5534",
+          "source": "Assets/AnimationClip/Broken01.anim",
+          "name": "Broken01"
+        }
+      ]
+    }
+  ]
+}

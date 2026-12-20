@@ -1,0 +1,18 @@
+{
+  "source_asset": "Assets/PrefabInstance/miantuan_attack_G.prefab",
+  "game_object": "nianpian",
+  "component_file_id": "111157200159023347",
+  "skeleton_glb": "assets/unity_import/animations/batch_all/_skeletons/miantuan_attack_G_nianpian_111157200159023347.glb",
+  "allow_unbound_curves": true,
+  "clip_count": 1,
+  "converted_count": 0,
+  "failure_count": 1,
+  "exports": [],
+  "failures": [
+    {
+      "name": "nianpian",
+      "source": "Assets/AnimationClip/nianpian.anim",
+      "error": "animation pilot does not support non-empty m_FloatCurves"
+    }
+  ]
+}

@@ -1,0 +1,483 @@
+{
+  "source_asset": "Assets/PrefabInstance/Mike_2_0.prefab",
+  "game_object": "Mike_2_0",
+  "component_file_id": "111895098863381504",
+  "skeleton_glb": "assets/unity_import/animations/batch_all/_skeletons/Mike_2_0_Mike_2_0_111895098863381504.glb",
+  "allow_unbound_curves": true,
+  "clip_count": 94,
+  "converted_count": 0,
+  "failure_count": 94,
+  "exports": [],
+  "failures": [
+    {
+      "name": "AK_LowerBody_Idle01",
+      "source": "Assets/AnimationClip/AK_LowerBody_Idle01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "AK_LowerBody_Reload01",
+      "source": "Assets/AnimationClip/AK_LowerBody_Reload01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "AK_LowerBody_Shiftweapon01",
+      "source": "Assets/AnimationClip/AK_LowerBody_Shiftweapon01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "AK_LowerBody_Shooting01",
+      "source": "Assets/AnimationClip/AK_LowerBody_Shooting01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "AK_UpperBody_Idle01",
+      "source": "Assets/AnimationClip/AK_UpperBody_Idle01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "AK_UpperBody_Reload01",
+      "source": "Assets/AnimationClip/AK_UpperBody_Reload01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "AK_UpperBody_Run01",
+      "source": "Assets/AnimationClip/AK_UpperBody_Run01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "AK_UpperBody_Shiftweapon01",
+      "source": "Assets/AnimationClip/AK_UpperBody_Shiftweapon01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "AK_UpperBody_Shooting01",
+      "source": "Assets/AnimationClip/AK_UpperBody_Shooting01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "Avatar_Cowboy_Skill01",
+      "source": "Assets/AnimationClip/Avatar_Cowboy_Skill01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "Avatar_Mike_Skill01",
+      "source": "Assets/AnimationClip/Avatar_Mike_Skill01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "Avatar_Swat_Skill01",
+      "source": "Assets/AnimationClip/Avatar_Swat_Skill01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "Death01",
+      "source": "Assets/AnimationClip/Death01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "Electric_saw_Skill01",
+      "source": "Assets/AnimationClip/Electric_saw_Skill01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "Flame_LowerBody_Idle01",
+      "source": "Assets/AnimationClip/Flame_LowerBody_Idle01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "Flame_LowerBody_Shooting01",
+      "source": "Assets/AnimationClip/Flame_LowerBody_Shooting01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "Flame_UpperBody_Idle01",
+      "source": "Assets/AnimationClip/Flame_UpperBody_Idle01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "Flame_UpperBody_Run01",
+      "source": "Assets/AnimationClip/Flame_UpperBody_Run01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "Flame_UpperBody_Shiftweapon01",
+      "source": "Assets/AnimationClip/Flame_UpperBody_Shiftweapon01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "Flame_UpperBody_Shooting01",
+      "source": "Assets/AnimationClip/Flame_UpperBody_Shooting01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "GyoGun_LowerBody_Reload01",
+      "source": "Assets/AnimationClip/GyoGun_LowerBody_Reload01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "GyoGun_LowerBody_Shooting01",
+      "source": "Assets/AnimationClip/GyoGun_LowerBody_Shooting01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "GyoGun_UpperBody_Idle01",
+      "source": "Assets/AnimationClip/GyoGun_UpperBody_Idle01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "GyoGun_UpperBody_Reload01",
+      "source": "Assets/AnimationClip/GyoGun_UpperBody_Reload01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "GyoGun_UpperBody_Run01",
+      "source": "Assets/AnimationClip/GyoGun_UpperBody_Run01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "GyoGun_UpperBody_Shiftweapon01",
+      "source": "Assets/AnimationClip/GyoGun_UpperBody_Shiftweapon01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "GyoGun_UpperBody_Shooting01",
+      "source": "Assets/AnimationClip/GyoGun_UpperBody_Shooting01.anim",
+      "error": "'z'"
+    },
+    {
+      "name": "LaserGun_LowerBody_Idle01",
+      "source": "Assets/AnimationClip/LaserGun_LowerBody_Idle01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "LaserGun_LowerBody_Reload01",
+      "source": "Assets/AnimationClip/LaserGun_LowerBody_Reload01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "LaserGun_LowerBody_ShiftWeapon01",
+      "source": "Assets/AnimationClip/LaserGun_LowerBody_ShiftWeapon01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "LaserGun_LowerBody_Shooting01",
+      "source": "Assets/AnimationClip/LaserGun_LowerBody_Shooting01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "LaserGun_LowerBody_Shooting02",
+      "source": "Assets/AnimationClip/LaserGun_LowerBody_Shooting02.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "LaserGun_UpperBody_Idle01",
+      "source": "Assets/AnimationClip/LaserGun_UpperBody_Idle01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "LaserGun_UpperBody_Reload01",
+      "source": "Assets/AnimationClip/LaserGun_UpperBody_Reload01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "LaserGun_UpperBody_Run01",
+      "source": "Assets/AnimationClip/LaserGun_UpperBody_Run01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "LaserGun_UpperBody_Shiftweapon01",
+      "source": "Assets/AnimationClip/LaserGun_UpperBody_Shiftweapon01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "LaserGun_UpperBody_Shooting01",
+      "source": "Assets/AnimationClip/LaserGun_UpperBody_Shooting01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "LaserGun_UpperBody_Shooting02",
+      "source": "Assets/AnimationClip/LaserGun_UpperBody_Shooting02.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "Lower_body_Run01",
+      "source": "Assets/AnimationClip/Lower_body_Run01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "Lower_body_Run02",
+      "source": "Assets/AnimationClip/Lower_body_Run02.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "Lower_body_Run03",
+      "source": "Assets/AnimationClip/Lower_body_Run03.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "Lower_body_Run04",
+      "source": "Assets/AnimationClip/Lower_body_Run04.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "LowerBody_Avatar_Swat_Skill01",
+      "source": "Assets/AnimationClip/LowerBody_Avatar_Swat_Skill01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "LowerBody_Idle01",
+      "source": "Assets/AnimationClip/LowerBody_Idle01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "MP5_LowerBody_Idle01",
+      "source": "Assets/AnimationClip/MP5_LowerBody_Idle01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "MP5_LowerBody_Reload01",
+      "source": "Assets/AnimationClip/MP5_LowerBody_Reload01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "MP5_LowerBody_Shooting01",
+      "source": "Assets/AnimationClip/MP5_LowerBody_Shooting01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "MP5_UpperBody_Idle01",
+      "source": "Assets/AnimationClip/MP5_UpperBody_Idle01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "MP5_UpperBody_Reload01",
+      "source": "Assets/AnimationClip/MP5_UpperBody_Reload01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "MP5_UpperBody_Run01",
+      "source": "Assets/AnimationClip/MP5_UpperBody_Run01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "MP5_UpperBody_Shiftweapon01",
+      "source": "Assets/AnimationClip/MP5_UpperBody_Shiftweapon01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "MP5_UpperBody_Shooting01",
+      "source": "Assets/AnimationClip/MP5_UpperBody_Shooting01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "Rifle_Gatlin_LowerBody_Idle01",
+      "source": "Assets/AnimationClip/Rifle_Gatlin_LowerBody_Idle01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "Rifle_Gatlin_LowerBody_Reload01",
+      "source": "Assets/AnimationClip/Rifle_Gatlin_LowerBody_Reload01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "Rifle_Gatlin_LowerBody_Shooting01_a",
+      "source": "Assets/AnimationClip/Rifle_Gatlin_LowerBody_Shooting01_a.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "Rifle_Gatlin_LowerBody_Shooting01_b",
+      "source": "Assets/AnimationClip/Rifle_Gatlin_LowerBody_Shooting01_b.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "Rifle_Gatlin_LowerBody_Shooting01_c",
+      "source": "Assets/AnimationClip/Rifle_Gatlin_LowerBody_Shooting01_c.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "Rifle_Gatlin_UpperBody_Idle01",
+      "source": "Assets/AnimationClip/Rifle_Gatlin_UpperBody_Idle01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "Rifle_Gatlin_UpperBody_Reload01",
+      "source": "Assets/AnimationClip/Rifle_Gatlin_UpperBody_Reload01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "Rifle_Gatlin_UpperBody_Run01",
+      "source": "Assets/AnimationClip/Rifle_Gatlin_UpperBody_Run01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "Rifle_Gatlin_UpperBody_Shiftweapon01",
+      "source": "Assets/AnimationClip/Rifle_Gatlin_UpperBody_Shiftweapon01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "Rifle_Gatlin_UpperBody_Shooting01",
+      "source": "Assets/AnimationClip/Rifle_Gatlin_UpperBody_Shooting01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "Rifle_Gatlin_UpperBody_Shooting01_a",
+      "source": "Assets/AnimationClip/Rifle_Gatlin_UpperBody_Shooting01_a.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "Rifle_Gatlin_UpperBody_Shooting01_b",
+      "source": "Assets/AnimationClip/Rifle_Gatlin_UpperBody_Shooting01_b.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "Rifle_Gatlin_UpperBody_Shooting01_c",
+      "source": "Assets/AnimationClip/Rifle_Gatlin_UpperBody_Shooting01_c.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "RPG_LowerBody_Idle01",
+      "source": "Assets/AnimationClip/RPG_LowerBody_Idle01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "RPG_LowerBody_Reload01",
+      "source": "Assets/AnimationClip/RPG_LowerBody_Reload01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "RPG_LowerBody_Shooting01",
+      "source": "Assets/AnimationClip/RPG_LowerBody_Shooting01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "RPG_UpperBody_Idle01",
+      "source": "Assets/AnimationClip/RPG_UpperBody_Idle01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "RPG_UpperBody_Reload01",
+      "source": "Assets/AnimationClip/RPG_UpperBody_Reload01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "RPG_UpperBody_Run01",
+      "source": "Assets/AnimationClip/RPG_UpperBody_Run01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "RPG_UpperBody_Shiftweapon01",
+      "source": "Assets/AnimationClip/RPG_UpperBody_Shiftweapon01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "RPG_UpperBody_Shooting01",
+      "source": "Assets/AnimationClip/RPG_UpperBody_Shooting01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "UpperBody_Avatar_Doctor_Skill01",
+      "source": "Assets/AnimationClip/UpperBody_Avatar_Doctor_Skill01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "UpperBody_Avatar_Swat_Skill01",
+      "source": "Assets/AnimationClip/UpperBody_Avatar_Swat_Skill01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "W1200_LowerBody_Idle01",
+      "source": "Assets/AnimationClip/W1200_LowerBody_Idle01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "W1200_LowerBody_Reload01",
+      "source": "Assets/AnimationClip/W1200_LowerBody_Reload01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "W1200_LowerBody_Shooting01",
+      "source": "Assets/AnimationClip/W1200_LowerBody_Shooting01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "W1200_LowerBody_Shooting02",
+      "source": "Assets/AnimationClip/W1200_LowerBody_Shooting02.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "W1200_UpperBody_Idle01",
+      "source": "Assets/AnimationClip/W1200_UpperBody_Idle01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "W1200_UpperBody_Reload01",
+      "source": "Assets/AnimationClip/W1200_UpperBody_Reload01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "W1200_UpperBody_Run01",
+      "source": "Assets/AnimationClip/W1200_UpperBody_Run01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "W1200_UpperBody_Shiftweapon01",
+      "source": "Assets/AnimationClip/W1200_UpperBody_Shiftweapon01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "W1200_UpperBody_Shooting01",
+      "source": "Assets/AnimationClip/W1200_UpperBody_Shooting01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "W1200_UpperBody_Shooting02",
+      "source": "Assets/AnimationClip/W1200_UpperBody_Shooting02.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "W1200_UpperBody_FireReady",
+      "source": "Assets/AnimationClip/W1200_UpperBody_FireReady.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "MP5_UpperBody_FireReady",
+      "source": "Assets/AnimationClip/MP5_UpperBody_FireReady.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "AK_UpperBody_FireReady",
+      "source": "Assets/AnimationClip/AK_UpperBody_FireReady.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "LaserGun_UpperBody_Reload",
+      "source": "Assets/AnimationClip/LaserGun_UpperBody_Reload.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "M32_UpperBody_Shooting02",
+      "source": "Assets/AnimationClip/M32_UpperBody_Shooting02.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "M32_UpperBody_Reload01",
+      "source": "Assets/AnimationClip/M32_UpperBody_Reload01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "IonCannon_UpperBody_Reload01",
+      "source": "Assets/AnimationClip/IonCannon_UpperBody_Reload01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "IonCannon_UpperBody_Shooting01",
+      "source": "Assets/AnimationClip/IonCannon_UpperBody_Shooting01.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    },
+    {
+      "name": "GyoGun_UpperBody_FireReady",
+      "source": "Assets/AnimationClip/GyoGun_UpperBody_FireReady.anim",
+      "error": "duplicate glTF joint path 'Mike_2_0/ComboBuff/combo_buff_01/combo_buff_02_04'"
+    }
+  ]
+}

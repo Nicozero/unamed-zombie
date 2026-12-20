@@ -1,0 +1,144 @@
+{
+  "source_clip": "Assets/AnimationClip/Zombie_Broken_Body.anim",
+  "clip_guid": "9b91e0ee0e5ccb148a8557adc042a682",
+  "clip_name": "Zombie_Broken_Body",
+  "duration": 1.0,
+  "sample_rate": 30.0,
+  "clip_wrap_mode": 0,
+  "loop_time": false,
+  "event_count": 0,
+  "events": [],
+  "track_count": 0,
+  "source_curve_count": 21,
+  "source_key_count": 525,
+  "key_count": 0,
+  "unbound_curve_count": 21,
+  "unbound_key_count": 525,
+  "constant_curve_count": 0,
+  "animated_curve_count": 0,
+  "animated_path_count": 0,
+  "animated_paths": [],
+  "unbound_curves": [
+    {
+      "unity_path": "Dummy_Body_Broken_ALL/Dummy_Body_Broken_01",
+      "target_path": "translation",
+      "source_key_count": 25
+    },
+    {
+      "unity_path": "Dummy_Body_Broken_ALL/Dummy_Body_Broken_02",
+      "target_path": "translation",
+      "source_key_count": 25
+    },
+    {
+      "unity_path": "Dummy_Body_Broken_ALL/Dummy_Body_Broken_03",
+      "target_path": "translation",
+      "source_key_count": 25
+    },
+    {
+      "unity_path": "Dummy_Body_Broken_ALL/Dummy_Body_Broken_04",
+      "target_path": "translation",
+      "source_key_count": 25
+    },
+    {
+      "unity_path": "Dummy_Body_Broken_ALL/Dummy_Body_Broken_05",
+      "target_path": "translation",
+      "source_key_count": 25
+    },
+    {
+      "unity_path": "Dummy_Body_Broken_ALL/Dummy_Body_Broken_06",
+      "target_path": "translation",
+      "source_key_count": 25
+    },
+    {
+      "unity_path": "Dummy_Body_Broken_ALL/Dummy_Body_Broken_07",
+      "target_path": "translation",
+      "source_key_count": 25
+    },
+    {
+      "unity_path": "Dummy_Body_Broken_ALL/Dummy_Body_Broken_01",
+      "target_path": "rotation",
+      "source_key_count": 25
+    },
+    {
+      "unity_path": "Dummy_Body_Broken_ALL/Dummy_Body_Broken_02",
+      "target_path": "rotation",
+      "source_key_count": 25
+    },
+    {
+      "unity_path": "Dummy_Body_Broken_ALL/Dummy_Body_Broken_03",
+      "target_path": "rotation",
+      "source_key_count": 25
+    },
+    {
+      "unity_path": "Dummy_Body_Broken_ALL/Dummy_Body_Broken_04",
+      "target_path": "rotation",
+      "source_key_count": 25
+    },
+    {
+      "unity_path": "Dummy_Body_Broken_ALL/Dummy_Body_Broken_05",
+      "target_path": "rotation",
+      "source_key_count": 25
+    },
+    {
+      "unity_path": "Dummy_Body_Broken_ALL/Dummy_Body_Broken_06",
+      "target_path": "rotation",
+      "source_key_count": 25
+    },
+    {
+      "unity_path": "Dummy_Body_Broken_ALL/Dummy_Body_Broken_07",
+      "target_path": "rotation",
+      "source_key_count": 25
+    },
+    {
+      "unity_path": "Dummy_Body_Broken_ALL/Dummy_Body_Broken_01",
+      "target_path": "scale",
+      "source_key_count": 25
+    },
+    {
+      "unity_path": "Dummy_Body_Broken_ALL/Dummy_Body_Broken_02",
+      "target_path": "scale",
+      "source_key_count": 25
+    },
+    {
+      "unity_path": "Dummy_Body_Broken_ALL/Dummy_Body_Broken_03",
+      "target_path": "scale",
+      "source_key_count": 25
+    },
+    {
+      "unity_path": "Dummy_Body_Broken_ALL/Dummy_Body_Broken_04",
+      "target_path": "scale",
+      "source_key_count": 25
+    },
+    {
+      "unity_path": "Dummy_Body_Broken_ALL/Dummy_Body_Broken_05",
+      "target_path": "scale",
+      "source_key_count": 25
+    },
+    {
+      "unity_path": "Dummy_Body_Broken_ALL/Dummy_Body_Broken_06",
+      "target_path": "scale",
+      "source_key_count": 25
+    },
+    {
+      "unity_path": "Dummy_Body_Broken_ALL/Dummy_Body_Broken_07",
+      "target_path": "scale",
+      "source_key_count": 25
+    }
+  ],
+  "allow_unbound_curves": true,
+  "interpolation_counts": {
+    "CUBICSPLINE": 0,
+    "LINEAR": 0
+  },
+  "node_path_bindings": [],
+  "glb_validation": {
+    "glb_bytes": 6908,
+    "animation_count": 1,
+    "track_count": 0,
+    "node_count": 18,
+    "animation_root_node": 1,
+    "has_skin": false,
+    "animation_channels_valid": true
+  },
+  "output": "assets/unity_import/animations/batch_all/Zombie_New_E_Broken_Zombie_New_E_Broken_111406230743060039/Zombie_New_E_Broken_Zombie_Broken_Body.glb"
+}

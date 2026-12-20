@@ -1,0 +1,52 @@
+{
+  "source_asset": "Assets/PrefabInstance/Rifle_Gatlin_0.prefab",
+  "game_object": "Rifle_Gatlin_0",
+  "component_file_id": "111967714498141640",
+  "skeleton_glb": "assets/unity_import/animations/batch_all/_skeletons/Rifle_Gatlin_0_Rifle_Gatlin_0_111967714498141640.glb",
+  "allow_unbound_curves": true,
+  "clip_count": 3,
+  "converted_count": 3,
+  "failure_count": 0,
+  "exports": [
+    {
+      "name": "Attack01_a",
+      "guid": "170a7cdc0ae0003498c683baf00f8a85",
+      "source": "Assets/AnimationClip/Attack01_a.anim",
+      "output": "assets/unity_import/animations/batch_all/Rifle_Gatlin_0_Rifle_Gatlin_0_111967714498141640/Rifle_Gatlin_0_Attack01_a.glb",
+      "report": "assets/unity_import/animations/batch_all/Rifle_Gatlin_0_Rifle_Gatlin_0_111967714498141640/rifle_gatlin_0_attack01_a_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 3,
+      "event_count": 0,
+      "duration": 1.0
+    },
+    {
+      "name": "Attack01_b",
+      "guid": "cf45d0e9e2c12694795852e4c15ddcb3",
+      "source": "Assets/AnimationClip/Attack01_b.anim",
+      "output": "assets/unity_import/animations/batch_all/Rifle_Gatlin_0_Rifle_Gatlin_0_111967714498141640/Rifle_Gatlin_0_Attack01_b.glb",
+      "report": "assets/unity_import/animations/batch_all/Rifle_Gatlin_0_Rifle_Gatlin_0_111967714498141640/rifle_gatlin_0_attack01_b_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 3,
+      "event_count": 0,
+      "duration": 1.0
+    },
+    {
+      "name": "Attack01_c",
+      "guid": "7811aa707e607854eb134c956e77637f",
+      "source": "Assets/AnimationClip/Attack01_c.anim",
+      "output": "assets/unity_import/animations/batch_all/Rifle_Gatlin_0_Rifle_Gatlin_0_111967714498141640/Rifle_Gatlin_0_Attack01_c.glb",
+      "report": "assets/unity_import/animations/batch_all/Rifle_Gatlin_0_Rifle_Gatlin_0_111967714498141640/rifle_gatlin_0_attack01_c_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 3,
+      "event_count": 0,
+      "duration": 1.1666667
+    }
+  ],
+  "failures": []
+}

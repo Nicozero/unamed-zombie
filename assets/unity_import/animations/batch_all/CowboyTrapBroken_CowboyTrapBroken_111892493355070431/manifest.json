@@ -1,0 +1,26 @@
+{
+  "source_asset": "Assets/PrefabInstance/CowboyTrapBroken.prefab",
+  "game_object": "CowboyTrapBroken",
+  "component_file_id": "111892493355070431",
+  "skeleton_glb": "assets/unity_import/animations/batch_all/_skeletons/CowboyTrapBroken_CowboyTrapBroken_111892493355070431.glb",
+  "allow_unbound_curves": true,
+  "clip_count": 1,
+  "converted_count": 1,
+  "failure_count": 0,
+  "exports": [
+    {
+      "name": "Skill_Cowboy_01_Broken",
+      "guid": "56c795270bff2644d9cb2ac70f24e603",
+      "source": "Assets/AnimationClip/Skill_Cowboy_01_Broken.anim",
+      "output": "assets/unity_import/animations/batch_all/CowboyTrapBroken_CowboyTrapBroken_111892493355070431/CowboyTrapBroken_Skill_Cowboy_01_Broken.glb",
+      "report": "assets/unity_import/animations/batch_all/CowboyTrapBroken_CowboyTrapBroken_111892493355070431/cowboytrapbroken_skill_cowboy_01_broken_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 24,
+      "event_count": 0,
+      "duration": 1.0
+    }
+  ],
+  "failures": []
+}

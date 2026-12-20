@@ -1,0 +1,88 @@
+{
+  "source_asset": "Assets/PrefabInstance/Shark.prefab",
+  "game_object": "Shark",
+  "component_file_id": "111029152735119122",
+  "skeleton_glb": "assets/unity_import/animations/batch_all/_skeletons/Shark_Shark_111029152735119122.glb",
+  "allow_unbound_curves": true,
+  "clip_count": 15,
+  "converted_count": 0,
+  "failure_count": 15,
+  "exports": [],
+  "failures": [
+    {
+      "name": "Zombie_Guter_Trennung_Attack01",
+      "source": "Assets/AnimationClip/Zombie_Guter_Trennung_Attack01.anim",
+      "error": "duplicate glTF joint path 'Shark/fatcook_houjiao/miantuan_intro_01'"
+    },
+    {
+      "name": "Zombie_Guter_Trennung_Attack02_01",
+      "source": "Assets/AnimationClip/Zombie_Guter_Trennung_Attack02_01.anim",
+      "error": "duplicate glTF joint path 'Shark/fatcook_houjiao/miantuan_intro_01'"
+    },
+    {
+      "name": "Zombie_Guter_Trennung_Attack02_02",
+      "source": "Assets/AnimationClip/Zombie_Guter_Trennung_Attack02_02.anim",
+      "error": "duplicate glTF joint path 'Shark/fatcook_houjiao/miantuan_intro_01'"
+    },
+    {
+      "name": "Zombie_Guter_Trennung_Attack02_03",
+      "source": "Assets/AnimationClip/Zombie_Guter_Trennung_Attack02_03.anim",
+      "error": "duplicate glTF joint path 'Shark/fatcook_houjiao/miantuan_intro_01'"
+    },
+    {
+      "name": "Zombie_Guter_Trennung_Attack02_04",
+      "source": "Assets/AnimationClip/Zombie_Guter_Trennung_Attack02_04.anim",
+      "error": "duplicate glTF joint path 'Shark/fatcook_houjiao/miantuan_intro_01'"
+    },
+    {
+      "name": "Zombie_Guter_Trennung_Attack03_01",
+      "source": "Assets/AnimationClip/Zombie_Guter_Trennung_Attack03_01.anim",
+      "error": "duplicate glTF joint path 'Shark/fatcook_houjiao/miantuan_intro_01'"
+    },
+    {
+      "name": "Zombie_Guter_Trennung_Attack03_02",
+      "source": "Assets/AnimationClip/Zombie_Guter_Trennung_Attack03_02.anim",
+      "error": "duplicate glTF joint path 'Shark/fatcook_houjiao/miantuan_intro_01'"
+    },
+    {
+      "name": "Zombie_Guter_Trennung_Bellow01",
+      "source": "Assets/AnimationClip/Zombie_Guter_Trennung_Bellow01.anim",
+      "error": "duplicate glTF joint path 'Shark/fatcook_houjiao/miantuan_intro_01'"
+    },
+    {
+      "name": "Zombie_Guter_Trennung_Damage01",
+      "source": "Assets/AnimationClip/Zombie_Guter_Trennung_Damage01.anim",
+      "error": "duplicate glTF joint path 'Shark/fatcook_houjiao/miantuan_intro_01'"
+    },
+    {
+      "name": "Zombie_Guter_Trennung_Damage02",
+      "source": "Assets/AnimationClip/Zombie_Guter_Trennung_Damage02.anim",
+      "error": "duplicate glTF joint path 'Shark/fatcook_houjiao/miantuan_intro_01'"
+    },
+    {
+      "name": "Zombie_Guter_Trennung_Forward01",
+      "source": "Assets/AnimationClip/Zombie_Guter_Trennung_Forward01.anim",
+      "error": "duplicate glTF joint path 'Shark/fatcook_houjiao/miantuan_intro_01'"
+    },
+    {
+      "name": "Zombie_Guter_Trennung_Idle01",
+      "source": "Assets/AnimationClip/Zombie_Guter_Trennung_Idle01.anim",
+      "error": "duplicate glTF joint path 'Shark/fatcook_houjiao/miantuan_intro_01'"
+    },
+    {
+      "name": "Zombie_Guter_Trennung_Show01",
+      "source": "Assets/AnimationClip/Zombie_Guter_Trennung_Show01.anim",
+      "error": "duplicate glTF joint path 'Shark/fatcook_houjiao/miantuan_intro_01'"
+    },
+    {
+      "name": "Zombie_Guter_Trennung_Show02",
+      "source": "Assets/AnimationClip/Zombie_Guter_Trennung_Show02.anim",
+      "error": "duplicate glTF joint path 'Shark/fatcook_houjiao/miantuan_intro_01'"
+    },
+    {
+      "name": "Zombie_Guter_Trennung_Death01",
+      "source": "Assets/AnimationClip/Zombie_Guter_Trennung_Death01.anim",
+      "error": "duplicate glTF joint path 'Shark/fatcook_houjiao/miantuan_intro_01'"
+    }
+  ]
+}

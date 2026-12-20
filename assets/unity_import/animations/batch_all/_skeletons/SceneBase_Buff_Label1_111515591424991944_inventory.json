@@ -1,0 +1,26 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/PrefabInstance/SceneBase.prefab",
+      "component_file_id": "111515591424991944",
+      "game_object_file_id": "1163352978130350",
+      "game_object_name": "Buff_Label1",
+      "enabled": true,
+      "play_automatically": false,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 0,
+      "default_clip": null,
+      "available_clip_count": 1,
+      "clip_references": [
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "3237f0f3a553f674daaced634aa927db",
+          "source": "Assets/AnimationClip/buff_label_eff.anim",
+          "name": "buff_label_eff"
+        }
+      ]
+    }
+  ]
+}

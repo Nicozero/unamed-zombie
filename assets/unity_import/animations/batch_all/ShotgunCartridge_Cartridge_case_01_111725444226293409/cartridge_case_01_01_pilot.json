@@ -1,0 +1,69 @@
+{
+  "source_clip": "Assets/AnimationClip/3/01.anim",
+  "clip_guid": "2254b49fbd9d59f4796f313ee6c578cf",
+  "clip_name": "01",
+  "duration": 1.0,
+  "sample_rate": 30.0,
+  "clip_wrap_mode": 0,
+  "loop_time": false,
+  "event_count": 0,
+  "events": [],
+  "track_count": 0,
+  "source_curve_count": 6,
+  "source_key_count": 90,
+  "key_count": 0,
+  "unbound_curve_count": 6,
+  "unbound_key_count": 90,
+  "constant_curve_count": 0,
+  "animated_curve_count": 0,
+  "animated_path_count": 0,
+  "animated_paths": [],
+  "unbound_curves": [
+    {
+      "unity_path": "Bone01/Dummy/Dummy_All",
+      "target_path": "translation",
+      "source_key_count": 15
+    },
+    {
+      "unity_path": "Bone01/Dummy/Dummy_All/Dummy_Rotate",
+      "target_path": "translation",
+      "source_key_count": 15
+    },
+    {
+      "unity_path": "Bone01/Dummy/Dummy_All",
+      "target_path": "rotation",
+      "source_key_count": 15
+    },
+    {
+      "unity_path": "Bone01/Dummy/Dummy_All/Dummy_Rotate",
+      "target_path": "rotation",
+      "source_key_count": 15
+    },
+    {
+      "unity_path": "Bone01/Dummy/Dummy_All",
+      "target_path": "scale",
+      "source_key_count": 15
+    },
+    {
+      "unity_path": "Bone01/Dummy/Dummy_All/Dummy_Rotate",
+      "target_path": "scale",
+      "source_key_count": 15
+    }
+  ],
+  "allow_unbound_curves": true,
+  "interpolation_counts": {
+    "CUBICSPLINE": 0,
+    "LINEAR": 0
+  },
+  "node_path_bindings": [],
+  "glb_validation": {
+    "glb_bytes": 3104,
+    "animation_count": 1,
+    "track_count": 0,
+    "node_count": 9,
+    "animation_root_node": 1,
+    "has_skin": false,
+    "animation_channels_valid": true
+  },
+  "output": "assets/unity_import/animations/batch_all/ShotgunCartridge_Cartridge_case_01_111725444226293409/Cartridge_case_01_01.glb"
+}

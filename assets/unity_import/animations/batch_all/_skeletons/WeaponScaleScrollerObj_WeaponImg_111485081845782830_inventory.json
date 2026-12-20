@@ -1,0 +1,26 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/Resources/prefab/WeaponScaleScrollerObj.prefab",
+      "component_file_id": "111485081845782830",
+      "game_object_file_id": "1408760089834427",
+      "game_object_name": "WeaponImg",
+      "enabled": true,
+      "play_automatically": false,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 0,
+      "default_clip": null,
+      "available_clip_count": 1,
+      "clip_references": [
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "7798d37c68f3ba24d8842c13cf8dec65",
+          "source": "Assets/AnimationClip/weaponOwnedEffect.anim",
+          "name": "weaponOwnedEffect"
+        }
+      ]
+    }
+  ]
+}

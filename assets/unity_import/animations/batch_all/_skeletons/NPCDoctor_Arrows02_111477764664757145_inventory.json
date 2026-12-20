@@ -1,0 +1,26 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/PrefabInstance/NPCDoctor.prefab",
+      "component_file_id": "111477764664757145",
+      "game_object_file_id": "1813289697550548",
+      "game_object_name": "Arrows02",
+      "enabled": true,
+      "play_automatically": true,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 1,
+      "default_clip": null,
+      "available_clip_count": 1,
+      "clip_references": [
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "def846e05887f144c84c07557a7dbf34",
+          "source": "Assets/AnimationClip/7/01.anim",
+          "name": "01"
+        }
+      ]
+    }
+  ]
+}

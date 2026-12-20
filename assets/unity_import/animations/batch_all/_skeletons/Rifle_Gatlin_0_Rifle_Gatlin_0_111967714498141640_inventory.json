@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/PrefabInstance/Rifle_Gatlin_0.prefab",
+      "component_file_id": "111967714498141640",
+      "game_object_file_id": "1419641819114581",
+      "game_object_name": "Rifle_Gatlin_0",
+      "enabled": true,
+      "play_automatically": false,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 1,
+      "default_clip": null,
+      "available_clip_count": 3,
+      "clip_references": [
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "170a7cdc0ae0003498c683baf00f8a85",
+          "source": "Assets/AnimationClip/Attack01_a.anim",
+          "name": "Attack01_a"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "cf45d0e9e2c12694795852e4c15ddcb3",
+          "source": "Assets/AnimationClip/Attack01_b.anim",
+          "name": "Attack01_b"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "7811aa707e607854eb134c956e77637f",
+          "source": "Assets/AnimationClip/Attack01_c.anim",
+          "name": "Attack01_c"
+        }
+      ]
+    }
+  ]
+}

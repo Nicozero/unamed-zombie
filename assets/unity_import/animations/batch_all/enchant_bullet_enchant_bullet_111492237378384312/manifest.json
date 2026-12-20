@@ -1,0 +1,18 @@
+{
+  "source_asset": "Assets/PrefabInstance/enchant_bullet.prefab",
+  "game_object": "enchant_bullet",
+  "component_file_id": "111492237378384312",
+  "skeleton_glb": "assets/unity_import/animations/batch_all/_skeletons/enchant_bullet_enchant_bullet_111492237378384312.glb",
+  "allow_unbound_curves": true,
+  "clip_count": 1,
+  "converted_count": 0,
+  "failure_count": 1,
+  "exports": [],
+  "failures": [
+    {
+      "name": "bullet_love_01",
+      "source": "Assets/AnimationClip/bullet_love_01.anim",
+      "error": "m_RotationCurves curve 0 has an empty transform path"
+    }
+  ]
+}

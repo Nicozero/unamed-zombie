@@ -1,0 +1,26 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/Scene/Projects/UINew/Scenes/UIShop.unity",
+      "component_file_id": "4228",
+      "game_object_file_id": "239",
+      "game_object_name": "Ball",
+      "enabled": true,
+      "play_automatically": true,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 0,
+      "default_clip": null,
+      "available_clip_count": 1,
+      "clip_references": [
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "cecdb480dd8027d4abf504d46d7c27da",
+          "source": "Assets/AnimationClip/4/01.anim",
+          "name": "01"
+        }
+      ]
+    }
+  ]
+}

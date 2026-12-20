@@ -1,0 +1,96 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/PrefabInstance/NPCMike.prefab",
+      "component_file_id": "111000213131913324",
+      "game_object_file_id": "1215976236668255",
+      "game_object_name": "NPCMike",
+      "enabled": true,
+      "play_automatically": false,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 0,
+      "default_clip": null,
+      "available_clip_count": 11,
+      "clip_references": [
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "982c51ddc78e2af4080560b850f03026",
+          "source": "Assets/AnimationClip/Carry01.anim",
+          "name": "Carry01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "149a42588e638d04ab237c2482138685",
+          "source": "Assets/AnimationClip/Carry02.anim",
+          "name": "Carry02"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "959a629f987f70746ba420c432fd35bf",
+          "source": "Assets/AnimationClip/6/Damage01.anim",
+          "name": "Damage01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "bcff15b94381af04f97e3ad459a5b147",
+          "source": "Assets/AnimationClip/7/Death01.anim",
+          "name": "Death01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "5a6e74779f3d0bd438869b39772e5296",
+          "source": "Assets/AnimationClip/Fear01.anim",
+          "name": "Fear01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "10d5f7820de143346b7a3248c17b678a",
+          "source": "Assets/AnimationClip/4/Forward01.anim",
+          "name": "Forward01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "5b324df8d1643ac49b5bdb686df57ce6",
+          "source": "Assets/AnimationClip/1/Forward02.anim",
+          "name": "Forward02"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "ccd151ec554d9884b8e35070316f0b37",
+          "source": "Assets/AnimationClip/11/Idle01.anim",
+          "name": "Idle01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "1230069966a7bac4197e6854f4e9c675",
+          "source": "Assets/AnimationClip/PutDown01.anim",
+          "name": "PutDown01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "e304e5845e1612247a86d889f400a062",
+          "source": "Assets/AnimationClip/Take_Damage01.anim",
+          "name": "Take_Damage01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "ec0af5ffc1c1369489f4a96533f9fa24",
+          "source": "Assets/AnimationClip/TakeUp01.anim",
+          "name": "TakeUp01"
+        }
+      ]
+    }
+  ]
+}

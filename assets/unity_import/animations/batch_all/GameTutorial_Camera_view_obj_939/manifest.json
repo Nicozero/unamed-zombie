@@ -1,0 +1,65 @@
+{
+  "source_asset": "Assets/Scene/Scenes/GameTutorial.unity",
+  "game_object": "Camera_view_obj",
+  "component_file_id": "939",
+  "skeleton_glb": "assets/unity_import/animations/batch_all/_skeletons/GameTutorial_Camera_view_obj_939.glb",
+  "allow_unbound_curves": true,
+  "clip_count": 4,
+  "converted_count": 4,
+  "failure_count": 0,
+  "exports": [
+    {
+      "name": "Boss_FatCook_Camera_Show01",
+      "guid": "d374ddec55614704681f5cedcb54b41b",
+      "source": "Assets/AnimationClip/Boss_FatCook_Camera_Show01.anim",
+      "output": "assets/unity_import/animations/batch_all/GameTutorial_Camera_view_obj_939/Camera_view_obj_Boss_FatCook_Camera_Show01.glb",
+      "report": "assets/unity_import/animations/batch_all/GameTutorial_Camera_view_obj_939/camera_view_obj_boss_fatcook_camera_show01_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 3,
+      "event_count": 0,
+      "duration": 4.1333337
+    },
+    {
+      "name": "Boss_FatCook_Camera_Show02",
+      "guid": "c676bf1c1ab864240b2c9ebe72e4b8e9",
+      "source": "Assets/AnimationClip/Boss_FatCook_Camera_Show02.anim",
+      "output": "assets/unity_import/animations/batch_all/GameTutorial_Camera_view_obj_939/Camera_view_obj_Boss_FatCook_Camera_Show02.glb",
+      "report": "assets/unity_import/animations/batch_all/GameTutorial_Camera_view_obj_939/camera_view_obj_boss_fatcook_camera_show02_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 3,
+      "event_count": 0,
+      "duration": 3.5000002
+    },
+    {
+      "name": "Haoke_Camera_Show01",
+      "guid": "ee76667ef6e333944ab08aa3786a5ab2",
+      "source": "Assets/AnimationClip/Haoke_Camera_Show01.anim",
+      "output": "assets/unity_import/animations/batch_all/GameTutorial_Camera_view_obj_939/Camera_view_obj_Haoke_Camera_Show01.glb",
+      "report": "assets/unity_import/animations/batch_all/GameTutorial_Camera_view_obj_939/camera_view_obj_haoke_camera_show01_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 3,
+      "event_count": 0,
+      "duration": 7.066668
+    },
+    {
+      "name": "Haoke_Camera_Show02",
+      "guid": "24e8fa281e54955448113fb585f48818",
+      "source": "Assets/AnimationClip/Haoke_Camera_Show02.anim",
+      "output": "assets/unity_import/animations/batch_all/GameTutorial_Camera_view_obj_939/Camera_view_obj_Haoke_Camera_Show02.glb",
+      "report": "assets/unity_import/animations/batch_all/GameTutorial_Camera_view_obj_939/camera_view_obj_haoke_camera_show02_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 3,
+      "event_count": 0,
+      "duration": 5.8666677
+    }
+  ],
+  "failures": []
+}

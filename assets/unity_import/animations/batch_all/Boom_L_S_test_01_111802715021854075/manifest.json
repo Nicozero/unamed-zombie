@@ -1,0 +1,18 @@
+{
+  "source_asset": "Assets/PrefabInstance/Boom_L_S.prefab",
+  "game_object": "test_01",
+  "component_file_id": "111802715021854075",
+  "skeleton_glb": "assets/unity_import/animations/batch_all/_skeletons/Boom_L_S_test_01_111802715021854075.glb",
+  "allow_unbound_curves": true,
+  "clip_count": 1,
+  "converted_count": 0,
+  "failure_count": 1,
+  "exports": [],
+  "failures": [
+    {
+      "name": "test_01",
+      "source": "Assets/AnimationClip/test_01.anim",
+      "error": "m_ScaleCurves curve 0 has an empty transform path"
+    }
+  ]
+}

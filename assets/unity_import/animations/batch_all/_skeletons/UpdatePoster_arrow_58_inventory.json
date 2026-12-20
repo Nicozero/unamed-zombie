@@ -1,0 +1,26 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/Scene/Projects/UINew/Scenes/UpdatePoster.unity",
+      "component_file_id": "58",
+      "game_object_file_id": "16",
+      "game_object_name": "arrow",
+      "enabled": true,
+      "play_automatically": true,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 0,
+      "default_clip": null,
+      "available_clip_count": 1,
+      "clip_references": [
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "4a50586f4af285e4cb16ea356df7f728",
+          "source": "Assets/AnimationClip/Arrow.anim",
+          "name": "Arrow"
+        }
+      ]
+    }
+  ]
+}

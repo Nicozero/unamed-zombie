@@ -1,0 +1,36 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/PrefabInstance/Cowboy.prefab",
+      "component_file_id": "111376495403452257",
+      "game_object_file_id": "1597169159479274",
+      "game_object_name": "Cowboy",
+      "enabled": true,
+      "play_automatically": true,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 0,
+      "default_clip": {
+        "file_id": 7400000,
+        "guid": "73234e6d89e3e5748af65f9066b2e7dc"
+      },
+      "available_clip_count": 1,
+      "clip_references": [
+        {
+          "role": "default_clip",
+          "file_id": 7400000,
+          "guid": "73234e6d89e3e5748af65f9066b2e7dc",
+          "source": "Assets/AnimationClip/5/Idle04.anim",
+          "name": "Idle04"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "73234e6d89e3e5748af65f9066b2e7dc",
+          "source": "Assets/AnimationClip/5/Idle04.anim",
+          "name": "Idle04"
+        }
+      ]
+    }
+  ]
+}

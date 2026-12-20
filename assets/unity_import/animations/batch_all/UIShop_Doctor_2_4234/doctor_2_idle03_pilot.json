@@ -1,0 +1,369 @@
+{
+  "source_clip": "Assets/AnimationClip/2/Idle03.anim",
+  "clip_guid": "f770e05d5724a46409e1e3a06e1e07e3",
+  "clip_name": "Idle03",
+  "duration": 1.6000001,
+  "sample_rate": 30.0,
+  "clip_wrap_mode": 0,
+  "loop_time": false,
+  "event_count": 0,
+  "events": [],
+  "track_count": 0,
+  "source_curve_count": 66,
+  "source_key_count": 3234,
+  "key_count": 0,
+  "unbound_curve_count": 66,
+  "unbound_key_count": 3234,
+  "constant_curve_count": 0,
+  "animated_curve_count": 0,
+  "animated_path_count": 0,
+  "animated_paths": [],
+  "unbound_curves": [
+    {
+      "unity_path": "Bip01",
+      "target_path": "translation",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Bip01 Pelvis",
+      "target_path": "translation",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Bip01 Pelvis/Bip01 L Thigh",
+      "target_path": "translation",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Bip01 Pelvis/Bip01 L Thigh/Bip01 L Calf",
+      "target_path": "translation",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Bip01 Pelvis/Bip01 L Thigh/Bip01 L Calf/Bip01 L Foot",
+      "target_path": "translation",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Bip01 Pelvis/Bip01 R Thigh",
+      "target_path": "translation",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Bip01 Pelvis/Bip01 R Thigh/Bip01 R Calf",
+      "target_path": "translation",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Bip01 Pelvis/Bip01 R Thigh/Bip01 R Calf/Bip01 R Foot",
+      "target_path": "translation",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Spine_00/Bip01 Spine",
+      "target_path": "translation",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Spine_00/Bip01 Spine/Spine_0/Bip01 Spine1",
+      "target_path": "translation",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Spine_00/Bip01 Spine/Spine_0/Bip01 Spine1/Bip01 Neck",
+      "target_path": "translation",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Spine_00/Bip01 Spine/Spine_0/Bip01 Spine1/Bip01 Neck/Bip01 L Clavicle",
+      "target_path": "translation",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Spine_00/Bip01 Spine/Spine_0/Bip01 Spine1/Bip01 Neck/Bip01 L Clavicle/Bip01",
+      "target_path": "translation",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Spine_00/Bip01 Spine/Spine_0/Bip01 Spine1/Bip01 Neck/Bip01 L Clavicle/Bip01",
+      "target_path": "translation",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Spine_00/Bip01 Spine/Spine_0/Bip01 Spine1/Bip01 Neck/Bip01 L Clavicle/Bip01",
+      "target_path": "translation",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Spine_00/Bip01 Spine/Spine_0/Bip01 Spine1/Bip01 Neck/Bip01 L Clavicle/Bip01",
+      "target_path": "translation",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Spine_00/Bip01 Spine/Spine_0/Bip01 Spine1/Bip01 Neck/Bip01 R Clavicle",
+      "target_path": "translation",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Spine_00/Bip01 Spine/Spine_0/Bip01 Spine1/Bip01 Neck/Bip01 R Clavicle/Bip01",
+      "target_path": "translation",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Spine_00/Bip01 Spine/Spine_0/Bip01 Spine1/Bip01 Neck/Bip01 R Clavicle/Bip01",
+      "target_path": "translation",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Spine_00/Bip01 Spine/Spine_0/Bip01 Spine1/Bip01 Neck/Bip01 R Clavicle/Bip01",
+      "target_path": "translation",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Spine_00/Bip01 Spine/Spine_0/Bip01 Spine1/Bip01 Neck/Bip01 R Clavicle/Bip01",
+      "target_path": "translation",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Spine_00/Bip01 Spine/Spine_0/Bip01 Spine1/Bip01 Neck/Head_0/Bip01",
+      "target_path": "translation",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01",
+      "target_path": "rotation",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Bip01 Pelvis",
+      "target_path": "rotation",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Bip01 Pelvis/Bip01 L Thigh",
+      "target_path": "rotation",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Bip01 Pelvis/Bip01 L Thigh/Bip01 L Calf",
+      "target_path": "rotation",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Bip01 Pelvis/Bip01 L Thigh/Bip01 L Calf/Bip01 L Foot",
+      "target_path": "rotation",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Bip01 Pelvis/Bip01 R Thigh",
+      "target_path": "rotation",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Bip01 Pelvis/Bip01 R Thigh/Bip01 R Calf",
+      "target_path": "rotation",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Bip01 Pelvis/Bip01 R Thigh/Bip01 R Calf/Bip01 R Foot",
+      "target_path": "rotation",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Spine_00/Bip01 Spine",
+      "target_path": "rotation",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Spine_00/Bip01 Spine/Spine_0/Bip01 Spine1",
+      "target_path": "rotation",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Spine_00/Bip01 Spine/Spine_0/Bip01 Spine1/Bip01 Neck",
+      "target_path": "rotation",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Spine_00/Bip01 Spine/Spine_0/Bip01 Spine1/Bip01 Neck/Bip01 L Clavicle",
+      "target_path": "rotation",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Spine_00/Bip01 Spine/Spine_0/Bip01 Spine1/Bip01 Neck/Bip01 L Clavicle/Bip01",
+      "target_path": "rotation",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Spine_00/Bip01 Spine/Spine_0/Bip01 Spine1/Bip01 Neck/Bip01 L Clavicle/Bip01",
+      "target_path": "rotation",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Spine_00/Bip01 Spine/Spine_0/Bip01 Spine1/Bip01 Neck/Bip01 L Clavicle/Bip01",
+      "target_path": "rotation",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Spine_00/Bip01 Spine/Spine_0/Bip01 Spine1/Bip01 Neck/Bip01 L Clavicle/Bip01",
+      "target_path": "rotation",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Spine_00/Bip01 Spine/Spine_0/Bip01 Spine1/Bip01 Neck/Bip01 R Clavicle",
+      "target_path": "rotation",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Spine_00/Bip01 Spine/Spine_0/Bip01 Spine1/Bip01 Neck/Bip01 R Clavicle/Bip01",
+      "target_path": "rotation",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Spine_00/Bip01 Spine/Spine_0/Bip01 Spine1/Bip01 Neck/Bip01 R Clavicle/Bip01",
+      "target_path": "rotation",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Spine_00/Bip01 Spine/Spine_0/Bip01 Spine1/Bip01 Neck/Bip01 R Clavicle/Bip01",
+      "target_path": "rotation",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Spine_00/Bip01 Spine/Spine_0/Bip01 Spine1/Bip01 Neck/Bip01 R Clavicle/Bip01",
+      "target_path": "rotation",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Spine_00/Bip01 Spine/Spine_0/Bip01 Spine1/Bip01 Neck/Head_0/Bip01",
+      "target_path": "rotation",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01",
+      "target_path": "scale",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Bip01 Pelvis",
+      "target_path": "scale",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Bip01 Pelvis/Bip01 L Thigh",
+      "target_path": "scale",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Bip01 Pelvis/Bip01 L Thigh/Bip01 L Calf",
+      "target_path": "scale",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Bip01 Pelvis/Bip01 L Thigh/Bip01 L Calf/Bip01 L Foot",
+      "target_path": "scale",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Bip01 Pelvis/Bip01 R Thigh",
+      "target_path": "scale",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Bip01 Pelvis/Bip01 R Thigh/Bip01 R Calf",
+      "target_path": "scale",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Bip01 Pelvis/Bip01 R Thigh/Bip01 R Calf/Bip01 R Foot",
+      "target_path": "scale",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Spine_00/Bip01 Spine",
+      "target_path": "scale",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Spine_00/Bip01 Spine/Spine_0/Bip01 Spine1",
+      "target_path": "scale",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Spine_00/Bip01 Spine/Spine_0/Bip01 Spine1/Bip01 Neck",
+      "target_path": "scale",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Spine_00/Bip01 Spine/Spine_0/Bip01 Spine1/Bip01 Neck/Bip01 L Clavicle",
+      "target_path": "scale",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Spine_00/Bip01 Spine/Spine_0/Bip01 Spine1/Bip01 Neck/Bip01 L Clavicle/Bip01",
+      "target_path": "scale",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Spine_00/Bip01 Spine/Spine_0/Bip01 Spine1/Bip01 Neck/Bip01 L Clavicle/Bip01",
+      "target_path": "scale",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Spine_00/Bip01 Spine/Spine_0/Bip01 Spine1/Bip01 Neck/Bip01 L Clavicle/Bip01",
+      "target_path": "scale",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Spine_00/Bip01 Spine/Spine_0/Bip01 Spine1/Bip01 Neck/Bip01 L Clavicle/Bip01",
+      "target_path": "scale",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Spine_00/Bip01 Spine/Spine_0/Bip01 Spine1/Bip01 Neck/Bip01 R Clavicle",
+      "target_path": "scale",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Spine_00/Bip01 Spine/Spine_0/Bip01 Spine1/Bip01 Neck/Bip01 R Clavicle/Bip01",
+      "target_path": "scale",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Spine_00/Bip01 Spine/Spine_0/Bip01 Spine1/Bip01 Neck/Bip01 R Clavicle/Bip01",
+      "target_path": "scale",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Spine_00/Bip01 Spine/Spine_0/Bip01 Spine1/Bip01 Neck/Bip01 R Clavicle/Bip01",
+      "target_path": "scale",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Spine_00/Bip01 Spine/Spine_0/Bip01 Spine1/Bip01 Neck/Bip01 R Clavicle/Bip01",
+      "target_path": "scale",
+      "source_key_count": 49
+    },
+    {
+      "unity_path": "Bip01/Spine_00/Bip01 Spine/Spine_0/Bip01 Spine1/Bip01 Neck/Head_0/Bip01",
+      "target_path": "scale",
+      "source_key_count": 49
+    }
+  ],
+  "allow_unbound_curves": true,
+  "interpolation_counts": {
+    "CUBICSPLINE": 0,
+    "LINEAR": 0
+  },
+  "node_path_bindings": [],
+  "glb_validation": {
+    "glb_bytes": 20276,
+    "animation_count": 1,
+    "track_count": 0,
+    "node_count": 45,
+    "animation_root_node": 1,
+    "has_skin": false,
+    "animation_channels_valid": true
+  },
+  "output": "assets/unity_import/animations/batch_all/UIShop_Doctor_2_4234/Doctor_2_Idle03.glb"
+}

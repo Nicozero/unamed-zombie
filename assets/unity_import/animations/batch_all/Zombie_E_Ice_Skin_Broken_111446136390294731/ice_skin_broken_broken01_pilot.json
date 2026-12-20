@@ -1,0 +1,144 @@
+{
+  "source_clip": "Assets/AnimationClip/0/Broken01.anim",
+  "clip_guid": "96bc55daea82a0a43affdcb291d228f7",
+  "clip_name": "Broken01",
+  "duration": 1.0,
+  "sample_rate": 30.0,
+  "clip_wrap_mode": 0,
+  "loop_time": false,
+  "event_count": 0,
+  "events": [],
+  "track_count": 0,
+  "source_curve_count": 21,
+  "source_key_count": 378,
+  "key_count": 0,
+  "unbound_curve_count": 21,
+  "unbound_key_count": 378,
+  "constant_curve_count": 0,
+  "animated_curve_count": 0,
+  "animated_path_count": 0,
+  "animated_paths": [],
+  "unbound_curves": [
+    {
+      "unity_path": "Root",
+      "target_path": "translation",
+      "source_key_count": 18
+    },
+    {
+      "unity_path": "Root/Ice_Fragment_01",
+      "target_path": "translation",
+      "source_key_count": 18
+    },
+    {
+      "unity_path": "Root/Ice_Fragment_02",
+      "target_path": "translation",
+      "source_key_count": 18
+    },
+    {
+      "unity_path": "Root/Ice_Fragment_03",
+      "target_path": "translation",
+      "source_key_count": 18
+    },
+    {
+      "unity_path": "Root/Ice_Fragment_04",
+      "target_path": "translation",
+      "source_key_count": 18
+    },
+    {
+      "unity_path": "Root/Ice_Fragment_05",
+      "target_path": "translation",
+      "source_key_count": 18
+    },
+    {
+      "unity_path": "Root/Ice_Fragment_06",
+      "target_path": "translation",
+      "source_key_count": 18
+    },
+    {
+      "unity_path": "Root",
+      "target_path": "rotation",
+      "source_key_count": 18
+    },
+    {
+      "unity_path": "Root/Ice_Fragment_01",
+      "target_path": "rotation",
+      "source_key_count": 18
+    },
+    {
+      "unity_path": "Root/Ice_Fragment_02",
+      "target_path": "rotation",
+      "source_key_count": 18
+    },
+    {
+      "unity_path": "Root/Ice_Fragment_03",
+      "target_path": "rotation",
+      "source_key_count": 18
+    },
+    {
+      "unity_path": "Root/Ice_Fragment_04",
+      "target_path": "rotation",
+      "source_key_count": 18
+    },
+    {
+      "unity_path": "Root/Ice_Fragment_05",
+      "target_path": "rotation",
+      "source_key_count": 18
+    },
+    {
+      "unity_path": "Root/Ice_Fragment_06",
+      "target_path": "rotation",
+      "source_key_count": 18
+    },
+    {
+      "unity_path": "Root",
+      "target_path": "scale",
+      "source_key_count": 18
+    },
+    {
+      "unity_path": "Root/Ice_Fragment_01",
+      "target_path": "scale",
+      "source_key_count": 18
+    },
+    {
+      "unity_path": "Root/Ice_Fragment_02",
+      "target_path": "scale",
+      "source_key_count": 18
+    },
+    {
+      "unity_path": "Root/Ice_Fragment_03",
+      "target_path": "scale",
+      "source_key_count": 18
+    },
+    {
+      "unity_path": "Root/Ice_Fragment_04",
+      "target_path": "scale",
+      "source_key_count": 18
+    },
+    {
+      "unity_path": "Root/Ice_Fragment_05",
+      "target_path": "scale",
+      "source_key_count": 18
+    },
+    {
+      "unity_path": "Root/Ice_Fragment_06",
+      "target_path": "scale",
+      "source_key_count": 18
+    }
+  ],
+  "allow_unbound_curves": true,
+  "interpolation_counts": {
+    "CUBICSPLINE": 0,
+    "LINEAR": 0
+  },
+  "node_path_bindings": [],
+  "glb_validation": {
+    "glb_bytes": 4596,
+    "animation_count": 1,
+    "track_count": 0,
+    "node_count": 12,
+    "animation_root_node": 1,
+    "has_skin": false,
+    "animation_channels_valid": true
+  },
+  "output": "assets/unity_import/animations/batch_all/Zombie_E_Ice_Skin_Broken_111446136390294731/Ice_Skin_Broken_Broken01.glb"
+}

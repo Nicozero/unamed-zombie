@@ -1,0 +1,47 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/PrefabInstance/Projectile_Shark_E.prefab",
+      "component_file_id": "111837059835985570",
+      "game_object_file_id": "1420751949876532",
+      "game_object_name": "Projectile_Shark_E",
+      "enabled": true,
+      "play_automatically": true,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 1,
+      "default_clip": null,
+      "available_clip_count": 4,
+      "clip_references": [
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "36896ae319cf07a489db5346a64f2b26",
+          "source": "Assets/AnimationClip/Zombie_Guter_Trennung_Weapon_Attack01.anim",
+          "name": "Zombie_Guter_Trennung_Weapon_Attack01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "34f3dcd9ce7babf45a78e6941e2196b4",
+          "source": "Assets/AnimationClip/Zombie_Guter_Trennung_Weapon_Bellow01.anim",
+          "name": "Zombie_Guter_Trennung_Weapon_Bellow01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "613d10bc11ac33847a1fd568ad2a1f15",
+          "source": "Assets/AnimationClip/Zombie_Guter_Trennung_Weapon_Show01.anim",
+          "name": "Zombie_Guter_Trennung_Weapon_Show01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "bacb54dead0d35b44bbc89f847ffa403",
+          "source": "Assets/AnimationClip/Zombie_Guter_Trennung_Weapon_Show02.anim",
+          "name": "Zombie_Guter_Trennung_Weapon_Show02"
+        }
+      ]
+    }
+  ]
+}

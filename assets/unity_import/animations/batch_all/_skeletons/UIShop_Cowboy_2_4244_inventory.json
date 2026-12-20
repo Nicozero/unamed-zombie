@@ -1,0 +1,47 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/Scene/Projects/UINew/Scenes/UIShop.unity",
+      "component_file_id": "4244",
+      "game_object_file_id": "1244",
+      "game_object_name": "Cowboy_2",
+      "enabled": true,
+      "play_automatically": true,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 1,
+      "default_clip": null,
+      "available_clip_count": 4,
+      "clip_references": [
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "7ee02dbc682e97845b1a72f0548ae2bb",
+          "source": "Assets/AnimationClip/0/Idle01.anim",
+          "name": "Idle01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "99762956398356d4ca0c2880385bfc54",
+          "source": "Assets/AnimationClip/4/Idle02.anim",
+          "name": "Idle02"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "6592b4c45c114f149a6b8eb6756e46e7",
+          "source": "Assets/AnimationClip/4/Idle03.anim",
+          "name": "Idle03"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "afb732c84fb145046a833bbe7d618241",
+          "source": "Assets/AnimationClip/2/Idle04.anim",
+          "name": "Idle04"
+        }
+      ]
+    }
+  ]
+}

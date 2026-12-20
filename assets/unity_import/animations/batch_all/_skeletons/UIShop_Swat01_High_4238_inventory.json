@@ -1,0 +1,26 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/Scene/Projects/UINew/Scenes/UIShop.unity",
+      "component_file_id": "4238",
+      "game_object_file_id": "1010",
+      "game_object_name": "Swat01_High",
+      "enabled": true,
+      "play_automatically": true,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 1,
+      "default_clip": null,
+      "available_clip_count": 1,
+      "clip_references": [
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "f653969012406d1448d7ed94e5bae56f",
+          "source": "Assets/AnimationClip/0/Idle03.anim",
+          "name": "Idle03"
+        }
+      ]
+    }
+  ]
+}

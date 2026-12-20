@@ -1,0 +1,36 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/PrefabInstance/Swat.prefab",
+      "component_file_id": "111756494231181833",
+      "game_object_file_id": "1801241260167258",
+      "game_object_name": "Swat",
+      "enabled": true,
+      "play_automatically": true,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 0,
+      "default_clip": {
+        "file_id": 7400000,
+        "guid": "8f9a23040ff7e2f47bfe2535c793dd4c"
+      },
+      "available_clip_count": 1,
+      "clip_references": [
+        {
+          "role": "default_clip",
+          "file_id": 7400000,
+          "guid": "8f9a23040ff7e2f47bfe2535c793dd4c",
+          "source": "Assets/AnimationClip/8/Idle04.anim",
+          "name": "Idle04"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "8f9a23040ff7e2f47bfe2535c793dd4c",
+          "source": "Assets/AnimationClip/8/Idle04.anim",
+          "name": "Idle04"
+        }
+      ]
+    }
+  ]
+}

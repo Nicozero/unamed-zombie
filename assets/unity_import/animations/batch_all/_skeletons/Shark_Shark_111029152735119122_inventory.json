@@ -1,0 +1,124 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/PrefabInstance/Shark.prefab",
+      "component_file_id": "111029152735119122",
+      "game_object_file_id": "1235580296257686",
+      "game_object_name": "Shark",
+      "enabled": true,
+      "play_automatically": false,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 0,
+      "default_clip": null,
+      "available_clip_count": 15,
+      "clip_references": [
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "1bc2a4feb51ef834a8673d24c5b48824",
+          "source": "Assets/AnimationClip/Zombie_Guter_Trennung_Attack01.anim",
+          "name": "Zombie_Guter_Trennung_Attack01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "35f94f296be00f54ea4b6be3673817ae",
+          "source": "Assets/AnimationClip/Zombie_Guter_Trennung_Attack02_01.anim",
+          "name": "Zombie_Guter_Trennung_Attack02_01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "a82814294a335124a91ad3d44e78455a",
+          "source": "Assets/AnimationClip/Zombie_Guter_Trennung_Attack02_02.anim",
+          "name": "Zombie_Guter_Trennung_Attack02_02"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "72bfe51cb002eff47966e97dcf1138c9",
+          "source": "Assets/AnimationClip/Zombie_Guter_Trennung_Attack02_03.anim",
+          "name": "Zombie_Guter_Trennung_Attack02_03"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "22be32fedd1e3c44fabfdb118042fb0d",
+          "source": "Assets/AnimationClip/Zombie_Guter_Trennung_Attack02_04.anim",
+          "name": "Zombie_Guter_Trennung_Attack02_04"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "4f409868f7b1e5f4f8bc5e461e77b2f5",
+          "source": "Assets/AnimationClip/Zombie_Guter_Trennung_Attack03_01.anim",
+          "name": "Zombie_Guter_Trennung_Attack03_01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "c96686ef92b813846844b0f4a59c8ad2",
+          "source": "Assets/AnimationClip/Zombie_Guter_Trennung_Attack03_02.anim",
+          "name": "Zombie_Guter_Trennung_Attack03_02"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "060f61d349e19f64a9ebe17d8330d2f0",
+          "source": "Assets/AnimationClip/Zombie_Guter_Trennung_Bellow01.anim",
+          "name": "Zombie_Guter_Trennung_Bellow01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "63798005f0981944093ab8ebbdb0e7fc",
+          "source": "Assets/AnimationClip/Zombie_Guter_Trennung_Damage01.anim",
+          "name": "Zombie_Guter_Trennung_Damage01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "81bd846b0c670844bb6887120256524c",
+          "source": "Assets/AnimationClip/Zombie_Guter_Trennung_Damage02.anim",
+          "name": "Zombie_Guter_Trennung_Damage02"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "96f63dc31c8123e4083c666fdddfabf6",
+          "source": "Assets/AnimationClip/Zombie_Guter_Trennung_Forward01.anim",
+          "name": "Zombie_Guter_Trennung_Forward01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "8ccff1b6b0ea18644b2ff206796c1329",
+          "source": "Assets/AnimationClip/Zombie_Guter_Trennung_Idle01.anim",
+          "name": "Zombie_Guter_Trennung_Idle01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "1d6fdddab2764064794e1649549f2680",
+          "source": "Assets/AnimationClip/Zombie_Guter_Trennung_Show01.anim",
+          "name": "Zombie_Guter_Trennung_Show01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "de88ed5370b145442adb98e0aff41dc6",
+          "source": "Assets/AnimationClip/Zombie_Guter_Trennung_Show02.anim",
+          "name": "Zombie_Guter_Trennung_Show02"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "3d4580d55d0f8c8489533dab0c409fd8",
+          "source": "Assets/AnimationClip/Zombie_Guter_Trennung_Death01.anim",
+          "name": "Zombie_Guter_Trennung_Death01"
+        }
+      ]
+    }
+  ]
+}

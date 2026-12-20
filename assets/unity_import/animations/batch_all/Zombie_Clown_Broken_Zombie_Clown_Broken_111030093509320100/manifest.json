@@ -1,0 +1,26 @@
+{
+  "source_asset": "Assets/PrefabInstance/Zombie_Clown_Broken.prefab",
+  "game_object": "Zombie_Clown_Broken",
+  "component_file_id": "111030093509320100",
+  "skeleton_glb": "assets/unity_import/animations/batch_all/_skeletons/Zombie_Clown_Broken_Zombie_Clown_Broken_111030093509320100.glb",
+  "allow_unbound_curves": true,
+  "clip_count": 1,
+  "converted_count": 1,
+  "failure_count": 0,
+  "exports": [
+    {
+      "name": "Zombie_Broken_Body",
+      "guid": "9b91e0ee0e5ccb148a8557adc042a682",
+      "source": "Assets/AnimationClip/Zombie_Broken_Body.anim",
+      "output": "assets/unity_import/animations/batch_all/Zombie_Clown_Broken_Zombie_Clown_Broken_111030093509320100/Zombie_Clown_Broken_Zombie_Broken_Body.glb",
+      "report": "assets/unity_import/animations/batch_all/Zombie_Clown_Broken_Zombie_Clown_Broken_111030093509320100/zombie_clown_broken_zombie_broken_body_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 21,
+      "event_count": 0,
+      "duration": 1.0
+    }
+  ],
+  "failures": []
+}

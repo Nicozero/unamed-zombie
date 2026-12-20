@@ -1,0 +1,26 @@
+{
+  "source_asset": "Assets/Scene/Projects/UINew/Scenes/UIShop.unity",
+  "game_object": "Ball",
+  "component_file_id": "4230",
+  "skeleton_glb": "assets/unity_import/animations/batch_all/_skeletons/UIShop_Ball_4230.glb",
+  "allow_unbound_curves": true,
+  "clip_count": 1,
+  "converted_count": 1,
+  "failure_count": 0,
+  "exports": [
+    {
+      "name": "01",
+      "guid": "cecdb480dd8027d4abf504d46d7c27da",
+      "source": "Assets/AnimationClip/4/01.anim",
+      "output": "assets/unity_import/animations/batch_all/UIShop_Ball_4230/Ball_01.glb",
+      "report": "assets/unity_import/animations/batch_all/UIShop_Ball_4230/ball_01_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 3,
+      "event_count": 0,
+      "duration": 1.0
+    }
+  ],
+  "failures": []
+}

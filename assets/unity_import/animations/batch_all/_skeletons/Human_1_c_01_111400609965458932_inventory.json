@@ -1,0 +1,26 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/PrefabInstance/Human_1.prefab",
+      "component_file_id": "111400609965458932",
+      "game_object_file_id": "1188901625618474",
+      "game_object_name": "c_01",
+      "enabled": true,
+      "play_automatically": true,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 0,
+      "default_clip": null,
+      "available_clip_count": 1,
+      "clip_references": [
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "ca109dc2391219a41aa5551505053594",
+          "source": "Assets/AnimationClip/c_01.anim",
+          "name": "c_01"
+        }
+      ]
+    }
+  ]
+}

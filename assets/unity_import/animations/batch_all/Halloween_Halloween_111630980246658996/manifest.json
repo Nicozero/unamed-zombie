@@ -1,0 +1,73 @@
+{
+  "source_asset": "Assets/PrefabInstance/Halloween.prefab",
+  "game_object": "Halloween",
+  "component_file_id": "111630980246658996",
+  "skeleton_glb": "assets/unity_import/animations/batch_all/_skeletons/Halloween_Halloween_111630980246658996.glb",
+  "allow_unbound_curves": true,
+  "clip_count": 12,
+  "converted_count": 0,
+  "failure_count": 12,
+  "exports": [],
+  "failures": [
+    {
+      "name": "Zombie_Hook_Demon_Attack01",
+      "source": "Assets/AnimationClip/Zombie_Hook_Demon_Attack01.anim",
+      "error": "animation pilot does not support non-empty m_FloatCurves"
+    },
+    {
+      "name": "Zombie_Hook_Demon_Attack02_01",
+      "source": "Assets/AnimationClip/Zombie_Hook_Demon_Attack02_01.anim",
+      "error": "duplicate glTF joint path 'Halloween/fatcook_houjiao/miantuan_intro_01'"
+    },
+    {
+      "name": "Zombie_Hook_Demon_Attack03",
+      "source": "Assets/AnimationClip/Zombie_Hook_Demon_Attack03.anim",
+      "error": "duplicate glTF joint path 'Halloween/fatcook_houjiao/miantuan_intro_01'"
+    },
+    {
+      "name": "Zombie_Hook_Demon_Bellow01",
+      "source": "Assets/AnimationClip/Zombie_Hook_Demon_Bellow01.anim",
+      "error": "duplicate glTF joint path 'Halloween/fatcook_houjiao/miantuan_intro_01'"
+    },
+    {
+      "name": "Zombie_Hook_Demon_Damage01",
+      "source": "Assets/AnimationClip/Zombie_Hook_Demon_Damage01.anim",
+      "error": "duplicate glTF joint path 'Halloween/fatcook_houjiao/miantuan_intro_01'"
+    },
+    {
+      "name": "Zombie_Hook_Demon_Damage02",
+      "source": "Assets/AnimationClip/Zombie_Hook_Demon_Damage02.anim",
+      "error": "duplicate glTF joint path 'Halloween/fatcook_houjiao/miantuan_intro_01'"
+    },
+    {
+      "name": "Zombie_Hook_Demon_Damage03",
+      "source": "Assets/AnimationClip/Zombie_Hook_Demon_Damage03.anim",
+      "error": "duplicate glTF joint path 'Halloween/fatcook_houjiao/miantuan_intro_01'"
+    },
+    {
+      "name": "Zombie_Hook_Demon_Death01",
+      "source": "Assets/AnimationClip/Zombie_Hook_Demon_Death01.anim",
+      "error": "duplicate glTF joint path 'Halloween/fatcook_houjiao/miantuan_intro_01'"
+    },
+    {
+      "name": "Zombie_Hook_Demon_Idle01",
+      "source": "Assets/AnimationClip/Zombie_Hook_Demon_Idle01.anim",
+      "error": "duplicate glTF joint path 'Halloween/fatcook_houjiao/miantuan_intro_01'"
+    },
+    {
+      "name": "Zombie_Hook_Demon_Run01",
+      "source": "Assets/AnimationClip/Zombie_Hook_Demon_Run01.anim",
+      "error": "duplicate glTF joint path 'Halloween/fatcook_houjiao/miantuan_intro_01'"
+    },
+    {
+      "name": "Zombie_Hook_Demon_Show01",
+      "source": "Assets/AnimationClip/Zombie_Hook_Demon_Show01.anim",
+      "error": "duplicate glTF joint path 'Halloween/fatcook_houjiao/miantuan_intro_01'"
+    },
+    {
+      "name": "Zombie_Hook_Demon_Show02",
+      "source": "Assets/AnimationClip/Zombie_Hook_Demon_Show02.anim",
+      "error": "duplicate glTF joint path 'Halloween/fatcook_houjiao/miantuan_intro_01'"
+    }
+  ]
+}

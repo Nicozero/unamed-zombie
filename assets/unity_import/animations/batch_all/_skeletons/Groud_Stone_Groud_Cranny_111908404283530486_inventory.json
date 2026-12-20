@@ -1,0 +1,26 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/PrefabInstance/Groud_Stone.prefab",
+      "component_file_id": "111908404283530486",
+      "game_object_file_id": "1915266772229509",
+      "game_object_name": "Groud_Cranny",
+      "enabled": true,
+      "play_automatically": false,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 1,
+      "default_clip": null,
+      "available_clip_count": 1,
+      "clip_references": [
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "f21f9dc8601a84d449b1b34df0d2678f",
+          "source": "Assets/AnimationClip/1/01.anim",
+          "name": "01"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/PrefabInstance/Groud_Cranny_Boss.prefab",
+      "component_file_id": "111201295564848624",
+      "game_object_file_id": "1792156920948060",
+      "game_object_name": "Groud_Cranny_Boss",
+      "enabled": true,
+      "play_automatically": false,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 0,
+      "default_clip": null,
+      "available_clip_count": 3,
+      "clip_references": [
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "fa3c4641a7220b345823a106040a2945",
+          "source": "Assets/AnimationClip/5/01.anim",
+          "name": "01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "a8ff61e4f6283bd4e9607cb904657c9a",
+          "source": "Assets/AnimationClip/Zombie_FatCook01.anim",
+          "name": "Zombie_FatCook01"
+        },
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "60eb08d996b2f67428e4142b34f092be",
+          "source": "Assets/AnimationClip/Zombie_Haoke02.anim",
+          "name": "Zombie_Haoke02"
+        }
+      ]
+    }
+  ]
+}

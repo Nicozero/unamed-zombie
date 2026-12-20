@@ -1,0 +1,26 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/PrefabInstance/IceGun.prefab",
+      "component_file_id": "111270728829675559",
+      "game_object_file_id": "1903722212690198",
+      "game_object_name": "IceGun",
+      "enabled": true,
+      "play_automatically": true,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 1,
+      "default_clip": null,
+      "available_clip_count": 1,
+      "clip_references": [
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "a8ab881433c3ffe448767eff0c8ba853",
+          "source": "Assets/AnimationClip/Weapon_CryoGun_Skin_Attack01.anim",
+          "name": "Weapon_CryoGun_Skin_Attack01"
+        }
+      ]
+    }
+  ]
+}

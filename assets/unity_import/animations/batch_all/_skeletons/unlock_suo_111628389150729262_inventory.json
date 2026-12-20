@@ -1,0 +1,26 @@
+{
+  "components": [
+    {
+      "source_asset": "Assets/PrefabInstance/unlock.prefab",
+      "component_file_id": "111628389150729262",
+      "game_object_file_id": "1132815532722017",
+      "game_object_name": "suo",
+      "enabled": true,
+      "play_automatically": false,
+      "wrap_mode": 0,
+      "animate_physics": false,
+      "culling_type": 0,
+      "default_clip": null,
+      "available_clip_count": 1,
+      "clip_references": [
+        {
+          "role": "available_clip",
+          "file_id": 7400000,
+          "guid": "494c9b33f4103a740b851c0988e32de9",
+          "source": "Assets/AnimationClip/suo.anim",
+          "name": "suo"
+        }
+      ]
+    }
+  ]
+}

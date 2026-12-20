@@ -1,0 +1,26 @@
+{
+  "source_asset": "Assets/Scene/Scenes/COM2_NORMAL_3.unity",
+  "game_object": "Channel_straight_C_water_pipe_animation",
+  "component_file_id": "1290",
+  "skeleton_glb": "assets/unity_import/animations/batch_all/_skeletons/COM2_NORMAL_3_Channel_straight_C_water_pipe_animation_1290.glb",
+  "allow_unbound_curves": true,
+  "clip_count": 1,
+  "converted_count": 1,
+  "failure_count": 0,
+  "exports": [
+    {
+      "name": "Take 001",
+      "guid": "4bc03b50d1912534c94f8dc1413d3008",
+      "source": "Assets/AnimationClip/2/Take 001.anim",
+      "output": "assets/unity_import/animations/batch_all/COM2_NORMAL_3_Channel_straight_C_water_pipe_animation_1290/Channel_straight_C_water_pipe_animation_Take_001.glb",
+      "report": "assets/unity_import/animations/batch_all/COM2_NORMAL_3_Channel_straight_C_water_pipe_animation_1290/channel_straight_c_water_pipe_animation_take_001_pilot.json",
+      "track_count": 0,
+      "animated_curve_count": 0,
+      "animated_path_count": 0,
+      "unbound_curve_count": 12,
+      "event_count": 0,
+      "duration": 2.966667
+    }
+  ],
+  "failures": []
+}
