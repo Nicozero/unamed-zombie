@@ -25,6 +25,9 @@ jobs:
       - name: Test Unity animation clip inventory
         run: python3 -m unittest discover -s tests -p 'test_unity_animation_inventory.py'
 
+      - name: Test Unity legacy Animation component mapping
+        run: python3 -m unittest discover -s tests -p 'test_unity_animation_component_inventory.py'
+
       - name: Test Unity skinned mesh inventory and renderer mapping
         run: python3 -m unittest discover -s tests -p 'test_unity_skinned_mesh_inventory.py'
 
