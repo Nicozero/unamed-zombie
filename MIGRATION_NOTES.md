@@ -287,3 +287,5 @@ The Unity daily controller selects a separate `EnemyWaveCrazyDailyCfg` when Craz
 
 
 The daily spawner also now respects the source IntervalCfg values: 1 second between individual spawns, 1 second between normal daily spawn groups, and 3 seconds between Crazy Daily groups. Both modes enforce the source 12-live-enemy cap, pausing for 2 seconds while full. The imported wave and line interval values are covered by the catalog test.
+
+Crazy Daily's second assault now starts after the source CrazyDaily wave interval (1 second), rather than using the generic 3-second intermission.
