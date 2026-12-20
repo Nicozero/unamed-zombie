@@ -639,6 +639,7 @@ func _run_runtime_check() -> void:
         push_error("Resource mission did not begin spawning its first source wave after the one-second start delay.")
         quit(1)
         return
+    var resource_spawn_started := game.resource_spawn_active
     game.resource_spawn_active = false
     for spawned_enemy in get_nodes_in_group("zombies"):
         spawned_enemy.queue_free()
@@ -697,7 +698,7 @@ func _run_runtime_check() -> void:
         return
     var selected_resource_wave: Dictionary = game.resource_mission.get("selected_wave")
     var first_resource_entry: Dictionary = selected_resource_wave.get("spawn_info_list", [])[0]
-    if game.supply_cache != null or not game.spawn_plan.is_empty() or not game.resource_spawn_active or str(first_resource_entry.get("type", "")) != "Zombie_Commis":
+    if game.supply_cache != null or not game.spawn_plan.is_empty() or not resource_spawn_started or str(first_resource_entry.get("type", "")) != "Zombie_Commis":
         push_error("Resource side quest did not start the continuous source NPC mission wave loop.")
         quit(1)
         return
