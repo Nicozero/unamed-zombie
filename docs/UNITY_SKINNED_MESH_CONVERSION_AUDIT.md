@@ -208,3 +208,22 @@ The earlier Godot 4.7.2 headless workflow passed for the initial Arrows, Cowboy 
 ### Godot 4.7.2 import verification update
 
 The latest complete Godot 4.7.2 headless workflow passed after the 39-item batch export and Arrows02 animation conversion. It imported all 50 GLBs under `assets/unity_import/meshes/skinned/`, ran the batch-manifest scene checks, verified the Arrows02 animated scene exposes the expected 12 animation tracks, and passed the gameplay-scene smoke test. This establishes import/structure compatibility for the generated files. It does not establish visual rest-pose fidelity, skin deformation quality, or runtime Unity animation-event parity; those remain explicit follow-up checks.
+
+
+## Clown humanoid animation conversion pilot
+
+A skeleton-only GLB exporter now exports the full root-bone Transform subtree from a prefab without requiring a skinned mesh to pass bind-pose validation. This was necessary because the Clown and Cowboy humanoid mesh references share a small but unresolved bind-pose discrepancy. The exporter selects the exact `SkinnedMeshRenderer` component, uses its `m_RootBone`, includes all descendant Transform nodes (including non-skin helper transforms), and writes TRS nodes so glTF animation channels can target them. The skeleton-only base GLB has no empty binary buffer; the animation converter creates the buffer when it appends curve accessors.
+
+The `Zombie_Clown.prefab` rig exports 34 Transform nodes rooted at `Bip01`. Three of its available legacy Animation clips have now been converted:
+
+| Clip | Source channels | Constant channels | Animated channels / nodes | Duration | Events |
+|---|---:|---:|---:|---:|---:|
+| Walk01 | 60 | 2 | 58 / 20 | 1.0s | 0 |
+| Attack02 | 63 | 2 | 61 / 21 | 1.5666667s | `OnAttack` |
+| Attack01 | 66 bound of 78 source | 3 bound constant | 63 / 22 | 1.8000001s | `PlayAudio`, `OnAttack`, `OnAttackAfter` |
+
+For `Attack01`, two helper Transform paths referenced by the Unity clip do not exist in either `Zombie_Clown.prefab` or `Zombie_Clown_E.prefab`: one child named `Bip01` under each upper-arm chain. Those two paths account for 12 curve records and 660 source keys (the same two paths appear in rotation, position and scale groups, with duplicate serialized entries). They are explicitly listed in the conversion report and not written to the GLB; the remaining 66 channels preserve 3,630 keys. This is a partial conversion, not a claim of full curve parity.
+
+The Godot import tests now validate the imported animated node paths against the source report's unique non-constant path list, rather than incorrectly equating source glTF channels with Godot's optimized animation track count. They also verify the Clown clip event metadata. Runtime event-to-method-track integration is still incomplete; the events are preserved in JSON/glTF extras and are not yet driving gameplay callbacks.
+
+The Clown Animation component on `Zombie_Clown.prefab` references 14 available clips. Walk01, Attack02 and Attack01 are the first three converted. The remaining damage, death, forward and show clips are the next batch for this rig. Fresh Godot 4.7.2 import checks for the regenerated rig and all three clips are pending.
