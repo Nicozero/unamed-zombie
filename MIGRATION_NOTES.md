@@ -22,20 +22,28 @@ The Unity source is a Unity 2017.4.40f1 project. Relevant systems include:
 | Unity UI | Control scene tree |
 | Unity audio | AudioStreamPlayer3D |
 
-## Work remaining
-1. Convert the original player rig, weapon models and animation clips to glTF/GLB where licensing and source formats permit.
-2. Implement weapon definitions, per-weapon fire cadence, recoil, spread, reload animation and hit effects.
-3. Port the complete enemy state machine, special enemy types and boss phases.
-4. Convert mission/day progression, endless mode balancing, rewards, shops, upgrades, character skills and save migration.
-5. Rebuild menus/HUD and accessibility/input options for desktop and touch.
-6. Replace the greybox arena with converted environments and collision/navigation data.
-7. Replace placeholder meshes/materials with verified original assets; re-author unsupported shaders.
-8. Test in the exact Godot 4.7.2 editor and export templates on Windows and Android.
+## Current port status
 
-## Important limitations
-- The GitHub connector can read text source but cannot retrieve binary assets as file bytes.
-- This initial commit intentionally does not copy Unity Library, imported cache, serialized scenes or third-party SDK binaries.
-- The first playable slice is a systems prototype and is not a completed conversion.
+The Godot project now contains a playable systems port with source-derived configuration, weapon progression, enemy combat and boss skills, campaign/daily/endless/side-quest loops, NPC rescue/resource objectives, save data, imported audio and title-screen art. This is still a **partial conversion**, not a completed asset-and-animation port.
+
+The latest Godot 4.7.2 headless CI run completed all 33 validation steps successfully:
+- [CI run 50607992719](https://github.com/Nicozero/unamed-zombie/actions/runs/50607992719)
+- It covers project import, title screen, Unity GUID registry, player/enemy audio, enemy and boss behavior, projectiles, NPC missions/navigation, avatar skills, progression, quests, weapons, side quests, and a gameplay-scene smoke test.
+- This validates the tested Linux headless path; it does not validate Windows/Android exports or actual-device performance.
+
+### Remaining conversion work
+
+1. **Character and weapon assets:** convert Unity's serialized `.asset` meshes, skeletons, prefabs, and animation clips into Godot-compatible skinned GLB scenes. The source repository has no FBX/OBJ/GLB model files; its mesh data is stored in Unity YAML `.asset` files. The current enemy/player/weapon visuals are still procedural placeholders.
+2. **Animation-driven behavior:** replace timer approximations with imported/re-authored player and enemy animation state machines, animation events, hit reactions, deaths, chainsaw special state, boss transitions, and weapon reload/fire-ready clips.
+3. **Environment conversion:** replace the procedural greybox map builders with converted environment geometry, original materials/lightmaps, collision meshes, props, destructibles, and baked navigation for every supported map.
+4. **Visual effects and presentation:** convert original blood, ice, break-apart, weapon muzzle/impact, boss-skill, UI, camera-shake, and screen-damage effects. Some effects currently use procedural stand-ins.
+5. **Complete player-facing UI:** rebuild the original main menu, mission selection, character/weapon shops, upgrade screens, pause/result screens, HUD details, touch controls, and accessibility/input options. The current title screen and gameplay HUD are only a subset.
+6. **Remaining gameplay parity:** finish unported special interactions and edge cases, including the chainsaw weapon path (not present in the imported active WeaponCfg table), destructible wood boxes, remaining mission/reward exceptions, and co-op/network PlayerID damage accounting.
+7. **Release validation:** test exports and input/audio/performance on Windows and Android with the Godot 4.7.2 export templates, then perform full mission playthroughs and save migration checks.
+
+### Asset-import boundary
+
+The import workflow copies supported Unity textures and audio and builds a GUID manifest. It audits Unity `.prefab`, `.mat`, `.anim`, `.controller`, and `.asset` references, but does not automatically convert those serialized Unity objects into Godot scenes or animations. Passing headless CI therefore must not be described as completing the visual conversion.
 
 ## Enemy cash reward parity audit (2026-12-20)
 
