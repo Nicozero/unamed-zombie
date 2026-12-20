@@ -35,7 +35,7 @@ func _run() -> void:
 	await physics_frame
 	var grenade = GrenadeScript.new()
 	root.add_child(grenade)
-	grenade.setup(Vector3.ZERO, Vector3(12.0, 4.0875, 0.0), 30.0, 3.0, null)
+	grenade.setup(Vector3(0.0, 1.0, 0.0), Vector3(12.0, 4.0875, 0.0), 30.0, 3.0, null)
 	for frame in range(30):
 		await physics_frame
 		if direct_enemy.health < 100.0:
