@@ -31,7 +31,7 @@
       "output": "assets/unity_import/meshes/skinned/batch/Arrows_02__NPC__137232822440682359.glb",
       "report": "assets/unity_import/meshes/skinned/batch_reports/Arrows_02__NPC__137232822440682359.json",
       "validation": {
-        "glb_bytes": 6812,
+        "glb_bytes": 6768,
         "vertex_count": 42,
         "joint_count": 4,
         "primitive_count": 1,
@@ -51,7 +51,7 @@
       "output": "assets/unity_import/meshes/skinned/batch/Avatar_Cowboy_H_01_0__Cowboy_3__137742552575009999.glb",
       "report": "assets/unity_import/meshes/skinned/batch_reports/Avatar_Cowboy_H_01_0__Cowboy_3__137742552575009999.json",
       "validation": {
-        "glb_bytes": 13688,
+        "glb_bytes": 13680,
         "vertex_count": 144,
         "joint_count": 2,
         "primitive_count": 1,
@@ -71,7 +71,7 @@
       "output": "assets/unity_import/meshes/skinned/batch/Avatar_Cowboy_H_01_1__Cowboy__137851203759477406.glb",
       "report": "assets/unity_import/meshes/skinned/batch_reports/Avatar_Cowboy_H_01_1__Cowboy__137851203759477406.json",
       "validation": {
-        "glb_bytes": 13656,
+        "glb_bytes": 13672,
         "vertex_count": 144,
         "joint_count": 2,
         "primitive_count": 1,
@@ -110,7 +110,7 @@
       "output": "assets/unity_import/meshes/skinned/batch/Box01_17__Res_Home__137862755402202975.glb",
       "report": "assets/unity_import/meshes/skinned/batch_reports/Box01_17__Res_Home__137862755402202975.json",
       "validation": {
-        "glb_bytes": 4196,
+        "glb_bytes": 4172,
         "vertex_count": 24,
         "joint_count": 2,
         "primitive_count": 1,
@@ -167,7 +167,7 @@
       "output": "assets/unity_import/meshes/skinned/batch/Box01_20__Cowboy__137801817296669178.glb",
       "report": "assets/unity_import/meshes/skinned/batch_reports/Box01_20__Cowboy__137801817296669178.json",
       "validation": {
-        "glb_bytes": 3832,
+        "glb_bytes": 3824,
         "vertex_count": 24,
         "joint_count": 1,
         "primitive_count": 1,
@@ -187,7 +187,7 @@
       "output": "assets/unity_import/meshes/skinned/batch/Box01_22__Boss_FatCook__137582154784244488.glb",
       "report": "assets/unity_import/meshes/skinned/batch_reports/Box01_22__Boss_FatCook__137582154784244488.json",
       "validation": {
-        "glb_bytes": 4176,
+        "glb_bytes": 4180,
         "vertex_count": 24,
         "joint_count": 2,
         "primitive_count": 1,
@@ -207,7 +207,7 @@
       "output": "assets/unity_import/meshes/skinned/batch/Box01_24__NPCSwat__137001309619987020.glb",
       "report": "assets/unity_import/meshes/skinned/batch_reports/Box01_24__NPCSwat__137001309619987020.json",
       "validation": {
-        "glb_bytes": 4204,
+        "glb_bytes": 4228,
         "vertex_count": 24,
         "joint_count": 2,
         "primitive_count": 1,
@@ -228,7 +228,7 @@
       "output": "assets/unity_import/meshes/skinned/batch/Cartridge__case01__ShotgunCartridge__137565092564220025.glb",
       "report": "assets/unity_import/meshes/skinned/batch_reports/Cartridge__case01__ShotgunCartridge__137565092564220025.json",
       "validation": {
-        "glb_bytes": 5300,
+        "glb_bytes": 5264,
         "vertex_count": 32,
         "joint_count": 3,
         "primitive_count": 1,
@@ -249,7 +249,7 @@
       "output": "assets/unity_import/meshes/skinned/batch/Cartridge__case02__AssaultCartridge__137300672554648063.glb",
       "report": "assets/unity_import/meshes/skinned/batch_reports/Cartridge__case02__AssaultCartridge__137300672554648063.json",
       "validation": {
-        "glb_bytes": 5060,
+        "glb_bytes": 5020,
         "vertex_count": 28,
         "joint_count": 3,
         "primitive_count": 1,
@@ -275,7 +275,7 @@
       "output": "assets/unity_import/meshes/skinned/batch/Cranny__Groud_Stone__137100409821775666.glb",
       "report": "assets/unity_import/meshes/skinned/batch_reports/Cranny__Groud_Stone__137100409821775666.json",
       "validation": {
-        "glb_bytes": 28464,
+        "glb_bytes": 28328,
         "vertex_count": 334,
         "joint_count": 8,
         "primitive_count": 1,
@@ -300,7 +300,7 @@
       "output": "assets/unity_import/meshes/skinned/batch/Ice_Weapon_Broken__Zombie__137153405862001167.glb",
       "report": "assets/unity_import/meshes/skinned/batch_reports/Ice_Weapon_Broken__Zombie__137153405862001167.json",
       "validation": {
-        "glb_bytes": 16816,
+        "glb_bytes": 16776,
         "vertex_count": 130,
         "joint_count": 7,
         "primitive_count": 1,
@@ -325,7 +325,7 @@
       "output": "assets/unity_import/meshes/skinned/batch/Ice_Weapon_Broken_0__Zombie__137774087949966827.glb",
       "report": "assets/unity_import/meshes/skinned/batch_reports/Ice_Weapon_Broken_0__Zombie__137774087949966827.json",
       "validation": {
-        "glb_bytes": 16820,
+        "glb_bytes": 16780,
         "vertex_count": 130,
         "joint_count": 7,
         "primitive_count": 1,
@@ -351,7 +351,7 @@
       "output": "assets/unity_import/meshes/skinned/batch/Laboratory_Plant_01__Lab_Boss_01__3820.glb",
       "report": "assets/unity_import/meshes/skinned/batch_reports/Laboratory_Plant_01__Lab_Boss_01__3820.json",
       "validation": {
-        "glb_bytes": 21488,
+        "glb_bytes": 21460,
         "vertex_count": 220,
         "joint_count": 8,
         "primitive_count": 1,
@@ -423,7 +423,7 @@
       "output": "assets/unity_import/meshes/skinned/batch/Skill_Cowboy_Trap_01__CowboyTrap__137814480291428441.glb",
       "report": "assets/unity_import/meshes/skinned/batch_reports/Skill_Cowboy_Trap_01__CowboyTrap__137814480291428441.json",
       "validation": {
-        "glb_bytes": 27952,
+        "glb_bytes": 27760,
         "vertex_count": 264,
         "joint_count": 16,
         "primitive_count": 1,
@@ -444,7 +444,7 @@
       "output": "assets/unity_import/meshes/skinned/batch/Skill_Cowboy_Trap_02__CowboyTrap__137864358703764286.glb",
       "report": "assets/unity_import/meshes/skinned/batch_reports/Skill_Cowboy_Trap_02__CowboyTrap__137864358703764286.json",
       "validation": {
-        "glb_bytes": 36584,
+        "glb_bytes": 36520,
         "vertex_count": 446,
         "joint_count": 3,
         "primitive_count": 1,
@@ -470,7 +470,7 @@
       "output": "assets/unity_import/meshes/skinned/batch/Stone__Groud_Stone__137598731439447669.glb",
       "report": "assets/unity_import/meshes/skinned/batch_reports/Stone__Groud_Stone__137598731439447669.json",
       "validation": {
-        "glb_bytes": 20976,
+        "glb_bytes": 20932,
         "vertex_count": 170,
         "joint_count": 8,
         "primitive_count": 1,
@@ -489,7 +489,7 @@
       "output": "assets/unity_import/meshes/skinned/batch/Swat02_High__Swat__137751340014896865.glb",
       "report": "assets/unity_import/meshes/skinned/batch_reports/Swat02_High__Swat__137751340014896865.json",
       "validation": {
-        "glb_bytes": 4688,
+        "glb_bytes": 4692,
         "vertex_count": 23,
         "joint_count": 1,
         "primitive_count": 1,
@@ -513,7 +513,7 @@
       "output": "assets/unity_import/meshes/skinned/batch/Weapon_CryoGun_Ice__Zombie__137843846555235883.glb",
       "report": "assets/unity_import/meshes/skinned/batch_reports/Weapon_CryoGun_Ice__Zombie__137843846555235883.json",
       "validation": {
-        "glb_bytes": 18668,
+        "glb_bytes": 18760,
         "vertex_count": 181,
         "joint_count": 6,
         "primitive_count": 1,
@@ -538,7 +538,7 @@
       "output": "assets/unity_import/meshes/skinned/batch/Zombie_Broken_Clown_Body__Zombie_Clown_Broken__137809281960624964.glb",
       "report": "assets/unity_import/meshes/skinned/batch_reports/Zombie_Broken_Clown_Body__Zombie_Clown_Broken__137809281960624964.json",
       "validation": {
-        "glb_bytes": 45772,
+        "glb_bytes": 45792,
         "vertex_count": 439,
         "joint_count": 7,
         "primitive_count": 2,
@@ -562,7 +562,7 @@
       "output": "assets/unity_import/meshes/skinned/batch/Zombie_Broken_Clown_Head02__Zombie_Broken_Clown_Head02_Skin__137421096985667242.glb",
       "report": "assets/unity_import/meshes/skinned/batch_reports/Zombie_Broken_Clown_Head02__Zombie_Broken_Clown_Head02_Skin__137421096985667242.json",
       "validation": {
-        "glb_bytes": 33668,
+        "glb_bytes": 33672,
         "vertex_count": 321,
         "joint_count": 6,
         "primitive_count": 2,
@@ -587,7 +587,7 @@
       "output": "assets/unity_import/meshes/skinned/batch/Zombie_Broken_Normal_Body__Zombie_New_Broken__137346946111977049.glb",
       "report": "assets/unity_import/meshes/skinned/batch_reports/Zombie_Broken_Normal_Body__Zombie_New_Broken__137346946111977049.json",
       "validation": {
-        "glb_bytes": 40672,
+        "glb_bytes": 40692,
         "vertex_count": 387,
         "joint_count": 7,
         "primitive_count": 2,
@@ -611,7 +611,7 @@
       "output": "assets/unity_import/meshes/skinned/batch/Zombie_Broken_Normal_Head02__Zombie_Broken_Normal_Head02_Skin__137204112191754330.glb",
       "report": "assets/unity_import/meshes/skinned/batch_reports/Zombie_Broken_Normal_Head02__Zombie_Broken_Normal_Head02_Skin__137204112191754330.json",
       "validation": {
-        "glb_bytes": 29000,
+        "glb_bytes": 29008,
         "vertex_count": 272,
         "joint_count": 6,
         "primitive_count": 2,
@@ -637,7 +637,7 @@
       "output": "assets/unity_import/meshes/skinned/batch/Zombie_Broken_Nurse_Body__Zombie_Nurse_Broken__137281112601585119.glb",
       "report": "assets/unity_import/meshes/skinned/batch_reports/Zombie_Broken_Nurse_Body__Zombie_Nurse_Broken__137281112601585119.json",
       "validation": {
-        "glb_bytes": 43160,
+        "glb_bytes": 43060,
         "vertex_count": 411,
         "joint_count": 8,
         "primitive_count": 2,
@@ -661,7 +661,7 @@
       "output": "assets/unity_import/meshes/skinned/batch/Zombie_Broken_Nurse_Head02__Zombie_Broken_Nurse_Head02_Skin__137343521704448606.glb",
       "report": "assets/unity_import/meshes/skinned/batch_reports/Zombie_Broken_Nurse_Head02__Zombie_Broken_Nurse_Head02_Skin__137343521704448606.json",
       "validation": {
-        "glb_bytes": 27592,
+        "glb_bytes": 27596,
         "vertex_count": 255,
         "joint_count": 6,
         "primitive_count": 2,
@@ -687,7 +687,7 @@
       "output": "assets/unity_import/meshes/skinned/batch/Zombie_Broken_Self_Body__Zombie_Self_Destruchtion_Broken__137636457162607249.glb",
       "report": "assets/unity_import/meshes/skinned/batch_reports/Zombie_Broken_Self_Body__Zombie_Self_Destruchtion_Broken__137636457162607249.json",
       "validation": {
-        "glb_bytes": 41880,
+        "glb_bytes": 41776,
         "vertex_count": 397,
         "joint_count": 8,
         "primitive_count": 2,
@@ -711,7 +711,7 @@
       "output": "assets/unity_import/meshes/skinned/batch/Zombie_Broken_Self_Head02__Zombie_Broken_Self_Head02_Skin__137412442972729934.glb",
       "report": "assets/unity_import/meshes/skinned/batch_reports/Zombie_Broken_Self_Head02__Zombie_Broken_Self_Head02_Skin__137412442972729934.json",
       "validation": {
-        "glb_bytes": 26952,
+        "glb_bytes": 26960,
         "vertex_count": 249,
         "joint_count": 6,
         "primitive_count": 2,
@@ -735,7 +735,7 @@
       "output": "assets/unity_import/meshes/skinned/batch/Zombie_FatCook_H_Scart__Boss_FatCook__137489244260804150.glb",
       "report": "assets/unity_import/meshes/skinned/batch_reports/Zombie_FatCook_H_Scart__Boss_FatCook__137489244260804150.json",
       "validation": {
-        "glb_bytes": 6744,
+        "glb_bytes": 6748,
         "vertex_count": 31,
         "joint_count": 6,
         "primitive_count": 1,
@@ -755,7 +755,7 @@
       "output": "assets/unity_import/meshes/skinned/batch/Zombie_Guter_Trennung_01__Shark__137032408657456278.glb",
       "report": "assets/unity_import/meshes/skinned/batch_reports/Zombie_Guter_Trennung_01__Shark__137032408657456278.json",
       "validation": {
-        "glb_bytes": 26600,
+        "glb_bytes": 26604,
         "vertex_count": 259,
         "joint_count": 2,
         "primitive_count": 1,
@@ -800,7 +800,7 @@
       "output": "assets/unity_import/meshes/skinned/batch/Zombie_Weapon_Broken__Zombie__137621991816262061.glb",
       "report": "assets/unity_import/meshes/skinned/batch_reports/Zombie_Weapon_Broken__Zombie__137621991816262061.json",
       "validation": {
-        "glb_bytes": 31660,
+        "glb_bytes": 31620,
         "vertex_count": 306,
         "joint_count": 7,
         "primitive_count": 1,
@@ -822,7 +822,7 @@
       "output": "assets/unity_import/meshes/skinned/batch/Zombie_Wrestler_H_Head__Wrestler__137001719148869638.glb",
       "report": "assets/unity_import/meshes/skinned/batch_reports/Zombie_Wrestler_H_Head__Wrestler__137001719148869638.json",
       "validation": {
-        "glb_bytes": 30548,
+        "glb_bytes": 30576,
         "vertex_count": 291,
         "joint_count": 4,
         "primitive_count": 1,
@@ -844,7 +844,7 @@
       "output": "assets/unity_import/meshes/skinned/batch/Zombie_Wrestler_H_Head_E__Wrestler_E__137450991563751214.glb",
       "report": "assets/unity_import/meshes/skinned/batch_reports/Zombie_Wrestler_H_Head_E__Wrestler_E__137450991563751214.json",
       "validation": {
-        "glb_bytes": 30552,
+        "glb_bytes": 30580,
         "vertex_count": 291,
         "joint_count": 4,
         "primitive_count": 1,
@@ -863,7 +863,7 @@
       "output": "assets/unity_import/meshes/skinned/batch/water_pipe_09__COM2_EASY_1__720.glb",
       "report": "assets/unity_import/meshes/skinned/batch_reports/water_pipe_09__COM2_EASY_1__720.json",
       "validation": {
-        "glb_bytes": 10436,
+        "glb_bytes": 10444,
         "vertex_count": 81,
         "joint_count": 1,
         "primitive_count": 1,

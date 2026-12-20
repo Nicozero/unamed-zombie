@@ -114,7 +114,7 @@
     }
   ],
   "glb_validation": {
-    "glb_bytes": 24968,
+    "glb_bytes": 24936,
     "vertex_count": 42,
     "joint_count": 4,
     "primitive_count": 1,

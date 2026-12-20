@@ -9997,10 +9997,10 @@
   ],
   "bind_pose_matrix_audit": {
     "per_joint_max_abs_error": [
-      2.1224717881573874e-06,
-      1.3970204267671117e-06
+      2.283897463761786e-06,
+      1.344579451185257e-06
     ],
-    "max_abs_error": 2.1224717881573874e-06,
+    "max_abs_error": 2.283897463761786e-06,
     "matches_inverse_joint_global_times_mesh_global": true,
     "matrix_convention": "Unity row-major fields; column-vector TRS; bindPose = inverse(jointGlobal) * rendererGlobal"
   },

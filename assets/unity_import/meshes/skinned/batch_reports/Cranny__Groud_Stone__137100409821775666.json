@@ -10998,7 +10998,7 @@
   "bind_pose_matrix_audit": {
     "per_joint_max_abs_error": [
       3.0000000017516015e-07,
-      6.617444900424222e-24,
+      0.0,
       5.000000002919336e-08,
       4.669189e-17,
       4.999999997368221e-08,
@@ -11022,7 +11022,7 @@
     "animation_compatible_root_frame": false
   },
   "glb_validation": {
-    "glb_bytes": 28464,
+    "glb_bytes": 28328,
     "vertex_count": 334,
     "joint_count": 8,
     "primitive_count": 1,

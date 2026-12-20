@@ -4761,10 +4761,10 @@
   ],
   "bind_pose_matrix_audit": {
     "per_joint_max_abs_error": [
-      4.4988467773343643e-07,
-      8.480976125824213e-07
+      3.8132511726018947e-07,
+      5.697191562958892e-07
     ],
-    "max_abs_error": 8.480976125824213e-07,
+    "max_abs_error": 5.697191562958892e-07,
     "matches_inverse_joint_global_times_mesh_global": true,
     "matrix_convention": "Unity row-major fields; column-vector TRS; bindPose = inverse(jointGlobal) * rendererGlobal"
   },
@@ -4780,7 +4780,7 @@
     "animation_compatible_root_frame": false
   },
   "glb_validation": {
-    "glb_bytes": 13684,
+    "glb_bytes": 13676,
     "vertex_count": 144,
     "joint_count": 2,
     "primitive_count": 1,
