@@ -405,3 +405,10 @@ A new headless title-screen test verifies the imported texture/music resources a
 Player firing and reload now use the imported Unity audio clips. Weapon type selects the matching rifle, shotgun, pistol, Gatling, RPG, ion cannon, cryo gun, laser, or grenade sound; reload selects the corresponding rifle/shotgun/RPG/laser/grenade clip. Playback uses a four-channel `AudioStreamPlayer3D` pool attached to the player so rapid fire does not continually cut off one audio player.
 
 A new headless regression verifies every mapped sound path exists and the player audio pool loads a source clip. The complete 31-step Godot 4.7.2 workflow passes on commit `9287e5cc8c7eeaeb8511353bc987445e2e58ce99`: https://github.com/Nicozero/unamed-zombie/actions/runs/50592670208.
+
+
+## Enemy and boss voice audio wired (2026-12-20)
+
+Imported source voice clips are now used for generic Zombie and Hook attacks, plus Wrestler Bellow/attacks, Haoke attacks/damage, FatCook attacks/damage, Clown, Nurse, and Crow attacks. A positional voice player and per-enemy cooldown/cache prevent repeated sound creation and excessive voice overlap. The new headless test verifies the expected source clips load for each supported enemy type.
+
+The full Godot 4.7.2 workflow now passes all 32 steps, including asset import, title screen, weapon/reload audio, enemy voice audio, all gameplay tests, and the gameplay smoke test. Passing commit: `e7f79f3a8b9e92b78f2e8adf95a0a9d26a28d6d4`; run: https://github.com/Nicozero/unamed-zombie/actions/runs/50592934776.
