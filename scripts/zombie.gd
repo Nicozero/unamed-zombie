@@ -358,7 +358,6 @@ func _physics_process(delta: float) -> void:
 						rush_direction = path_direction.normalized()
 				velocity.x = rush_direction.x * move_speed * _boss_rush_speed_ratio
 				velocity.z = rush_direction.z * move_speed * _boss_rush_speed_ratio
-				_boss_rush_timer = maxf(0.0, _boss_rush_timer - delta)
 			move_and_slide()
 			return
 		if enemy_type in ["Haoke_A", "Haoke_B"]:
