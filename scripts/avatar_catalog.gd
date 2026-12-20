@@ -98,6 +98,22 @@ static func _number(parser: XMLParser, attribute: String, fallback: float) -> fl
 	var value := parser.get_named_attribute_value_safe(attribute)
 	return value.to_float() if not value.is_empty() else fallback
 
+
+static func get_skill_stat_value(skill: Dictionary, stat: String, level: int, fallback: float = 0.0) -> float:
+	var stats: Dictionary = skill.get("stats", {})
+	var values: Dictionary = stats.get(stat.to_lower(), {})
+	if not values.has("base"):
+		return fallback
+	var base_value := float(values.get("base", fallback))
+	var max_level := maxi(1, int(skill.get("maxLevel", 20)))
+	var safe_level := clampi(level, 1, max_level)
+	if stat.to_lower() == "damage":
+		var damage_para := float(skill.get("damagePara", 1.0))
+		return base_value * pow(maxf(0.0, damage_para), float(safe_level - 1))
+	var max_value := float(values.get("max", base_value))
+	var progress := float(safe_level - 1) / float(maxi(1, max_level - 1))
+	return lerpf(base_value, max_value, progress)
+
 static func get_skill_upgrade_price(skill: Dictionary, current_level: int) -> int:
 	var max_level := maxi(1, int(skill.get("maxLevel", 20)))
 	if current_level >= max_level:
