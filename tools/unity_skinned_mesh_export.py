@@ -52,6 +52,28 @@ def _is_ancestor_or_self(candidate: str, transform_id: str, parents: dict[str, s
     return False
 
 
+def _normalize_color_channel(values: list[list[float]], format_code: int) -> list[tuple[float, ...]]:
+    """Convert Unity vertex color data to glTF floating-point COLOR_0 values."""
+    if format_code not in (0, 1, 2, 3, 4, 5):
+        raise ValueError(f"unsupported Unity vertex color format {format_code}")
+    normalized = []
+    for row in values:
+        converted = []
+        for value in row:
+            number = float(value)
+            if format_code == 2:
+                number /= 255.0
+            elif format_code == 3:
+                number = max(-1.0, number / 127.0)
+            elif format_code == 4:
+                number /= 65535.0
+            elif format_code == 5:
+                number = max(-1.0, number / 32767.0)
+            converted.append(number)
+        normalized.append(tuple(converted))
+    return normalized
+
+
 def _column_major(matrix: list[list[float]]) -> list[float]:
     return [matrix[row][column] for column in range(4) for row in range(4)]
 
@@ -187,6 +209,11 @@ def export_mesh(source_root: Path, mesh_relative: str, renderer_relative: str, g
     }
     if normals is not None:
         attributes["NORMAL"] = add_float(normals, "VEC3", 34962)
+    color_raw = channel_values(2)
+    if color_raw is not None:
+        colors = _normalize_color_channel(color_raw, channels[2]["format"])
+        color_kind = "VEC4" if len(colors[0]) == 4 else "VEC3"
+        attributes["COLOR_0"] = add_float(colors, color_kind, 34962)
     if uv0 is not None:
         attributes["TEXCOORD_0"] = add_float(uv0, "VEC2", 34962)
     if uv1 is not None:
