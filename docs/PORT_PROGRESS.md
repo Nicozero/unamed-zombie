@@ -173,3 +173,11 @@ Animation-only outputs:
 - Added the component-batch test to the manual final-validation workflow so it will run alongside the existing exporter tests at the final milestone.
 - Commits: `f1c865337afcfa4f755d52c91453a23aa2a41067` (test imports), `72d9866c956689c49424c0ce36fa77910115869f` (CI test registration).
 - **Verification:** test source and workflow registration inspected; neither the targeted test nor full CI has been executed. Bulk conversion remains unrun.
+
+
+## Legacy Animation bulk-exporter hardening update (2026-12-21)
+
+- Fixed stale-manifest cleanup so missing/empty output and report paths are skipped before constructing a filesystem path. This prevents an empty string from being interpreted as the current directory during cleanup. Commit: `0d5ca3bdb3bce6002497fe07488601e037761c4f`.
+- Changed the bulk component exporter exit status: `0` means every attempted clip converted; `2` means a partial or failed component/clip occurred; `1` means no clips converted. The detailed manifest is still written before the command returns. Commits: `44fe2eee580d2d275feb13081f2e0e4e1023b067`, `a4efe36bd028e789600bada8e5f729dac0c79bf4`.
+- Added a regression test for clean, partial and total-failure exit status. Commit: `69a8c764c436321e8a0fe67dd27cb9cf4e01f78e`.
+- **Verification:** changes are committed; tests have not been executed. The 369-component bulk conversion has not run. The available GitHub connector exposes workflow inspection and rerun operations but no workflow-dispatch operation, so I have not triggered CI or claimed runtime validation.
