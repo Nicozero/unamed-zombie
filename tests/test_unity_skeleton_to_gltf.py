@@ -153,6 +153,22 @@ AnimationClip:
           tangentMode: 0
           weightedMode: 0
     path: Bip01/Bip01 Head
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+        - time: 0
+          value: {x: 0, y: 0, z: 0}
+          inSlope: {x: 0, y: 0, z: 0}
+          outSlope: {x: 1, y: 0, z: 0}
+          tangentMode: 0
+          weightedMode: 0
+        - time: 1
+          value: {x: 1, y: 0, z: 0}
+          inSlope: {x: 1, y: 0, z: 0}
+          outSlope: {x: 0, y: 0, z: 0}
+          tangentMode: 0
+          weightedMode: 0
+    path: Bip01/NotThere
   m_ScaleCurves: []
   m_FloatCurves: []
   m_PPtrCurves: []
@@ -186,8 +202,12 @@ AnimationClip:
                 root,
                 animated_glb,
                 root / "animation.json",
+                allow_unbound_curves=True,
             )
             self.assertEqual(report["track_count"], 1)
+            self.assertEqual(report["source_curve_count"], 2)
+            self.assertEqual(report["unbound_curve_count"], 1)
+            self.assertEqual(report["unbound_key_count"], 2)
             self.assertEqual(report["key_count"], 2)
             self.assertEqual(report["glb_validation"]["has_skin"], False)
             self.assertTrue(animated_glb.is_file())
