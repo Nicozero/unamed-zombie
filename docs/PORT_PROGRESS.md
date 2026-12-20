@@ -181,3 +181,11 @@ Animation-only outputs:
 - Changed the bulk component exporter exit status: `0` means every attempted clip converted; `2` means a partial or failed component/clip occurred; `1` means no clips converted. The detailed manifest is still written before the command returns. Commits: `44fe2eee580d2d275feb13081f2e0e4e1023b067`, `a4efe36bd028e789600bada8e5f729dac0c79bf4`.
 - Added a regression test for clean, partial and total-failure exit status. Commit: `69a8c764c436321e8a0fe67dd27cb9cf4e01f78e`.
 - **Verification:** changes are committed; tests have not been executed. The 369-component bulk conversion has not run. The available GitHub connector exposes workflow inspection and rerun operations but no workflow-dispatch operation, so I have not triggered CI or claimed runtime validation.
+
+
+## Legacy Animation inventory collision audit (2026-12-21)
+
+- Re-audited the current 468-component inventory before the planned bulk run: 369 components have available clips, covering 3,868 component-to-clip references and 391 unique clip source assets.
+- Simulated the batch exporter's component-key naming across all 369 selected components: 369 unique keys, zero collisions. This includes repeated GameObject names in the same prefab/scene; component file IDs are numeric for all selected records.
+- All selected source-asset paths are relative and contain no parent-directory traversal segments.
+- This confirms the current per-component output naming and scoped-inventory approach won't overwrite another selected component's output based on the present inventory. It does not validate the actual GLB exports.
