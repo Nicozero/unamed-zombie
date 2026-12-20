@@ -105,6 +105,16 @@ func _get_weapon_fire_sound() -> String:
 		return "ShotGrenade01_a.wav"
 	return "ShotRifle01_a.wav"
 
+func _get_weapon_impact_sound(collider: Object) -> String:
+	if collider is Node:
+		if collider.is_in_group("wood"):
+			return "BulletHitWood01_a.wav"
+		if collider.is_in_group("metal"):
+			return "BulletHitMetal01_a.wav"
+		if collider.has_method("take_damage"):
+			return ["BulletHitBody01_a.wav", "BulletHitBody01_b.wav", "BulletHitBody01_c.wav", "BulletHitBody01_d.wav"][randi_range(0, 3)]
+	return ["BulletHitDirt01_a.wav", "BulletHitDirt01_b.wav", "BulletHitDirt01_c.wav"][randi_range(0, 2)]
+
 func _get_weapon_reload_sound() -> String:
 	var kind := weapon_type.to_lower()
 	if kind == "shotgun":
@@ -527,6 +537,7 @@ func fire() -> void:
 		return
 	var pellet_count := 8 if weapon_type.to_lower() == "shotgun" else 1
 	var damage_per_pellet := weapon_damage / float(pellet_count)
+	var impact_sound_played := false
 	for pellet in range(pellet_count):
 		var spread_x := randf_range(-0.045, 0.045) if pellet_count > 1 else 0.0
 		var spread_y := randf_range(-0.045, 0.045) if pellet_count > 1 else 0.0
@@ -539,6 +550,9 @@ func fire() -> void:
 		var hit := get_world_3d().direct_space_state.intersect_ray(query)
 		if not hit.is_empty():
 			var collider = hit.get("collider")
+			if not impact_sound_played:
+				_play_weapon_sound(_get_weapon_impact_sound(collider))
+				impact_sound_played = true
 			if collider and collider.has_method("take_damage"):
 				collider.take_damage(damage_per_pellet)
 				hit_any = true
