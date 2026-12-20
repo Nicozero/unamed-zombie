@@ -482,6 +482,12 @@ The source seeds a newly selected target with hate 1, adds incoming weapon damag
 
 Direct hitscan, Ice Gun, laser, player explosive weapons, Swat skill grenades, and player radial skills now pass attacker identity into the same hate table. Any damage call with a valid attacker also enters the source 0.9-second default injured-state window; this includes skill and enemy-on-enemy hits, not just direct firearms. Regression coverage verifies initial NPC hate, target retention while that hate remains highest, switching to the attacking player, and hit reactions for both player skills and non-player attackers.
 
+## Whirlwind skill timing and state lock (2026-12-20)
+
+Audited Unity `SkillWhirlwinController.OnSkilllogic` and `PlayerWhirlwindState`. The source accumulates time and applies a damage pulse only after each configured `frequency`; it does not apply an immediate hit on state entry. Godot now schedules pulses at `frequency, 2*frequency, ...` through the skill lifetime, including the final boundary tick when it aligns. Damage still uses `total_damage / life_time * frequency`, matching the source formula, and the radius check uses player/enemy centroids with a strict less-than comparison.
+
+The Unity Whirlwind state is non-interruptible. Godot now blocks firing, reloading, skill activation, and weapon switching until the Whirlwind duration ends. Regression checks verify pulse timestamps and those action locks.
+
 This brings the single-player attacker/target bookkeeping closer to Unity. Full network co-op PlayerID accounting, remote-hit replication, and all non-weapon skill/guardian `AddHateTarget` call paths remain separate work.
 
 

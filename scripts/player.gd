@@ -377,6 +377,8 @@ func add_battle_reserve_ammo(amount: int) -> bool:
 	return true
 
 func equip_weapon(config: Dictionary) -> void:
+	if active_whirlwind:
+		return
 	setup_weapon(config)
 	is_reloading = false
 	fire_cooldown = 0.0
@@ -509,7 +511,7 @@ func apply_movement_lock(duration: float) -> void:
 	movement_lock_remaining = maxf(movement_lock_remaining, maxf(0.0, duration))
 
 func fire() -> void:
-	if is_dead or is_reloading or fire_cooldown > 0.0:
+	if is_dead or active_whirlwind or is_reloading or fire_cooldown > 0.0:
 		return
 	var infinite_ammo := bool(weapon_config.get("infinite_ammo", false))
 	if ammo <= 0 and not infinite_ammo:
@@ -737,7 +739,7 @@ func _transfer_reload_ammo() -> int:
 	return loaded
 
 func can_start_reload() -> bool:
-	if is_dead or is_reloading or bool(weapon_config.get("infinite_ammo", false)) or ammo >= magazine_size or reserve_ammo <= 0:
+	if is_dead or active_whirlwind or is_reloading or bool(weapon_config.get("infinite_ammo", false)) or ammo >= magazine_size or reserve_ammo <= 0:
 		return false
 	if (weapon_type.to_lower() == "rocketlauncher" or current_weapon_id.to_lower() == "rpg") and rpg_shoot_lock_remaining > 0.0:
 		return false
@@ -768,7 +770,7 @@ func take_damage(amount: float) -> void:
 
 
 func use_skill() -> void:
-	if is_dead or skill_config.is_empty() or skill_cooldown > 0.0:
+	if is_dead or active_whirlwind or skill_config.is_empty() or skill_cooldown > 0.0:
 		return
 	var skill_name := str(skill_config.get("name", avatar_skill_name))
 	var stats: Dictionary = skill_config.get("stats", {})
@@ -810,13 +812,23 @@ func _start_whirlwind(stats: Dictionary) -> void:
 	var radius := _skill_stat(stats.get("range", {}), "base", 5.0)
 	_run_whirlwind(duration, frequency, damage, radius)
 
+func _get_whirlwind_pulse_times(duration: float, frequency: float) -> Array[float]:
+	var pulse_times: Array[float] = []
+	var pulse := maxf(0.01, frequency)
+	var next_pulse := pulse
+	while next_pulse <= duration + 0.000001:
+		pulse_times.append(next_pulse)
+		next_pulse += pulse
+	return pulse_times
+
 func _run_whirlwind(duration: float, frequency: float, damage: float, radius: float) -> void:
 	var elapsed := 0.0
-	while elapsed < duration and is_inside_tree() and not is_dead:
+	for pulse_time in _get_whirlwind_pulse_times(duration, frequency):
+		await get_tree().create_timer(pulse_time - elapsed).timeout
+		elapsed = pulse_time
+		if not is_inside_tree() or is_dead:
+			break
 		_damage_enemies_in_radius(global_position, radius, damage)
-		var pulse := minf(frequency, duration - elapsed)
-		await get_tree().create_timer(pulse).timeout
-		elapsed += pulse
 	active_whirlwind = false
 
 func _throw_skill_grenade(stats: Dictionary) -> void:
@@ -970,10 +982,12 @@ func _charm_aimed_zombies() -> void:
 				break
 
 func _damage_enemies_in_radius(center: Vector3, radius: float, damage: float) -> void:
+	var center_centroid := center + Vector3.UP * 0.9
 	for enemy in get_tree().get_nodes_in_group("zombies"):
 		if not is_instance_valid(enemy) or enemy.is_dead or enemy.is_charmed:
 			continue
-		if center.distance_to(enemy.global_position) <= radius:
+		var enemy_centroid: Vector3 = enemy.global_position + Vector3.UP * 0.9
+		if center_centroid.distance_to(enemy_centroid) < radius:
 			if enemy is ZombieEnemy:
 				enemy.take_damage(damage, true, self)
 			else:

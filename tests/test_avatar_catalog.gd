@@ -2,6 +2,8 @@ extends SceneTree
 
 const AvatarCatalogScript = preload("res://scripts/avatar_catalog.gd")
 const PlayerScript = preload("res://scripts/player.gd")
+const WeaponCatalogScript = preload("res://scripts/weapon_catalog.gd")
+const PlayerScript = preload("res://scripts/player.gd")
 
 func _initialize() -> void:
 	call_deferred("_run_checks")
@@ -35,6 +37,22 @@ func _run_checks() -> void:
 	if level_20_enchant_types.size() != 12 or level_20_enchant_types.back() != "Clown_E":
 		failures.append("Enchant max-level whitelist differs from the source ordered enemy list.")
 	var whirlwind := AvatarCatalogScript.get_skill("Whirlwind")
+	var whirlwind_player := PlayerScript.new()
+	var pulse_times := whirlwind_player._get_whirlwind_pulse_times(4.0, 0.5)
+	if pulse_times.size() != 8 or not is_equal_approx(pulse_times[0], 0.5) or not is_equal_approx(pulse_times[7], 4.0):
+		failures.append("Whirlwind must tick every configured interval starting after the first interval and include the final tick at its lifetime boundary.")
+	whirlwind_player.setup_weapon(WeaponCatalogScript.get_weapon("MP5"))
+	whirlwind_player.active_whirlwind = true
+	var whirlwind_ammo_before: int = whirlwind_player.ammo
+	var whirlwind_weapon_before := whirlwind_player.current_weapon_id
+	whirlwind_player.fire()
+	whirlwind_player.reload()
+	whirlwind_player.equip_weapon(WeaponCatalogScript.get_weapon("Gatlin"))
+	whirlwind_player.skill_config = {"name": "Grenade", "stats": {"cdtime": {"base": 10.0}}}
+	whirlwind_player.use_skill()
+	if whirlwind_player.ammo != whirlwind_ammo_before or whirlwind_player.can_start_reload() or whirlwind_player.current_weapon_id != whirlwind_weapon_before or not is_zero_approx(whirlwind_player.skill_cooldown):
+		failures.append("Whirlwind state must block firing, reloading, skill activation, and weapon switching until its non-interruptible state ends.")
+	whirlwind_player.free()
 	if not is_equal_approx(AvatarCatalogScript.get_skill_stat_value(whirlwind, "damage", 1), 90.0):
 		failures.append("Whirlwind level-1 damage differs from source SkillData.")
 	var expected_whirlwind_level_20 := 90.0 * pow(float(whirlwind.get("damagePara", 1.0)), 19.0)
