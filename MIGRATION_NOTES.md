@@ -384,3 +384,10 @@ Added `tools/import_unity_assets.py` and `ASSET_IMPORT.md`. The script copies su
 This is an import aid, not a Unity scene converter: prefabs/scenes, materials, animation state machines, and serialized mesh assets still require reconstruction as Godot scenes/resources. The Unity source checkout is read-only.
 
 A Python unit test now validates GUID extraction, unresolved-reference reporting, file copying, and manifest output in CI. The complete pipeline now has 29 steps and passes on commit `9c895a8902edcd8f8c7542eaca86616ee1fbf54e`: https://github.com/Nicozero/unamed-zombie/actions/runs/50591778717.
+
+
+## First Unity media import completed (2026-12-20)
+
+The import workflow successfully copied 685 source assets into `assets/unity_import/Assets/`: 445 PNG textures and 240 audio files, totaling 220,761,125 bytes. The generated manifest maps imported sidecar GUIDs and records 25 unresolved GUID references for later material/prefab/animation investigation. The import commit is `2dc174bcf4e307066712cd562e86ed40b5849580`.
+
+The Unity media is now present in the destination repository, but is not yet wired into gameplay scenes/materials/audio buses. Unity prefabs, materials, animation clips/controllers, and serialized mesh data still require conversion.
