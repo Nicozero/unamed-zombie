@@ -45,6 +45,17 @@ func _run() -> void:
 		push_error("Clown projectile must use the source ballistic launch calculation.")
 		quit(1)
 		return
+	# The Unity controller clears its alternating special-attack flag as soon
+	# as the target leaves specailAttackRange, even beyond the normal view range.
+	clown.set("_clown_special_mode", true)
+	target.global_position = Vector3(clown.view_range + 5.0, 0.0, 0.0)
+	clown.set("_target_refresh_timer", 0.5)
+	clown.call("_physics_process", 0.01)
+	if bool(clown.get("_clown_special_mode")):
+		push_error("Clown must reset its special-attack mode after the target leaves its range, including beyond view range.")
+		quit(1)
+		return
+	target.global_position = Vector3(8.0, 0.0, 0.0)
 
 	var nurse = ZombieScript.new()
 	nurse.setup("Nurse", EnemyCatalog.get_enemy_config("Nurse"), 100.0, 10.0, 1.0, false)
