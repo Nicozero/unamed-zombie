@@ -20,6 +20,8 @@ on:
       - tests/test_unity_animation_inventory.py
       - tools/unity_animation_component_inventory.py
       - tests/test_unity_animation_component_inventory.py
+      - tools/unity_animation_to_gltf.py
+      - tests/test_unity_animation_to_gltf.py
       - .github/workflows/import-unity-meshes.yml
   workflow_dispatch:
 
@@ -76,6 +78,9 @@ jobs:
 
       - name: Export Arrows02 with animation-compatible skeleton root
         run: python3 tools/unity_skinned_mesh_export.py --source-root unity-source --mesh Assets/Mesh/Arrows_02.asset --renderer Assets/PrefabInstance/NPC.prefab --renderer-component-id 137232822440682359 --animation-compatible-root --output assets/unity_import/meshes/skinned/Arrows_02_AnimationReady.glb --report assets/unity_import/meshes/arrows_02_animation_pilot.json
+
+      - name: Convert Arrows02 legacy animation 01 to glTF
+        run: python3 tools/unity_animation_to_gltf.py --source-root unity-source --mesh-glb assets/unity_import/meshes/skinned/Arrows_02_AnimationReady.glb --clip Assets/AnimationClip/7/01.anim --output assets/unity_import/meshes/skinned/Arrows_02_01_Animated.glb --report assets/unity_import/animations/arrows_02_01_animation_pilot.json
 
       - name: Audit Cowboy avatar skinned mesh pilot
         run: python3 tools/unity_skinned_mesh_pilot.py --source-root unity-source --mesh Assets/Mesh/Avatar_Cowboy_H_01.asset --renderer Assets/PrefabInstance/Cowboy_2.prefab --output assets/unity_import/meshes/cowboy_h01_skinned_pilot.json
