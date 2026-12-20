@@ -89,3 +89,28 @@ Implement and test a **single-mesh skinned glTF exporter** using one small, well
 - glTF skin joint ordering and valid node references.
 
 Do not start batch conversion until a known test asset imports into Godot 4.7.2 with the expected rest pose and correct deformation. Animation extraction remains a separate follow-on stage.
+
+
+## First exporter pilot selected: Arrows
+
+The smallest useful fully linked test case identified so far is `Assets/Mesh/Arrows.asset` (66 vertices, 120 indices, four bind poses), referenced by the `Arrows` SkinnedMeshRenderer in `Assets/Resources/prefabs/npc/Res_Home.prefab`.
+
+The renderer's ordered joint list is:
+
+1. `Dummy_Root` (also the renderer root bone)
+2. `Dummy_Rotate`
+3. `Dummy_Move02`
+4. `Bone_Move01`
+
+The actual hierarchy is not in that order: `Dummy_Root` is parent of `Bone_Move01`, which is parent of `Dummy_Rotate`, which is parent of `Dummy_Move02`. The exporter must preserve both the ordered skin joint array and the distinct parent-child hierarchy.
+
+All 66 vertices have four serialized influence slots, but the only nonzero influence is slot 0 with weight 1. The used source bone indices are 1 and 2. This is a useful deterministic test of renderer-index mapping without the complexity of blended weights.
+
+The serialized vertex payload is 3,696 bytes for 66 vertices. Its channel declaration shows:
+- stream 0: position at offset 0 (3 float32), normal at offset 12 (3 float32), tangent at offset 24 (4 float32); stride 40 bytes;
+- stream 1: UV0 at offset 0 (2 float32) and UV1 at offset 8 (2 float32); stride 16 bytes;
+- stream 0 occupies 2,640 bytes and stream 1 occupies 1,056 bytes in the serialized payload.
+
+This confirms that the pilot must decode two separate streams, not reinterpret the entire payload as one 56-byte vertex record. The renderer transform also has a non-identity local rotation, so its transform must be handled separately from the skeleton's local transforms.
+
+The first exporter should target this pilot only, with structural assertions for 66 positions, 66 skin records, four joints, four inverse-bind matrices, valid joint indices, two decoded UV channels, and the correct hierarchy. A second character/boss asset should be used after this small case passes.
