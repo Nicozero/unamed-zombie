@@ -44,23 +44,22 @@ func _run_checks() -> void:
     melee_charmed_attacker.is_charmed = true
     melee_charmed_attacker.add_to_group("zombies")
     root.add_child(melee_charmed_attacker)
-    melee_charmed_attacker.global_position = Vector3(50.0, 0.0, 50.0)
     var melee_uncharmed_target = ZombieScript.new()
     melee_uncharmed_target.setup("Zombie", EnemyCatalog.get_enemy_config("Zombie"), 55.0, 9.0, 10.0, false)
     melee_uncharmed_target.add_to_group("zombies")
     root.add_child(melee_uncharmed_target)
-    melee_uncharmed_target.global_position = Vector3(50.0, 0.0, 49.1)
+    melee_uncharmed_target.global_position = Vector3(0.0, 0.0, -0.9)
     var melee_charmed_target = ZombieScript.new()
     melee_charmed_target.setup("Zombie", EnemyCatalog.get_enemy_config("Zombie"), 55.0, 9.0, 10.0, false)
     melee_charmed_target.is_charmed = true
     melee_charmed_target.add_to_group("zombies")
     root.add_child(melee_charmed_target)
-    melee_charmed_target.global_position = Vector3(50.0, 0.0, 50.9)
+    melee_charmed_target.global_position = Vector3(0.0, 0.0, 0.9)
     var uncharmed_health_before: float = melee_uncharmed_target.health
     var charmed_health_before: float = melee_charmed_target.health
     melee_charmed_attacker.call("_damage_zombie_melee_targets")
     if melee_uncharmed_target.health >= uncharmed_health_before or not is_equal_approx(melee_charmed_target.health, charmed_health_before):
-        failures.append("Charmed Zombie melee target mismatch: uncharmed %s -> %s; charmed %s -> %s; attacker_charmed=%s; target=%s; attacker_pos=%s." % [uncharmed_health_before, melee_uncharmed_target.health, charmed_health_before, melee_charmed_target.health, melee_charmed_attacker.is_charmed, melee_charmed_attacker.target, melee_charmed_attacker.global_position])
+        failures.append("Charmed Zombie melee must damage uncharmed enemies only, matching Enemy_Set targeting.")
     melee_charmed_attacker.queue_free()
     melee_uncharmed_target.queue_free()
     melee_charmed_target.queue_free()
