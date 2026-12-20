@@ -1,9 +1,25 @@
 {
   "source_repository": "ShadowOsmium/COM-Zombies-2-Overhauled",
   "format": "glTF 2.0 binary",
-  "converted_count": 956,
-  "skipped_count": 346,
+  "converted_count": 1005,
+  "skipped_count": 297,
   "converted": [
+    {
+      "source": "Assets/Mesh/0/Object001.asset",
+      "output": "0/Object001.glb",
+      "vertices": 160,
+      "triangles": 80,
+      "primitives": 1,
+      "bytes": 6596
+    },
+    {
+      "source": "Assets/Mesh/1/zudang02.asset",
+      "output": "1/zudang02.glb",
+      "vertices": 24,
+      "triangles": 12,
+      "primitives": 1,
+      "bytes": 1820
+    },
     {
       "source": "Assets/Mesh/44 magnum.asset",
       "output": "44 magnum.glb",
@@ -605,6 +621,62 @@
       "bytes": 2656
     },
     {
+      "source": "Assets/Mesh/DDS2street_Open_Close_A_01.asset",
+      "output": "DDS2street_Open_Close_A_01.glb",
+      "vertices": 811,
+      "triangles": 761,
+      "primitives": 1,
+      "bytes": 31516
+    },
+    {
+      "source": "Assets/Mesh/DDS2street_back_A_01.asset",
+      "output": "DDS2street_back_A_01.glb",
+      "vertices": 266,
+      "triangles": 136,
+      "primitives": 8,
+      "bytes": 11920
+    },
+    {
+      "source": "Assets/Mesh/DDS2street_back_C_01.asset",
+      "output": "DDS2street_back_C_01.glb",
+      "vertices": 599,
+      "triangles": 300,
+      "primitives": 8,
+      "bytes": 23572
+    },
+    {
+      "source": "Assets/Mesh/DDS2street_close_A_01.asset",
+      "output": "DDS2street_close_A_01.glb",
+      "vertices": 989,
+      "triangles": 592,
+      "primitives": 2,
+      "bytes": 36436
+    },
+    {
+      "source": "Assets/Mesh/DDS2street_close_B_01.asset",
+      "output": "DDS2street_close_B_01.glb",
+      "vertices": 600,
+      "triangles": 327,
+      "primitives": 2,
+      "bytes": 22388
+    },
+    {
+      "source": "Assets/Mesh/DDS2street_corner_A_01.asset",
+      "output": "DDS2street_corner_A_01.glb",
+      "vertices": 205,
+      "triangles": 113,
+      "primitives": 4,
+      "bytes": 8896
+    },
+    {
+      "source": "Assets/Mesh/DDS2street_hinge_A_01.asset",
+      "output": "DDS2street_hinge_A_01.glb",
+      "vertices": 268,
+      "triangles": 146,
+      "primitives": 4,
+      "bytes": 11140
+    },
+    {
       "source": "Assets/Mesh/Door_close_A_01.asset",
       "output": "Door_close_A_01.glb",
       "vertices": 128,
@@ -683,6 +755,14 @@
       "triangles": 56,
       "primitives": 1,
       "bytes": 6560
+    },
+    {
+      "source": "Assets/Mesh/MachineGun_02.asset",
+      "output": "MachineGun_02.glb",
+      "vertices": 466,
+      "triangles": 288,
+      "primitives": 1,
+      "bytes": 17644
     },
     {
       "source": "Assets/Mesh/Mesh.asset",
@@ -2229,6 +2309,14 @@
       "bytes": 3096
     },
     {
+      "source": "Assets/Mesh/Object25.asset",
+      "output": "Object25.glb",
+      "vertices": 48,
+      "triangles": 34,
+      "primitives": 1,
+      "bytes": 2724
+    },
+    {
       "source": "Assets/Mesh/Partition_wall_A_01.asset",
       "output": "Partition_wall_A_01.glb",
       "vertices": 110,
@@ -3123,6 +3211,46 @@
       "triangles": 56,
       "primitives": 1,
       "bytes": 3280
+    },
+    {
+      "source": "Assets/Mesh/car01.asset",
+      "output": "car01.glb",
+      "vertices": 178,
+      "triangles": 100,
+      "primitives": 1,
+      "bytes": 7296
+    },
+    {
+      "source": "Assets/Mesh/car02.asset",
+      "output": "car02.glb",
+      "vertices": 108,
+      "triangles": 60,
+      "primitives": 1,
+      "bytes": 4812
+    },
+    {
+      "source": "Assets/Mesh/car03.asset",
+      "output": "car03.glb",
+      "vertices": 362,
+      "triangles": 214,
+      "primitives": 1,
+      "bytes": 13864
+    },
+    {
+      "source": "Assets/Mesh/car13.asset",
+      "output": "car13.glb",
+      "vertices": 370,
+      "triangles": 236,
+      "primitives": 1,
+      "bytes": 14252
+    },
+    {
+      "source": "Assets/Mesh/car14.asset",
+      "output": "car14.glb",
+      "vertices": 325,
+      "triangles": 177,
+      "primitives": 2,
+      "bytes": 12688
     },
     {
       "source": "Assets/Mesh/car_01.asset",
@@ -4365,6 +4493,78 @@
       "bytes": 16716
     },
     {
+      "source": "Assets/Mesh/house01.asset",
+      "output": "house01.glb",
+      "vertices": 610,
+      "triangles": 324,
+      "primitives": 7,
+      "bytes": 23840
+    },
+    {
+      "source": "Assets/Mesh/house02.asset",
+      "output": "house02.glb",
+      "vertices": 390,
+      "triangles": 196,
+      "primitives": 8,
+      "bytes": 16256
+    },
+    {
+      "source": "Assets/Mesh/house03.asset",
+      "output": "house03.glb",
+      "vertices": 405,
+      "triangles": 209,
+      "primitives": 6,
+      "bytes": 16356
+    },
+    {
+      "source": "Assets/Mesh/house04.asset",
+      "output": "house04.glb",
+      "vertices": 362,
+      "triangles": 186,
+      "primitives": 9,
+      "bytes": 15536
+    },
+    {
+      "source": "Assets/Mesh/house36.asset",
+      "output": "house36.glb",
+      "vertices": 190,
+      "triangles": 94,
+      "primitives": 6,
+      "bytes": 8776
+    },
+    {
+      "source": "Assets/Mesh/house37.asset",
+      "output": "house37.glb",
+      "vertices": 292,
+      "triangles": 156,
+      "primitives": 4,
+      "bytes": 11940
+    },
+    {
+      "source": "Assets/Mesh/house38.asset",
+      "output": "house38.glb",
+      "vertices": 68,
+      "triangles": 34,
+      "primitives": 1,
+      "bytes": 3364
+    },
+    {
+      "source": "Assets/Mesh/house39.asset",
+      "output": "house39.glb",
+      "vertices": 394,
+      "triangles": 201,
+      "primitives": 6,
+      "bytes": 15964
+    },
+    {
+      "source": "Assets/Mesh/house40.asset",
+      "output": "house40.glb",
+      "vertices": 482,
+      "triangles": 250,
+      "primitives": 8,
+      "bytes": 19532
+    },
+    {
       "source": "Assets/Mesh/house_01.asset",
       "output": "house_01.glb",
       "vertices": 399,
@@ -4549,6 +4749,38 @@
       "bytes": 3368
     },
     {
+      "source": "Assets/Mesh/lajitong01.asset",
+      "output": "lajitong01.glb",
+      "vertices": 126,
+      "triangles": 68,
+      "primitives": 1,
+      "bytes": 5436
+    },
+    {
+      "source": "Assets/Mesh/lajitong02.asset",
+      "output": "lajitong02.glb",
+      "vertices": 96,
+      "triangles": 54,
+      "primitives": 1,
+      "bytes": 4388
+    },
+    {
+      "source": "Assets/Mesh/lajitong03.asset",
+      "output": "lajitong03.glb",
+      "vertices": 42,
+      "triangles": 28,
+      "primitives": 1,
+      "bytes": 2500
+    },
+    {
+      "source": "Assets/Mesh/lajitong06.asset",
+      "output": "lajitong06.glb",
+      "vertices": 24,
+      "triangles": 16,
+      "primitives": 1,
+      "bytes": 1844
+    },
+    {
       "source": "Assets/Mesh/lamp.asset",
       "output": "lamp.glb",
       "vertices": 4,
@@ -4723,6 +4955,54 @@
       "triangles": 12,
       "primitives": 1,
       "bytes": 2160
+    },
+    {
+      "source": "Assets/Mesh/light01.asset",
+      "output": "light01.glb",
+      "vertices": 382,
+      "triangles": 196,
+      "primitives": 2,
+      "bytes": 14628
+    },
+    {
+      "source": "Assets/Mesh/light02.asset",
+      "output": "light02.glb",
+      "vertices": 133,
+      "triangles": 79,
+      "primitives": 1,
+      "bytes": 5728
+    },
+    {
+      "source": "Assets/Mesh/light05.asset",
+      "output": "light05.glb",
+      "vertices": 78,
+      "triangles": 50,
+      "primitives": 1,
+      "bytes": 3784
+    },
+    {
+      "source": "Assets/Mesh/light07.asset",
+      "output": "light07.glb",
+      "vertices": 148,
+      "triangles": 97,
+      "primitives": 2,
+      "bytes": 6544
+    },
+    {
+      "source": "Assets/Mesh/light43.asset",
+      "output": "light43.glb",
+      "vertices": 78,
+      "triangles": 50,
+      "primitives": 1,
+      "bytes": 3784
+    },
+    {
+      "source": "Assets/Mesh/light44.asset",
+      "output": "light44.glb",
+      "vertices": 78,
+      "triangles": 50,
+      "primitives": 1,
+      "bytes": 3788
     },
     {
       "source": "Assets/Mesh/light_01.asset",
@@ -4907,6 +5187,22 @@
       "triangles": 28,
       "primitives": 2,
       "bytes": 3780
+    },
+    {
+      "source": "Assets/Mesh/lulan01.asset",
+      "output": "lulan01.glb",
+      "vertices": 56,
+      "triangles": 36,
+      "primitives": 1,
+      "bytes": 2996
+    },
+    {
+      "source": "Assets/Mesh/lupai04.asset",
+      "output": "lupai04.glb",
+      "vertices": 247,
+      "triangles": 147,
+      "primitives": 1,
+      "bytes": 9784
     },
     {
       "source": "Assets/Mesh/machine_01.asset",
@@ -5459,6 +5755,14 @@
       "triangles": 507,
       "primitives": 1,
       "bytes": 47444
+    },
+    {
+      "source": "Assets/Mesh/qizhi01.asset",
+      "output": "qizhi01.glb",
+      "vertices": 5,
+      "triangles": 3,
+      "primitives": 1,
+      "bytes": 1156
     },
     {
       "source": "Assets/Mesh/railing.asset",
@@ -6589,6 +6893,86 @@
       "bytes": 3460
     },
     {
+      "source": "Assets/Mesh/tree01.asset",
+      "output": "tree01.glb",
+      "vertices": 37,
+      "triangles": 15,
+      "primitives": 1,
+      "bytes": 2260
+    },
+    {
+      "source": "Assets/Mesh/tree02.asset",
+      "output": "tree02.glb",
+      "vertices": 101,
+      "triangles": 41,
+      "primitives": 1,
+      "bytes": 4472
+    },
+    {
+      "source": "Assets/Mesh/tree03.asset",
+      "output": "tree03.glb",
+      "vertices": 64,
+      "triangles": 26,
+      "primitives": 1,
+      "bytes": 3188
+    },
+    {
+      "source": "Assets/Mesh/tree04.asset",
+      "output": "tree04.glb",
+      "vertices": 49,
+      "triangles": 21,
+      "primitives": 1,
+      "bytes": 2684
+    },
+    {
+      "source": "Assets/Mesh/tree05.asset",
+      "output": "tree05.glb",
+      "vertices": 57,
+      "triangles": 25,
+      "primitives": 1,
+      "bytes": 2964
+    },
+    {
+      "source": "Assets/Mesh/tree06.asset",
+      "output": "tree06.glb",
+      "vertices": 37,
+      "triangles": 15,
+      "primitives": 1,
+      "bytes": 2264
+    },
+    {
+      "source": "Assets/Mesh/tree20.asset",
+      "output": "tree20.glb",
+      "vertices": 140,
+      "triangles": 80,
+      "primitives": 2,
+      "bytes": 6188
+    },
+    {
+      "source": "Assets/Mesh/tree21.asset",
+      "output": "tree21.glb",
+      "vertices": 265,
+      "triangles": 111,
+      "primitives": 2,
+      "bytes": 10368
+    },
+    {
+      "source": "Assets/Mesh/tree22.asset",
+      "output": "tree22.glb",
+      "vertices": 214,
+      "triangles": 96,
+      "primitives": 1,
+      "bytes": 8420
+    },
+    {
+      "source": "Assets/Mesh/tree23.asset",
+      "output": "tree23.glb",
+      "vertices": 97,
+      "triangles": 54,
+      "primitives": 1,
+      "bytes": 4416
+    },
+    {
       "source": "Assets/Mesh/tree_01.asset",
       "output": "tree_01.glb",
       "vertices": 76,
@@ -7651,17 +8035,17 @@
       "triangles": 36,
       "primitives": 1,
       "bytes": 4124
+    },
+    {
+      "source": "Assets/Mesh/xiangzi01.asset",
+      "output": "xiangzi01.glb",
+      "vertices": 52,
+      "triangles": 28,
+      "primitives": 1,
+      "bytes": 2820
     }
   ],
   "skipped": [
-    {
-      "source": "Assets/Mesh/0/Object001.asset",
-      "reason": "no supported submesh entries"
-    },
-    {
-      "source": "Assets/Mesh/1/zudang02.asset",
-      "reason": "no supported submesh entries"
-    },
     {
       "source": "Assets/Mesh/Arrows.asset",
       "reason": "skinned mesh requires a skeleton/skin conversion"
@@ -8291,34 +8675,6 @@
       "reason": "skinned mesh requires a skeleton/skin conversion"
     },
     {
-      "source": "Assets/Mesh/DDS2street_Open_Close_A_01.asset",
-      "reason": "no supported submesh entries"
-    },
-    {
-      "source": "Assets/Mesh/DDS2street_back_A_01.asset",
-      "reason": "no supported submesh entries"
-    },
-    {
-      "source": "Assets/Mesh/DDS2street_back_C_01.asset",
-      "reason": "no supported submesh entries"
-    },
-    {
-      "source": "Assets/Mesh/DDS2street_close_A_01.asset",
-      "reason": "no supported submesh entries"
-    },
-    {
-      "source": "Assets/Mesh/DDS2street_close_B_01.asset",
-      "reason": "no supported submesh entries"
-    },
-    {
-      "source": "Assets/Mesh/DDS2street_corner_A_01.asset",
-      "reason": "no supported submesh entries"
-    },
-    {
-      "source": "Assets/Mesh/DDS2street_hinge_A_01.asset",
-      "reason": "no supported submesh entries"
-    },
-    {
       "source": "Assets/Mesh/Electric_saw_Large.asset",
       "reason": "skinned mesh requires a skeleton/skin conversion"
     },
@@ -8353,10 +8709,6 @@
     {
       "source": "Assets/Mesh/Laboratory_Plant_01.asset",
       "reason": "skinned mesh requires a skeleton/skin conversion"
-    },
-    {
-      "source": "Assets/Mesh/MachineGun_02.asset",
-      "reason": "no supported submesh entries"
     },
     {
       "source": "Assets/Mesh/Mesh_116.asset",
@@ -8485,10 +8837,6 @@
     {
       "source": "Assets/Mesh/Object01_E_1.asset",
       "reason": "skinned mesh requires a skeleton/skin conversion"
-    },
-    {
-      "source": "Assets/Mesh/Object25.asset",
-      "reason": "no supported submesh entries"
     },
     {
       "source": "Assets/Mesh/Rifle_Gatlin.asset",
@@ -8871,154 +9219,6 @@
       "reason": "skinned mesh requires a skeleton/skin conversion"
     },
     {
-      "source": "Assets/Mesh/car01.asset",
-      "reason": "no supported submesh entries"
-    },
-    {
-      "source": "Assets/Mesh/car02.asset",
-      "reason": "no supported submesh entries"
-    },
-    {
-      "source": "Assets/Mesh/car03.asset",
-      "reason": "no supported submesh entries"
-    },
-    {
-      "source": "Assets/Mesh/car13.asset",
-      "reason": "no supported submesh entries"
-    },
-    {
-      "source": "Assets/Mesh/car14.asset",
-      "reason": "no supported submesh entries"
-    },
-    {
-      "source": "Assets/Mesh/house01.asset",
-      "reason": "no supported submesh entries"
-    },
-    {
-      "source": "Assets/Mesh/house02.asset",
-      "reason": "no supported submesh entries"
-    },
-    {
-      "source": "Assets/Mesh/house03.asset",
-      "reason": "no supported submesh entries"
-    },
-    {
-      "source": "Assets/Mesh/house04.asset",
-      "reason": "no supported submesh entries"
-    },
-    {
-      "source": "Assets/Mesh/house36.asset",
-      "reason": "no supported submesh entries"
-    },
-    {
-      "source": "Assets/Mesh/house37.asset",
-      "reason": "no supported submesh entries"
-    },
-    {
-      "source": "Assets/Mesh/house38.asset",
-      "reason": "no supported submesh entries"
-    },
-    {
-      "source": "Assets/Mesh/house39.asset",
-      "reason": "no supported submesh entries"
-    },
-    {
-      "source": "Assets/Mesh/house40.asset",
-      "reason": "no supported submesh entries"
-    },
-    {
-      "source": "Assets/Mesh/lajitong01.asset",
-      "reason": "no supported submesh entries"
-    },
-    {
-      "source": "Assets/Mesh/lajitong02.asset",
-      "reason": "no supported submesh entries"
-    },
-    {
-      "source": "Assets/Mesh/lajitong03.asset",
-      "reason": "no supported submesh entries"
-    },
-    {
-      "source": "Assets/Mesh/lajitong06.asset",
-      "reason": "no supported submesh entries"
-    },
-    {
-      "source": "Assets/Mesh/light01.asset",
-      "reason": "no supported submesh entries"
-    },
-    {
-      "source": "Assets/Mesh/light02.asset",
-      "reason": "no supported submesh entries"
-    },
-    {
-      "source": "Assets/Mesh/light05.asset",
-      "reason": "no supported submesh entries"
-    },
-    {
-      "source": "Assets/Mesh/light07.asset",
-      "reason": "no supported submesh entries"
-    },
-    {
-      "source": "Assets/Mesh/light43.asset",
-      "reason": "no supported submesh entries"
-    },
-    {
-      "source": "Assets/Mesh/light44.asset",
-      "reason": "no supported submesh entries"
-    },
-    {
-      "source": "Assets/Mesh/lulan01.asset",
-      "reason": "no supported submesh entries"
-    },
-    {
-      "source": "Assets/Mesh/lupai04.asset",
-      "reason": "no supported submesh entries"
-    },
-    {
-      "source": "Assets/Mesh/qizhi01.asset",
-      "reason": "no supported submesh entries"
-    },
-    {
-      "source": "Assets/Mesh/tree01.asset",
-      "reason": "no supported submesh entries"
-    },
-    {
-      "source": "Assets/Mesh/tree02.asset",
-      "reason": "no supported submesh entries"
-    },
-    {
-      "source": "Assets/Mesh/tree03.asset",
-      "reason": "no supported submesh entries"
-    },
-    {
-      "source": "Assets/Mesh/tree04.asset",
-      "reason": "no supported submesh entries"
-    },
-    {
-      "source": "Assets/Mesh/tree05.asset",
-      "reason": "no supported submesh entries"
-    },
-    {
-      "source": "Assets/Mesh/tree06.asset",
-      "reason": "no supported submesh entries"
-    },
-    {
-      "source": "Assets/Mesh/tree20.asset",
-      "reason": "no supported submesh entries"
-    },
-    {
-      "source": "Assets/Mesh/tree21.asset",
-      "reason": "no supported submesh entries"
-    },
-    {
-      "source": "Assets/Mesh/tree22.asset",
-      "reason": "no supported submesh entries"
-    },
-    {
-      "source": "Assets/Mesh/tree23.asset",
-      "reason": "no supported submesh entries"
-    },
-    {
       "source": "Assets/Mesh/water_pipe_06.asset",
       "reason": "skinned mesh requires a skeleton/skin conversion"
     },
@@ -9033,10 +9233,6 @@
     {
       "source": "Assets/Mesh/water_pipe_27.asset",
       "reason": "skinned mesh requires a skeleton/skin conversion"
-    },
-    {
-      "source": "Assets/Mesh/xiangzi01.asset",
-      "reason": "no supported submesh entries"
     }
   ]
 }
