@@ -114,3 +114,18 @@ The serialized vertex payload is 3,696 bytes for 66 vertices. Its channel declar
 This confirms that the pilot must decode two separate streams, not reinterpret the entire payload as one 56-byte vertex record. The renderer transform also has a non-identity local rotation, so its transform must be handled separately from the skeleton's local transforms.
 
 The first exporter should target this pilot only, with structural assertions for 66 positions, 66 skin records, four joints, four inverse-bind matrices, valid joint indices, two decoded UV channels, and the correct hierarchy. A second character/boss asset should be used after this small case passes.
+
+
+## Arrows pilot decoder implementation
+
+Added `tools/unity_skinned_mesh_pilot.py`. It is intentionally a strict extraction/validation stage, not yet a GLB exporter. It:
+- decodes each declared Unity vertex stream independently using that stream's own stride and byte range;
+- extracts all four weights and joint indices per vertex;
+- rejects non-finite, negative, non-normalized, or out-of-renderer-range active influences;
+- extracts all 16 finite values from every bind-pose matrix;
+- matches the mesh GUID to exactly one SkinnedMeshRenderer in the selected prefab and preserves that renderer's ordered bone list and hierarchy;
+- emits an explicit JSON report marking coordinate conversion and GLB export as not yet performed.
+
+For the Arrows asset, the expected byte accounting is 2,640 bytes for stream 0 (66 × 40) plus 1,056 bytes for stream 1 (66 × 16), totaling the declared 3,696 bytes. The CI asset workflow now runs this decoder and writes `assets/unity_import/meshes/arrows_skinned_pilot.json`. Unit tests cover separate-stream decoding, normalized weight validation, and complete 4×4 bind-pose parsing. The Godot validation workflow runs those tests.
+
+This stage deliberately does not claim a converted asset. The next stage is to derive and test the Unity-to-glTF matrix convention, build the joint node hierarchy with the renderer's joint order, and emit a skinned GLB only after rest-pose equivalence can be asserted.
