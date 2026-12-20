@@ -35,6 +35,13 @@ func _initialize() -> void:
         push_error("NPCSwat combined visual must expose all 11 source Animation clips")
         quit(1)
         return
+    for clip_name in animation_player.get_animation_list():
+        var source_length := float(instance.call("get_source_animation_length", clip_name))
+        var combined_animation := animation_player.get_animation(clip_name)
+        if source_length <= 0.0 or combined_animation == null or not is_equal_approx(combined_animation.length, source_length):
+            push_error("NPCSwat runtime animation length must match its original Unity clip: " + str(clip_name))
+            quit(1)
+            return
     if animation_player.get_animation("Carry01").loop_mode != Animation.LOOP_LINEAR or animation_player.get_animation("Forward01").loop_mode != Animation.LOOP_LINEAR:
         push_error("NPCSwat movement clips must loop like the original Unity Run state.")
         quit(1)
