@@ -140,7 +140,7 @@ def _parse_bind_poses(text: str) -> list[list[float]]:
     result = []
     for matrix_index, matrix in enumerate(matrices):
         values = [float(x) for x in re.findall(
-            r"(?m)^\s+e[0-3][0-3]:\s*([^\s]+)", "e00:" + matrix
+            r"(?m)^\s+e[0-3][0-3]:\s*([^\s]+)", "  e00:" + matrix
         )]
         if len(values) != 16 or any(not math.isfinite(v) for v in values):
             raise ValueError(f"bind pose {matrix_index} does not contain 16 finite values")
