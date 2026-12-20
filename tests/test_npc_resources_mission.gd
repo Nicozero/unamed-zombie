@@ -20,7 +20,7 @@ func _run() -> void:
 	var day_1 := NpcResourceWaveCatalog.get_wave_set_for_day(1)
 	var day_26 := NpcResourceWaveCatalog.get_wave_set_for_day(26)
 	var day_27 := NpcResourceWaveCatalog.get_wave_set_for_day(27)
-	if day_1.size() != 1 or int(day_1[0].level) != 1 or day_26.size() != 1 or int(day_26[0].level) != 26 or day_27.size() != 2 or int(day_27[0].level) != 9999:
+	if day_1.size() != 1 or int(day_1[0].get("level", 0)) != 1 or day_26.size() != 1 or int(day_26[0].get("level", 0)) != 26 or day_27.size() != 2 or int(day_27[0].get("level", 0)) != 9999:
 		push_error("NPC resource mission wave threshold selection differs from Unity.")
 		quit(1)
 		return
