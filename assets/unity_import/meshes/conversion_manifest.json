@@ -282,7 +282,7 @@
       "primitives": 1,
       "source_submeshes": 3,
       "triangle_submeshes": 3,
-      "bytes": 6128
+      "bytes": 7832
     },
     {
       "source": "Assets/Mesh/Channel_3-limb tube_A_01_0.asset",
@@ -292,7 +292,7 @@
       "primitives": 1,
       "source_submeshes": 4,
       "triangle_submeshes": 4,
-      "bytes": 6356
+      "bytes": 8128
     },
     {
       "source": "Assets/Mesh/Channel_3-limb tube_B_01.asset",
@@ -302,7 +302,7 @@
       "primitives": 1,
       "source_submeshes": 3,
       "triangle_submeshes": 3,
-      "bytes": 6124
+      "bytes": 7832
     },
     {
       "source": "Assets/Mesh/Channel_3-limb tube_B_01_0.asset",
@@ -312,7 +312,7 @@
       "primitives": 1,
       "source_submeshes": 4,
       "triangle_submeshes": 4,
-      "bytes": 6352
+      "bytes": 8124
     },
     {
       "source": "Assets/Mesh/Channel_corner_A_01.asset",
@@ -322,7 +322,7 @@
       "primitives": 1,
       "source_submeshes": 3,
       "triangle_submeshes": 3,
-      "bytes": 4028
+      "bytes": 5076
     },
     {
       "source": "Assets/Mesh/Channel_corner_B_01.asset",
@@ -332,7 +332,7 @@
       "primitives": 1,
       "source_submeshes": 3,
       "triangle_submeshes": 3,
-      "bytes": 3972
+      "bytes": 5008
     },
     {
       "source": "Assets/Mesh/Channel_corner_B_01_0.asset",
@@ -342,7 +342,7 @@
       "primitives": 1,
       "source_submeshes": 4,
       "triangle_submeshes": 4,
-      "bytes": 5532
+      "bytes": 7048
     },
     {
       "source": "Assets/Mesh/Channel_straight_A_01.asset",
@@ -352,7 +352,7 @@
       "primitives": 1,
       "source_submeshes": 3,
       "triangle_submeshes": 3,
-      "bytes": 2724
+      "bytes": 3372
     },
     {
       "source": "Assets/Mesh/Channel_straight_B_01.asset",
@@ -362,7 +362,7 @@
       "primitives": 1,
       "source_submeshes": 3,
       "triangle_submeshes": 3,
-      "bytes": 2740
+      "bytes": 3392
     },
     {
       "source": "Assets/Mesh/Channel_straight_C_01.asset",
@@ -372,7 +372,7 @@
       "primitives": 1,
       "source_submeshes": 3,
       "triangle_submeshes": 3,
-      "bytes": 2752
+      "bytes": 3404
     },
     {
       "source": "Assets/Mesh/Channel_stright_A_01.asset",
@@ -382,7 +382,7 @@
       "primitives": 1,
       "source_submeshes": 3,
       "triangle_submeshes": 3,
-      "bytes": 3140
+      "bytes": 3916
     },
     {
       "source": "Assets/Mesh/Channel_stright_B_01.asset",
@@ -392,7 +392,7 @@
       "primitives": 1,
       "source_submeshes": 3,
       "triangle_submeshes": 3,
-      "bytes": 3164
+      "bytes": 3944
     },
     {
       "source": "Assets/Mesh/Clough_close_A_01.asset",
@@ -402,7 +402,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 7744
+      "bytes": 9932
     },
     {
       "source": "Assets/Mesh/Clough_close_B_01.asset",
@@ -412,7 +412,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 8152
+      "bytes": 10468
     },
     {
       "source": "Assets/Mesh/Clough_close_C_01.asset",
@@ -422,7 +422,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 8632
+      "bytes": 11108
     },
     {
       "source": "Assets/Mesh/Clough_open_A_01.asset",
@@ -432,7 +432,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 7744
+      "bytes": 9932
     },
     {
       "source": "Assets/Mesh/Clough_open_B_01.asset",
@@ -442,7 +442,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 8228
+      "bytes": 10576
     },
     {
       "source": "Assets/Mesh/Combined Mesh (root scene).asset",
@@ -452,7 +452,7 @@
       "primitives": 1,
       "source_submeshes": 233,
       "triangle_submeshes": 233,
-      "bytes": 727156
+      "bytes": 948440
     },
     {
       "source": "Assets/Mesh/Combined Mesh (root scene)_0.asset",
@@ -462,7 +462,7 @@
       "primitives": 1,
       "source_submeshes": 170,
       "triangle_submeshes": 170,
-      "bytes": 531616
+      "bytes": 693552
     },
     {
       "source": "Assets/Mesh/Combined Mesh (root scene)_1.asset",
@@ -472,7 +472,7 @@
       "primitives": 1,
       "source_submeshes": 159,
       "triangle_submeshes": 159,
-      "bytes": 513180
+      "bytes": 669532
     },
     {
       "source": "Assets/Mesh/Combined Mesh (root scene)_10.asset",
@@ -482,7 +482,7 @@
       "primitives": 1,
       "source_submeshes": 801,
       "triangle_submeshes": 801,
-      "bytes": 2495648
+      "bytes": 3264468
     },
     {
       "source": "Assets/Mesh/Combined Mesh (root scene)_11.asset",
@@ -492,7 +492,7 @@
       "primitives": 1,
       "source_submeshes": 291,
       "triangle_submeshes": 291,
-      "bytes": 809284
+      "bytes": 1059048
     },
     {
       "source": "Assets/Mesh/Combined Mesh (root scene)_12.asset",
@@ -502,7 +502,7 @@
       "primitives": 1,
       "source_submeshes": 273,
       "triangle_submeshes": 273,
-      "bytes": 760320
+      "bytes": 994804
     },
     {
       "source": "Assets/Mesh/Combined Mesh (root scene)_13.asset",
@@ -512,7 +512,7 @@
       "primitives": 1,
       "source_submeshes": 592,
       "triangle_submeshes": 592,
-      "bytes": 1631408
+      "bytes": 2134512
     },
     {
       "source": "Assets/Mesh/Combined Mesh (root scene)_14.asset",
@@ -522,7 +522,7 @@
       "primitives": 1,
       "source_submeshes": 190,
       "triangle_submeshes": 190,
-      "bytes": 570576
+      "bytes": 749012
     },
     {
       "source": "Assets/Mesh/Combined Mesh (root scene)_15.asset",
@@ -532,7 +532,7 @@
       "primitives": 1,
       "source_submeshes": 591,
       "triangle_submeshes": 591,
-      "bytes": 1664288
+      "bytes": 2177648
     },
     {
       "source": "Assets/Mesh/Combined Mesh (root scene)_16.asset",
@@ -542,7 +542,7 @@
       "primitives": 1,
       "source_submeshes": 726,
       "triangle_submeshes": 726,
-      "bytes": 1670128
+      "bytes": 2186052
     },
     {
       "source": "Assets/Mesh/Combined Mesh (root scene)_17.asset",
@@ -552,7 +552,7 @@
       "primitives": 1,
       "source_submeshes": 7,
       "triangle_submeshes": 7,
-      "bytes": 26488
+      "bytes": 34276
     },
     {
       "source": "Assets/Mesh/Combined Mesh (root scene)_18.asset",
@@ -562,7 +562,7 @@
       "primitives": 1,
       "source_submeshes": 190,
       "triangle_submeshes": 190,
-      "bytes": 570576
+      "bytes": 749012
     },
     {
       "source": "Assets/Mesh/Combined Mesh (root scene)_19.asset",
@@ -572,7 +572,7 @@
       "primitives": 1,
       "source_submeshes": 123,
       "triangle_submeshes": 123,
-      "bytes": 365696
+      "bytes": 477120
     },
     {
       "source": "Assets/Mesh/Combined Mesh (root scene)_2.asset",
@@ -582,7 +582,7 @@
       "primitives": 1,
       "source_submeshes": 180,
       "triangle_submeshes": 180,
-      "bytes": 583612
+      "bytes": 761216
     },
     {
       "source": "Assets/Mesh/Combined Mesh (root scene)_20.asset",
@@ -592,7 +592,7 @@
       "primitives": 1,
       "source_submeshes": 132,
       "triangle_submeshes": 132,
-      "bytes": 389084
+      "bytes": 507680
     },
     {
       "source": "Assets/Mesh/Combined Mesh (root scene)_21.asset",
@@ -602,7 +602,7 @@
       "primitives": 1,
       "source_submeshes": 148,
       "triangle_submeshes": 148,
-      "bytes": 465908
+      "bytes": 608020
     },
     {
       "source": "Assets/Mesh/Combined Mesh (root scene)_22.asset",
@@ -612,7 +612,7 @@
       "primitives": 1,
       "source_submeshes": 147,
       "triangle_submeshes": 147,
-      "bytes": 462236
+      "bytes": 603196
     },
     {
       "source": "Assets/Mesh/Combined Mesh (root scene)_3.asset",
@@ -622,7 +622,7 @@
       "primitives": 1,
       "source_submeshes": 230,
       "triangle_submeshes": 230,
-      "bytes": 754168
+      "bytes": 983240
     },
     {
       "source": "Assets/Mesh/Combined Mesh (root scene)_4.asset",
@@ -632,7 +632,7 @@
       "primitives": 1,
       "source_submeshes": 171,
       "triangle_submeshes": 171,
-      "bytes": 531952
+      "bytes": 693988
     },
     {
       "source": "Assets/Mesh/Combined Mesh (root scene)_5.asset",
@@ -642,7 +642,7 @@
       "primitives": 1,
       "source_submeshes": 179,
       "triangle_submeshes": 179,
-      "bytes": 575812
+      "bytes": 751064
     },
     {
       "source": "Assets/Mesh/Combined Mesh (root scene)_6.asset",
@@ -652,7 +652,7 @@
       "primitives": 1,
       "source_submeshes": 202,
       "triangle_submeshes": 202,
-      "bytes": 658396
+      "bytes": 858636
     },
     {
       "source": "Assets/Mesh/Combined Mesh (root scene)_7.asset",
@@ -662,7 +662,7 @@
       "primitives": 1,
       "source_submeshes": 85,
       "triangle_submeshes": 85,
-      "bytes": 280336
+      "bytes": 365472
     },
     {
       "source": "Assets/Mesh/Combined Mesh (root scene)_8.asset",
@@ -672,7 +672,7 @@
       "primitives": 1,
       "source_submeshes": 294,
       "triangle_submeshes": 294,
-      "bytes": 680988
+      "bytes": 889372
     },
     {
       "source": "Assets/Mesh/Combined Mesh (root scene)_9.asset",
@@ -682,7 +682,7 @@
       "primitives": 1,
       "source_submeshes": 770,
       "triangle_submeshes": 770,
-      "bytes": 2404136
+      "bytes": 3144572
     },
     {
       "source": "Assets/Mesh/Cone001.asset",
@@ -752,7 +752,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2840
+      "bytes": 3492
     },
     {
       "source": "Assets/Mesh/Cylinder01.asset",
@@ -762,7 +762,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 13232
+      "bytes": 16988
     },
     {
       "source": "Assets/Mesh/Cylinder02.asset",
@@ -852,7 +852,7 @@
       "primitives": 1,
       "source_submeshes": 3,
       "triangle_submeshes": 3,
-      "bytes": 7712
+      "bytes": 9900
     },
     {
       "source": "Assets/Mesh/Door_destory_A_01.asset",
@@ -862,7 +862,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 11300
+      "bytes": 14608
     },
     {
       "source": "Assets/Mesh/Door_open_A_01.asset",
@@ -872,7 +872,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 11300
+      "bytes": 14608
     },
     {
       "source": "Assets/Mesh/Door_open_C_01.asset",
@@ -882,7 +882,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 11300
+      "bytes": 14608
     },
     {
       "source": "Assets/Mesh/Door_open_D_01.asset",
@@ -892,7 +892,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 5460
+      "bytes": 6944
     },
     {
       "source": "Assets/Mesh/Door_open_E_01.asset",
@@ -902,7 +902,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 11300
+      "bytes": 14608
     },
     {
       "source": "Assets/Mesh/Fin.asset",
@@ -962,7 +962,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 940
+      "bytes": 1204
     },
     {
       "source": "Assets/Mesh/Mesh_0.asset",
@@ -972,7 +972,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1316
+      "bytes": 1836
     },
     {
       "source": "Assets/Mesh/Mesh_1.asset",
@@ -982,7 +982,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1316
+      "bytes": 1836
     },
     {
       "source": "Assets/Mesh/Mesh_10.asset",
@@ -992,7 +992,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1684
+      "bytes": 2464
     },
     {
       "source": "Assets/Mesh/Mesh_100.asset",
@@ -1002,7 +1002,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1032
+      "bytes": 1364
     },
     {
       "source": "Assets/Mesh/Mesh_101.asset",
@@ -1012,7 +1012,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1772
+      "bytes": 2616
     },
     {
       "source": "Assets/Mesh/Mesh_102.asset",
@@ -1022,7 +1022,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1132
+      "bytes": 1524
     },
     {
       "source": "Assets/Mesh/Mesh_103.asset",
@@ -1032,7 +1032,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1128
+      "bytes": 1520
     },
     {
       "source": "Assets/Mesh/Mesh_104.asset",
@@ -1042,7 +1042,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1496
+      "bytes": 2148
     },
     {
       "source": "Assets/Mesh/Mesh_105.asset",
@@ -1052,7 +1052,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1220
+      "bytes": 1676
     },
     {
       "source": "Assets/Mesh/Mesh_106.asset",
@@ -1062,7 +1062,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1404
+      "bytes": 1992
     },
     {
       "source": "Assets/Mesh/Mesh_107.asset",
@@ -1072,7 +1072,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1036
+      "bytes": 1368
     },
     {
       "source": "Assets/Mesh/Mesh_108.asset",
@@ -1082,7 +1082,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1128
+      "bytes": 1520
     },
     {
       "source": "Assets/Mesh/Mesh_109.asset",
@@ -1092,7 +1092,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1220
+      "bytes": 1676
     },
     {
       "source": "Assets/Mesh/Mesh_11.asset",
@@ -1102,7 +1102,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1224
+      "bytes": 1680
     },
     {
       "source": "Assets/Mesh/Mesh_110.asset",
@@ -1112,7 +1112,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1128
+      "bytes": 1520
     },
     {
       "source": "Assets/Mesh/Mesh_111.asset",
@@ -1122,7 +1122,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1312
+      "bytes": 1832
     },
     {
       "source": "Assets/Mesh/Mesh_112.asset",
@@ -1132,7 +1132,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1040
+      "bytes": 1368
     },
     {
       "source": "Assets/Mesh/Mesh_113.asset",
@@ -1142,7 +1142,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1224
+      "bytes": 1680
     },
     {
       "source": "Assets/Mesh/Mesh_114.asset",
@@ -1152,7 +1152,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1220
+      "bytes": 1676
     },
     {
       "source": "Assets/Mesh/Mesh_115.asset",
@@ -1162,7 +1162,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1312
+      "bytes": 1832
     },
     {
       "source": "Assets/Mesh/Mesh_117.asset",
@@ -1172,7 +1172,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1408
+      "bytes": 1996
     },
     {
       "source": "Assets/Mesh/Mesh_118.asset",
@@ -1182,7 +1182,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1132
+      "bytes": 1524
     },
     {
       "source": "Assets/Mesh/Mesh_119.asset",
@@ -1192,7 +1192,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1036
+      "bytes": 1368
     },
     {
       "source": "Assets/Mesh/Mesh_12.asset",
@@ -1202,7 +1202,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 940
+      "bytes": 1204
     },
     {
       "source": "Assets/Mesh/Mesh_120.asset",
@@ -1212,7 +1212,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1040
+      "bytes": 1368
     },
     {
       "source": "Assets/Mesh/Mesh_121.asset",
@@ -1222,7 +1222,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1312
+      "bytes": 1832
     },
     {
       "source": "Assets/Mesh/Mesh_122.asset",
@@ -1232,7 +1232,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1312
+      "bytes": 1832
     },
     {
       "source": "Assets/Mesh/Mesh_123.asset",
@@ -1242,7 +1242,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1588
+      "bytes": 2304
     },
     {
       "source": "Assets/Mesh/Mesh_124.asset",
@@ -1252,7 +1252,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1312
+      "bytes": 1832
     },
     {
       "source": "Assets/Mesh/Mesh_125.asset",
@@ -1262,7 +1262,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1128
+      "bytes": 1520
     },
     {
       "source": "Assets/Mesh/Mesh_126.asset",
@@ -1272,7 +1272,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1032
+      "bytes": 1364
     },
     {
       "source": "Assets/Mesh/Mesh_127.asset",
@@ -1282,7 +1282,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1312
+      "bytes": 1832
     },
     {
       "source": "Assets/Mesh/Mesh_128.asset",
@@ -1292,7 +1292,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1864
+      "bytes": 2772
     },
     {
       "source": "Assets/Mesh/Mesh_129.asset",
@@ -1302,7 +1302,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1404
+      "bytes": 1988
     },
     {
       "source": "Assets/Mesh/Mesh_13.asset",
@@ -1312,7 +1312,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1404
+      "bytes": 1988
     },
     {
       "source": "Assets/Mesh/Mesh_131.asset",
@@ -1322,7 +1322,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 940
+      "bytes": 1204
     },
     {
       "source": "Assets/Mesh/Mesh_132.asset",
@@ -1332,7 +1332,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1128
+      "bytes": 1520
     },
     {
       "source": "Assets/Mesh/Mesh_133.asset",
@@ -1342,7 +1342,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1132
+      "bytes": 1524
     },
     {
       "source": "Assets/Mesh/Mesh_134.asset",
@@ -1352,7 +1352,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 5464
+      "bytes": 8868
     },
     {
       "source": "Assets/Mesh/Mesh_135.asset",
@@ -1362,7 +1362,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1776
+      "bytes": 2620
     },
     {
       "source": "Assets/Mesh/Mesh_136.asset",
@@ -1372,7 +1372,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1404
+      "bytes": 1988
     },
     {
       "source": "Assets/Mesh/Mesh_137.asset",
@@ -1382,7 +1382,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3344
+      "bytes": 5276
     },
     {
       "source": "Assets/Mesh/Mesh_138.asset",
@@ -1392,7 +1392,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1220
+      "bytes": 1676
     },
     {
       "source": "Assets/Mesh/Mesh_139.asset",
@@ -1402,7 +1402,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1132
+      "bytes": 1524
     },
     {
       "source": "Assets/Mesh/Mesh_140.asset",
@@ -1412,7 +1412,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1032
+      "bytes": 1364
     },
     {
       "source": "Assets/Mesh/Mesh_141.asset",
@@ -1422,7 +1422,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1032
+      "bytes": 1364
     },
     {
       "source": "Assets/Mesh/Mesh_142.asset",
@@ -1432,7 +1432,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1312
+      "bytes": 1832
     },
     {
       "source": "Assets/Mesh/Mesh_143.asset",
@@ -1442,7 +1442,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1224
+      "bytes": 1680
     },
     {
       "source": "Assets/Mesh/Mesh_145.asset",
@@ -1452,7 +1452,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1404
+      "bytes": 1988
     },
     {
       "source": "Assets/Mesh/Mesh_146.asset",
@@ -1462,7 +1462,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1312
+      "bytes": 1832
     },
     {
       "source": "Assets/Mesh/Mesh_147.asset",
@@ -1472,7 +1472,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1588
+      "bytes": 2304
     },
     {
       "source": "Assets/Mesh/Mesh_148.asset",
@@ -1482,7 +1482,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1128
+      "bytes": 1520
     },
     {
       "source": "Assets/Mesh/Mesh_149.asset",
@@ -1492,7 +1492,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1032
+      "bytes": 1364
     },
     {
       "source": "Assets/Mesh/Mesh_15.asset",
@@ -1502,7 +1502,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1040
+      "bytes": 1368
     },
     {
       "source": "Assets/Mesh/Mesh_150.asset",
@@ -1512,7 +1512,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1220
+      "bytes": 1676
     },
     {
       "source": "Assets/Mesh/Mesh_151.asset",
@@ -1522,7 +1522,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1780
+      "bytes": 2620
     },
     {
       "source": "Assets/Mesh/Mesh_152.asset",
@@ -1532,7 +1532,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1128
+      "bytes": 1520
     },
     {
       "source": "Assets/Mesh/Mesh_153.asset",
@@ -1542,7 +1542,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1040
+      "bytes": 1368
     },
     {
       "source": "Assets/Mesh/Mesh_154.asset",
@@ -1552,7 +1552,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1772
+      "bytes": 2616
     },
     {
       "source": "Assets/Mesh/Mesh_155.asset",
@@ -1562,7 +1562,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1408
+      "bytes": 1992
     },
     {
       "source": "Assets/Mesh/Mesh_156.asset",
@@ -1572,7 +1572,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1032
+      "bytes": 1364
     },
     {
       "source": "Assets/Mesh/Mesh_157.asset",
@@ -1582,7 +1582,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1496
+      "bytes": 2148
     },
     {
       "source": "Assets/Mesh/Mesh_158.asset",
@@ -1592,7 +1592,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1224
+      "bytes": 1680
     },
     {
       "source": "Assets/Mesh/Mesh_159.asset",
@@ -1602,7 +1602,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1312
+      "bytes": 1832
     },
     {
       "source": "Assets/Mesh/Mesh_16.asset",
@@ -1612,7 +1612,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1220
+      "bytes": 1676
     },
     {
       "source": "Assets/Mesh/Mesh_160.asset",
@@ -1622,7 +1622,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1220
+      "bytes": 1676
     },
     {
       "source": "Assets/Mesh/Mesh_161.asset",
@@ -1632,7 +1632,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 940
+      "bytes": 1204
     },
     {
       "source": "Assets/Mesh/Mesh_162.asset",
@@ -1642,7 +1642,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1132
+      "bytes": 1524
     },
     {
       "source": "Assets/Mesh/Mesh_163.asset",
@@ -1652,7 +1652,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1316
+      "bytes": 1836
     },
     {
       "source": "Assets/Mesh/Mesh_164.asset",
@@ -1662,7 +1662,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1132
+      "bytes": 1524
     },
     {
       "source": "Assets/Mesh/Mesh_165.asset",
@@ -1672,7 +1672,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 940
+      "bytes": 1204
     },
     {
       "source": "Assets/Mesh/Mesh_166.asset",
@@ -1682,7 +1682,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1684
+      "bytes": 2464
     },
     {
       "source": "Assets/Mesh/Mesh_167.asset",
@@ -1692,7 +1692,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1500
+      "bytes": 2148
     },
     {
       "source": "Assets/Mesh/Mesh_168.asset",
@@ -1702,7 +1702,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1500
+      "bytes": 2148
     },
     {
       "source": "Assets/Mesh/Mesh_169.asset",
@@ -1712,7 +1712,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1964
+      "bytes": 2932
     },
     {
       "source": "Assets/Mesh/Mesh_17.asset",
@@ -1722,7 +1722,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1224
+      "bytes": 1680
     },
     {
       "source": "Assets/Mesh/Mesh_170.asset",
@@ -1732,7 +1732,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1132
+      "bytes": 1524
     },
     {
       "source": "Assets/Mesh/Mesh_171.asset",
@@ -1742,7 +1742,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1500
+      "bytes": 2148
     },
     {
       "source": "Assets/Mesh/Mesh_172.asset",
@@ -1752,7 +1752,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1500
+      "bytes": 2148
     },
     {
       "source": "Assets/Mesh/Mesh_173.asset",
@@ -1762,7 +1762,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1316
+      "bytes": 1836
     },
     {
       "source": "Assets/Mesh/Mesh_174.asset",
@@ -1772,7 +1772,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1404
+      "bytes": 1988
     },
     {
       "source": "Assets/Mesh/Mesh_176.asset",
@@ -1782,7 +1782,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1500
+      "bytes": 2148
     },
     {
       "source": "Assets/Mesh/Mesh_177.asset",
@@ -1792,7 +1792,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1684
+      "bytes": 2464
     },
     {
       "source": "Assets/Mesh/Mesh_18.asset",
@@ -1802,7 +1802,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1404
+      "bytes": 1988
     },
     {
       "source": "Assets/Mesh/Mesh_180.asset",
@@ -1812,7 +1812,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1224
+      "bytes": 1680
     },
     {
       "source": "Assets/Mesh/Mesh_182.asset",
@@ -1822,7 +1822,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1872
+      "bytes": 2776
     },
     {
       "source": "Assets/Mesh/Mesh_183.asset",
@@ -1832,7 +1832,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1224
+      "bytes": 1680
     },
     {
       "source": "Assets/Mesh/Mesh_19.asset",
@@ -1842,7 +1842,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 844
+      "bytes": 1044
     },
     {
       "source": "Assets/Mesh/Mesh_190.asset",
@@ -1852,7 +1852,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1316
+      "bytes": 1836
     },
     {
       "source": "Assets/Mesh/Mesh_193.asset",
@@ -1862,7 +1862,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1956
+      "bytes": 2928
     },
     {
       "source": "Assets/Mesh/Mesh_194.asset",
@@ -1872,7 +1872,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 940
+      "bytes": 1204
     },
     {
       "source": "Assets/Mesh/Mesh_195.asset",
@@ -1882,7 +1882,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 940
+      "bytes": 1204
     },
     {
       "source": "Assets/Mesh/Mesh_196.asset",
@@ -1892,7 +1892,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1040
+      "bytes": 1368
     },
     {
       "source": "Assets/Mesh/Mesh_198.asset",
@@ -1902,7 +1902,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1128
+      "bytes": 1520
     },
     {
       "source": "Assets/Mesh/Mesh_2.asset",
@@ -1912,7 +1912,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 940
+      "bytes": 1204
     },
     {
       "source": "Assets/Mesh/Mesh_20.asset",
@@ -1922,7 +1922,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1312
+      "bytes": 1832
     },
     {
       "source": "Assets/Mesh/Mesh_200.asset",
@@ -1932,7 +1932,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1132
+      "bytes": 1524
     },
     {
       "source": "Assets/Mesh/Mesh_201.asset",
@@ -1942,7 +1942,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1128
+      "bytes": 1520
     },
     {
       "source": "Assets/Mesh/Mesh_21.asset",
@@ -1952,7 +1952,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1220
+      "bytes": 1676
     },
     {
       "source": "Assets/Mesh/Mesh_22.asset",
@@ -1962,7 +1962,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1408
+      "bytes": 1996
     },
     {
       "source": "Assets/Mesh/Mesh_23.asset",
@@ -1972,7 +1972,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2144
+      "bytes": 3244
     },
     {
       "source": "Assets/Mesh/Mesh_24.asset",
@@ -1982,7 +1982,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1224
+      "bytes": 1680
     },
     {
       "source": "Assets/Mesh/Mesh_25.asset",
@@ -1992,7 +1992,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1128
+      "bytes": 1520
     },
     {
       "source": "Assets/Mesh/Mesh_26.asset",
@@ -2002,7 +2002,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2056
+      "bytes": 3088
     },
     {
       "source": "Assets/Mesh/Mesh_28.asset",
@@ -2012,7 +2012,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1128
+      "bytes": 1520
     },
     {
       "source": "Assets/Mesh/Mesh_29.asset",
@@ -2022,7 +2022,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1220
+      "bytes": 1676
     },
     {
       "source": "Assets/Mesh/Mesh_3.asset",
@@ -2032,7 +2032,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 940
+      "bytes": 1204
     },
     {
       "source": "Assets/Mesh/Mesh_30.asset",
@@ -2042,7 +2042,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1224
+      "bytes": 1680
     },
     {
       "source": "Assets/Mesh/Mesh_32.asset",
@@ -2052,7 +2052,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1408
+      "bytes": 1992
     },
     {
       "source": "Assets/Mesh/Mesh_33.asset",
@@ -2062,7 +2062,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 940
+      "bytes": 1204
     },
     {
       "source": "Assets/Mesh/Mesh_34.asset",
@@ -2072,7 +2072,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1040
+      "bytes": 1368
     },
     {
       "source": "Assets/Mesh/Mesh_36.asset",
@@ -2082,7 +2082,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1500
+      "bytes": 2148
     },
     {
       "source": "Assets/Mesh/Mesh_37.asset",
@@ -2092,7 +2092,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1312
+      "bytes": 1832
     },
     {
       "source": "Assets/Mesh/Mesh_38.asset",
@@ -2102,7 +2102,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1408
+      "bytes": 1996
     },
     {
       "source": "Assets/Mesh/Mesh_39.asset",
@@ -2112,7 +2112,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1500
+      "bytes": 2148
     },
     {
       "source": "Assets/Mesh/Mesh_4.asset",
@@ -2122,7 +2122,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1316
+      "bytes": 1836
     },
     {
       "source": "Assets/Mesh/Mesh_41.asset",
@@ -2132,7 +2132,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1224
+      "bytes": 1680
     },
     {
       "source": "Assets/Mesh/Mesh_42.asset",
@@ -2142,7 +2142,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 940
+      "bytes": 1204
     },
     {
       "source": "Assets/Mesh/Mesh_43.asset",
@@ -2152,7 +2152,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1500
+      "bytes": 2148
     },
     {
       "source": "Assets/Mesh/Mesh_44.asset",
@@ -2162,7 +2162,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 940
+      "bytes": 1204
     },
     {
       "source": "Assets/Mesh/Mesh_45.asset",
@@ -2172,7 +2172,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1408
+      "bytes": 1992
     },
     {
       "source": "Assets/Mesh/Mesh_46.asset",
@@ -2182,7 +2182,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1500
+      "bytes": 2148
     },
     {
       "source": "Assets/Mesh/Mesh_48.asset",
@@ -2192,7 +2192,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1036
+      "bytes": 1368
     },
     {
       "source": "Assets/Mesh/Mesh_49.asset",
@@ -2202,7 +2202,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1132
+      "bytes": 1524
     },
     {
       "source": "Assets/Mesh/Mesh_5.asset",
@@ -2212,7 +2212,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2148
+      "bytes": 3244
     },
     {
       "source": "Assets/Mesh/Mesh_50.asset",
@@ -2222,7 +2222,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1128
+      "bytes": 1520
     },
     {
       "source": "Assets/Mesh/Mesh_51.asset",
@@ -2232,7 +2232,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1132
+      "bytes": 1524
     },
     {
       "source": "Assets/Mesh/Mesh_52.asset",
@@ -2242,7 +2242,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1128
+      "bytes": 1520
     },
     {
       "source": "Assets/Mesh/Mesh_53.asset",
@@ -2252,7 +2252,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1404
+      "bytes": 1988
     },
     {
       "source": "Assets/Mesh/Mesh_54.asset",
@@ -2262,7 +2262,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 940
+      "bytes": 1204
     },
     {
       "source": "Assets/Mesh/Mesh_56.asset",
@@ -2272,7 +2272,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1404
+      "bytes": 1992
     },
     {
       "source": "Assets/Mesh/Mesh_59.asset",
@@ -2282,7 +2282,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1224
+      "bytes": 1680
     },
     {
       "source": "Assets/Mesh/Mesh_6.asset",
@@ -2292,7 +2292,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 940
+      "bytes": 1204
     },
     {
       "source": "Assets/Mesh/Mesh_60.asset",
@@ -2302,7 +2302,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1032
+      "bytes": 1364
     },
     {
       "source": "Assets/Mesh/Mesh_61.asset",
@@ -2312,7 +2312,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1312
+      "bytes": 1832
     },
     {
       "source": "Assets/Mesh/Mesh_62.asset",
@@ -2322,7 +2322,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1220
+      "bytes": 1676
     },
     {
       "source": "Assets/Mesh/Mesh_63.asset",
@@ -2332,7 +2332,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1220
+      "bytes": 1676
     },
     {
       "source": "Assets/Mesh/Mesh_64.asset",
@@ -2342,7 +2342,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1312
+      "bytes": 1832
     },
     {
       "source": "Assets/Mesh/Mesh_65.asset",
@@ -2352,7 +2352,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1040
+      "bytes": 1368
     },
     {
       "source": "Assets/Mesh/Mesh_66.asset",
@@ -2362,7 +2362,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1404
+      "bytes": 1992
     },
     {
       "source": "Assets/Mesh/Mesh_67.asset",
@@ -2372,7 +2372,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1032
+      "bytes": 1364
     },
     {
       "source": "Assets/Mesh/Mesh_68.asset",
@@ -2382,7 +2382,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1032
+      "bytes": 1364
     },
     {
       "source": "Assets/Mesh/Mesh_69.asset",
@@ -2392,7 +2392,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1032
+      "bytes": 1364
     },
     {
       "source": "Assets/Mesh/Mesh_7.asset",
@@ -2402,7 +2402,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1132
+      "bytes": 1524
     },
     {
       "source": "Assets/Mesh/Mesh_70.asset",
@@ -2412,7 +2412,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1172
+      "bytes": 1568
     },
     {
       "source": "Assets/Mesh/Mesh_71.asset",
@@ -2422,7 +2422,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1132
+      "bytes": 1524
     },
     {
       "source": "Assets/Mesh/Mesh_72.asset",
@@ -2432,7 +2432,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1128
+      "bytes": 1520
     },
     {
       "source": "Assets/Mesh/Mesh_73.asset",
@@ -2442,7 +2442,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1680
+      "bytes": 2460
     },
     {
       "source": "Assets/Mesh/Mesh_74.asset",
@@ -2452,7 +2452,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1960
+      "bytes": 2928
     },
     {
       "source": "Assets/Mesh/Mesh_75.asset",
@@ -2462,7 +2462,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1032
+      "bytes": 1364
     },
     {
       "source": "Assets/Mesh/Mesh_76.asset",
@@ -2472,7 +2472,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1036
+      "bytes": 1368
     },
     {
       "source": "Assets/Mesh/Mesh_77.asset",
@@ -2482,7 +2482,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1404
+      "bytes": 1988
     },
     {
       "source": "Assets/Mesh/Mesh_78.asset",
@@ -2492,7 +2492,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1032
+      "bytes": 1364
     },
     {
       "source": "Assets/Mesh/Mesh_79.asset",
@@ -2502,7 +2502,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1404
+      "bytes": 1988
     },
     {
       "source": "Assets/Mesh/Mesh_80.asset",
@@ -2512,7 +2512,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1404
+      "bytes": 1988
     },
     {
       "source": "Assets/Mesh/Mesh_81.asset",
@@ -2522,7 +2522,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1036
+      "bytes": 1368
     },
     {
       "source": "Assets/Mesh/Mesh_83.asset",
@@ -2532,7 +2532,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1128
+      "bytes": 1520
     },
     {
       "source": "Assets/Mesh/Mesh_84.asset",
@@ -2542,7 +2542,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1220
+      "bytes": 1676
     },
     {
       "source": "Assets/Mesh/Mesh_87.asset",
@@ -2552,7 +2552,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1128
+      "bytes": 1520
     },
     {
       "source": "Assets/Mesh/Mesh_88.asset",
@@ -2562,7 +2562,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1500
+      "bytes": 2148
     },
     {
       "source": "Assets/Mesh/Mesh_89.asset",
@@ -2572,7 +2572,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1408
+      "bytes": 1992
     },
     {
       "source": "Assets/Mesh/Mesh_9.asset",
@@ -2582,7 +2582,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4636
+      "bytes": 7464
     },
     {
       "source": "Assets/Mesh/Mesh_90.asset",
@@ -2592,7 +2592,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1132
+      "bytes": 1524
     },
     {
       "source": "Assets/Mesh/Mesh_91.asset",
@@ -2602,7 +2602,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1220
+      "bytes": 1676
     },
     {
       "source": "Assets/Mesh/Mesh_92.asset",
@@ -2612,7 +2612,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1864
+      "bytes": 2772
     },
     {
       "source": "Assets/Mesh/Mesh_93.asset",
@@ -2622,7 +2622,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1404
+      "bytes": 1988
     },
     {
       "source": "Assets/Mesh/Mesh_94.asset",
@@ -2632,7 +2632,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1032
+      "bytes": 1364
     },
     {
       "source": "Assets/Mesh/Mesh_95.asset",
@@ -2642,7 +2642,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1068
+      "bytes": 1396
     },
     {
       "source": "Assets/Mesh/Mesh_96.asset",
@@ -2652,7 +2652,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1408
+      "bytes": 1996
     },
     {
       "source": "Assets/Mesh/Mesh_97.asset",
@@ -2662,7 +2662,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1132
+      "bytes": 1524
     },
     {
       "source": "Assets/Mesh/Mesh_98.asset",
@@ -2672,7 +2672,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1408
+      "bytes": 1992
     },
     {
       "source": "Assets/Mesh/Mesh_99.asset",
@@ -2682,7 +2682,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1404
+      "bytes": 1988
     },
     {
       "source": "Assets/Mesh/Object001.asset",
@@ -2692,7 +2692,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1520
+      "bytes": 1784
     },
     {
       "source": "Assets/Mesh/Object002.asset",
@@ -2702,7 +2702,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 5500
+      "bytes": 6980
     },
     {
       "source": "Assets/Mesh/Object004.asset",
@@ -2712,7 +2712,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 5124
+      "bytes": 6492
     },
     {
       "source": "Assets/Mesh/Object01.asset",
@@ -2752,7 +2752,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1932
+      "bytes": 2328
     },
     {
       "source": "Assets/Mesh/Object01_4.asset",
@@ -2902,7 +2902,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 6784
+      "bytes": 8684
     },
     {
       "source": "Assets/Mesh/Plane.asset",
@@ -2972,7 +2972,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2740
+      "bytes": 3344
     },
     {
       "source": "Assets/Mesh/Plane01_4.asset",
@@ -3042,7 +3042,7 @@
       "primitives": 1,
       "source_submeshes": 7,
       "triangle_submeshes": 7,
-      "bytes": 176544
+      "bytes": 231136
     },
     {
       "source": "Assets/Mesh/Sewage_hinge_A_01.asset",
@@ -3052,7 +3052,7 @@
       "primitives": 1,
       "source_submeshes": 4,
       "triangle_submeshes": 4,
-      "bytes": 10076
+      "bytes": 13020
     },
     {
       "source": "Assets/Mesh/Shield.asset",
@@ -3062,7 +3062,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 5672
+      "bytes": 7172
     },
     {
       "source": "Assets/Mesh/Skill_Dortor_01_01.asset",
@@ -3172,7 +3172,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 7036
+      "bytes": 9000
     },
     {
       "source": "Assets/Mesh/USP45.asset",
@@ -3202,7 +3202,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 20964
+      "bytes": 27156
     },
     {
       "source": "Assets/Mesh/Weapon_Grenade_Launcher.asset",
@@ -3312,7 +3312,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3424
+      "bytes": 4232
     },
     {
       "source": "Assets/Mesh/Zombie_Little_Cook_Cap01_E_Break.asset",
@@ -3322,7 +3322,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3424
+      "bytes": 4232
     },
     {
       "source": "Assets/Mesh/ZombiesII_Map.asset",
@@ -3332,7 +3332,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 559568
+      "bytes": 938080
     },
     {
       "source": "Assets/Mesh/action_01.asset",
@@ -3342,7 +3342,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2592
+      "bytes": 3180
     },
     {
       "source": "Assets/Mesh/action_02.asset",
@@ -3352,7 +3352,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2588
+      "bytes": 3176
     },
     {
       "source": "Assets/Mesh/action_03.asset",
@@ -3362,7 +3362,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2588
+      "bytes": 3176
     },
     {
       "source": "Assets/Mesh/action_05.asset",
@@ -3372,7 +3372,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2592
+      "bytes": 3180
     },
     {
       "source": "Assets/Mesh/action_06.asset",
@@ -3382,7 +3382,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2588
+      "bytes": 3176
     },
     {
       "source": "Assets/Mesh/action_07.asset",
@@ -3392,7 +3392,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2588
+      "bytes": 3176
     },
     {
       "source": "Assets/Mesh/action_08.asset",
@@ -3402,7 +3402,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3956
+      "bytes": 4960
     },
     {
       "source": "Assets/Mesh/action_09.asset",
@@ -3412,7 +3412,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3960
+      "bytes": 4960
     },
     {
       "source": "Assets/Mesh/action_10.asset",
@@ -3422,7 +3422,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2588
+      "bytes": 3176
     },
     {
       "source": "Assets/Mesh/animation_01.asset",
@@ -3432,7 +3432,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3964
+      "bytes": 4964
     },
     {
       "source": "Assets/Mesh/animation_02.asset",
@@ -3442,7 +3442,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3960
+      "bytes": 4964
     },
     {
       "source": "Assets/Mesh/apparatus_01.asset",
@@ -3452,7 +3452,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 9212
+      "bytes": 11816
     },
     {
       "source": "Assets/Mesh/apparatus_02.asset",
@@ -3462,7 +3462,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 9212
+      "bytes": 11816
     },
     {
       "source": "Assets/Mesh/board_01.asset",
@@ -3472,7 +3472,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2248
+      "bytes": 2740
     },
     {
       "source": "Assets/Mesh/board_01_0.asset",
@@ -3482,7 +3482,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2340
+      "bytes": 2864
     },
     {
       "source": "Assets/Mesh/board_02.asset",
@@ -3492,7 +3492,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2248
+      "bytes": 2740
     },
     {
       "source": "Assets/Mesh/board_02_0.asset",
@@ -3502,7 +3502,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3164
+      "bytes": 3940
     },
     {
       "source": "Assets/Mesh/board_03.asset",
@@ -3512,7 +3512,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2252
+      "bytes": 2740
     },
     {
       "source": "Assets/Mesh/board_03_0.asset",
@@ -3522,7 +3522,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2340
+      "bytes": 2864
     },
     {
       "source": "Assets/Mesh/board_04.asset",
@@ -3532,7 +3532,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2248
+      "bytes": 2740
     },
     {
       "source": "Assets/Mesh/board_05.asset",
@@ -3542,7 +3542,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2252
+      "bytes": 2744
     },
     {
       "source": "Assets/Mesh/board_06.asset",
@@ -3552,7 +3552,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2252
+      "bytes": 2744
     },
     {
       "source": "Assets/Mesh/board_07.asset",
@@ -3562,7 +3562,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2248
+      "bytes": 2740
     },
     {
       "source": "Assets/Mesh/board_08.asset",
@@ -3572,7 +3572,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2248
+      "bytes": 2736
     },
     {
       "source": "Assets/Mesh/board_08_0.asset",
@@ -3582,7 +3582,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2348
+      "bytes": 2868
     },
     {
       "source": "Assets/Mesh/board_09.asset",
@@ -3592,7 +3592,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2248
+      "bytes": 2736
     },
     {
       "source": "Assets/Mesh/board_09_0.asset",
@@ -3602,7 +3602,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3160
+      "bytes": 3940
     },
     {
       "source": "Assets/Mesh/bottle_01.asset",
@@ -3612,7 +3612,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3808
+      "bytes": 4744
     },
     {
       "source": "Assets/Mesh/box.asset",
@@ -3632,7 +3632,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2140
+      "bytes": 2600
     },
     {
       "source": "Assets/Mesh/box_01_0.asset",
@@ -3642,7 +3642,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2252
+      "bytes": 2744
     },
     {
       "source": "Assets/Mesh/box_02.asset",
@@ -3652,7 +3652,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2044
+      "bytes": 2472
     },
     {
       "source": "Assets/Mesh/box_03.asset",
@@ -3662,7 +3662,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2252
+      "bytes": 2744
     },
     {
       "source": "Assets/Mesh/box_04.asset",
@@ -3672,7 +3672,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2048
+      "bytes": 2472
     },
     {
       "source": "Assets/Mesh/box_05.asset",
@@ -3682,7 +3682,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2044
+      "bytes": 2472
     },
     {
       "source": "Assets/Mesh/box_06.asset",
@@ -3692,7 +3692,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2040
+      "bytes": 2468
     },
     {
       "source": "Assets/Mesh/box_07.asset",
@@ -3702,7 +3702,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2252
+      "bytes": 2740
     },
     {
       "source": "Assets/Mesh/box_08.asset",
@@ -3712,7 +3712,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2252
+      "bytes": 2740
     },
     {
       "source": "Assets/Mesh/box_09.asset",
@@ -3722,7 +3722,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2044
+      "bytes": 2472
     },
     {
       "source": "Assets/Mesh/box_10.asset",
@@ -3732,7 +3732,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2252
+      "bytes": 2744
     },
     {
       "source": "Assets/Mesh/box_11.asset",
@@ -3742,7 +3742,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2044
+      "bytes": 2472
     },
     {
       "source": "Assets/Mesh/box_12.asset",
@@ -3752,7 +3752,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2048
+      "bytes": 2476
     },
     {
       "source": "Assets/Mesh/box_13.asset",
@@ -3762,7 +3762,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2252
+      "bytes": 2740
     },
     {
       "source": "Assets/Mesh/box_14.asset",
@@ -3772,7 +3772,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2252
+      "bytes": 2740
     },
     {
       "source": "Assets/Mesh/box_15.asset",
@@ -3782,7 +3782,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2244
+      "bytes": 2736
     },
     {
       "source": "Assets/Mesh/box_16.asset",
@@ -3792,7 +3792,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2248
+      "bytes": 2740
     },
     {
       "source": "Assets/Mesh/box_17.asset",
@@ -3802,7 +3802,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2252
+      "bytes": 2744
     },
     {
       "source": "Assets/Mesh/box_18.asset",
@@ -3812,7 +3812,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2252
+      "bytes": 2740
     },
     {
       "source": "Assets/Mesh/box_19.asset",
@@ -3822,7 +3822,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2252
+      "bytes": 2740
     },
     {
       "source": "Assets/Mesh/box_20.asset",
@@ -3832,7 +3832,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2252
+      "bytes": 2744
     },
     {
       "source": "Assets/Mesh/box_21.asset",
@@ -3842,7 +3842,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2252
+      "bytes": 2744
     },
     {
       "source": "Assets/Mesh/bumper_01.asset",
@@ -3852,7 +3852,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 5292
+      "bytes": 6712
     },
     {
       "source": "Assets/Mesh/bus_01.asset",
@@ -3862,7 +3862,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3400
+      "bytes": 4244
     },
     {
       "source": "Assets/Mesh/camerar_06.asset",
@@ -3872,7 +3872,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 5628
+      "bytes": 7144
     },
     {
       "source": "Assets/Mesh/camerar_07.asset",
@@ -3882,7 +3882,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4604
+      "bytes": 5800
     },
     {
       "source": "Assets/Mesh/camerar_08.asset",
@@ -3892,7 +3892,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 5628
+      "bytes": 7144
     },
     {
       "source": "Assets/Mesh/camerar_09.asset",
@@ -3902,7 +3902,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4608
+      "bytes": 5800
     },
     {
       "source": "Assets/Mesh/camerar_10.asset",
@@ -3912,7 +3912,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 5624
+      "bytes": 7140
     },
     {
       "source": "Assets/Mesh/camerar_11.asset",
@@ -3922,7 +3922,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 5628
+      "bytes": 7144
     },
     {
       "source": "Assets/Mesh/camerar_12.asset",
@@ -3932,7 +3932,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 5628
+      "bytes": 7144
     },
     {
       "source": "Assets/Mesh/camerar_13.asset",
@@ -3942,7 +3942,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 5624
+      "bytes": 7140
     },
     {
       "source": "Assets/Mesh/car door_01.asset",
@@ -3952,7 +3952,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2660
+      "bytes": 3280
     },
     {
       "source": "Assets/Mesh/car piler_01.asset",
@@ -3962,7 +3962,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3280
+      "bytes": 4024
     },
     {
       "source": "Assets/Mesh/car piler_02.asset",
@@ -3972,7 +3972,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2584
+      "bytes": 3140
     },
     {
       "source": "Assets/Mesh/car piler_03.asset",
@@ -3982,7 +3982,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3284
+      "bytes": 4032
     },
     {
       "source": "Assets/Mesh/car piler_04.asset",
@@ -3992,7 +3992,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3280
+      "bytes": 4028
     },
     {
       "source": "Assets/Mesh/car piler_05.asset",
@@ -4002,7 +4002,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3716
+      "bytes": 4588
     },
     {
       "source": "Assets/Mesh/car piler_06.asset",
@@ -4012,7 +4012,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3280
+      "bytes": 4028
     },
     {
       "source": "Assets/Mesh/car01.asset",
@@ -4072,7 +4072,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 7192
+      "bytes": 9156
     },
     {
       "source": "Assets/Mesh/car_02.asset",
@@ -4082,7 +4082,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 5724
+      "bytes": 7240
     },
     {
       "source": "Assets/Mesh/car_03.asset",
@@ -4092,7 +4092,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 7188
+      "bytes": 9152
     },
     {
       "source": "Assets/Mesh/car_04.asset",
@@ -4102,7 +4102,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4656
+      "bytes": 5848
     },
     {
       "source": "Assets/Mesh/car_05.asset",
@@ -4112,7 +4112,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4652
+      "bytes": 5848
     },
     {
       "source": "Assets/Mesh/car_06.asset",
@@ -4122,7 +4122,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 5728
+      "bytes": 7240
     },
     {
       "source": "Assets/Mesh/car_07.asset",
@@ -4132,7 +4132,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4652
+      "bytes": 5848
     },
     {
       "source": "Assets/Mesh/car_08.asset",
@@ -4142,7 +4142,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 5516
+      "bytes": 6964
     },
     {
       "source": "Assets/Mesh/car_09.asset",
@@ -4152,7 +4152,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4652
+      "bytes": 5848
     },
     {
       "source": "Assets/Mesh/car_10.asset",
@@ -4162,7 +4162,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 8996
+      "bytes": 11536
     },
     {
       "source": "Assets/Mesh/car_11.asset",
@@ -4172,7 +4172,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4592
+      "bytes": 5788
     },
     {
       "source": "Assets/Mesh/car_12.asset",
@@ -4182,7 +4182,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 6060
+      "bytes": 7704
     },
     {
       "source": "Assets/Mesh/car_13.asset",
@@ -4192,7 +4192,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4652
+      "bytes": 5848
     },
     {
       "source": "Assets/Mesh/car_14.asset",
@@ -4202,7 +4202,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 5520
+      "bytes": 6972
     },
     {
       "source": "Assets/Mesh/car_15.asset",
@@ -4212,7 +4212,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4652
+      "bytes": 5848
     },
     {
       "source": "Assets/Mesh/car_16.asset",
@@ -4222,7 +4222,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 5520
+      "bytes": 6972
     },
     {
       "source": "Assets/Mesh/car_17.asset",
@@ -4232,7 +4232,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 6060
+      "bytes": 7704
     },
     {
       "source": "Assets/Mesh/car_18.asset",
@@ -4242,7 +4242,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 7528
+      "bytes": 9620
     },
     {
       "source": "Assets/Mesh/car_19.asset",
@@ -4252,7 +4252,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 7700
+      "bytes": 9888
     },
     {
       "source": "Assets/Mesh/car_20.asset",
@@ -4262,7 +4262,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 7196
+      "bytes": 9160
     },
     {
       "source": "Assets/Mesh/car_21.asset",
@@ -4272,7 +4272,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 5724
+      "bytes": 7240
     },
     {
       "source": "Assets/Mesh/car_22.asset",
@@ -4282,7 +4282,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 7192
+      "bytes": 9156
     },
     {
       "source": "Assets/Mesh/car_23.asset",
@@ -4292,7 +4292,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 5728
+      "bytes": 7240
     },
     {
       "source": "Assets/Mesh/car_24.asset",
@@ -4302,7 +4302,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4656
+      "bytes": 5852
     },
     {
       "source": "Assets/Mesh/car_25.asset",
@@ -4312,7 +4312,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4652
+      "bytes": 5848
     },
     {
       "source": "Assets/Mesh/car_26.asset",
@@ -4322,7 +4322,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 8992
+      "bytes": 11536
     },
     {
       "source": "Assets/Mesh/car_27.asset",
@@ -4332,7 +4332,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4652
+      "bytes": 5848
     },
     {
       "source": "Assets/Mesh/car_28.asset",
@@ -4342,7 +4342,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4652
+      "bytes": 5848
     },
     {
       "source": "Assets/Mesh/chair_01.asset",
@@ -4352,7 +4352,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3884
+      "bytes": 4888
     },
     {
       "source": "Assets/Mesh/chair_02.asset",
@@ -4362,7 +4362,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3880
+      "bytes": 4884
     },
     {
       "source": "Assets/Mesh/chair_03.asset",
@@ -4372,7 +4372,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3884
+      "bytes": 4888
     },
     {
       "source": "Assets/Mesh/chair_04.asset",
@@ -4382,7 +4382,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3884
+      "bytes": 4888
     },
     {
       "source": "Assets/Mesh/chair_05.asset",
@@ -4392,7 +4392,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3884
+      "bytes": 4888
     },
     {
       "source": "Assets/Mesh/chest_01.asset",
@@ -4402,7 +4402,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2144
+      "bytes": 2600
     },
     {
       "source": "Assets/Mesh/chest_02.asset",
@@ -4412,7 +4412,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2140
+      "bytes": 2596
     },
     {
       "source": "Assets/Mesh/chest_03.asset",
@@ -4422,7 +4422,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2140
+      "bytes": 2600
     },
     {
       "source": "Assets/Mesh/chest_04.asset",
@@ -4432,7 +4432,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2344
+      "bytes": 2864
     },
     {
       "source": "Assets/Mesh/chest_05.asset",
@@ -4442,7 +4442,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2136
+      "bytes": 2596
     },
     {
       "source": "Assets/Mesh/chest_06.asset",
@@ -4452,7 +4452,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2136
+      "bytes": 2592
     },
     {
       "source": "Assets/Mesh/chest_07.asset",
@@ -4462,7 +4462,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2136
+      "bytes": 2596
     },
     {
       "source": "Assets/Mesh/chest_08.asset",
@@ -4472,7 +4472,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2344
+      "bytes": 2864
     },
     {
       "source": "Assets/Mesh/chest_09.asset",
@@ -4482,7 +4482,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2136
+      "bytes": 2596
     },
     {
       "source": "Assets/Mesh/chest_10.asset",
@@ -4492,7 +4492,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2340
+      "bytes": 2860
     },
     {
       "source": "Assets/Mesh/chest_11.asset",
@@ -4502,7 +4502,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2132
+      "bytes": 2592
     },
     {
       "source": "Assets/Mesh/chest_12.asset",
@@ -4512,7 +4512,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2140
+      "bytes": 2596
     },
     {
       "source": "Assets/Mesh/chest_17.asset",
@@ -4522,7 +4522,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2136
+      "bytes": 2596
     },
     {
       "source": "Assets/Mesh/chest_18.asset",
@@ -4532,7 +4532,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2136
+      "bytes": 2592
     },
     {
       "source": "Assets/Mesh/chest_19.asset",
@@ -4542,7 +4542,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2136
+      "bytes": 2596
     },
     {
       "source": "Assets/Mesh/chest_20.asset",
@@ -4552,7 +4552,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2132
+      "bytes": 2592
     },
     {
       "source": "Assets/Mesh/chest_21.asset",
@@ -4562,7 +4562,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2344
+      "bytes": 2864
     },
     {
       "source": "Assets/Mesh/chest_22.asset",
@@ -4572,7 +4572,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2136
+      "bytes": 2596
     },
     {
       "source": "Assets/Mesh/chest_23.asset",
@@ -4582,7 +4582,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2140
+      "bytes": 2596
     },
     {
       "source": "Assets/Mesh/chest_24.asset",
@@ -4592,7 +4592,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2140
+      "bytes": 2600
     },
     {
       "source": "Assets/Mesh/chest_25.asset",
@@ -4602,7 +4602,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2140
+      "bytes": 2596
     },
     {
       "source": "Assets/Mesh/chest_26.asset",
@@ -4612,7 +4612,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2344
+      "bytes": 2868
     },
     {
       "source": "Assets/Mesh/chest_27.asset",
@@ -4622,7 +4622,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2140
+      "bytes": 2596
     },
     {
       "source": "Assets/Mesh/chest_28.asset",
@@ -4632,7 +4632,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2140
+      "bytes": 2600
     },
     {
       "source": "Assets/Mesh/chest_29.asset",
@@ -4642,7 +4642,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2140
+      "bytes": 2596
     },
     {
       "source": "Assets/Mesh/chest_30.asset",
@@ -4652,7 +4652,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2140
+      "bytes": 2596
     },
     {
       "source": "Assets/Mesh/chest_31.asset",
@@ -4662,7 +4662,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2140
+      "bytes": 2596
     },
     {
       "source": "Assets/Mesh/chest_32.asset",
@@ -4672,7 +4672,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2348
+      "bytes": 2872
     },
     {
       "source": "Assets/Mesh/chest_33.asset",
@@ -4682,7 +4682,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2144
+      "bytes": 2600
     },
     {
       "source": "Assets/Mesh/chest_34.asset",
@@ -4692,7 +4692,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2144
+      "bytes": 2600
     },
     {
       "source": "Assets/Mesh/chest_35.asset",
@@ -4702,7 +4702,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2144
+      "bytes": 2600
     },
     {
       "source": "Assets/Mesh/chest_36.asset",
@@ -4712,7 +4712,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2144
+      "bytes": 2600
     },
     {
       "source": "Assets/Mesh/chest_37.asset",
@@ -4722,7 +4722,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2344
+      "bytes": 2868
     },
     {
       "source": "Assets/Mesh/chest_38.asset",
@@ -4732,7 +4732,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2144
+      "bytes": 2604
     },
     {
       "source": "Assets/Mesh/chest_39.asset",
@@ -4742,7 +4742,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2140
+      "bytes": 2600
     },
     {
       "source": "Assets/Mesh/chest_40.asset",
@@ -4752,7 +4752,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2144
+      "bytes": 2600
     },
     {
       "source": "Assets/Mesh/chest_41.asset",
@@ -4762,7 +4762,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2148
+      "bytes": 2604
     },
     {
       "source": "Assets/Mesh/chest_42.asset",
@@ -4772,7 +4772,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2144
+      "bytes": 2604
     },
     {
       "source": "Assets/Mesh/chest_43.asset",
@@ -4782,7 +4782,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2144
+      "bytes": 2600
     },
     {
       "source": "Assets/Mesh/chest_44.asset",
@@ -4792,7 +4792,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2144
+      "bytes": 2600
     },
     {
       "source": "Assets/Mesh/chest_45.asset",
@@ -4802,7 +4802,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2140
+      "bytes": 2596
     },
     {
       "source": "Assets/Mesh/chest_46.asset",
@@ -4812,7 +4812,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2140
+      "bytes": 2596
     },
     {
       "source": "Assets/Mesh/computer_01.asset",
@@ -4822,7 +4822,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 5928
+      "bytes": 7572
     },
     {
       "source": "Assets/Mesh/computer_02.asset",
@@ -4832,7 +4832,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3372
+      "bytes": 4212
     },
     {
       "source": "Assets/Mesh/computer_03.asset",
@@ -4842,7 +4842,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 5928
+      "bytes": 7572
     },
     {
       "source": "Assets/Mesh/computer_04.asset",
@@ -4852,7 +4852,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 5928
+      "bytes": 7572
     },
     {
       "source": "Assets/Mesh/computer_05.asset",
@@ -4862,7 +4862,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 5000
+      "bytes": 6356
     },
     {
       "source": "Assets/Mesh/computer_06.asset",
@@ -4872,7 +4872,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 6128
+      "bytes": 7836
     },
     {
       "source": "Assets/Mesh/computer_07.asset",
@@ -4882,7 +4882,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 5920
+      "bytes": 7564
     },
     {
       "source": "Assets/Mesh/console_01.asset",
@@ -4892,7 +4892,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 8696
+      "bytes": 11188
     },
     {
       "source": "Assets/Mesh/console_02.asset",
@@ -4902,7 +4902,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 8792
+      "bytes": 11316
     },
     {
       "source": "Assets/Mesh/container_01.asset",
@@ -4912,7 +4912,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2548
+      "bytes": 3136
     },
     {
       "source": "Assets/Mesh/container_02.asset",
@@ -4922,7 +4922,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2552
+      "bytes": 3136
     },
     {
       "source": "Assets/Mesh/container_03.asset",
@@ -4932,7 +4932,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2752
+      "bytes": 3404
     },
     {
       "source": "Assets/Mesh/container_04.asset",
@@ -4942,7 +4942,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2552
+      "bytes": 3136
     },
     {
       "source": "Assets/Mesh/container_05.asset",
@@ -4952,7 +4952,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2548
+      "bytes": 3136
     },
     {
       "source": "Assets/Mesh/container_06.asset",
@@ -4962,7 +4962,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2752
+      "bytes": 3404
     },
     {
       "source": "Assets/Mesh/container_07.asset",
@@ -4972,7 +4972,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2752
+      "bytes": 3404
     },
     {
       "source": "Assets/Mesh/covers_01.asset",
@@ -4982,7 +4982,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2696
+      "bytes": 3316
     },
     {
       "source": "Assets/Mesh/covers_02.asset",
@@ -4992,7 +4992,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2696
+      "bytes": 3316
     },
     {
       "source": "Assets/Mesh/crane_01.asset",
@@ -5002,7 +5002,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 16300
+      "bytes": 21144
     },
     {
       "source": "Assets/Mesh/cranes_01.asset",
@@ -5012,7 +5012,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 18260
+      "bytes": 23696
     },
     {
       "source": "Assets/Mesh/cross_01.asset",
@@ -5022,7 +5022,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4640
+      "bytes": 5868
     },
     {
       "source": "Assets/Mesh/crystal.asset",
@@ -5042,7 +5042,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1488
+      "bytes": 1752
     },
     {
       "source": "Assets/Mesh/drums_01.asset",
@@ -5052,7 +5052,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2584
+      "bytes": 3172
     },
     {
       "source": "Assets/Mesh/drums_02.asset",
@@ -5062,7 +5062,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2276
+      "bytes": 2768
     },
     {
       "source": "Assets/Mesh/drums_027.asset",
@@ -5072,7 +5072,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2276
+      "bytes": 2764
     },
     {
       "source": "Assets/Mesh/drums_03.asset",
@@ -5082,7 +5082,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2584
+      "bytes": 3172
     },
     {
       "source": "Assets/Mesh/drums_04.asset",
@@ -5092,7 +5092,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2592
+      "bytes": 3180
     },
     {
       "source": "Assets/Mesh/drums_05.asset",
@@ -5102,7 +5102,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2276
+      "bytes": 2768
     },
     {
       "source": "Assets/Mesh/drums_06.asset",
@@ -5112,7 +5112,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2280
+      "bytes": 2768
     },
     {
       "source": "Assets/Mesh/drums_07.asset",
@@ -5122,7 +5122,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2592
+      "bytes": 3176
     },
     {
       "source": "Assets/Mesh/drums_08.asset",
@@ -5132,7 +5132,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2280
+      "bytes": 2768
     },
     {
       "source": "Assets/Mesh/drums_09.asset",
@@ -5142,7 +5142,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2588
+      "bytes": 3176
     },
     {
       "source": "Assets/Mesh/drums_10.asset",
@@ -5152,7 +5152,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2276
+      "bytes": 2768
     },
     {
       "source": "Assets/Mesh/drums_11.asset",
@@ -5162,7 +5162,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2276
+      "bytes": 2768
     },
     {
       "source": "Assets/Mesh/drums_12.asset",
@@ -5172,7 +5172,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2276
+      "bytes": 2764
     },
     {
       "source": "Assets/Mesh/drums_13.asset",
@@ -5182,7 +5182,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2276
+      "bytes": 2768
     },
     {
       "source": "Assets/Mesh/drums_14.asset",
@@ -5192,7 +5192,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2588
+      "bytes": 3176
     },
     {
       "source": "Assets/Mesh/drums_15.asset",
@@ -5202,7 +5202,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2584
+      "bytes": 3172
     },
     {
       "source": "Assets/Mesh/drums_16.asset",
@@ -5212,7 +5212,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2276
+      "bytes": 2768
     },
     {
       "source": "Assets/Mesh/drums_17.asset",
@@ -5222,7 +5222,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2588
+      "bytes": 3176
     },
     {
       "source": "Assets/Mesh/drums_18.asset",
@@ -5232,7 +5232,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2272
+      "bytes": 2760
     },
     {
       "source": "Assets/Mesh/drums_19.asset",
@@ -5242,7 +5242,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2276
+      "bytes": 2764
     },
     {
       "source": "Assets/Mesh/drums_20.asset",
@@ -5252,7 +5252,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2276
+      "bytes": 2768
     },
     {
       "source": "Assets/Mesh/drums_21.asset",
@@ -5262,7 +5262,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2588
+      "bytes": 3176
     },
     {
       "source": "Assets/Mesh/drums_22.asset",
@@ -5272,7 +5272,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2588
+      "bytes": 3172
     },
     {
       "source": "Assets/Mesh/drums_23.asset",
@@ -5282,7 +5282,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2584
+      "bytes": 3172
     },
     {
       "source": "Assets/Mesh/drums_24.asset",
@@ -5292,7 +5292,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2276
+      "bytes": 2768
     },
     {
       "source": "Assets/Mesh/drums_25.asset",
@@ -5302,7 +5302,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2276
+      "bytes": 2768
     },
     {
       "source": "Assets/Mesh/drums_26.asset",
@@ -5312,7 +5312,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2276
+      "bytes": 2768
     },
     {
       "source": "Assets/Mesh/electric box_01.asset",
@@ -5322,7 +5322,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2132
+      "bytes": 2592
     },
     {
       "source": "Assets/Mesh/electric box_02.asset",
@@ -5332,7 +5332,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2140
+      "bytes": 2596
     },
     {
       "source": "Assets/Mesh/electric box_04.asset",
@@ -5342,7 +5342,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 2788
+      "bytes": 3436
     },
     {
       "source": "Assets/Mesh/equipment_01.asset",
@@ -5352,7 +5352,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4968
+      "bytes": 6292
     },
     {
       "source": "Assets/Mesh/equipment_02.asset",
@@ -5362,7 +5362,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 7256
+      "bytes": 9268
     },
     {
       "source": "Assets/Mesh/equipment_03.asset",
@@ -5372,7 +5372,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 11192
+      "bytes": 14472
     },
     {
       "source": "Assets/Mesh/equipment_04.asset",
@@ -5382,7 +5382,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 9868
+      "bytes": 12732
     },
     {
       "source": "Assets/Mesh/equipment_05.asset",
@@ -5392,7 +5392,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 8848
+      "bytes": 11392
     },
     {
       "source": "Assets/Mesh/equipment_06.asset",
@@ -5402,7 +5402,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 9664
+      "bytes": 12460
     },
     {
       "source": "Assets/Mesh/equipment_07.asset",
@@ -5412,7 +5412,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 8848
+      "bytes": 11392
     },
     {
       "source": "Assets/Mesh/equipment_08.asset",
@@ -5422,7 +5422,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2692
+      "bytes": 3312
     },
     {
       "source": "Assets/Mesh/equipment_09.asset",
@@ -5432,7 +5432,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 8680
+      "bytes": 11156
     },
     {
       "source": "Assets/Mesh/floor.asset",
@@ -5442,7 +5442,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1760
+      "bytes": 2088
     },
     {
       "source": "Assets/Mesh/floor_01.asset",
@@ -5452,7 +5452,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1448
+      "bytes": 1712
     },
     {
       "source": "Assets/Mesh/floor_01_0.asset",
@@ -5462,7 +5462,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 6024
+      "bytes": 7684
     },
     {
       "source": "Assets/Mesh/floor_01_1.asset",
@@ -5472,7 +5472,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1300
+      "bytes": 1500
     },
     {
       "source": "Assets/Mesh/floor_02.asset",
@@ -5482,7 +5482,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1924
+      "bytes": 2320
     },
     {
       "source": "Assets/Mesh/floor_02_0.asset",
@@ -5492,7 +5492,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 7276
+      "bytes": 9288
     },
     {
       "source": "Assets/Mesh/floor_03.asset",
@@ -5502,7 +5502,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2144
+      "bytes": 2600
     },
     {
       "source": "Assets/Mesh/fluorescent lamp_01.asset",
@@ -5512,7 +5512,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4548
+      "bytes": 5744
     },
     {
       "source": "Assets/Mesh/fluorescent lamp_02.asset",
@@ -5522,7 +5522,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4548
+      "bytes": 5744
     },
     {
       "source": "Assets/Mesh/garbage bags_01.asset",
@@ -5532,7 +5532,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3476
+      "bytes": 4320
     },
     {
       "source": "Assets/Mesh/gate_01.asset",
@@ -5542,7 +5542,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 8104
+      "bytes": 10420
     },
     {
       "source": "Assets/Mesh/gate_02.asset",
@@ -5552,7 +5552,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 6376
+      "bytes": 8148
     },
     {
       "source": "Assets/Mesh/gate_03.asset",
@@ -5562,7 +5562,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 8112
+      "bytes": 10428
     },
     {
       "source": "Assets/Mesh/gate_06.asset",
@@ -5572,7 +5572,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 6376
+      "bytes": 8148
     },
     {
       "source": "Assets/Mesh/grave_01.asset",
@@ -5582,7 +5582,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 5744
+      "bytes": 7324
     },
     {
       "source": "Assets/Mesh/guangxian_01.asset",
@@ -5602,7 +5602,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 5464
+      "bytes": 6932
     },
     {
       "source": "Assets/Mesh/hill.asset",
@@ -5612,7 +5612,7 @@
       "primitives": 1,
       "source_submeshes": 3,
       "triangle_submeshes": 3,
-      "bytes": 16232
+      "bytes": 20980
     },
     {
       "source": "Assets/Mesh/house01.asset",
@@ -5712,7 +5712,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 21716
+      "bytes": 28240
     },
     {
       "source": "Assets/Mesh/house_01_0.asset",
@@ -5722,7 +5722,7 @@
       "primitives": 1,
       "source_submeshes": 5,
       "triangle_submeshes": 5,
-      "bytes": 35808
+      "bytes": 46732
     },
     {
       "source": "Assets/Mesh/house_02.asset",
@@ -5732,7 +5732,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 8560
+      "bytes": 11004
     },
     {
       "source": "Assets/Mesh/house_02_0.asset",
@@ -5742,7 +5742,7 @@
       "primitives": 1,
       "source_submeshes": 6,
       "triangle_submeshes": 6,
-      "bytes": 19652
+      "bytes": 25568
     },
     {
       "source": "Assets/Mesh/incubator_01.asset",
@@ -5752,7 +5752,7 @@
       "primitives": 1,
       "source_submeshes": 3,
       "triangle_submeshes": 3,
-      "bytes": 7336
+      "bytes": 9364
     },
     {
       "source": "Assets/Mesh/incubator_02.asset",
@@ -5762,7 +5762,7 @@
       "primitives": 1,
       "source_submeshes": 3,
       "triangle_submeshes": 3,
-      "bytes": 10304
+      "bytes": 13196
     },
     {
       "source": "Assets/Mesh/incubator_03.asset",
@@ -5772,7 +5772,7 @@
       "primitives": 1,
       "source_submeshes": 3,
       "triangle_submeshes": 3,
-      "bytes": 10304
+      "bytes": 13196
     },
     {
       "source": "Assets/Mesh/incubator_04.asset",
@@ -5782,7 +5782,7 @@
       "primitives": 1,
       "source_submeshes": 3,
       "triangle_submeshes": 3,
-      "bytes": 6156
+      "bytes": 7828
     },
     {
       "source": "Assets/Mesh/incubator_05.asset",
@@ -5792,7 +5792,7 @@
       "primitives": 1,
       "source_submeshes": 3,
       "triangle_submeshes": 3,
-      "bytes": 7336
+      "bytes": 9364
     },
     {
       "source": "Assets/Mesh/incubator_06.asset",
@@ -5802,7 +5802,7 @@
       "primitives": 1,
       "source_submeshes": 3,
       "triangle_submeshes": 3,
-      "bytes": 10312
+      "bytes": 13240
     },
     {
       "source": "Assets/Mesh/incubator_07.asset",
@@ -5812,7 +5812,7 @@
       "primitives": 1,
       "source_submeshes": 3,
       "triangle_submeshes": 3,
-      "bytes": 7336
+      "bytes": 9364
     },
     {
       "source": "Assets/Mesh/jar_01.asset",
@@ -5822,7 +5822,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2664
+      "bytes": 3280
     },
     {
       "source": "Assets/Mesh/jar_02.asset",
@@ -5832,7 +5832,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2376
+      "bytes": 2896
     },
     {
       "source": "Assets/Mesh/jar_03.asset",
@@ -5842,7 +5842,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2376
+      "bytes": 2900
     },
     {
       "source": "Assets/Mesh/kit_01.asset",
@@ -5852,7 +5852,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 3788
+      "bytes": 4756
     },
     {
       "source": "Assets/Mesh/kit_02.asset",
@@ -5862,7 +5862,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3356
+      "bytes": 4196
     },
     {
       "source": "Assets/Mesh/kit_03.asset",
@@ -5872,7 +5872,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 3784
+      "bytes": 4752
     },
     {
       "source": "Assets/Mesh/kit_04.asset",
@@ -5882,7 +5882,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3364
+      "bytes": 4204
     },
     {
       "source": "Assets/Mesh/kit_05.asset",
@@ -5892,7 +5892,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3360
+      "bytes": 4200
     },
     {
       "source": "Assets/Mesh/kit_06.asset",
@@ -5902,7 +5902,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3364
+      "bytes": 4208
     },
     {
       "source": "Assets/Mesh/kit_07.asset",
@@ -5912,7 +5912,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3156
+      "bytes": 3936
     },
     {
       "source": "Assets/Mesh/kit_08.asset",
@@ -5922,7 +5922,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3364
+      "bytes": 4208
     },
     {
       "source": "Assets/Mesh/kit_09.asset",
@@ -5932,7 +5932,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3368
+      "bytes": 4212
     },
     {
       "source": "Assets/Mesh/lajitong01.asset",
@@ -6182,7 +6182,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2156
+      "bytes": 2612
     },
     {
       "source": "Assets/Mesh/light sticks_02.asset",
@@ -6192,7 +6192,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2160
+      "bytes": 2616
     },
     {
       "source": "Assets/Mesh/light01.asset",
@@ -6262,7 +6262,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3968
+      "bytes": 5000
     },
     {
       "source": "Assets/Mesh/light_01_0.asset",
@@ -6272,7 +6272,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 2708
+      "bytes": 3340
     },
     {
       "source": "Assets/Mesh/light_01_1.asset",
@@ -6292,7 +6292,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3968
+      "bytes": 5000
     },
     {
       "source": "Assets/Mesh/light_02_0.asset",
@@ -6302,7 +6302,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 2708
+      "bytes": 3340
     },
     {
       "source": "Assets/Mesh/light_03.asset",
@@ -6312,7 +6312,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3968
+      "bytes": 5000
     },
     {
       "source": "Assets/Mesh/light_03_0.asset",
@@ -6322,7 +6322,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 2708
+      "bytes": 3340
     },
     {
       "source": "Assets/Mesh/light_04.asset",
@@ -6332,7 +6332,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3968
+      "bytes": 5000
     },
     {
       "source": "Assets/Mesh/light_04_0.asset",
@@ -6342,7 +6342,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 2708
+      "bytes": 3340
     },
     {
       "source": "Assets/Mesh/light_04_1.asset",
@@ -6362,7 +6362,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3968
+      "bytes": 5000
     },
     {
       "source": "Assets/Mesh/light_05_0.asset",
@@ -6372,7 +6372,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2140
+      "bytes": 2600
     },
     {
       "source": "Assets/Mesh/light_06.asset",
@@ -6382,7 +6382,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3968
+      "bytes": 5000
     },
     {
       "source": "Assets/Mesh/light_07.asset",
@@ -6392,7 +6392,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3968
+      "bytes": 5000
     },
     {
       "source": "Assets/Mesh/light_08.asset",
@@ -6402,7 +6402,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3968
+      "bytes": 5000
     },
     {
       "source": "Assets/Mesh/light_09.asset",
@@ -6412,7 +6412,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3968
+      "bytes": 5000
     },
     {
       "source": "Assets/Mesh/light_10.asset",
@@ -6422,7 +6422,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3968
+      "bytes": 5000
     },
     {
       "source": "Assets/Mesh/light_11.asset",
@@ -6432,7 +6432,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 9192
+      "bytes": 11860
     },
     {
       "source": "Assets/Mesh/light_12.asset",
@@ -6442,7 +6442,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 9188
+      "bytes": 11860
     },
     {
       "source": "Assets/Mesh/light_13.asset",
@@ -6452,7 +6452,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 9188
+      "bytes": 11860
     },
     {
       "source": "Assets/Mesh/light_14.asset",
@@ -6462,7 +6462,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 9188
+      "bytes": 11860
     },
     {
       "source": "Assets/Mesh/light_15.asset",
@@ -6472,7 +6472,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 9192
+      "bytes": 11860
     },
     {
       "source": "Assets/Mesh/light_20.asset",
@@ -6482,7 +6482,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 3544
+      "bytes": 4432
     },
     {
       "source": "Assets/Mesh/lulan01.asset",
@@ -6512,7 +6512,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 10148
+      "bytes": 13012
     },
     {
       "source": "Assets/Mesh/map.asset",
@@ -6532,7 +6532,7 @@
       "primitives": 1,
       "source_submeshes": 6,
       "triangle_submeshes": 6,
-      "bytes": 3780
+      "bytes": 4752
     },
     {
       "source": "Assets/Mesh/medium box_01.asset",
@@ -6542,7 +6542,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2972
+      "bytes": 3688
     },
     {
       "source": "Assets/Mesh/medium box_02.asset",
@@ -6552,7 +6552,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2972
+      "bytes": 3688
     },
     {
       "source": "Assets/Mesh/medium box_03.asset",
@@ -6562,7 +6562,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2976
+      "bytes": 3688
     },
     {
       "source": "Assets/Mesh/money.asset",
@@ -6582,7 +6582,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 20040
+      "bytes": 25876
     },
     {
       "source": "Assets/Mesh/obstacle_01.asset",
@@ -6592,7 +6592,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 6368
+      "bytes": 8140
     },
     {
       "source": "Assets/Mesh/obstacle_02.asset",
@@ -6602,7 +6602,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 6368
+      "bytes": 8140
     },
     {
       "source": "Assets/Mesh/obstacle_03.asset",
@@ -6612,7 +6612,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 6368
+      "bytes": 8140
     },
     {
       "source": "Assets/Mesh/obstacle_04.asset",
@@ -6622,7 +6622,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 6368
+      "bytes": 8140
     },
     {
       "source": "Assets/Mesh/old_tree_01.asset",
@@ -6632,7 +6632,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 7016
+      "bytes": 9012
     },
     {
       "source": "Assets/Mesh/old_tree_02.asset",
@@ -6642,7 +6642,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 7012
+      "bytes": 9008
     },
     {
       "source": "Assets/Mesh/package_01.asset",
@@ -6652,7 +6652,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2048
+      "bytes": 2476
     },
     {
       "source": "Assets/Mesh/package_02.asset",
@@ -6662,7 +6662,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2048
+      "bytes": 2476
     },
     {
       "source": "Assets/Mesh/package_03.asset",
@@ -6672,7 +6672,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2048
+      "bytes": 2472
     },
     {
       "source": "Assets/Mesh/package_04.asset",
@@ -6682,7 +6682,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2048
+      "bytes": 2476
     },
     {
       "source": "Assets/Mesh/package_05.asset",
@@ -6692,7 +6692,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2048
+      "bytes": 2476
     },
     {
       "source": "Assets/Mesh/package_06.asset",
@@ -6702,7 +6702,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2048
+      "bytes": 2472
     },
     {
       "source": "Assets/Mesh/package_07.asset",
@@ -6712,7 +6712,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2052
+      "bytes": 2476
     },
     {
       "source": "Assets/Mesh/package_08.asset",
@@ -6722,7 +6722,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2048
+      "bytes": 2472
     },
     {
       "source": "Assets/Mesh/package_09.asset",
@@ -6732,7 +6732,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2048
+      "bytes": 2476
     },
     {
       "source": "Assets/Mesh/package_10.asset",
@@ -6742,7 +6742,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2048
+      "bytes": 2476
     },
     {
       "source": "Assets/Mesh/package_11.asset",
@@ -6752,7 +6752,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2044
+      "bytes": 2472
     },
     {
       "source": "Assets/Mesh/package_12.asset",
@@ -6762,7 +6762,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2048
+      "bytes": 2476
     },
     {
       "source": "Assets/Mesh/package_13.asset",
@@ -6772,7 +6772,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2048
+      "bytes": 2472
     },
     {
       "source": "Assets/Mesh/package_14.asset",
@@ -6782,7 +6782,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2048
+      "bytes": 2472
     },
     {
       "source": "Assets/Mesh/package_15.asset",
@@ -6792,7 +6792,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2048
+      "bytes": 2472
     },
     {
       "source": "Assets/Mesh/partition_door_01.asset",
@@ -6802,7 +6802,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4880
+      "bytes": 6172
     },
     {
       "source": "Assets/Mesh/partition_door_01_0.asset",
@@ -6812,7 +6812,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 5048
+      "bytes": 6400
     },
     {
       "source": "Assets/Mesh/partition_door_02.asset",
@@ -6822,7 +6822,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4884
+      "bytes": 6172
     },
     {
       "source": "Assets/Mesh/partition_door_02_0.asset",
@@ -6832,7 +6832,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 5048
+      "bytes": 6404
     },
     {
       "source": "Assets/Mesh/partition_door_03.asset",
@@ -6842,7 +6842,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4688
+      "bytes": 5916
     },
     {
       "source": "Assets/Mesh/partition_door_04.asset",
@@ -6852,7 +6852,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4880
+      "bytes": 6172
     },
     {
       "source": "Assets/Mesh/partition_door_04_0.asset",
@@ -6862,7 +6862,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 5044
+      "bytes": 6400
     },
     {
       "source": "Assets/Mesh/partition_door_05.asset",
@@ -6872,7 +6872,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4884
+      "bytes": 6172
     },
     {
       "source": "Assets/Mesh/partition_door_05_0.asset",
@@ -6882,7 +6882,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 5052
+      "bytes": 6404
     },
     {
       "source": "Assets/Mesh/partition_door_06.asset",
@@ -6892,7 +6892,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4880
+      "bytes": 6172
     },
     {
       "source": "Assets/Mesh/partition_door_06_0.asset",
@@ -6902,7 +6902,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 5040
+      "bytes": 6392
     },
     {
       "source": "Assets/Mesh/partition_door_07.asset",
@@ -6912,7 +6912,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4692
+      "bytes": 5920
     },
     {
       "source": "Assets/Mesh/pillar_01.asset",
@@ -6922,7 +6922,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 3428
+      "bytes": 4284
     },
     {
       "source": "Assets/Mesh/pillar_01_0.asset",
@@ -6932,7 +6932,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1732
+      "bytes": 2060
     },
     {
       "source": "Assets/Mesh/pillar_02.asset",
@@ -6942,7 +6942,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 3668
+      "bytes": 4588
     },
     {
       "source": "Assets/Mesh/pillar_02_0.asset",
@@ -6952,7 +6952,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1728
+      "bytes": 2060
     },
     {
       "source": "Assets/Mesh/pillar_03.asset",
@@ -6962,7 +6962,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 3428
+      "bytes": 4284
     },
     {
       "source": "Assets/Mesh/pillar_03_0.asset",
@@ -6972,7 +6972,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 1732
+      "bytes": 2060
     },
     {
       "source": "Assets/Mesh/pillar_04.asset",
@@ -6982,7 +6982,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 3428
+      "bytes": 4284
     },
     {
       "source": "Assets/Mesh/pillar_04_0.asset",
@@ -6992,7 +6992,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 4592
+      "bytes": 5816
     },
     {
       "source": "Assets/Mesh/pillar_05.asset",
@@ -7002,7 +7002,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 3668
+      "bytes": 4588
     },
     {
       "source": "Assets/Mesh/pillar_06.asset",
@@ -7012,7 +7012,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 3668
+      "bytes": 4588
     },
     {
       "source": "Assets/Mesh/pillar_07.asset",
@@ -7022,7 +7022,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 3380
+      "bytes": 4220
     },
     {
       "source": "Assets/Mesh/pillar_08.asset",
@@ -7032,7 +7032,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 3476
+      "bytes": 4348
     },
     {
       "source": "Assets/Mesh/pillar_09.asset",
@@ -7042,7 +7042,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 3380
+      "bytes": 4224
     },
     {
       "source": "Assets/Mesh/pillar_10.asset",
@@ -7052,7 +7052,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 8468
+      "bytes": 10912
     },
     {
       "source": "Assets/Mesh/pillar_11.asset",
@@ -7062,7 +7062,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2144
+      "bytes": 2600
     },
     {
       "source": "Assets/Mesh/pillar_12.asset",
@@ -7072,7 +7072,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4520
+      "bytes": 5716
     },
     {
       "source": "Assets/Mesh/pillar_13.asset",
@@ -7082,7 +7082,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4796
+      "bytes": 6088
     },
     {
       "source": "Assets/Mesh/pillar_14.asset",
@@ -7092,7 +7092,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3952
+      "bytes": 4972
     },
     {
       "source": "Assets/Mesh/pipe_04.asset",
@@ -7102,7 +7102,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 5892
+      "bytes": 7436
     },
     {
       "source": "Assets/Mesh/pipe_09.asset",
@@ -7112,7 +7112,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 6244
+      "bytes": 7884
     },
     {
       "source": "Assets/Mesh/pipe_17.asset",
@@ -7122,7 +7122,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 5884
+      "bytes": 7432
     },
     {
       "source": "Assets/Mesh/pipeline_01.asset",
@@ -7132,7 +7132,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 6292
+      "bytes": 7964
     },
     {
       "source": "Assets/Mesh/pipeline_02.asset",
@@ -7142,7 +7142,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4916
+      "bytes": 6176
     },
     {
       "source": "Assets/Mesh/pipeline_03.asset",
@@ -7152,7 +7152,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3552
+      "bytes": 4408
     },
     {
       "source": "Assets/Mesh/pipeline_04.asset",
@@ -7162,7 +7162,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3712
+      "bytes": 4616
     },
     {
       "source": "Assets/Mesh/plant_01.asset",
@@ -7212,7 +7212,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4784
+      "bytes": 6076
     },
     {
       "source": "Assets/Mesh/reinforced pipe_01.asset",
@@ -7222,7 +7222,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2584
+      "bytes": 3172
     },
     {
       "source": "Assets/Mesh/reinforced pipe_02.asset",
@@ -7232,7 +7232,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2584
+      "bytes": 3172
     },
     {
       "source": "Assets/Mesh/reinforced pipe_03.asset",
@@ -7242,7 +7242,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2584
+      "bytes": 3172
     },
     {
       "source": "Assets/Mesh/reinforced pipe_04.asset",
@@ -7252,7 +7252,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2584
+      "bytes": 3172
     },
     {
       "source": "Assets/Mesh/reinforced pipe_05.asset",
@@ -7262,7 +7262,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2588
+      "bytes": 3172
     },
     {
       "source": "Assets/Mesh/reinforced pipe_06.asset",
@@ -7272,7 +7272,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2588
+      "bytes": 3172
     },
     {
       "source": "Assets/Mesh/reinforced pipe_07.asset",
@@ -7282,7 +7282,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2584
+      "bytes": 3172
     },
     {
       "source": "Assets/Mesh/reinforced pipe_08.asset",
@@ -7292,7 +7292,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2588
+      "bytes": 3176
     },
     {
       "source": "Assets/Mesh/sky.asset",
@@ -7302,7 +7302,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4448
+      "bytes": 5596
     },
     {
       "source": "Assets/Mesh/sky_0.asset",
@@ -7322,7 +7322,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 7208
+      "bytes": 9204
     },
     {
       "source": "Assets/Mesh/small test tube_02.asset",
@@ -7332,7 +7332,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 7212
+      "bytes": 9208
     },
     {
       "source": "Assets/Mesh/small test tube_03.asset",
@@ -7342,7 +7342,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 7212
+      "bytes": 9208
     },
     {
       "source": "Assets/Mesh/small test tube_04.asset",
@@ -7352,7 +7352,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 7208
+      "bytes": 9204
     },
     {
       "source": "Assets/Mesh/steering wheelr_01.asset",
@@ -7362,7 +7362,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3072
+      "bytes": 3816
     },
     {
       "source": "Assets/Mesh/step_01.asset",
@@ -7372,7 +7372,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2400
+      "bytes": 2936
     },
     {
       "source": "Assets/Mesh/street light_01.asset",
@@ -7382,7 +7382,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4276
+      "bytes": 5360
     },
     {
       "source": "Assets/Mesh/street light_02.asset",
@@ -7392,7 +7392,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4276
+      "bytes": 5360
     },
     {
       "source": "Assets/Mesh/street light_03.asset",
@@ -7402,7 +7402,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4280
+      "bytes": 5360
     },
     {
       "source": "Assets/Mesh/street light_04.asset",
@@ -7412,7 +7412,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4284
+      "bytes": 5364
     },
     {
       "source": "Assets/Mesh/street light_05.asset",
@@ -7422,7 +7422,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4280
+      "bytes": 5364
     },
     {
       "source": "Assets/Mesh/street light_06.asset",
@@ -7432,7 +7432,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4280
+      "bytes": 5364
     },
     {
       "source": "Assets/Mesh/street light_07.asset",
@@ -7442,7 +7442,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4284
+      "bytes": 5364
     },
     {
       "source": "Assets/Mesh/street light_08.asset",
@@ -7452,7 +7452,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4280
+      "bytes": 5364
     },
     {
       "source": "Assets/Mesh/street light_09.asset",
@@ -7462,7 +7462,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4280
+      "bytes": 5364
     },
     {
       "source": "Assets/Mesh/sundries_01.asset",
@@ -7472,7 +7472,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2140
+      "bytes": 2600
     },
     {
       "source": "Assets/Mesh/sundries_02.asset",
@@ -7482,7 +7482,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2140
+      "bytes": 2600
     },
     {
       "source": "Assets/Mesh/sundries_03.asset",
@@ -7492,7 +7492,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 2976
+      "bytes": 3656
     },
     {
       "source": "Assets/Mesh/sundries_04.asset",
@@ -7502,7 +7502,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2140
+      "bytes": 2600
     },
     {
       "source": "Assets/Mesh/sundries_05.asset",
@@ -7512,7 +7512,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2272
+      "bytes": 2764
     },
     {
       "source": "Assets/Mesh/sundries_06.asset",
@@ -7522,7 +7522,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 6220
+      "bytes": 7924
     },
     {
       "source": "Assets/Mesh/sundries_07.asset",
@@ -7532,7 +7532,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3456
+      "bytes": 4300
     },
     {
       "source": "Assets/Mesh/sundries_08.asset",
@@ -7542,7 +7542,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1936
+      "bytes": 2332
     },
     {
       "source": "Assets/Mesh/sundries_09.asset",
@@ -7552,7 +7552,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2144
+      "bytes": 2600
     },
     {
       "source": "Assets/Mesh/sundries_10.asset",
@@ -7562,7 +7562,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 8920
+      "bytes": 11464
     },
     {
       "source": "Assets/Mesh/sundries_11.asset",
@@ -7572,7 +7572,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 7984
+      "bytes": 10188
     },
     {
       "source": "Assets/Mesh/sundries_12.asset",
@@ -7582,7 +7582,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 7156
+      "bytes": 9152
     },
     {
       "source": "Assets/Mesh/sundries_13.asset",
@@ -7592,7 +7592,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2140
+      "bytes": 2600
     },
     {
       "source": "Assets/Mesh/sundries_14.asset",
@@ -7602,7 +7602,7 @@
       "primitives": 1,
       "source_submeshes": 3,
       "triangle_submeshes": 3,
-      "bytes": 22924
+      "bytes": 29708
     },
     {
       "source": "Assets/Mesh/sundries_15.asset",
@@ -7612,7 +7612,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 5716
+      "bytes": 7296
     },
     {
       "source": "Assets/Mesh/sundries_16.asset",
@@ -7622,7 +7622,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2140
+      "bytes": 2600
     },
     {
       "source": "Assets/Mesh/sundries_17.asset",
@@ -7632,7 +7632,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3572
+      "bytes": 4476
     },
     {
       "source": "Assets/Mesh/sundries_18.asset",
@@ -7642,7 +7642,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2276
+      "bytes": 2764
     },
     {
       "source": "Assets/Mesh/sundries_19.asset",
@@ -7652,7 +7652,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 4928
+      "bytes": 6236
     },
     {
       "source": "Assets/Mesh/sundries_20.asset",
@@ -7662,7 +7662,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 13852
+      "bytes": 17852
     },
     {
       "source": "Assets/Mesh/sundries_21.asset",
@@ -7672,7 +7672,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 14240
+      "bytes": 18300
     },
     {
       "source": "Assets/Mesh/sundries_22.asset",
@@ -7682,7 +7682,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 4812
+      "bytes": 6040
     },
     {
       "source": "Assets/Mesh/sundries_23.asset",
@@ -7692,7 +7692,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2276
+      "bytes": 2764
     },
     {
       "source": "Assets/Mesh/sundries_24.asset",
@@ -7702,7 +7702,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1936
+      "bytes": 2332
     },
     {
       "source": "Assets/Mesh/sundries_25.asset",
@@ -7712,7 +7712,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4172
+      "bytes": 5208
     },
     {
       "source": "Assets/Mesh/sundries_26.asset",
@@ -7722,7 +7722,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 3948
+      "bytes": 4932
     },
     {
       "source": "Assets/Mesh/sundries_27.asset",
@@ -7732,7 +7732,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2136
+      "bytes": 2596
     },
     {
       "source": "Assets/Mesh/sundries_28.asset",
@@ -7742,7 +7742,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3456
+      "bytes": 4300
     },
     {
       "source": "Assets/Mesh/sundries_29.asset",
@@ -7752,7 +7752,7 @@
       "primitives": 1,
       "source_submeshes": 3,
       "triangle_submeshes": 3,
-      "bytes": 29588
+      "bytes": 38324
     },
     {
       "source": "Assets/Mesh/sundries_30.asset",
@@ -7762,7 +7762,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1936
+      "bytes": 2332
     },
     {
       "source": "Assets/Mesh/sundries_31.asset",
@@ -7772,7 +7772,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 15840
+      "bytes": 20396
     },
     {
       "source": "Assets/Mesh/sundries_32.asset",
@@ -7782,7 +7782,7 @@
       "primitives": 1,
       "source_submeshes": 3,
       "triangle_submeshes": 3,
-      "bytes": 6420
+      "bytes": 8160
     },
     {
       "source": "Assets/Mesh/sundries_33.asset",
@@ -7792,7 +7792,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2348
+      "bytes": 2868
     },
     {
       "source": "Assets/Mesh/sundries_34.asset",
@@ -7802,7 +7802,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2552
+      "bytes": 3136
     },
     {
       "source": "Assets/Mesh/sundries_35.asset",
@@ -7812,7 +7812,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 8504
+      "bytes": 10852
     },
     {
       "source": "Assets/Mesh/sundries_36.asset",
@@ -7822,7 +7822,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3592
+      "bytes": 4468
     },
     {
       "source": "Assets/Mesh/sundries_37.asset",
@@ -7832,7 +7832,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2576
+      "bytes": 3160
     },
     {
       "source": "Assets/Mesh/sundries_39.asset",
@@ -7842,7 +7842,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 4456
+      "bytes": 5636
     },
     {
       "source": "Assets/Mesh/support_01.asset",
@@ -7852,7 +7852,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1528
+      "bytes": 1792
     },
     {
       "source": "Assets/Mesh/support_02.asset",
@@ -7862,7 +7862,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1512
+      "bytes": 1776
     },
     {
       "source": "Assets/Mesh/support_03.asset",
@@ -7872,7 +7872,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2636
+      "bytes": 3256
     },
     {
       "source": "Assets/Mesh/support_04.asset",
@@ -7882,7 +7882,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1532
+      "bytes": 1796
     },
     {
       "source": "Assets/Mesh/support_05.asset",
@@ -7892,7 +7892,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1520
+      "bytes": 1784
     },
     {
       "source": "Assets/Mesh/support_06.asset",
@@ -7902,7 +7902,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2636
+      "bytes": 3256
     },
     {
       "source": "Assets/Mesh/support_07.asset",
@@ -7912,7 +7912,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1532
+      "bytes": 1796
     },
     {
       "source": "Assets/Mesh/support_08.asset",
@@ -7922,7 +7922,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1528
+      "bytes": 1792
     },
     {
       "source": "Assets/Mesh/support_09.asset",
@@ -7932,7 +7932,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2636
+      "bytes": 3252
     },
     {
       "source": "Assets/Mesh/support_10.asset",
@@ -7942,7 +7942,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1516
+      "bytes": 1780
     },
     {
       "source": "Assets/Mesh/support_11.asset",
@@ -7952,7 +7952,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1512
+      "bytes": 1776
     },
     {
       "source": "Assets/Mesh/support_12.asset",
@@ -7962,7 +7962,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2632
+      "bytes": 3248
     },
     {
       "source": "Assets/Mesh/switch_05.asset",
@@ -7972,7 +7972,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2136
+      "bytes": 2596
     },
     {
       "source": "Assets/Mesh/table_01.asset",
@@ -7982,7 +7982,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3440
+      "bytes": 4296
     },
     {
       "source": "Assets/Mesh/terrace_01.asset",
@@ -7992,7 +7992,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 2616
+      "bytes": 3232
     },
     {
       "source": "Assets/Mesh/terrace_02.asset",
@@ -8002,7 +8002,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1940
+      "bytes": 2332
     },
     {
       "source": "Assets/Mesh/terrace_03.asset",
@@ -8012,7 +8012,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2808
+      "bytes": 3476
     },
     {
       "source": "Assets/Mesh/terrace_04.asset",
@@ -8022,7 +8022,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3016
+      "bytes": 3744
     },
     {
       "source": "Assets/Mesh/terrace_05.asset",
@@ -8032,7 +8032,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2512
+      "bytes": 3084
     },
     {
       "source": "Assets/Mesh/terrace_06.asset",
@@ -8042,7 +8042,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2144
+      "bytes": 2604
     },
     {
       "source": "Assets/Mesh/test tank _01.asset",
@@ -8052,7 +8052,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 10156
+      "bytes": 13084
     },
     {
       "source": "Assets/Mesh/test tank _02.asset",
@@ -8062,7 +8062,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 10160
+      "bytes": 13084
     },
     {
       "source": "Assets/Mesh/test tank _03.asset",
@@ -8072,7 +8072,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 10160
+      "bytes": 13088
     },
     {
       "source": "Assets/Mesh/test tank _04.asset",
@@ -8082,7 +8082,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 10156
+      "bytes": 13084
     },
     {
       "source": "Assets/Mesh/test tank _05.asset",
@@ -8092,7 +8092,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 10152
+      "bytes": 13080
     },
     {
       "source": "Assets/Mesh/test tank _06.asset",
@@ -8102,7 +8102,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 10156
+      "bytes": 13080
     },
     {
       "source": "Assets/Mesh/test tank _07.asset",
@@ -8112,7 +8112,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 10156
+      "bytes": 13084
     },
     {
       "source": "Assets/Mesh/test tank _08.asset",
@@ -8122,7 +8122,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 10152
+      "bytes": 13080
     },
     {
       "source": "Assets/Mesh/things_01.asset",
@@ -8132,7 +8132,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2188
+      "bytes": 2660
     },
     {
       "source": "Assets/Mesh/things_04.asset",
@@ -8142,7 +8142,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2140
+      "bytes": 2600
     },
     {
       "source": "Assets/Mesh/tire piles_01.asset",
@@ -8152,7 +8152,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4728
+      "bytes": 5924
     },
     {
       "source": "Assets/Mesh/tire piles_02.asset",
@@ -8162,7 +8162,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2940
+      "bytes": 3620
     },
     {
       "source": "Assets/Mesh/tire piles_03.asset",
@@ -8172,7 +8172,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4916
+      "bytes": 6176
     },
     {
       "source": "Assets/Mesh/tire piles_04.asset",
@@ -8182,7 +8182,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3504
+      "bytes": 4344
     },
     {
       "source": "Assets/Mesh/tire piles_05.asset",
@@ -8192,7 +8192,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2940
+      "bytes": 3620
     },
     {
       "source": "Assets/Mesh/tire piles_06.asset",
@@ -8202,7 +8202,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2936
+      "bytes": 3620
     },
     {
       "source": "Assets/Mesh/tire piles_07.asset",
@@ -8212,7 +8212,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4920
+      "bytes": 6180
     },
     {
       "source": "Assets/Mesh/tire piles_08.asset",
@@ -8222,7 +8222,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2936
+      "bytes": 3620
     },
     {
       "source": "Assets/Mesh/tire piles_09.asset",
@@ -8232,7 +8232,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3648
+      "bytes": 4536
     },
     {
       "source": "Assets/Mesh/tire piles_10.asset",
@@ -8242,7 +8242,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2936
+      "bytes": 3620
     },
     {
       "source": "Assets/Mesh/tire_01.asset",
@@ -8252,7 +8252,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2272
+      "bytes": 2764
     },
     {
       "source": "Assets/Mesh/tire_02.asset",
@@ -8262,7 +8262,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2588
+      "bytes": 3176
     },
     {
       "source": "Assets/Mesh/tire_03.asset",
@@ -8272,7 +8272,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2276
+      "bytes": 2768
     },
     {
       "source": "Assets/Mesh/tire_04.asset",
@@ -8282,7 +8282,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2588
+      "bytes": 3176
     },
     {
       "source": "Assets/Mesh/tire_05.asset",
@@ -8292,7 +8292,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2584
+      "bytes": 3172
     },
     {
       "source": "Assets/Mesh/tire_06.asset",
@@ -8302,7 +8302,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2276
+      "bytes": 2768
     },
     {
       "source": "Assets/Mesh/tire_07.asset",
@@ -8312,7 +8312,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2588
+      "bytes": 3176
     },
     {
       "source": "Assets/Mesh/tire_08.asset",
@@ -8322,7 +8322,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2588
+      "bytes": 3176
     },
     {
       "source": "Assets/Mesh/tire_09.asset",
@@ -8332,7 +8332,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2588
+      "bytes": 3176
     },
     {
       "source": "Assets/Mesh/tire_10.asset",
@@ -8342,7 +8342,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2584
+      "bytes": 3172
     },
     {
       "source": "Assets/Mesh/tire_11.asset",
@@ -8352,7 +8352,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2268
+      "bytes": 2760
     },
     {
       "source": "Assets/Mesh/tire_12.asset",
@@ -8362,7 +8362,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2276
+      "bytes": 2764
     },
     {
       "source": "Assets/Mesh/tire_13.asset",
@@ -8372,7 +8372,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2272
+      "bytes": 2764
     },
     {
       "source": "Assets/Mesh/tire_14.asset",
@@ -8382,7 +8382,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2276
+      "bytes": 2764
     },
     {
       "source": "Assets/Mesh/tire_15.asset",
@@ -8392,7 +8392,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2272
+      "bytes": 2764
     },
     {
       "source": "Assets/Mesh/tire_16.asset",
@@ -8402,7 +8402,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2276
+      "bytes": 2768
     },
     {
       "source": "Assets/Mesh/tire_17.asset",
@@ -8412,7 +8412,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2276
+      "bytes": 2764
     },
     {
       "source": "Assets/Mesh/tire_18.asset",
@@ -8422,7 +8422,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2588
+      "bytes": 3176
     },
     {
       "source": "Assets/Mesh/tire_19.asset",
@@ -8432,7 +8432,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2588
+      "bytes": 3176
     },
     {
       "source": "Assets/Mesh/tire_20.asset",
@@ -8442,7 +8442,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2276
+      "bytes": 2764
     },
     {
       "source": "Assets/Mesh/tire_21.asset",
@@ -8452,7 +8452,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2588
+      "bytes": 3176
     },
     {
       "source": "Assets/Mesh/tire_22.asset",
@@ -8462,7 +8462,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2588
+      "bytes": 3176
     },
     {
       "source": "Assets/Mesh/tire_23.asset",
@@ -8472,7 +8472,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2588
+      "bytes": 3176
     },
     {
       "source": "Assets/Mesh/tongs_01.asset",
@@ -8482,7 +8482,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 18632
+      "bytes": 24244
     },
     {
       "source": "Assets/Mesh/tongs_02.asset",
@@ -8492,7 +8492,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 18628
+      "bytes": 24244
     },
     {
       "source": "Assets/Mesh/tongs_03.asset",
@@ -8502,7 +8502,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 18628
+      "bytes": 24240
     },
     {
       "source": "Assets/Mesh/tongs_04.asset",
@@ -8512,7 +8512,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 18636
+      "bytes": 24248
     },
     {
       "source": "Assets/Mesh/tool_01.asset",
@@ -8522,7 +8522,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4384
+      "bytes": 5512
     },
     {
       "source": "Assets/Mesh/tool_02.asset",
@@ -8532,7 +8532,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3428
+      "bytes": 4272
     },
     {
       "source": "Assets/Mesh/tool_03.asset",
@@ -8542,7 +8542,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3500
+      "bytes": 4376
     },
     {
       "source": "Assets/Mesh/top_house.asset",
@@ -8552,7 +8552,7 @@
       "primitives": 1,
       "source_submeshes": 4,
       "triangle_submeshes": 4,
-      "bytes": 9832
+      "bytes": 12696
     },
     {
       "source": "Assets/Mesh/tractor_01.asset",
@@ -8562,7 +8562,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 14908
+      "bytes": 19288
     },
     {
       "source": "Assets/Mesh/trash_01.asset",
@@ -8572,7 +8572,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3464
+      "bytes": 4320
     },
     {
       "source": "Assets/Mesh/trash_02.asset",
@@ -8582,7 +8582,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3464
+      "bytes": 4324
     },
     {
       "source": "Assets/Mesh/trash_03.asset",
@@ -8592,7 +8592,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3464
+      "bytes": 4324
     },
     {
       "source": "Assets/Mesh/trash_04.asset",
@@ -8602,7 +8602,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3464
+      "bytes": 4320
     },
     {
       "source": "Assets/Mesh/trash_05.asset",
@@ -8612,7 +8612,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3460
+      "bytes": 4320
     },
     {
       "source": "Assets/Mesh/tree01.asset",
@@ -8722,7 +8722,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4964
+      "bytes": 6320
     },
     {
       "source": "Assets/Mesh/tree_01_0.asset",
@@ -8732,7 +8732,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3956
+      "bytes": 4988
     },
     {
       "source": "Assets/Mesh/tree_02.asset",
@@ -8742,7 +8742,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1312
+      "bytes": 1508
     },
     {
       "source": "Assets/Mesh/tree_02_0.asset",
@@ -8752,7 +8752,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3956
+      "bytes": 4988
     },
     {
       "source": "Assets/Mesh/tree_03.asset",
@@ -8762,7 +8762,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1312
+      "bytes": 1508
     },
     {
       "source": "Assets/Mesh/tree_03_0.asset",
@@ -8772,7 +8772,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3956
+      "bytes": 4992
     },
     {
       "source": "Assets/Mesh/tree_04.asset",
@@ -8782,7 +8782,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1308
+      "bytes": 1508
     },
     {
       "source": "Assets/Mesh/tree_04_0.asset",
@@ -8792,7 +8792,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3956
+      "bytes": 4992
     },
     {
       "source": "Assets/Mesh/tree_05.asset",
@@ -8802,7 +8802,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1312
+      "bytes": 1512
     },
     {
       "source": "Assets/Mesh/tree_05_0.asset",
@@ -8812,7 +8812,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3352
+      "bytes": 4196
     },
     {
       "source": "Assets/Mesh/tree_06.asset",
@@ -8822,7 +8822,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4964
+      "bytes": 6320
     },
     {
       "source": "Assets/Mesh/tree_06_0.asset",
@@ -8832,7 +8832,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3956
+      "bytes": 4988
     },
     {
       "source": "Assets/Mesh/tree_07.asset",
@@ -8842,7 +8842,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1312
+      "bytes": 1508
     },
     {
       "source": "Assets/Mesh/tree_07_0.asset",
@@ -8852,7 +8852,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3952
+      "bytes": 4988
     },
     {
       "source": "Assets/Mesh/tree_08.asset",
@@ -8862,7 +8862,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4968
+      "bytes": 6320
     },
     {
       "source": "Assets/Mesh/tree_08_0.asset",
@@ -8872,7 +8872,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3952
+      "bytes": 4988
     },
     {
       "source": "Assets/Mesh/tree_09.asset",
@@ -8882,7 +8882,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4964
+      "bytes": 6320
     },
     {
       "source": "Assets/Mesh/tree_09_0.asset",
@@ -8892,7 +8892,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3356
+      "bytes": 4196
     },
     {
       "source": "Assets/Mesh/tree_10.asset",
@@ -8902,7 +8902,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4964
+      "bytes": 6316
     },
     {
       "source": "Assets/Mesh/tree_10_0.asset",
@@ -8912,7 +8912,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3956
+      "bytes": 4992
     },
     {
       "source": "Assets/Mesh/tree_11.asset",
@@ -8922,7 +8922,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1312
+      "bytes": 1508
     },
     {
       "source": "Assets/Mesh/tree_11_0.asset",
@@ -8932,7 +8932,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3356
+      "bytes": 4196
     },
     {
       "source": "Assets/Mesh/tree_12.asset",
@@ -8942,7 +8942,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1312
+      "bytes": 1508
     },
     {
       "source": "Assets/Mesh/tree_12_0.asset",
@@ -8952,7 +8952,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3356
+      "bytes": 4200
     },
     {
       "source": "Assets/Mesh/tree_13.asset",
@@ -8962,7 +8962,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4964
+      "bytes": 6320
     },
     {
       "source": "Assets/Mesh/tree_13_0.asset",
@@ -8972,7 +8972,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3956
+      "bytes": 4992
     },
     {
       "source": "Assets/Mesh/tree_14.asset",
@@ -8982,7 +8982,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1308
+      "bytes": 1508
     },
     {
       "source": "Assets/Mesh/tree_14_0.asset",
@@ -8992,7 +8992,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3956
+      "bytes": 4988
     },
     {
       "source": "Assets/Mesh/tree_15.asset",
@@ -9002,7 +9002,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4868
+      "bytes": 6192
     },
     {
       "source": "Assets/Mesh/tree_15_0.asset",
@@ -9012,7 +9012,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3956
+      "bytes": 4988
     },
     {
       "source": "Assets/Mesh/tree_16.asset",
@@ -9022,7 +9022,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4964
+      "bytes": 6320
     },
     {
       "source": "Assets/Mesh/tree_16_0.asset",
@@ -9032,7 +9032,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3952
+      "bytes": 4988
     },
     {
       "source": "Assets/Mesh/tree_17.asset",
@@ -9042,7 +9042,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 5160
+      "bytes": 6576
     },
     {
       "source": "Assets/Mesh/tree_17_0.asset",
@@ -9052,7 +9052,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3952
+      "bytes": 4988
     },
     {
       "source": "Assets/Mesh/tree_18.asset",
@@ -9062,7 +9062,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4872
+      "bytes": 6192
     },
     {
       "source": "Assets/Mesh/tree_18_0.asset",
@@ -9072,7 +9072,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3356
+      "bytes": 4200
     },
     {
       "source": "Assets/Mesh/tree_19.asset",
@@ -9082,7 +9082,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 5060
+      "bytes": 6448
     },
     {
       "source": "Assets/Mesh/tree_19_0.asset",
@@ -9092,7 +9092,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3956
+      "bytes": 4992
     },
     {
       "source": "Assets/Mesh/tree_20.asset",
@@ -9102,7 +9102,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 5060
+      "bytes": 6448
     },
     {
       "source": "Assets/Mesh/tree_20_0.asset",
@@ -9112,7 +9112,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3352
+      "bytes": 4196
     },
     {
       "source": "Assets/Mesh/tree_21.asset",
@@ -9122,7 +9122,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 5060
+      "bytes": 6448
     },
     {
       "source": "Assets/Mesh/tree_21_0.asset",
@@ -9132,7 +9132,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3956
+      "bytes": 4992
     },
     {
       "source": "Assets/Mesh/tree_22.asset",
@@ -9142,7 +9142,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 5060
+      "bytes": 6448
     },
     {
       "source": "Assets/Mesh/tree_22_0.asset",
@@ -9152,7 +9152,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3956
+      "bytes": 4988
     },
     {
       "source": "Assets/Mesh/tree_23.asset",
@@ -9162,7 +9162,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4868
+      "bytes": 6192
     },
     {
       "source": "Assets/Mesh/tree_23_0.asset",
@@ -9172,7 +9172,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3956
+      "bytes": 4992
     },
     {
       "source": "Assets/Mesh/tree_24.asset",
@@ -9182,7 +9182,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4964
+      "bytes": 6320
     },
     {
       "source": "Assets/Mesh/tree_24_0.asset",
@@ -9192,7 +9192,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3956
+      "bytes": 4992
     },
     {
       "source": "Assets/Mesh/tree_25.asset",
@@ -9202,7 +9202,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4964
+      "bytes": 6320
     },
     {
       "source": "Assets/Mesh/tree_25_0.asset",
@@ -9212,7 +9212,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3356
+      "bytes": 4196
     },
     {
       "source": "Assets/Mesh/tree_26.asset",
@@ -9222,7 +9222,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4968
+      "bytes": 6320
     },
     {
       "source": "Assets/Mesh/tree_27.asset",
@@ -9232,7 +9232,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4868
+      "bytes": 6192
     },
     {
       "source": "Assets/Mesh/tree_28.asset",
@@ -9242,7 +9242,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4964
+      "bytes": 6320
     },
     {
       "source": "Assets/Mesh/tree_29.asset",
@@ -9252,7 +9252,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4964
+      "bytes": 6320
     },
     {
       "source": "Assets/Mesh/tree_30.asset",
@@ -9262,7 +9262,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4964
+      "bytes": 6320
     },
     {
       "source": "Assets/Mesh/tree_31.asset",
@@ -9272,7 +9272,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4968
+      "bytes": 6320
     },
     {
       "source": "Assets/Mesh/tree_32.asset",
@@ -9282,7 +9282,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4860
+      "bytes": 6184
     },
     {
       "source": "Assets/Mesh/tree_33.asset",
@@ -9292,7 +9292,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 5060
+      "bytes": 6448
     },
     {
       "source": "Assets/Mesh/tree_34.asset",
@@ -9302,7 +9302,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 5060
+      "bytes": 6448
     },
     {
       "source": "Assets/Mesh/tree_35.asset",
@@ -9312,7 +9312,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1312
+      "bytes": 1512
     },
     {
       "source": "Assets/Mesh/tree_36.asset",
@@ -9322,7 +9322,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1312
+      "bytes": 1512
     },
     {
       "source": "Assets/Mesh/tree_37.asset",
@@ -9332,7 +9332,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1312
+      "bytes": 1508
     },
     {
       "source": "Assets/Mesh/tree_38.asset",
@@ -9342,7 +9342,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 5064
+      "bytes": 6448
     },
     {
       "source": "Assets/Mesh/tree_39.asset",
@@ -9352,7 +9352,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4964
+      "bytes": 6316
     },
     {
       "source": "Assets/Mesh/tree_40.asset",
@@ -9362,7 +9362,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 5060
+      "bytes": 6448
     },
     {
       "source": "Assets/Mesh/tree_41.asset",
@@ -9372,7 +9372,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4964
+      "bytes": 6320
     },
     {
       "source": "Assets/Mesh/tree_42.asset",
@@ -9382,7 +9382,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4964
+      "bytes": 6320
     },
     {
       "source": "Assets/Mesh/tree_43.asset",
@@ -9392,7 +9392,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4964
+      "bytes": 6320
     },
     {
       "source": "Assets/Mesh/tree_44.asset",
@@ -9402,7 +9402,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4964
+      "bytes": 6320
     },
     {
       "source": "Assets/Mesh/tree_45.asset",
@@ -9412,7 +9412,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1516
+      "bytes": 1780
     },
     {
       "source": "Assets/Mesh/tree_46.asset",
@@ -9422,7 +9422,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1312
+      "bytes": 1512
     },
     {
       "source": "Assets/Mesh/trunk of the tree_01.asset",
@@ -9432,7 +9432,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4144
+      "bytes": 5192
     },
     {
       "source": "Assets/Mesh/trunk of the tree_02.asset",
@@ -9442,7 +9442,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3612
+      "bytes": 4500
     },
     {
       "source": "Assets/Mesh/trunk of the tree_03.asset",
@@ -9452,7 +9452,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4144
+      "bytes": 5192
     },
     {
       "source": "Assets/Mesh/trunk of the tree_04.asset",
@@ -9462,7 +9462,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4144
+      "bytes": 5196
     },
     {
       "source": "Assets/Mesh/wall_01.asset",
@@ -9472,7 +9472,7 @@
       "primitives": 1,
       "source_submeshes": 6,
       "triangle_submeshes": 6,
-      "bytes": 51784
+      "bytes": 67748
     },
     {
       "source": "Assets/Mesh/wall_01_0.asset",
@@ -9482,7 +9482,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 12964
+      "bytes": 16676
     },
     {
       "source": "Assets/Mesh/wall_01_1.asset",
@@ -9492,7 +9492,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 3064
+      "bytes": 3812
     },
     {
       "source": "Assets/Mesh/wall_01_2.asset",
@@ -9502,7 +9502,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 2556
+      "bytes": 3144
     },
     {
       "source": "Assets/Mesh/wall_01_3.asset",
@@ -9512,7 +9512,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 9588
+      "bytes": 12352
     },
     {
       "source": "Assets/Mesh/wall_02.asset",
@@ -9522,7 +9522,7 @@
       "primitives": 1,
       "source_submeshes": 3,
       "triangle_submeshes": 3,
-      "bytes": 3420
+      "bytes": 4280
     },
     {
       "source": "Assets/Mesh/wall_02_0.asset",
@@ -9532,7 +9532,7 @@
       "primitives": 1,
       "source_submeshes": 3,
       "triangle_submeshes": 3,
-      "bytes": 8504
+      "bytes": 10948
     },
     {
       "source": "Assets/Mesh/wall_03.asset",
@@ -9542,7 +9542,7 @@
       "primitives": 1,
       "source_submeshes": 4,
       "triangle_submeshes": 4,
-      "bytes": 9792
+      "bytes": 12640
     },
     {
       "source": "Assets/Mesh/wall_03_0.asset",
@@ -9552,7 +9552,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3796
+      "bytes": 4768
     },
     {
       "source": "Assets/Mesh/wall_04.asset",
@@ -9562,7 +9562,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4196
+      "bytes": 5296
     },
     {
       "source": "Assets/Mesh/wall_05.asset",
@@ -9572,7 +9572,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2864
+      "bytes": 3544
     },
     {
       "source": "Assets/Mesh/wall_06.asset",
@@ -9582,7 +9582,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1516
+      "bytes": 1780
     },
     {
       "source": "Assets/Mesh/wall_07.asset",
@@ -9592,7 +9592,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 1516
+      "bytes": 1780
     },
     {
       "source": "Assets/Mesh/wall_08.asset",
@@ -9602,7 +9602,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 9676
+      "bytes": 12492
     },
     {
       "source": "Assets/Mesh/wall_09.asset",
@@ -9612,7 +9612,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 46668
+      "bytes": 61068
     },
     {
       "source": "Assets/Mesh/wall_10.asset",
@@ -9622,7 +9622,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 13892
+      "bytes": 17984
     },
     {
       "source": "Assets/Mesh/water_pipe_16.asset",
@@ -9632,7 +9632,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 7728
+      "bytes": 9868
     },
     {
       "source": "Assets/Mesh/water_pipe_19.asset",
@@ -9642,7 +9642,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 6616
+      "bytes": 8388
     },
     {
       "source": "Assets/Mesh/water_pipe_20.asset",
@@ -9652,7 +9652,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 8216
+      "bytes": 10516
     },
     {
       "source": "Assets/Mesh/water_pipe_21.asset",
@@ -9662,7 +9662,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 6628
+      "bytes": 8432
     },
     {
       "source": "Assets/Mesh/water_pipe_23.asset",
@@ -9672,7 +9672,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 5744
+      "bytes": 7292
     },
     {
       "source": "Assets/Mesh/water_pipe_24.asset",
@@ -9682,7 +9682,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 5744
+      "bytes": 7292
     },
     {
       "source": "Assets/Mesh/water_pipe_39.asset",
@@ -9692,7 +9692,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 8480
+      "bytes": 10796
     },
     {
       "source": "Assets/Mesh/water_tower_01.asset",
@@ -9702,7 +9702,7 @@
       "primitives": 1,
       "source_submeshes": 3,
       "triangle_submeshes": 3,
-      "bytes": 13756
+      "bytes": 17736
     },
     {
       "source": "Assets/Mesh/weapon_medicine.asset",
@@ -9722,7 +9722,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 6292
+      "bytes": 8032
     },
     {
       "source": "Assets/Mesh/well car_02.asset",
@@ -9732,7 +9732,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 8792
+      "bytes": 11268
     },
     {
       "source": "Assets/Mesh/well car_03.asset",
@@ -9742,7 +9742,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 11396
+      "bytes": 14736
     },
     {
       "source": "Assets/Mesh/well car_04.asset",
@@ -9752,7 +9752,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 6292
+      "bytes": 8032
     },
     {
       "source": "Assets/Mesh/well car_05.asset",
@@ -9762,7 +9762,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 5516
+      "bytes": 6968
     },
     {
       "source": "Assets/Mesh/well car_06.asset",
@@ -9772,7 +9772,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4656
+      "bytes": 5852
     },
     {
       "source": "Assets/Mesh/well car_07.asset",
@@ -9782,7 +9782,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 6292
+      "bytes": 8032
     },
     {
       "source": "Assets/Mesh/well car_08.asset",
@@ -9792,7 +9792,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 11036
+      "bytes": 14280
     },
     {
       "source": "Assets/Mesh/well drums_01.asset",
@@ -9802,7 +9802,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2972
+      "bytes": 3688
     },
     {
       "source": "Assets/Mesh/well drums_02.asset",
@@ -9812,7 +9812,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2976
+      "bytes": 3692
     },
     {
       "source": "Assets/Mesh/well drums_03.asset",
@@ -9822,7 +9822,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2972
+      "bytes": 3688
     },
     {
       "source": "Assets/Mesh/well drums_04.asset",
@@ -9832,7 +9832,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2976
+      "bytes": 3688
     },
     {
       "source": "Assets/Mesh/well drums_05.asset",
@@ -9842,7 +9842,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2664
+      "bytes": 3280
     },
     {
       "source": "Assets/Mesh/well drums_06.asset",
@@ -9852,7 +9852,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2972
+      "bytes": 3688
     },
     {
       "source": "Assets/Mesh/well drums_07.asset",
@@ -9862,7 +9862,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2972
+      "bytes": 3688
     },
     {
       "source": "Assets/Mesh/well drums_08.asset",
@@ -9872,7 +9872,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 2968
+      "bytes": 3684
     },
     {
       "source": "Assets/Mesh/well dustbin_01.asset",
@@ -9882,7 +9882,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4196
+      "bytes": 5296
     },
     {
       "source": "Assets/Mesh/well dustbin_02.asset",
@@ -9892,7 +9892,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4508
+      "bytes": 5704
     },
     {
       "source": "Assets/Mesh/well dustbin_03.asset",
@@ -9902,7 +9902,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3524
+      "bytes": 4400
     },
     {
       "source": "Assets/Mesh/well elechtric box_01.asset",
@@ -9912,7 +9912,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 9860
+      "bytes": 12688
     },
     {
       "source": "Assets/Mesh/well waste basket_01.asset",
@@ -9922,7 +9922,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 3060
+      "bytes": 3804
     },
     {
       "source": "Assets/Mesh/windows01.asset",
@@ -9932,7 +9932,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 3908
+      "bytes": 4908
     },
     {
       "source": "Assets/Mesh/windows02.asset",
@@ -9942,7 +9942,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 3908
+      "bytes": 4908
     },
     {
       "source": "Assets/Mesh/windows03.asset",
@@ -9952,7 +9952,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 3908
+      "bytes": 4908
     },
     {
       "source": "Assets/Mesh/windows04.asset",
@@ -9962,7 +9962,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 3908
+      "bytes": 4908
     },
     {
       "source": "Assets/Mesh/windows05.asset",
@@ -9972,7 +9972,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 3908
+      "bytes": 4908
     },
     {
       "source": "Assets/Mesh/windows06.asset",
@@ -9982,7 +9982,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 3908
+      "bytes": 4908
     },
     {
       "source": "Assets/Mesh/windows07.asset",
@@ -9992,7 +9992,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 3908
+      "bytes": 4908
     },
     {
       "source": "Assets/Mesh/windows08.asset",
@@ -10002,7 +10002,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 3908
+      "bytes": 4908
     },
     {
       "source": "Assets/Mesh/windows09.asset",
@@ -10012,7 +10012,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 3908
+      "bytes": 4908
     },
     {
       "source": "Assets/Mesh/windows10.asset",
@@ -10022,7 +10022,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 3908
+      "bytes": 4908
     },
     {
       "source": "Assets/Mesh/windows11.asset",
@@ -10032,7 +10032,7 @@
       "primitives": 1,
       "source_submeshes": 2,
       "triangle_submeshes": 2,
-      "bytes": 3908
+      "bytes": 4908
     },
     {
       "source": "Assets/Mesh/windows12.asset",
@@ -10042,7 +10042,7 @@
       "primitives": 1,
       "source_submeshes": 1,
       "triangle_submeshes": 1,
-      "bytes": 4124
+      "bytes": 5192
     },
     {
       "source": "Assets/Mesh/xiangzi01.asset",
