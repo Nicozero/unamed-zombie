@@ -220,7 +220,9 @@ def convert_mesh_text(text: str) -> tuple[bytes | None, dict[str, Any]]:
             index_data[: index_count_total * index_size],
         )
         primitives: list[dict[str, Any]] = []
+        combined_triangle_indices: list[int] = []
         triangle_count = 0
+        triangle_submesh_count = 0
         binary = bytearray()
         views: list[dict[str, int]] = []
         accessors: list[dict[str, Any]] = []
@@ -264,17 +266,25 @@ def convert_mesh_text(text: str) -> tuple[bytes | None, dict[str, Any]]:
                 raise ValueError("submesh references an invalid vertex")
             for index in range(0, len(indices), 3):
                 indices[index + 1], indices[index + 2] = indices[index + 2], indices[index + 1]
-            index_payload = struct.pack(
-                "<" + ("H" if output_index_size == 2 else "I") * len(indices), *indices
-            )
-            index_accessor = _accessor(
-                views, accessors, _append_binary(binary, index_payload, 34963),
-                output_index_component_type, len(indices), "SCALAR",
-                [min(indices)] if indices else [0],
-                [max(indices)] if indices else [0],
-            )
-            primitives.append({"attributes": dict(attributes), "indices": index_accessor, "mode": 4})
+            combined_triangle_indices.extend(indices)
             triangle_count += len(indices) // 3
+            triangle_submesh_count += 1
+
+        if not combined_triangle_indices:
+            raise ValueError("mesh has no triangle primitives")
+        # The current converter does not export Unity material assignments.
+        # Keeping one primitive avoids Godot's 256-surface per-mesh limit while
+        # preserving every triangle and its vertex indices.
+        index_payload = struct.pack(
+            "<" + ("H" if output_index_size == 2 else "I") * len(combined_triangle_indices),
+            *combined_triangle_indices,
+        )
+        index_accessor = _accessor(
+            views, accessors, _append_binary(binary, index_payload, 34963),
+            output_index_component_type, len(combined_triangle_indices), "SCALAR",
+            [min(combined_triangle_indices)], [max(combined_triangle_indices)],
+        )
+        primitives.append({"attributes": dict(attributes), "indices": index_accessor, "mode": 4})
 
         if not primitives:
             raise ValueError("mesh has no triangle primitives")
@@ -305,6 +315,8 @@ def convert_mesh_text(text: str) -> tuple[bytes | None, dict[str, Any]]:
             "vertices": vertex_count,
             "triangles": triangle_count,
             "primitives": len(primitives),
+            "source_submeshes": len(submeshes),
+            "triangle_submeshes": triangle_submesh_count,
             "bytes": len(glb),
         }
     except (ValueError, struct.error, IndexError, OverflowError, KeyError) as error:
