@@ -16,12 +16,12 @@ This tracker is the status record for the port. A feature is not marked **verifi
 | Boss behavior | Wrestler, Halloween, Crow, Clown and Nurse source-driven behavior has regression coverage; other bosses have first-pass mechanics | **Verified for covered behavior; remaining boss parity in progress** |
 | Main-quest maps | Nine quest scenes have source-anchor-driven procedural collision blockouts | **Implemented; geometry is approximate** |
 | Optional arenas | Several non-quest scenes are available as standalone procedural arenas | **Partial; other Unity scenes/modes remain** |
-| Static mesh conversion | 1,005 of 1,302 source mesh assets converted to GLB; 49 legacy index-format omissions were recovered; 30 remaining skipped records have empty geometry data. Godot's 256-surface limit was found on two large meshes (294/770 submeshes); because the current converter does not export material assignments, triangle submeshes are now merged into one primitive while preserving all triangle indices. | **Conversion batch verified; Godot import recheck in progress** |
-| Skinned mesh inventory | 267 meshes inventoried; all 267 skin-record counts match vertex counts; 248 have renderer references in scanned prefabs/scenes, 19 have no discovered reference; 559 renderer references recorded | **Verified inventory** |
-| Skinned GLB pilot | Arrows (66 vertices/4 joints), Cowboy H01 (144 vertices/2 joints) and Cowboy trap broken piece 01 (34 vertices/1 joint) exported; bind-pose hierarchy errors below 0.000001 | **Exporter structural validation passed; Godot import test pending** |
+| Static mesh conversion | 1,005 of 1,302 source mesh assets converted to GLB; 49 legacy index-format omissions were recovered; 30 remaining skipped records have empty geometry data. Two large meshes exceeded Godot's 256-surface limit (294/770 submeshes), so triangle submeshes are merged into one primitive while preserving indices. Static and skinned exporters now preserve normalized vertex-colour channels. | **Conversion batch generated; latest Godot import recheck pending** |
+| Skinned mesh inventory | 267 meshes inventoried; all 267 skin-record counts match vertex counts; 248 have renderer references in scanned prefabs/scenes, 19 have no discovered reference; 559 renderer references recorded. Bind-pose audit: 208 renderer references match, 348 mismatch, 3 audit errors; 48 distinct mesh/rig combinations pass. | **Verified inventory and bind-pose audit** |
+| Skinned GLB pilot | 50 skinned GLBs are now present: 39 batch exports from bind-pose-matched candidates, plus nine individually validated pilot meshes and two Arrows02 animation-ready/animated variants. The 39-item batch had zero exporter failures; it covers 48 distinct validated mesh/rig combinations when the nine pilot meshes are included. | **Exporter structural validation passed; full 50-asset Godot import recheck pending** |
 | Cowboy full-body skin | 256 vertices/19 joints; both `Cowboy_2.prefab` and `Cowboy_2_0.prefab` produce the same maximum bind-pose mismatch of 0.000796, above the 0.0001 acceptance threshold. The offending upper-body branches include serialized local rotation offsets on `Bip01 Spine` (Euler hint approximately 0.0456° on two axes) and `Spine_00` (approximately -90.00303° rather than -90°). These are plausible causes, but bind-pose provenance has not been proven. | **Blocked pending controlled rest-pose comparison** |
 | Swat H02 skin | 23 vertices/1 joint; 16-byte stream alignment now decodes correctly (stream 1 starts at byte 928), but bind-pose matrix error is 11.4472, so no GLB is emitted. | **Rejected by bind-pose validation** |
-| Animations | Source contains 395 animation clips; original animation conversion/reconstruction is not complete | **Not complete** |
+| Animations | Inventory covers 395 clips, 19,999 curves, 982,532 keys and 293 events. 468 legacy Animation components map 3,885 clip references to 391 unique clips. First conversion pilot `Assets/AnimationClip/7/01.anim` is attached to the Arrows02 skeleton: 12 glTF tracks and 360 keys. Godot runtime import verification is pending; event-to-method-track integration and full humanoid rigs remain incomplete. | **Inventory verified; first clip converted; broader conversion in progress** |
 | Visual assets | Original character models, source map meshes, materials/textures and effects are not yet comprehensively converted; procedural placeholders remain | **Not complete** |
 | Audio | Source includes 233 WAV and 7 MP3 files; target currently has imported audio files, but complete source-to-runtime audio mapping is not verified | **Partial** |
 | UI and optional/online modes | Core HUD and standalone modes exist; full Unity UI, optional modes and online-service flows are not reproduced | **Partial / not complete** |
@@ -37,6 +37,8 @@ Source audit counts currently recorded:
 - 267 skinned meshes have matching per-vertex skin record counts.
 - 248 skinned meshes have at least one discovered renderer reference; 19 have no reference in the scanned prefab/scene inventory. The latter are not automatically considered unused.
 - Source tree also contains 395 animation clips, 519 materials and 505 prefabs.
+- Legacy Animation component inventory: 468 components, 369 with clips, 3,885 clip references, 391 unique referenced clips and 4 clips not referenced by those legacy components.
+- Animation clip inventory: 19,999 curves, 982,532 keys and 293 events; 208 clips have keys or events extending beyond the serialized `m_StopTime`, so both settings duration and observed data duration are retained.
 
 Pilot outputs:
 
@@ -44,22 +46,22 @@ Pilot outputs:
 |---|---:|---:|---:|---|
 | `Assets/Mesh/Arrows.asset` | 66 | 4 | 0.0000004681 | `assets/unity_import/meshes/skinned/Arrows.glb` |
 | `Assets/Mesh/Avatar_Cowboy_H_01.asset` | 144 | 2 | 0.0000008481 | `assets/unity_import/meshes/skinned/Cowboy_H01.glb` |
-| `Assets/Mesh/Skill_Cowboy_01_Broken_01.asset` | 34 | 1 | 0.0000000532 | `assets/unity_import/meshes/skinned/Cowboy_Trap_Broken_01.glb` |
+| `Assets/Mesh/Skill_Cowboy_01_Broken_01.asset` through `..._07.asset` | 34+ | 1 each | below 0.000001 | Seven `Cowboy_Trap_Broken_0N.glb` pilot outputs |
+| 39 additional bind-pose-matched mesh/rig variants | varies | 1–19 | within 0.0001 | `assets/unity_import/meshes/skinned/batch/*.glb` |
+| `Assets/Mesh/Arrows_02.asset` | 66 | 4 | below 0.000001 | `Arrows_02_AnimationReady.glb` and `Arrows_02_01_Animated.glb` |
 | `Assets/Mesh/Avatar_Cowboy_H_Body_3.asset` | 256 | 19 | 0.0007963515 in both prefab instances | Not exported; rest-pose mismatch remains unresolved |
 | `Assets/Mesh/Avatar_Swat_H_02_0.asset` | 23 | 1 | 11.4471759 | Not exported; bind-pose mismatch rejected |
 
-The exporter currently converts vertex streams, normals, tangents, UV channels, indices, skin weights/joints, joint hierarchy and inverse bind matrices for the validated pilot format. It is not yet approved for batch conversion of all 267 skinned meshes.
+The exporter now handles aligned multi-stream vertex data, normalized colour channels, normals, tangents, UV0/UV1, triangle submeshes, four skin influences, renderer joint order, inverse-bind matrices, ancestor roots and multiple independent skeleton roots. The batch exporter only selects candidates whose source bind poses match the renderer hierarchy; 39 rig variants exported with zero failures. The remaining 348 mismatched references and 3 audit errors remain excluded.
 
 ## Next work, in dependency order
 
-1. Run Godot 4.7.2 import checks for Arrows, Cowboy H01 and Cowboy trap broken 01; confirm Skeleton3D, joint names, MeshInstance3D, Skin and surfaces.
-2. Inspect rest pose and controlled skin deformation in Godot; then verify winding, normals, tangents, UV orientation, scale and skeleton alignment. Structural GLB validation is not visual acceptance.
-3. Investigate the Cowboy full-body 0.000796 bind-pose discrepancy and Swat H02's 11.4472 mismatch. Inspect prefab overrides and bind-pose provenance; do not relax the tolerance to force export.
-4. Expand exporter tests and source-format coverage before enabling conversion of more skinned meshes. Preserve source renderer joint order and actual Transform hierarchy; reject unresolved or inconsistent bind poses.
-5. Group remaining skinned meshes by rig/renderer pattern and convert validated groups, not all assets blindly.
-6. Build the animation/rig conversion path from serialized Unity animation clips and prefab Transform hierarchies; no FBX/controller pipeline is assumed.
-7. Continue the remaining model/material/texture/VFX/audio migration and replace procedural visual placeholders.
-8. Complete source-to-Godot parity audits for remaining mission controllers, optional modes, UI and integration.
+1. Run Godot 4.7.2 import checks against all 50 skinned GLBs, including the 39 batch outputs, seven trap pieces, Arrows02 animation-ready rig and its 12-track animation.
+2. Inspect representative rest poses and controlled bone deformations; verify colour, winding, normals, tangents, UV orientation, scale and skeleton alignment. Headless import success is not visual acceptance.
+3. Extend animation conversion from the Arrows02 pilot to a full humanoid rig. The Clown `Attack01` clip has 26 rotation, 26 position and 26 scale curves (1,430 keys per channel type) and three events; its observed data extends to 1.8s despite serialized `m_StopTime=1.0). Preserve the event calls `PlayAudio`, `OnAttack` and `OnAttackAfter` when building Godot method tracks.
+4. Resolve the small 0.000796 Cowboy/Clown humanoid bind-pose mismatch and the large Swat H02 mismatch using controlled rest-pose comparison; do not silently relax the tolerance.
+5. Convert remaining materials, textures, source maps, effects and audio with explicit source-to-Godot mapping; replace procedural placeholders.
+6. Complete source-to-Godot parity audits for remaining mission controllers, optional modes, UI and integration.
 
 ## Workflow for each feature or asset batch
 
