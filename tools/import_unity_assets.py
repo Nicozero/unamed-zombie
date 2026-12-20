@@ -1,0 +1,139 @@
+#!/usr/bin/env python3
+"""Copy Unity source assets that Godot 4 can import and build a GUID audit manifest.
+
+Run from the Godot project root:
+    python3 tools/import_unity_assets.py --source /path/to/COM-Zombies-2-Overhauled
+Add --dry-run to audit the source without copying anything.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import shutil
+from collections import Counter
+from pathlib import Path
+
+IMPORT_GROUPS = {
+    "textures": {".png", ".jpg", ".jpeg", ".tga", ".bmp", ".gif", ".webp", ".svg", ".exr", ".hdr", ".psd"},
+    "audio": {".wav", ".ogg", ".mp3", ".flac", ".aiff", ".aif"},
+    "models": {".fbx", ".obj", ".dae", ".gltf", ".glb", ".blend"},
+    "fonts": {".ttf", ".otf", ".woff", ".woff2"},
+}
+IMPORT_EXTENSIONS = set().union(*IMPORT_GROUPS.values())
+REFERENCE_EXTENSIONS = {".mat", ".prefab", ".anim", ".controller", ".overridecontroller", ".asset", ".unity", ".mask"}
+GUID_PATTERN = re.compile(r"\\bguid:\\s*([0-9a-fA-F]{32})")
+
+
+def category_for(path: Path) -> str:
+    suffix = path.suffix.lower()
+    for category, extensions in IMPORT_GROUPS.items():
+        if suffix in extensions:
+            return category
+    return "other"
+
+
+def read_guid(meta_path: Path) -> str | None:
+    try:
+        match = GUID_PATTERN.search(meta_path.read_text(encoding="utf-8", errors="ignore"))
+    except OSError:
+        return None
+    return match.group(1).lower() if match else None
+
+
+def audit(source_assets: Path) -> tuple[list[Path], dict[str, str], Counter, set[str], Counter]:
+    all_files = [p for p in source_assets.rglob("*") if p.is_file() and not p.name.endswith(".meta")]
+    guid_to_source: dict[str, str] = {}
+    for path in all_files:
+        guid = read_guid(Path(str(path) + ".meta"))
+        if guid:
+            guid_to_source[guid] = path.relative_to(source_assets.parent).as_posix()
+
+    imported = [p for p in all_files if p.suffix.lower() in IMPORT_EXTENSIONS]
+    reference_counts: Counter = Counter()
+    referenced_guids: set[str] = set()
+    for path in all_files:
+        if path.suffix.lower() not in REFERENCE_EXTENSIONS:
+            continue
+        reference_counts[path.suffix.lower()] += 1
+        try:
+            raw = path.read_text(encoding="utf-8", errors="ignore")
+        except OSError:
+            continue
+        referenced_guids.update(m.group(1).lower() for m in GUID_PATTERN.finditer(raw))
+    unresolved = {guid for guid in referenced_guids if guid not in guid_to_source}
+    return all_files, guid_to_source, Counter(category_for(p) for p in imported), unresolved, reference_counts
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source", required=True, type=Path, help="Unity project root containing Assets/")
+    parser.add_argument("--destination", type=Path, default=Path("assets/unity_import"),
+                        help="Godot project destination (default: assets/unity_import)")
+    parser.add_argument("--dry-run", action="store_true", help="Only audit; do not copy files or write a manifest")
+    args = parser.parse_args()
+
+    source_root = args.source.expanduser().resolve()
+    source_assets = source_root / "Assets"
+    if not source_assets.is_dir():
+        parser.error(f"No Assets/ directory found under {source_root}")
+
+    all_files, guid_to_source, category_counts, unresolved, reference_counts = audit(source_assets)
+    importable = sorted(
+        (p for p in all_files if p.suffix.lower() in IMPORT_EXTENSIONS),
+        key=lambda p: p.as_posix().lower(),
+    )
+    destination = args.destination.expanduser().resolve()
+    copied_bytes = 0
+    entries = []
+
+    for source in importable:
+        relative = source.relative_to(source_root)
+        target = destination / relative
+        size = source.stat().st_size
+        copied_bytes += size
+        guid = read_guid(Path(str(source) + ".meta"))
+        entries.append({
+            "source": relative.as_posix(),
+            "destination": target.relative_to(destination).as_posix(),
+            "category": category_for(source),
+            "guid": guid,
+            "size_bytes": size,
+        })
+        if not args.dry_run:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(source, target)
+
+    unresolved_sorted = sorted(unresolved)
+    manifest = {
+        "format": 1,
+        "source_root": str(source_root),
+        "source_file_count": len(all_files),
+        "importable_file_count": len(importable),
+        "importable_counts": dict(sorted(category_counts.items())),
+        "importable_bytes": copied_bytes,
+        "unity_reference_file_counts": dict(sorted(reference_counts.items())),
+        "unresolved_guid_count": len(unresolved_sorted),
+        "unresolved_guids": unresolved_sorted,
+        "assets": entries,
+    }
+    if not args.dry_run:
+        destination.mkdir(parents=True, exist_ok=True)
+        manifest_path = destination / "unity_asset_manifest.json"
+        manifest_path.write_text(json.dumps(manifest, indent=2) + "\\n", encoding="utf-8")
+
+    print(f"Unity source files: {len(all_files)}")
+    print(f"Importable assets: {len(importable)} ({', '.join(f'{k}={v}' for k, v in sorted(category_counts.items()))})")
+    print(f"Importable bytes: {copied_bytes}")
+    print(f"Unity reference files: {sum(reference_counts.values())}")
+    print(f"Unresolved GUID references: {len(unresolved_sorted)}")
+    if args.dry_run:
+        print("Dry run only; no files copied.")
+    else:
+        print(f"Copied supported files and wrote {destination / 'unity_asset_manifest.json'}")
+        print("Unity .prefab/.mat/.anim/.controller files are audited, not converted automatically.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
