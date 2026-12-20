@@ -44,6 +44,8 @@ jobs:
         run: Godot_v4.7.2-stable_linux.x86_64 --headless --path . --script res://tests/test_wrestler_skills.gd
       - name: Test Halloween boss skill behavior
         run: Godot_v4.7.2-stable_linux.x86_64 --headless --path . --script res://tests/test_halloween_skills.gd
+      - name: Test Crow rush behavior
+        run: Godot_v4.7.2-stable_linux.x86_64 --headless --path . --script res://tests/test_crow_rush.gd
 
       - name: Test Miantuan projectile collision
         run: Godot_v4.7.2-stable_linux.x86_64 --headless --path . --script res://tests/test_miantuan_projectile.gd
