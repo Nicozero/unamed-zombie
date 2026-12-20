@@ -168,9 +168,9 @@ func _run() -> void:
 	print("NPC resource mission checks passed: imported wave thresholds, worker delivery, objective completion, and damage.")
 	quit(0)
 
-	func _worker_animation(worker: ResourceWorker) -> String:
-		var player := worker.find_child("AnimationPlayer", true, false) as AnimationPlayer
-		return str(player.current_animation) if player != null else ""
+func _worker_animation(worker: ResourceWorker) -> String:
+	var player := worker.find_child("AnimationPlayer", true, false) as AnimationPlayer
+	return str(player.current_animation) if player != null else ""
 
 
 func _check_source_resource_anchors() -> bool:
