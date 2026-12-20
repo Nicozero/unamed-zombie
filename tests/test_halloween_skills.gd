@@ -128,7 +128,6 @@ func _run() -> void:
 		quit(1)
 		return
 	var game = GameScript.new()
-	root.add_child(game)
 	var source_boss = ZombieScript.new()
 	source_boss.setup("Halloween", {"hp_ratio": 1.0}, 1000.0, 10.0, 1.0, true)
 	var normal_sub = ZombieScript.new()
