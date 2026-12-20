@@ -15,6 +15,8 @@ func _run_checks() -> void:
 	root.add_child(player)
 	var shotgun := WeaponCatalog.get_weapon("Winchester1200")
 	player.setup_weapon(shotgun)
+	if not is_equal_approx(player.reload_seconds, 1.0):
+		failures.append("Reload base duration must match the one-second Unity weapon reload clips.")
 	if not is_equal_approx(player.move_speed, player.avatar_base_move_speed - 0.5):
 		failures.append("Shotgun movement drag was not subtracted from avatar forward speed.")
 	var initial_range: float = player.weapon_range

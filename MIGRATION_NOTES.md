@@ -470,7 +470,7 @@ Audited Unity `WeaponConfig`, `WeaponData`, `WeaponController`, `ShotGunControll
 - Unity's Winchester/Xm1014 behavior is a 60-degree forward cone check against all enemies in range, not eight random pellets. Godot now uses the same cone and full per-enemy damage, with world-obstacle line-of-sight checks and no enemy-to-enemy blocking.
 - Gatlin's source config spelling is `Gatlin`; its recoil fire direction is now handled with the other automatic weapons.
 
-Regression tests verify imported movement drag/weapon flags, directional speed ratios, shotgun cone boundaries, and full damage per target. Weapon reload still transfers ammo immediately and uses the source 85% interrupt threshold.
+Regression tests verify imported movement drag/weapon flags, directional speed ratios, shotgun cone boundaries, and full damage per target. Weapon reload still transfers ammo immediately and uses the source 85% interrupt threshold. All audited Unity upper-body reload clips are one second long; Godot now uses that one-second clip duration divided by the imported avatar `reload_ratio`, matching `WeaponController.ResetReloadAniSpeed`.
 
 Still outstanding: original per-weapon animation/after-fire state playback, fire-ready animation timing, weapon-specific hit/VFX and reload clip durations, and the full Unity weapon rig/model conversion.
 
