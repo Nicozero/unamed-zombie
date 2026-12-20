@@ -37,7 +37,7 @@ func _physics_process(delta: float) -> void:
 	var excluded: Array[RID] = []
 	if is_instance_valid(source_boss) and source_boss is CollisionObject3D and source_boss.is_inside_tree():
 		excluded.append((source_boss as CollisionObject3D).get_rid())
-	for group_name in ["enemies", "npcs", "projectiles"]:
+	for group_name in ["enemies", "zombies", "bosses", "npcs", "projectiles"]:
 		for node in get_tree().get_nodes_in_group(group_name):
 			if node is CollisionObject3D:
 				excluded.append(node.get_rid())
