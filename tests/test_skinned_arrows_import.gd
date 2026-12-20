@@ -25,21 +25,29 @@ const ASSET_CASES := [
         "path": "res://assets/unity_import/meshes/skinned/Swat_H01_Accessory.glb",
         "bones": ["Bip01 Head", "Bip01 Prop1", "Bip01 Prop2", "Bip01 Spine", "Bip01 Spine1", "Bip01 L UpperArm", "Bip01 L Forearm", "Bip01 R Forearm", "Bip01 R UpperArm", "Bip01 Pelvis", "Bip01 R Calf", "Bip01 R Thigh", "Bip01 R Foot", "Bip01 L Calf", "Bip01 L Thigh"],
         "label": "Swat_H01_Accessory",
+        "allow_extra_bones": true,
+        "required_helper_bones": ["Bip01", "Spine_00", "Spine_0", "Head_0", "Bip01 Neck"],
     },
     {
         "path": "res://assets/unity_import/meshes/skinned/Swat_H01_Body.glb",
         "bones": ["Bip01 Prop1", "Bip01 Prop2", "Bip01 R Forearm", "Bip01 R UpperArm", "Bip01 Spine", "Bip01 Pelvis", "Bip01 Head", "Bip01 R Clavicle", "Bip01 Spine1", "Bip01 L Thigh", "Bip01 R Thigh", "Bip01 R Calf", "Bip01 L UpperArm", "Bip01 L Calf", "Bip01 L Foot", "Bip01 R Foot", "Bip01 L Clavicle", "Bip01", "Bip01 L Forearm"],
         "label": "Swat_H01_Body",
+        "allow_extra_bones": true,
+        "required_helper_bones": ["Bip01", "Spine_00", "Spine_0", "Head_0", "Bip01 Neck"],
     },
     {
         "path": "res://assets/unity_import/meshes/skinned/Swat_H01_Head.glb",
         "bones": ["Bip01 Head", "Bip01 Prop1", "Bip01 Prop2", "Bip01 Spine", "Bip01 Spine1", "Bip01 L Clavicle", "Bip01 L UpperArm", "Bip01 R Clavicle", "Bip01 R UpperArm", "Bip01 L Forearm", "Bip01 R Forearm"],
         "label": "Swat_H01_Head",
+        "allow_extra_bones": true,
+        "required_helper_bones": ["Bip01", "Spine_00", "Spine_0", "Head_0", "Bip01 Neck"],
     },
     {
         "path": "res://assets/unity_import/meshes/skinned/Swat_H01_Neck.glb",
         "bones": ["Bip01 Head", "Bip01 L Clavicle", "Bip01 L UpperArm", "Bip01 Prop1", "Bip01 Prop2", "Bip01 R Clavicle", "Bip01 R UpperArm", "Bip01 Spine", "Bip01 Spine1"],
         "label": "Swat_H01_Neck",
+        "allow_extra_bones": true,
+        "required_helper_bones": ["Bip01", "Spine_00", "Spine_0", "Head_0", "Bip01 Neck"],
     },
     {
         "path": "res://assets/unity_import/meshes/skinned/Cowboy_H01.glb",
@@ -210,14 +218,21 @@ func _test_skinned_scene(asset_case: Dictionary) -> void:
 
     var skeleton := skeletons[0]
     var expected_bones: Array = asset_case["bones"]
-    assert(skeleton.get_bone_count() == expected_bones.size(),
-        asset_case["label"] + " imported skeleton has an unexpected joint count")
+    if asset_case.get("allow_extra_bones", false):
+        assert(skeleton.get_bone_count() >= expected_bones.size(),
+            asset_case["label"] + " imported skeleton is missing skin joints")
+    else:
+        assert(skeleton.get_bone_count() == expected_bones.size(),
+            asset_case["label"] + " imported skeleton has an unexpected joint count")
     var actual_names: Array[String] = []
     for bone_index in skeleton.get_bone_count():
         actual_names.append(skeleton.get_bone_name(bone_index))
     for expected_name in expected_bones:
         assert(actual_names.has(expected_name),
             asset_case["label"] + " imported skeleton is missing joint: " + expected_name)
+    for helper_name in asset_case.get("required_helper_bones", []):
+        assert(actual_names.has(helper_name),
+            asset_case["label"] + " imported skeleton is missing helper Transform: " + helper_name)
 
     var mesh_instance := meshes[0]
     assert(mesh_instance.mesh != null,
