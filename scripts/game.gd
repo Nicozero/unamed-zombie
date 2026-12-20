@@ -916,6 +916,10 @@ func _spawn_enemy_pickups(death_position: Vector3) -> void:
 func _on_world_pickup_collected(item_type: String, item_value: int) -> void:
 	if not is_instance_valid(player) or player.is_dead:
 		return
+	_apply_pickup_reward(item_type, item_value)
+	_save_progress()
+
+func _apply_pickup_reward(item_type: String, item_value: int) -> void:
 	match item_type:
 		"hp":
 			player.health = minf(player.max_health, player.health + player.max_health * pickup_drop_manager.hp_package_ratio)
@@ -932,7 +936,6 @@ func _on_world_pickup_collected(item_type: String, item_value: int) -> void:
 			crystals += item_value
 			if is_instance_valid(hud):
 				hud.show_message("+%d CRYSTAL" % item_value)
-	_save_progress()
 
 func _on_zombie_died(reward: int, counts_as_player_kill: bool, death_position: Vector3 = Vector3.ZERO) -> void:
 	if counts_as_player_kill:
