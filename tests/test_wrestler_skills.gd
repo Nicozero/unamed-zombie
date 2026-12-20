@@ -13,6 +13,7 @@ func _initialize() -> void:
 	call_deferred("_run")
 
 func _run() -> void:
+	EnemyCatalog.load_all()
 	var boss = ZombieScript.new()
 	boss.setup("Wrestler", {"extra": {
 		"windSpeedRatio": 1.3, "windRange": 12.0, "windCDTime": 14.0,
