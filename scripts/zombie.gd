@@ -709,9 +709,8 @@ func _update_wrestler_rush(delta: float) -> bool:
 			_wrestler_rush_stage = 4
 			_wrestler_rush_elapsed = 0.0
 			velocity = Vector3.ZERO
-			if is_instance_valid(target) and global_position.distance_to(target.global_position) <= attack_range + 1.5:
-				_damage_target(attack_damage * float(_boss_config_extra.get("rushDmgRatio", 2.5)))
-			_wrestler_rush_hit = true
+			# Unity applies Rush damage through its enabled rush trigger, not a
+			# second synthetic landing hit.
 		return true
 	if _wrestler_rush_stage == 4 or _wrestler_rush_stage == 5:
 		_wrestler_rush_elapsed += delta
