@@ -603,6 +603,11 @@ func _run_runtime_check() -> void:
         push_error("Resource worker did not use the extracted Church spawn or source walk speed.")
         quit(1)
         return
+    var resource_navigation = game.map_root.get_node_or_null("RuntimeNavigationRegion")
+    if resource_navigation == null or resource_navigation.navigation_mesh == null or resource_navigation.navigation_mesh.get_polygon_count() <= 0:
+        push_error("Church resource mission did not bake a usable navigation mesh from the imported collision blockout.")
+        quit(1)
+        return
     if game.resource_pickup_marker.global_position.distance_to(Vector3(-26.68949, 0.15625, -6.6668034)) > 0.01 or game.resource_home_marker.global_position.distance_to(Vector3(29.786257, 0.10644531, 14.589769)) > 0.01:
         push_error("Resource worker pickup or delivery marker did not preserve source scene transforms.")
         quit(1)
