@@ -574,3 +574,8 @@ Converted the original Unity static meshes `weapon_medicine.asset`, `Ammo_Large.
 ## Rescue follower death gating (2026-12-20)
 
 The Unity `FollowerController.OnHit` path moves a follower into `NPCStateType.Dead` when its HP reaches zero, and `DetermineState` explicitly keeps dead followers out of the normal rescue/follow state flow. Godot's campaign interaction previously checked only that the follower node existed and was nearby, so a dead survivor could still be marked as rescued. The interaction now rejects dead followers and reports `SURVIVOR DOWN`. The campaign runtime test kills the spawned survivor, verifies rescue is rejected, respawns the test fixture, and then verifies a living survivor can still be rescued and extracted.
+
+
+## Resource worker animation-state timing (2026-12-20)
+
+The Unity `NPCTakeResState` and `NPCPutDownResState` each wait until 95% of their corresponding animation has played before calling `FinishTakeUp` or `FinishPutDown`. Both source clips (`TakeUp01` and `PutDown01`) have a one-second stop time, so the state transition occurs at 0.95 seconds. Godot's resource worker previously picked up and delivered immediately on reaching each endpoint. It now models both interaction states and their 0.95-second completion gate. Unity `WorkerController.OnHit` also excludes TakeUp and PutDown from the normal injured-state replacement; Godot now preserves those interactions when non-lethal damage is received. Regression tests cover delayed pickup/delivery and hit behavior during both states.
