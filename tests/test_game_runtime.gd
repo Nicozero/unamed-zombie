@@ -22,6 +22,10 @@ func _run_runtime_check() -> void:
         return
     DirAccess.remove_absolute(ProjectSettings.globalize_path(test_save_path))
     var game = MainScene.instantiate()
+    if not game.has_method("_ensure_runtime_navigation"):
+        push_error("Main scene script did not load; gameplay runtime test cannot continue.")
+        quit(1)
+        return
     root.add_child(game)
     await process_frame
     await process_frame
