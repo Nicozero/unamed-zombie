@@ -357,3 +357,6 @@ Regression coverage checks multi-target normal melee and charmed-versus-uncharme
 Haoke's tank state now captures the source `tank_target`, assigns it to the Godot `NavigationAgent3D`, and follows the next path position at the imported `rushSpeedRatio`. It retains the source one-unit arrival check, two-second movement timeout, and configured `tankDmgRatio`. A headless regression verifies that entering the tank state sets the agent destination to the captured target.
 
 The full Godot 4.7.2 workflow passes on commit `9b69c4c45d7b391ca561f9a104cf41c8beb9c20d`: https://github.com/Nicozero/unamed-zombie/actions/runs/50590903528.
+
+
+Haoke's tank completion now also applies the source `OnTankSkillOver` backwards/upward velocity-change impulse (`-forward * 5 + up * 7`) when the target is reached or the two-second charge window expires. A headless regression verifies both NavigationAgent destination capture and the completion impulse. Full Godot 4.7.2 CI passes on commit `8c2a3a68d4c08a46bcde6310d4d2aa323c66b7df`: https://github.com/Nicozero/unamed-zombie/actions/runs/50591013054.
