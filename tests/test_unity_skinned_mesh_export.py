@@ -1,0 +1,83 @@
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+
+from unity_skinned_mesh_export import (
+    _basis_convert, _column_major, _glb_document, _validate_glb,
+)
+
+
+class SkinnedMeshExportTests(unittest.TestCase):
+    def test_reflects_z_in_transform_basis(self):
+        source = [
+            [1.0, 0.0, 0.0, 2.0],
+            [0.0, 1.0, 0.0, 3.0],
+            [0.0, 0.0, 1.0, 4.0],
+            [0.0, 0.0, 0.0, 1.0],
+        ]
+        converted = _basis_convert(source)
+        self.assertEqual(converted[0][3], 2.0)
+        self.assertEqual(converted[1][3], 3.0)
+        self.assertEqual(converted[2][3], -4.0)
+        self.assertEqual(converted[2][2], 1.0)
+
+    def test_serializes_matrix_in_glb_column_major_order(self):
+        matrix = [[float(row * 4 + column) for column in range(4)] for row in range(4)]
+        self.assertEqual(_column_major(matrix), [
+            0.0, 4.0, 8.0, 12.0,
+            1.0, 5.0, 9.0, 13.0,
+            2.0, 6.0, 10.0, 14.0,
+            3.0, 7.0, 11.0, 15.0,
+        ])
+
+    def test_validates_skin_attributes_and_inverse_bind_matrices(self):
+        gltf = {
+            "asset": {"version": "2.0"},
+            "scene": 0,
+            "scenes": [{"nodes": [0]}],
+            "nodes": [{"children": [1, 2]}, {"mesh": 0, "skin": 0}, {"name": "Root"}],
+            "meshes": [{"primitives": [{"attributes": {
+                "POSITION": 0, "JOINTS_0": 1, "WEIGHTS_0": 2
+            }, "indices": 3, "mode": 4}]}],
+            "skins": [{"joints": [2], "skeleton": 2, "inverseBindMatrices": 4}],
+            "accessors": [
+                {"count": 3, "componentType": 5126, "type": "VEC3"},
+                {"count": 3, "componentType": 5123, "type": "VEC4"},
+                {"count": 3, "componentType": 5126, "type": "VEC4"},
+                {"count": 3, "componentType": 5123, "type": "SCALAR"},
+                {"count": 1, "componentType": 5126, "type": "MAT4"},
+            ],
+        }
+        glb = _glb_document(gltf, b"")
+        result = _validate_glb(glb, expected_vertices=3, expected_joints=1)
+        self.assertTrue(result["skin_attribute_counts_valid"])
+        self.assertTrue(result["inverse_bind_matrix_count_valid"])
+
+    def test_rejects_skin_with_wrong_joint_count(self):
+        gltf = {
+            "asset": {"version": "2.0"},
+            "scene": 0,
+            "scenes": [{"nodes": [0]}],
+            "nodes": [{"children": [1, 2]}, {"mesh": 0, "skin": 0}, {"name": "Root"}],
+            "meshes": [{"primitives": [{"attributes": {
+                "POSITION": 0, "JOINTS_0": 1, "WEIGHTS_0": 2
+            }, "indices": 3, "mode": 4}]}],
+            "skins": [{"joints": [2], "skeleton": 2, "inverseBindMatrices": 4}],
+            "accessors": [
+                {"count": 3, "componentType": 5126, "type": "VEC3"},
+                {"count": 3, "componentType": 5123, "type": "VEC4"},
+                {"count": 3, "componentType": 5126, "type": "VEC4"},
+                {"count": 3, "componentType": 5123, "type": "SCALAR"},
+                {"count": 1, "componentType": 5126, "type": "MAT4"},
+            ],
+        }
+        glb = _glb_document(gltf, b"")
+        with self.assertRaisesRegex(ValueError, "joint count"):
+            _validate_glb(glb, expected_vertices=3, expected_joints=4)
+
+
+if __name__ == "__main__":
+    unittest.main()
