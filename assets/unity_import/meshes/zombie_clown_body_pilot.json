@@ -13815,7 +13815,9 @@
     "source_pose_mismatch_preserved": false,
     "animation_root_hierarchy_preserved": false,
     "animation_compatible_root_frame": true,
-    "animation_root_parent_transform_id": "4770571368152157"
+    "animation_root_parent_transform_id": "4770571368152157",
+    "source_renderer_joint_count": 20,
+    "exported_skin_joint_count": 20
   },
   "export_pose_policy": {
     "mode": "strict_rest_pose",

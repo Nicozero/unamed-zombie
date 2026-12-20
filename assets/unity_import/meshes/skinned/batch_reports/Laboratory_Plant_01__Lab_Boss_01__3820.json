@@ -7385,7 +7385,9 @@
     "max_rest_pose_displacement_tolerance_units": 0.0001,
     "source_pose_mismatch_preserved": false,
     "animation_root_hierarchy_preserved": false,
-    "animation_compatible_root_frame": false
+    "animation_compatible_root_frame": false,
+    "source_renderer_joint_count": 8,
+    "exported_skin_joint_count": 8
   },
   "export_pose_policy": {
     "mode": "strict_rest_pose",

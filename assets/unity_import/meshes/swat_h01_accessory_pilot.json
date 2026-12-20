@@ -4856,7 +4856,9 @@
     "source_pose_mismatch_preserved": false,
     "animation_root_hierarchy_preserved": true,
     "animation_compatible_root_frame": true,
-    "animation_root_parent_transform_id": "4559906574062533"
+    "animation_root_parent_transform_id": "4559906574062533",
+    "source_renderer_joint_count": 15,
+    "exported_skin_joint_count": 59
   },
   "export_pose_policy": {
     "mode": "strict_rest_pose",
@@ -4870,13 +4872,14 @@
   "animation_hierarchy": {
     "root_transform_file_id": "4559906574062533",
     "root_transform_name": "NPCSwat",
-    "included_transform_count": 22,
-    "complete_joint_ancestry": true
+    "included_transform_count": 59,
+    "expanded_skin_joint_count": 59,
+    "complete_transform_subtree": true
   },
   "glb_validation": {
-    "glb_bytes": 20452,
+    "glb_bytes": 33528,
     "vertex_count": 114,
-    "joint_count": 15,
+    "joint_count": 59,
     "primitive_count": 1,
     "skin_attribute_counts_valid": true,
     "inverse_bind_matrix_count_valid": true
