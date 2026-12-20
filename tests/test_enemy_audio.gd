@@ -42,9 +42,17 @@ func _run() -> void:
         push_error("Unity rifle hits must play the imported body-impact sound from the enemy position.")
         quit(1)
         return
+    if not is_equal_approx(hit_player.unit_size, 3.0) or not is_equal_approx(hit_player.max_distance, 15.0):
+        push_error("BulletHitBody01 must preserve Unity's 3-to-15 metre audio falloff.")
+        quit(1)
+        return
     impact_enemy.take_weapon_damage(1.0, "baseball", 0.0, true, null)
     if hit_player.stream == null or not str(hit_player.stream.resource_path).contains("BluntHitBody01_"):
         push_error("Unity Baseball hits must play the imported blunt body-impact sound.")
+        quit(1)
+        return
+    if not is_equal_approx(hit_player.unit_size, 8.0) or not is_equal_approx(hit_player.max_distance, 30.0):
+        push_error("BluntHitBody01 must preserve Unity's 8-to-30 metre audio falloff.")
         quit(1)
         return
     impact_enemy.queue_free()
