@@ -261,6 +261,7 @@ def convert_animation(
     source_root: Path,
     output_glb: Path,
     report_path: Path,
+    allow_unbound_curves: bool = False,
 ) -> dict[str, Any]:
     source_root = source_root.expanduser().resolve()
     clip_path = clip_path.expanduser()
@@ -280,7 +281,9 @@ def convert_animation(
 
     clip_wrap_mode = metadata.get("clip_wrap_mode")
     is_looping = clip_wrap_mode == 2 or bool(metadata.get("loop_time"))
-    source_key_count = sum(len(curve["keys"]) for curve in curves)
+    for curve in curves:
+        curve["source_key_count"] = len(curve["keys"])
+    source_key_count = sum(curve["source_key_count"] for curve in curves)
     duration = metadata.get("duration")
     if duration is not None:
         for curve in curves:
@@ -299,13 +302,23 @@ def convert_animation(
     samplers = []
     time_accessors: dict[tuple[float, ...], int] = {}
     bound_paths = []
+    unbound_curves = []
+    unbound_key_count = 0
     seen_targets: set[tuple[int, str]] = set()
     interpolation_counts: dict[str, int] = {"CUBICSPLINE": 0, "LINEAR": 0}
     total_keys = 0
     for curve in curves:
         path = curve["path"]
         if path not in node_paths:
-            raise ValueError(f"Unity animation path {path!r} has no matching glTF joint node")
+            if not allow_unbound_curves:
+                raise ValueError(f"Unity animation path {path!r} has no matching glTF joint node")
+            unbound_curves.append({
+                "unity_path": path,
+                "target_path": curve["target_path"],
+                "source_key_count": curve["source_key_count"],
+            })
+            unbound_key_count += curve["source_key_count"]
+            continue
         node_index = node_paths[path]
         target_path = curve["target_path"]
         target_key = (node_index, target_path)
@@ -368,6 +381,7 @@ def convert_animation(
             "unity_start_time": metadata["start_time"],
             "unity_stop_time": metadata["stop_time"],
             "unity_events": metadata["events"],
+            "unity_unbound_curves": unbound_curves,
         },
     }
     gltf.setdefault("animations", []).append(animation)
@@ -394,8 +408,13 @@ def convert_animation(
         "event_count": metadata["event_count"],
         "events": metadata["events"],
         "track_count": len(channels),
+        "source_curve_count": len(curves),
         "source_key_count": source_key_count,
         "key_count": total_keys,
+        "unbound_curve_count": len(unbound_curves),
+        "unbound_key_count": unbound_key_count,
+        "unbound_curves": unbound_curves,
+        "allow_unbound_curves": allow_unbound_curves,
         "interpolation_counts": interpolation_counts,
         "node_path_bindings": bound_paths,
         "glb_validation": validation,
@@ -413,6 +432,7 @@ def main() -> int:
     parser.add_argument("--clip", required=True, help="Unity .anim path relative to source root")
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--report", required=True, type=Path)
+    parser.add_argument("--allow-unbound-curves", action="store_true", help="Skip curves for transforms absent from the selected prefab and record them in the report")
     args = parser.parse_args()
     result = convert_animation(
         args.mesh_glb,
@@ -420,6 +440,7 @@ def main() -> int:
         args.source_root,
         args.output,
         args.report,
+        args.allow_unbound_curves,
     )
     print(
         f"Converted Unity clip {result['clip_name']}: {result['track_count']} tracks, "
