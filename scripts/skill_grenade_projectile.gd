@@ -66,5 +66,8 @@ func explode_at(position: Vector3) -> void:
 		query.exclude = excluded
 		var hit := get_world_3d().direct_space_state.intersect_ray(query)
 		if hit.is_empty() or hit.get("collider") == enemy:
-			enemy.call("take_damage", damage, true, owner_player)
+			if enemy is ZombieEnemy:
+				enemy.take_damage(damage, true, owner_player)
+			else:
+				enemy.take_damage(damage, true)
 	queue_free()

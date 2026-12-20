@@ -74,4 +74,7 @@ func _trigger_explosion() -> void:
 		query.exclude = [get_rid()]
 		var hit := get_world_3d().direct_space_state.intersect_ray(query)
 		if hit.is_empty() or hit.get("collider") == enemy:
-			enemy.call("take_damage", explosion_damage, false, self)
+			if enemy is ZombieEnemy:
+				enemy.take_damage(explosion_damage, false, self)
+			else:
+				enemy.take_damage(explosion_damage, false)
