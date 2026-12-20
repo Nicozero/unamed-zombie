@@ -693,7 +693,7 @@ func _spawn_zombie(type_name: String, spawn_kind: String, is_boss: bool = false)
 		spawn_position = _vector3_from_data(points[randi() % points.size()])
 	else:
 		spawn_position = Vector3(cos(angle) * randf_range(19.0, 25.0), 0.0, sin(angle) * randf_range(19.0, 25.0))
-	var jitter := randf_range(1.0, 3.0)
+	var jitter := 0.0 if is_boss else randf_range(1.0, 3.0)
 	zombie.target = player
 	zombie.add_to_group("zombies")
 	if is_boss:
