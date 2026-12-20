@@ -4,6 +4,7 @@ const PlayerScript = preload("res://scripts/player.gd")
 const ZombieScript = preload("res://scripts/zombie.gd")
 const MiantuanProjectileScript = preload("res://scripts/miantuan_projectile.gd")
 const HaokeProjectileScript = preload("res://scripts/haoke_projectile.gd")
+const SharkProjectileScript = preload("res://scripts/shark_projectile.gd")
 const HudScript = preload("res://scripts/hud.gd")
 const EnemyCatalog = preload("res://scripts/enemy_catalog.gd")
 const NpcCatalog = preload("res://scripts/npc_catalog.gd")
@@ -852,6 +853,7 @@ func _spawn_zombie(type_name: String, spawn_kind: String, is_boss: bool = false)
 	zombie.summon_minions_requested.connect(_on_boss_summon_requested)
 	zombie.miantuan_projectiles_requested.connect(_on_miantuan_projectiles_requested)
 	zombie.haoke_projectile_requested.connect(_on_haoke_projectile_requested)
+	zombie.shark_missile_requested.connect(_on_shark_missile_requested)
 	if is_boss:
 		zombie.died.connect(func(_reward: int, _counts_as_player_kill: bool): _on_boss_died(0, type_name))
 	add_child(zombie)
@@ -1160,6 +1162,11 @@ func _on_player_died() -> void:
 	_save_progress()
 	if is_instance_valid(hud):
 		hud.show_message("YOU DIED — KILLS: %d" % kills)
+
+func _on_shark_missile_requested(origin: Vector3, target: Node3D, damage: float, source_boss: Node3D) -> void:
+	var projectile = SharkProjectileScript.new()
+	add_child(projectile)
+	projectile.call("setup", origin, target, 20.0, 10.0, damage, source_boss)
 
 func _on_haoke_projectile_requested(origin: Vector3, target_position: Vector3, damage: float, source_boss: Node3D) -> void:
 	var projectile = HaokeProjectileScript.new()
