@@ -252,8 +252,12 @@ def _transform_matrices(prefab_text: str) -> tuple[dict[str, list[list[float]]],
 
     for transform_id in transforms:
         global_matrix(transform_id)
-    return cache, {transform_id: names.get(record["game_object"], "")
-                   for transform_id, record in transforms.items()}
+    return (
+        cache,
+        {transform_id: names.get(record["game_object"], "")
+         for transform_id, record in transforms.items()},
+        game_object_to_transform,
+    )
 
 
 def _audit_bind_pose_matrices(
