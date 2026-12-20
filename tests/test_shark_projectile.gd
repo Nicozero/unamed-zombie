@@ -70,13 +70,13 @@ func _run() -> void:
 	var nearby_npc := DummyTarget.new()
 	nearby_npc.add_to_group("npcs")
 	root.add_child(nearby_npc)
-	nearby_npc.global_position = Vector3(2.0, 0.0, 0.0)
+	nearby_npc.global_position = Vector3(0.0, 0.0, 2.0)
 	var charmed_enemy := ZombieScript.new()
 	charmed_enemy.setup("Zombie", EnemyCatalog.get_enemy_config("Zombie"), 55.0, 9.0, 1.0, false)
 	charmed_enemy.is_charmed = true
 	charmed_enemy.add_to_group("zombies")
 	root.add_child(charmed_enemy)
-	charmed_enemy.global_position = Vector3(1.5, 0.0, 0.0)
+	charmed_enemy.global_position = Vector3(0.0, 0.0, -1.5)
 	var player_health := nearby_player.health
 	var npc_health := nearby_npc.health
 	var charmed_health := charmed_enemy.health
