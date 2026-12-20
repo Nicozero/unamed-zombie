@@ -240,11 +240,14 @@ func _process(delta: float) -> void:
 			if daily_challenge_mode and alive_zombies >= 12:
 				spawn_timer = 2.0
 				return
+			if side_quest_mode and int(active_side_quest.get("mode", 0)) == 1 and alive_zombies >= 8:
+				spawn_timer = 0.3
+				return
 			var group: Dictionary = spawn_plan[spawn_group_index]
 			var is_boss := bool(group.get("boss", false))
 			_spawn_zombie(str(group.get("type", "Zombie")), str(group.get("spawn", "grave")), is_boss)
 			spawn_group_remaining -= 1
-			spawn_timer = 1.0 if daily_challenge_mode else 0.55
+			spawn_timer = 1.0 if daily_challenge_mode else (0.2 if side_quest_mode and int(active_side_quest.get("mode", 0)) == 1 else 0.55)
 			if spawn_group_remaining <= 0:
 				spawn_group_index += 1
 				_advance_spawn_plan()
@@ -511,7 +514,7 @@ func _start_next_wave() -> void:
 				_start_resource_enemy_loop()
 			spawn_plan = []
 		else:
-			spawn_plan = EnemyCatalog.get_campaign_wave(side_quest_level, side_mode == 5)
+			spawn_plan = EnemyCatalog.get_cleaner_wave(side_quest_level) if side_mode == 1 else EnemyCatalog.get_campaign_wave(side_quest_level, side_mode == 5)
 		if side_mode == 5:
 			var side_boss := str(active_side_quest.get("boss", ""))
 			if not side_boss.is_empty() and side_boss != "0":
@@ -561,6 +564,8 @@ func _advance_spawn_plan() -> void:
 		if spawn_group_remaining > 0:
 			if daily_challenge_mode:
 				spawn_timer = 1.0 if spawn_group_index == 0 else (EnemyCatalog.crazy_daily_line_interval if daily_challenge_crazy else EnemyCatalog.daily_line_interval)
+			elif side_quest_mode and int(active_side_quest.get("mode", 0)) == 1:
+				spawn_timer = 0.2 if spawn_group_index == 0 else EnemyCatalog.normal_line_interval * 0.5
 			else:
 				spawn_timer = 0.3 if side_quest_mode and int(active_side_quest.get("mode", 0)) == 3 else 0.35
 			return
