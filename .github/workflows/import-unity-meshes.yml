@@ -78,7 +78,25 @@ jobs:
 
       - name: Export one-joint Cowboy trap mesh pilot
         run: python3 tools/unity_skinned_mesh_export.py --source-root unity-source --mesh Assets/Mesh/Skill_Cowboy_01_Broken_01.asset --renderer Assets/PrefabInstance/CowboyTrapBroken.prefab --output assets/unity_import/meshes/skinned/Cowboy_Trap_Broken_01.glb --report assets/unity_import/meshes/cowboy_trap_broken_01_pilot.json
-\n      - name: Export Cowboy trap broken piece 02\n        run: python3 tools/unity_skinned_mesh_export.py --source-root unity-source --mesh Assets/Mesh/Skill_Cowboy_01_Broken_02.asset --renderer Assets/PrefabInstance/CowboyTrapBroken.prefab --output assets/unity_import/meshes/skinned/Cowboy_Trap_Broken_02.glb --report assets/unity_import/meshes/cowboy_trap_broken_02_pilot.json\n\n      - name: Export Cowboy trap broken piece 03\n        run: python3 tools/unity_skinned_mesh_export.py --source-root unity-source --mesh Assets/Mesh/Skill_Cowboy_01_Broken_03.asset --renderer Assets/PrefabInstance/CowboyTrapBroken.prefab --output assets/unity_import/meshes/skinned/Cowboy_Trap_Broken_03.glb --report assets/unity_import/meshes/cowboy_trap_broken_03_pilot.json\n\n      - name: Export Cowboy trap broken piece 04\n        run: python3 tools/unity_skinned_mesh_export.py --source-root unity-source --mesh Assets/Mesh/Skill_Cowboy_01_Broken_04.asset --renderer Assets/PrefabInstance/CowboyTrapBroken.prefab --output assets/unity_import/meshes/skinned/Cowboy_Trap_Broken_04.glb --report assets/unity_import/meshes/cowboy_trap_broken_04_pilot.json\n\n      - name: Export Cowboy trap broken piece 05\n        run: python3 tools/unity_skinned_mesh_export.py --source-root unity-source --mesh Assets/Mesh/Skill_Cowboy_01_Broken_05.asset --renderer Assets/PrefabInstance/CowboyTrapBroken.prefab --output assets/unity_import/meshes/skinned/Cowboy_Trap_Broken_05.glb --report assets/unity_import/meshes/cowboy_trap_broken_05_pilot.json\n\n      - name: Export Cowboy trap broken piece 06\n        run: python3 tools/unity_skinned_mesh_export.py --source-root unity-source --mesh Assets/Mesh/Skill_Cowboy_01_Broken_06.asset --renderer Assets/PrefabInstance/CowboyTrapBroken.prefab --output assets/unity_import/meshes/skinned/Cowboy_Trap_Broken_06.glb --report assets/unity_import/meshes/cowboy_trap_broken_06_pilot.json\n\n      - name: Export Cowboy trap broken piece 07\n        run: python3 tools/unity_skinned_mesh_export.py --source-root unity-source --mesh Assets/Mesh/Skill_Cowboy_01_Broken_07.asset --renderer Assets/PrefabInstance/CowboyTrapBroken.prefab --output assets/unity_import/meshes/skinned/Cowboy_Trap_Broken_07.glb --report assets/unity_import/meshes/cowboy_trap_broken_07_pilot.json\n
+
+      - name: Export Cowboy trap broken piece 02
+        run: python3 tools/unity_skinned_mesh_export.py --source-root unity-source --mesh Assets/Mesh/Skill_Cowboy_01_Broken_02.asset --renderer Assets/PrefabInstance/CowboyTrapBroken.prefab --output assets/unity_import/meshes/skinned/Cowboy_Trap_Broken_02.glb --report assets/unity_import/meshes/cowboy_trap_broken_02_pilot.json
+
+      - name: Export Cowboy trap broken piece 03
+        run: python3 tools/unity_skinned_mesh_export.py --source-root unity-source --mesh Assets/Mesh/Skill_Cowboy_01_Broken_03.asset --renderer Assets/PrefabInstance/CowboyTrapBroken.prefab --output assets/unity_import/meshes/skinned/Cowboy_Trap_Broken_03.glb --report assets/unity_import/meshes/cowboy_trap_broken_03_pilot.json
+
+      - name: Export Cowboy trap broken piece 04
+        run: python3 tools/unity_skinned_mesh_export.py --source-root unity-source --mesh Assets/Mesh/Skill_Cowboy_01_Broken_04.asset --renderer Assets/PrefabInstance/CowboyTrapBroken.prefab --output assets/unity_import/meshes/skinned/Cowboy_Trap_Broken_04.glb --report assets/unity_import/meshes/cowboy_trap_broken_04_pilot.json
+
+      - name: Export Cowboy trap broken piece 05
+        run: python3 tools/unity_skinned_mesh_export.py --source-root unity-source --mesh Assets/Mesh/Skill_Cowboy_01_Broken_05.asset --renderer Assets/PrefabInstance/CowboyTrapBroken.prefab --output assets/unity_import/meshes/skinned/Cowboy_Trap_Broken_05.glb --report assets/unity_import/meshes/cowboy_trap_broken_05_pilot.json
+
+      - name: Export Cowboy trap broken piece 06
+        run: python3 tools/unity_skinned_mesh_export.py --source-root unity-source --mesh Assets/Mesh/Skill_Cowboy_01_Broken_06.asset --renderer Assets/PrefabInstance/CowboyTrapBroken.prefab --output assets/unity_import/meshes/skinned/Cowboy_Trap_Broken_06.glb --report assets/unity_import/meshes/cowboy_trap_broken_06_pilot.json
+
+      - name: Export Cowboy trap broken piece 07
+        run: python3 tools/unity_skinned_mesh_export.py --source-root unity-source --mesh Assets/Mesh/Skill_Cowboy_01_Broken_07.asset --renderer Assets/PrefabInstance/CowboyTrapBroken.prefab --output assets/unity_import/meshes/skinned/Cowboy_Trap_Broken_07.glb --report assets/unity_import/meshes/cowboy_trap_broken_07_pilot.json
+
 
 
       - name: Commit converted GLB assets and animation inventory
