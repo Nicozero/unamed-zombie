@@ -1217,12 +1217,24 @@ func _update_wrestler_rush(delta: float) -> bool:
 		_wrestler_rush_jump_velocity += Vector3.DOWN * gravity * delta
 		velocity = _wrestler_rush_jump_velocity
 		_damage_wrestler_rush_targets()
-		if _wrestler_rush_elapsed >= _wrestler_rush_jump_duration or global_position.distance_to(_wrestler_rush_jump_target) <= 1.0:
+		if _wrestler_rush_elapsed >= _wrestler_rush_jump_duration:
 			_wrestler_rush_stage = 5
 			_wrestler_rush_elapsed = 0.0
 			velocity = Vector3.ZERO
-			# Unity applies Rush damage through its enabled rush trigger, not a
-			# second synthetic landing hit.
+		elif global_position.distance_to(_wrestler_rush_jump_target) <= 1.0:
+			# Unity stops translating once the jump is almost finished, but keeps
+			# the jump timer running until its calculated duration expires.
+			_wrestler_rush_stage = 6
+			velocity = Vector3.ZERO
+		# Unity applies Rush damage through its enabled rush trigger, not a
+		# second synthetic landing hit.
+		return true
+	if _wrestler_rush_stage == 6:
+		_wrestler_rush_elapsed += delta
+		velocity = Vector3.ZERO
+		if _wrestler_rush_elapsed >= _wrestler_rush_jump_duration:
+			_wrestler_rush_stage = 5
+			_wrestler_rush_elapsed = 0.0
 		return true
 	if _wrestler_rush_stage == 5:
 		# Rush_05 is the one-second landing/recovery animation.
