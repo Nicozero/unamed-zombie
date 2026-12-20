@@ -28,6 +28,9 @@ jobs:
       - name: Test Unity legacy Animation component mapping
         run: python3 -m unittest discover -s tests -p 'test_unity_animation_component_inventory.py'
 
+      - name: Test Unity animation to glTF converter
+        run: python3 -m unittest discover -s tests -p 'test_unity_animation_to_gltf.py'
+
       - name: Test Unity skinned mesh inventory and renderer mapping
         run: python3 -m unittest discover -s tests -p 'test_unity_skinned_mesh_inventory.py'
 
