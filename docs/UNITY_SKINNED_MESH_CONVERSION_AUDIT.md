@@ -181,9 +181,23 @@ The exporters now preserve normalized vertex-colour data in addition to position
 ### Rejected bind-pose examples
 
 - `Avatar_Cowboy_H_Body_3.asset`: maximum matrix error 0.0007963515 in both `Cowboy_2.prefab` and `Cowboy_2_0.prefab`. Keep excluded pending a controlled rest-pose comparison.
-- `Avatar_Swat_H_02_0.asset`: maximum matrix error 11.4471759. Keep excluded; this is not a rounding-level discrepancy.
+- `Avatar_Swat_H_02_0.asset`: maximum matrix error `11.44717556105071`. Its source-pose-preserving GLB is generated and structurally imported in Godot; strict bind-pose matching remains false and visual acceptance is pending.
 - `Avatar_Mike_H_01_5.asset`: the humanoid prefab reference also exhibits the small approximately 0.000796 discrepancy, so it was audited but not force-exported.
 - The batch audit's three parse/rig-mapping errors remain individually unresolved.
+
+### Swat H02 source-pose export and head attachment
+
+The exact source pair is `Assets/Mesh/Avatar_Swat_H_02_0.asset` and `Assets/PrefabInstance/NPCSwat.prefab`, renderer component `137766349308368116`, mesh GUID `218c11d0768ac874299e7b399154f702`. It has 23 vertices, one joint (`Bone_Swat02_C`), and all vertices are fully weighted to that joint.
+
+The strict bind-pose comparison reports a maximum matrix error of `11.44717556105071` between the serialized inverse-bind matrix and the prefab's current Transform hierarchy. The weighted current-pose displacement audit reports a maximum of `0.9835248715603012` Unity units (RMS `0.6214305465024239`). These values remain explicit warnings; they are not relabelled as passing strict rest-pose validation.
+
+The explicit `--preserve-source-pose` export generated `assets/unity_import/meshes/skinned/Swat_H02_NPC.glb` (4,940 bytes). Its report confirms 23 vertices, one joint, one primitive, valid skin attribute counts, and one inverse-bind matrix. The serialized Unity inverse-bind matrix and source joint hierarchy are preserved. Godot 4.7.2 headless import previously passed with one `Skeleton3D`, the expected `Bone_Swat02_C` joint, one `MeshInstance3D`, a non-empty mesh surface, and an attached `Skin` resource.
+
+The renderer and joint share the following source attachment chain: `Bip01 Head -> Avatar_Swat_02_H_A_Skin -> Dummy_Swat02_All -> Dummy_Swat02_Root`. The new `Swat_H02_NPC_Accessory.tscn` preserves the three serialized local transforms below `Bip01 Head` and instances the exported GLB beneath `Dummy_Swat02_Root`. It is intended to be instanced as a child of the character's `Bip01 Head` bone. A Godot regression test checks the attachment offset, source transform scales, one-bone skeleton, mesh surface, and Skin resource; its latest CI run is pending.
+
+The NPCSwat legacy Animation component `111002194935518740` references 11 clips (Carry01/02, Damage01, Death01, Fear01, Forward01/02, Idle01, PutDown01, Take_Damage01, TakeUp01). Their curves animate the main `Bip01` hierarchy; the accessory's `Bone_Swat02_C` is parented under `Bip01 Head`, so it follows the animated head through its preserved parent chain. The separate `Idle03.anim` curve found under the other Swat prefab is not one of NPCSwat's 11 available clips and must not be mistaken for this character's animation set.
+
+Visual comparison against the original Unity NPCSwat pose, material assignment, and animation deformation remain required. The earlier `Swat02_High__Swat__137751340014896865.json` report belongs to `Assets/Mesh/Swat02_High.asset` in `Assets/PrefabInstance/Swat.prefab`; it is a separate asset.
 
 ## First serialized Unity animation conversion pilot
 
