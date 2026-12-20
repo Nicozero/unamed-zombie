@@ -1,0 +1,212 @@
+#!/usr/bin/env python3
+"""Batch-convert every resolvable Unity legacy Animation component in the source inventory."""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+from pathlib import Path
+from typing import Any
+
+from unity_animation_batch_to_gltf import convert_component_animations
+from unity_skeleton_to_gltf import (
+    _depth_from_root,
+    _identity,
+    _json_only_glb,
+)
+from unity_skinned_mesh_export import (
+    _basis_convert,
+    _matrix_inverse,
+    _matrix_multiply,
+    _matrix_to_trs,
+    _transform_parent_map,
+)
+from unity_skinned_mesh_pilot import _transform_matrices
+
+
+def _slug(value: str) -> str:
+    slug = re.sub(r"[^A-Za-z0-9_-]+", "_", value).strip("_")
+    return slug or "unnamed"
+
+
+def _component_root_id(prefab_text: str, game_object_id: str) -> str:
+    _, _, game_object_to_transform = _transform_matrices(prefab_text)
+    transform_id = game_object_to_transform.get(str(game_object_id))
+    if transform_id is None:
+        raise ValueError(f"Animation GameObject {game_object_id} has no Transform")
+    return transform_id
+
+
+def build_component_skeleton(prefab_text: str, game_object_id: str) -> dict[str, Any]:
+    """Build a path-rooted skeleton using the Animation component's own Transform."""
+    globals_by_id, names_by_id, game_object_to_transform = _transform_matrices(prefab_text)
+    root_id = game_object_to_transform.get(str(game_object_id))
+    if root_id is None:
+        raise ValueError(f"Animation GameObject {game_object_id} has no Transform")
+    parents = _transform_parent_map(prefab_text)
+    if root_id not in globals_by_id:
+        raise ValueError(f"Animation root Transform {root_id} has no global matrix")
+
+    descendants = [
+        transform_id for transform_id in parents
+        if transform_id == root_id or _is_descendant(transform_id, root_id, parents)
+    ]
+    descendants.sort(key=lambda item: (_depth_from_root(item, root_id, parents), item))
+    root_parent_id = parents.get(root_id)
+    root_parent_global = (
+        globals_by_id[root_parent_id]
+        if root_parent_id is not None and root_parent_id in globals_by_id
+        else _identity()
+    )
+    node_by_id = {transform_id: index + 1 for index, transform_id in enumerate(descendants)}
+    wrapper_t, wrapper_r, wrapper_s = _matrix_to_trs(_basis_convert(root_parent_global))
+    nodes: list[dict[str, Any]] = [{
+        "name": f"{names_by_id.get(root_id, 'AnimationRoot')}_Parent",
+        "translation": wrapper_t,
+        "rotation": wrapper_r,
+        "scale": wrapper_s,
+        "children": [node_by_id[root_id]],
+    }]
+    for transform_id in descendants:
+        parent_id = parents.get(transform_id)
+        parent_global = (
+            globals_by_id[parent_id]
+            if parent_id is not None and parent_id in globals_by_id
+            else root_parent_global
+        )
+        local = _matrix_multiply(_matrix_inverse(parent_global), globals_by_id[transform_id])
+        translation, rotation, scale = _matrix_to_trs(_basis_convert(local))
+        node: dict[str, Any] = {
+            "name": names_by_id.get(transform_id, f"Transform_{transform_id}"),
+            "translation": translation,
+            "rotation": rotation,
+            "scale": scale,
+        }
+        children = [child for child in descendants if parents.get(child) == transform_id]
+        if children:
+            node["children"] = [node_by_id[child] for child in children]
+        nodes.append(node)
+
+    return {
+        "asset": {
+            "version": "2.0",
+            "generator": "COM Zombies Unity legacy Animation component batch exporter",
+            "extras": {
+                "unityAnimationRootNode": node_by_id[root_id],
+                "unityAnimationRootTransformFileID": root_id,
+                "unityAnimationGameObjectFileID": str(game_object_id),
+                "unityTransformNodeCount": len(descendants),
+            },
+        },
+        "scene": 0,
+        "scenes": [{"nodes": [0]}],
+        "nodes": nodes,
+    }
+
+
+def _is_descendant(transform_id: str, root_id: str, parents: dict[str, str | None]) -> bool:
+    current = transform_id
+    visited: set[str] = set()
+    while current in parents and current not in visited:
+        visited.add(current)
+        parent = parents[current]
+        if parent is None:
+            return False
+        if parent == root_id:
+            return True
+        current = parent
+    if current in visited:
+        raise ValueError(f"Transform parent cycle at {current}")
+    return False
+
+
+def convert_all_components(
+    source_root: Path,
+    inventory_path: Path,
+    output_dir: Path,
+    manifest_path: Path,
+) -> dict[str, Any]:
+    source_root = source_root.expanduser().resolve()
+    inventory = json.loads(inventory_path.read_text(encoding="utf-8"))
+    output_dir.mkdir(parents=True, exist_ok=True)
+    skeleton_dir = output_dir / "_skeletons"
+    skeleton_dir.mkdir(parents=True, exist_ok=True)
+    component_results: list[dict[str, Any]] = []
+    totals = {"components_attempted": 0, "components_converted": 0,
+              "clips_attempted": 0, "clips_converted": 0, "clips_failed": 0}
+    for component in inventory.get("components", []):
+        clips = {
+            item["source"]: item for item in component.get("clip_references", [])
+            if item.get("role") == "available_clip" and item.get("source")
+        }
+        if not clips:
+            continue
+        totals["components_attempted"] += 1
+        source_asset = str(component["source_asset"])
+        game_object = str(component.get("game_object_name") or "unnamed")
+        component_id = str(component.get("component_file_id") or "unknown")
+        asset_slug = _slug(Path(source_asset).stem)
+        component_key = f"{asset_slug}_{_slug(game_object)}_{component_id}"
+        component_dir = output_dir / component_key
+        skeleton_path = skeleton_dir / f"{component_key}.glb"
+        component_manifest = component_dir / "manifest.json"
+        try:
+            prefab_text = (source_root / source_asset).read_text(encoding="utf-8", errors="replace")
+            skeleton = build_component_skeleton(prefab_text, str(component.get("game_object_file_id") or ""))
+            skeleton_path.write_bytes(_json_only_glb(skeleton))
+            result = convert_component_animations(
+                source_root, inventory_path, source_asset, game_object,
+                skeleton_path, component_dir, component_manifest,
+                allow_unbound_curves=True,
+            )
+            totals["components_converted"] += 1
+            totals["clips_attempted"] += int(result["clip_count"])
+            totals["clips_converted"] += int(result["converted_count"])
+            totals["clips_failed"] += int(result["failure_count"])
+            component_results.append({
+                "source_asset": source_asset, "game_object": game_object,
+                "component_file_id": component_id, "status": "converted",
+                "skeleton": skeleton_path.as_posix(), "manifest": component_manifest.as_posix(),
+                "clip_count": result["clip_count"], "converted_count": result["converted_count"],
+                "failure_count": result["failure_count"],
+            })
+        except Exception as error:
+            totals["clips_attempted"] += len(clips)
+            totals["clips_failed"] += len(clips)
+            component_results.append({
+                "source_asset": source_asset, "game_object": game_object,
+                "component_file_id": component_id, "status": "failed",
+                "clip_count": len(clips), "error": str(error),
+            })
+            print(f"FAILED COMPONENT {source_asset} / {game_object} ({component_id}): {error}")
+
+    manifest = {
+        "format": 1,
+        "source": "Unity legacy Animation component inventory",
+        "selection": "all components with at least one resolvable available clip",
+        **totals,
+        "components": component_results,
+    }
+    manifest_path.parent.mkdir(parents=True, exist_ok=True)
+    manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    print(
+        f"Bulk animation conversion: {totals['components_converted']}/"
+        f"{totals['components_attempted']} components; {totals['clips_converted']}/"
+        f"{totals['clips_attempted']} clips converted."
+    )
+    return manifest
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source-root", type=Path, required=True)
+    parser.add_argument("--inventory", type=Path, required=True)
+    parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--manifest", type=Path, required=True)
+    args = parser.parse_args()
+    result = convert_all_components(args.source_root, args.inventory, args.output_dir, args.manifest)
+    return 0 if result["clips_converted"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
