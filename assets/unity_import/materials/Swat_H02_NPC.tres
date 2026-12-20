@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/unity_import/Assets/Texture2D/Avatar_Swat_A_02.png" id="1_swat_albedo"]
+
+[resource]
+albedo_texture = ExtResource("1_swat_albedo")
+albedo_color = Color(0.41176468, 0.41176468, 0.41176468, 1)
+transparency = 1
