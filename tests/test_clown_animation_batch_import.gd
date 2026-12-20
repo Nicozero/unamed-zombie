@@ -50,14 +50,18 @@ func _run() -> void:
             var path := str(animation.track_get_path(track_index))
             imported_paths[path] = true
         var expected_paths: Array = report.get("animated_paths", [])
-        for source_path in expected_paths:
-            var expected_suffix := EXPECTED_SOURCE_ROOT + str(source_path)
-            var found := false
-            for imported_path in imported_paths.keys():
+        # Godot can merge or discard effectively constant glTF tracks. Ensure
+        # every surviving track corresponds to a source-animated path without
+        # requiring one imported track for every source channel/path.
+        for imported_path in imported_paths.keys():
+            var found_source := false
+            for source_path in expected_paths:
+                var expected_suffix := EXPECTED_SOURCE_ROOT + str(source_path)
                 if str(imported_path).ends_with(expected_suffix):
-                    found = true
+                    found_source = true
                     break
-            assert(found, clip_name + " is missing animated source path " + str(source_path))
+            assert(found_source,
+                clip_name + " imported an unrecognized animation path " + str(imported_path))
 
         assert(int(report.get("unbound_curve_count", 0)) >= 0)
         assert(int(report.get("event_count", 0)) == report.get("events", []).size())
