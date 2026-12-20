@@ -61,7 +61,12 @@ func _run() -> void:
         push_error("Weapon audio test must have an active channel before death cleanup.")
         quit(1)
         return
-    player._stop_weapon_audio()
+    player.health = 1.0
+    player.take_damage(5.0)
+    if not player.is_dead:
+        push_error("Lethal player damage must enter the dead state before stop-fire cleanup.")
+        quit(1)
+        return
     for channel in player._weapon_audio_players:
         if channel.playing:
             push_error("StopFire/death cleanup must stop every pooled weapon audio channel.")
