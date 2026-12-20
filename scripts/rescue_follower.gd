@@ -41,8 +41,9 @@ func setup(starting_health: float, speed: float) -> void:
 	move_speed = maxf(0.0, speed)
 
 func follow_target(target_node: Node3D, _delta: float = 0.0) -> void:
-	_follow_target = target_node
-	_navigation_refresh_timer = 0.0
+	if _follow_target != target_node:
+		_follow_target = target_node
+		_navigation_refresh_timer = 0.0
 
 func _physics_process(delta: float) -> void:
 	if is_dead or not is_instance_valid(_follow_target) or delta <= 0.0:
