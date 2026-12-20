@@ -80,13 +80,14 @@ func _initialize() -> void:
 
     var meshes: Array[MeshInstance3D] = []
     _collect_meshes(instance, meshes)
-    if meshes.size() != 5:
-        push_error("NPCSwat combined visual must contain four H01 meshes and one H02 accessory mesh")
+    if meshes.size() != 6:
+        push_error("NPCSwat combined visual must contain four H01 meshes, one H02 accessory, and the animated Arrows02 mesh")
         quit(1)
         return
 
     var h01_count := 0
     var h02_count := 0
+    var arrows_count := 0
     var h02_mesh: MeshInstance3D
     for mesh in meshes:
         if mesh.mesh == null or mesh.mesh.get_surface_count() == 0 or mesh.skin == null:
@@ -103,13 +104,31 @@ func _initialize() -> void:
         elif mesh.material_override == H02_MATERIAL:
             h02_count += 1
             h02_mesh = mesh
+        elif mesh.material_override is StandardMaterial3D and mesh.material_override.albedo_texture != null and mesh.material_override.albedo_texture.resource_path.ends_with("/Arrows_0.png"):
+            arrows_count += 1
         else:
             push_error("NPCSwat mesh is missing its original Unity material")
             quit(1)
             return
 
-    if h01_count != 4 or h02_count != 1:
+    if h01_count != 4 or h02_count != 1 or arrows_count != 1:
         push_error("NPCSwat visual material assignment counts are incorrect")
+        quit(1)
+        return
+
+    var arrows_root := instance.get_node_or_null("NPCSwat_Arrows02") as Node3D
+    if arrows_root == null:
+        push_error("NPCSwat prefab's animated Arrows02 child must be assembled")
+        quit(1)
+        return
+    var arrows_skeleton := _find_skeleton(arrows_root)
+    var arrows_player := arrows_root.find_child("AnimationPlayer", true, false) as AnimationPlayer
+    if arrows_skeleton == null or arrows_skeleton.get_bone_count() != 4:
+        push_error("NPCSwat Arrows02 must preserve its original four-joint skin")
+        quit(1)
+        return
+    if arrows_player == null or not arrows_player.has_animation("01") or arrows_player.current_animation != "01":
+        push_error("NPCSwat Arrows02 must autoplay its source animation 01")
         quit(1)
         return
 
@@ -152,7 +171,7 @@ func _initialize() -> void:
     main_skeleton.force_update_all_bone_transforms()
     await process_frame
 
-    print("PASS: NPCSwat combines four H01 meshes, plays all 11 source clips on the shared Skeleton3D, preserves both original materials, and the H02 accessory follows Bip01 Head deformation.")
+    print("PASS: NPCSwat combines four H01 meshes, the H02 accessory, and animated Arrows02; plays all 11 source clips; and preserves source material and head attachment relationships.")
     instance.free()
     quit(0)
 
