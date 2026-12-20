@@ -23,6 +23,8 @@ var attack_timer := 0.0
 var gravity := 18.0
 var is_dead := false
 var is_boss := false
+var attack_priority := "Hostage"
+var _target_refresh_timer := 0.0
 var _configured := false
 var _boss_phase_triggered := false
 var _boss_skill_timer := 0.0
@@ -48,6 +50,7 @@ func setup(type_name: String, config: Dictionary, standard_hp: float, standard_d
 	attack_range = float(config.get("attack_range", 1.2))
 	view_range = float(config.get("view_range", 20.0))
 	attack_interval = maxf(0.25, float(config.get("attack_frequency", 1.6)))
+	attack_priority = str(config.get("attack_priority", "Hostage"))
 	reward_value = int(standard_reward * float(config.get("reward_ratio", 1.0)))
 	is_boss = boss
 	_boss_config_extra = config.get("extra", {}).duplicate(true)
@@ -155,6 +158,11 @@ func _physics_process(delta: float) -> void:
 		if taunt_timer <= 0.0:
 			target = _original_target if is_instance_valid(_original_target) else get_tree().get_first_node_in_group("player")
 			_original_target = null
+	if not is_charmed and taunt_timer <= 0.0:
+		_target_refresh_timer = maxf(0.0, _target_refresh_timer - delta)
+		if _target_refresh_timer <= 0.0:
+			_select_target()
+			_target_refresh_timer = 0.5
 	if not is_instance_valid(target):
 		return
 	if _update_freeze(delta):
@@ -208,6 +216,30 @@ func _physics_process(delta: float) -> void:
 			if attack_timer <= 0.0:
 				_melee_attack()
 	move_and_slide()
+
+func _select_target() -> void:
+	var preferred_group := "npcs" if attack_priority == "Hostage" else "player"
+	var fallback_group := "player" if preferred_group == "npcs" else "npcs"
+	var selected := _nearest_live_target(preferred_group)
+	if not is_instance_valid(selected):
+		selected = _nearest_live_target(fallback_group)
+	if is_instance_valid(selected):
+		target = selected
+
+func _nearest_live_target(group_name: String) -> Node3D:
+	var nearest: Node3D
+	var best_distance := INF
+	for candidate in get_tree().get_nodes_in_group(group_name):
+		if not is_instance_valid(candidate) or not candidate is Node3D or not candidate.has_method("take_damage"):
+			continue
+		var dead_state: Variant = candidate.get("is_dead")
+		if dead_state != null and bool(dead_state):
+			continue
+		var distance: float = global_position.distance_to(candidate.global_position)
+		if distance < best_distance:
+			best_distance = distance
+			nearest = candidate
+	return nearest
 
 func _avoid_obstacles(direction: Vector3) -> Vector3:
 	if not is_inside_tree():
@@ -274,6 +306,7 @@ func _explode() -> void:
 				explosion_targets.append(enemy)
 	else:
 		explosion_targets = get_tree().get_nodes_in_group("player")
+		explosion_targets.append_array(get_tree().get_nodes_in_group("npcs"))
 		# Unity's normal Boomer also hits Enemy_Enchant_Set, not only players.
 		for enemy in get_tree().get_nodes_in_group("zombies"):
 			if enemy != self and is_instance_valid(enemy) and not enemy.is_dead and enemy.is_charmed:
