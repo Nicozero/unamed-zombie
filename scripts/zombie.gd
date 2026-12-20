@@ -820,7 +820,7 @@ func _damage_zombie_melee_targets() -> void:
 		if dead_state != null and bool(dead_state):
 			continue
 		var victim_point: Vector3 = victim.global_position + Vector3.UP * 0.8
-		if hit_origin.distance_to(victim_point) > hit_radius or not _has_clear_line_to(victim):
+		if hit_origin.distance_to(victim_point) > hit_radius:
 			continue
 		if victim is ZombieEnemy:
 			victim.take_damage(attack_damage, false)
