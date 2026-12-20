@@ -1148,6 +1148,9 @@ func take_weapon_damage(amount: float, weapon_kind: String, freeze_duration: flo
 		take_damage(amount, caused_by_player)
 		if is_dead:
 			_play_status_sound("Weap_freeze_burst01.wav")
+			# Unity ZombieController.OnIceBodyCrash breaks the ice-covered body on lethal Ice Gun hits.
+			if is_instance_valid(_freeze_break_particles):
+				_freeze_break_particles.restart()
 		else:
 			apply_freeze(freeze_duration)
 		return
@@ -1159,6 +1162,10 @@ func take_weapon_damage(amount: float, weapon_kind: String, freeze_duration: flo
 func _complete_death(reward: int, counts_as_player_kill: bool) -> void:
 	if _death_cleanup_timer > 0.0:
 		return
+	# SetState(DEAD_STATE) exits Unity's frozen state, which breaks the ice shell.
+	if _freeze_timer > 0.0:
+		_exit_frozen_state()
+	_injured_timer = 0.0
 	is_dead = true
 	_death_cleanup_timer = 3.0
 	velocity = Vector3.ZERO

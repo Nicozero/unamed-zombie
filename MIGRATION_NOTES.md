@@ -444,3 +444,18 @@ The full Godot 4.7.2 workflow passes on commit `8e4d079291b51b608c0f8289be382957
 ## Clown alternating special-attack reset parity (2026-12-20)
 
 The Unity `ClownController.DetermineNormalState` alternates into its projectile special after a melee attack, but clears `is_enter_special_attack` whenever the target is no longer inside `specailAttackRange`. The Godot reset previously lived only in the in-range movement branch, so a target that moved beyond the general view range could leave the special mode latched and receive a special projectile immediately on returning. The reset now runs before the general view-range branch, and `tests/test_clown_nurse_attacks.gd` exercises the beyond-view-range case through the physics update.
+
+
+## Enemy hit, freeze, and death state parity (2026-12-20)
+
+Audited Unity `EnemyController.OnHit`, `EnemyInjuredState`, `EnemyFrozenState`, `EnemyData.OnInjured`, `ZombieController.OnDead`, and the Freeze/FreezeBurst sound-event prefabs.
+
+- The default Unity `Damage01` clip is one second, and `EnemyInjuredState` returns to idle at 90% playback. Direct player weapon hits now use a 0.9-second movement lock; generic skill damage remains on the separate damage path. Rifle/hitscan, laser, and primary explosive weapon hits are routed through the weapon-aware damage entry point.
+- Ice Gun hits now apply damage and, if the target survives, enter the frozen state for the configured duration. The freeze timer continues even with no target, boss cooldowns continue ticking, and movement speed is restored when the state exits.
+- The source `Freeze` sound-event prefab maps to `Weap_freeze_hit01.wav`; `FreezeBurst` maps to `Weap_freeze_burst01.wav`. Both imported sounds are now played on their matching state transitions.
+- A procedural ice shell and break particles represent the source `ice_skin_obj` / `ice_body_broken_obj` until the Unity prefab and animation conversion is complete. Lethal Ice Gun hits play the freeze-burst sound and trigger the ice-break particles.
+- Death removes collision and target-group membership immediately but retains the corpse for the source three-second `ZombieController.RemoveOnTime` interval. Death/reward signals still fire immediately so mission counts and payouts do not wait for corpse cleanup.
+
+Regression checks cover non-positive damage, the default hit-reaction interval, targetless freeze expiry, freeze-hit audio, lethal/non-lethal Ice Gun behavior, frozen death exit, ice-break presentation, one-shot death events, collision/group removal, and three-second corpse cleanup.
+
+Still outstanding in this subsystem: actual Unity injury/death animation playback, Clown/Nurse randomized injury clip selection, original ice-skin/body-break meshes, chainsaw-specific injured state, blood/head/body breakup effects, and co-op attacker/hatred bookkeeping. The procedural effects and timing locks are gameplay approximations, not replacements for the original rig animation system.

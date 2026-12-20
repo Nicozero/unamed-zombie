@@ -398,6 +398,14 @@ func _run_checks() -> void:
     if not death_lifecycle_probe.is_queued_for_deletion():
         failures.append("The enemy corpse must be removed after the three-second cleanup interval.")
 
+    var frozen_death_probe = ZombieScript.new()
+    frozen_death_probe.setup("Zombie", EnemyCatalog.get_enemy_config("Zombie"), 55.0, 9.0, 10.0, false)
+    root.add_child(frozen_death_probe)
+    frozen_death_probe.apply_freeze(3.0)
+    frozen_death_probe.take_damage(frozen_death_probe.max_health)
+    if frozen_death_probe._freeze_timer > 0.0 or frozen_death_probe._freeze_shell.visible or not frozen_death_probe._freeze_break_particles.emitting:
+        failures.append("Death during the frozen state must run the source frozen-state exit and break the ice shell.")
+
     var lethal_icegun_probe = ZombieScript.new()
     lethal_icegun_probe.setup("Zombie", EnemyCatalog.get_enemy_config("Zombie"), 55.0, 9.0, 10.0, false)
     root.add_child(lethal_icegun_probe)
@@ -406,8 +414,11 @@ func _run_checks() -> void:
         failures.append("A lethal Ice Gun hit must kill without entering the frozen state.")
     if not is_instance_valid(lethal_icegun_probe._status_audio_player) or lethal_icegun_probe._status_audio_player.stream == null or not str(lethal_icegun_probe._status_audio_player.stream.resource_path).ends_with("Weap_freeze_burst01.wav"):
         failures.append("A lethal Ice Gun hit must play the imported Unity freeze-burst sound.")
+    if not lethal_icegun_probe._freeze_break_particles.emitting:
+        failures.append("A lethal Ice Gun hit must trigger the Unity ice-body-break presentation.")
 
     freeze_probe.queue_free()
+    frozen_death_probe.queue_free()
     injured_probe.queue_free()
     death_lifecycle_probe.queue_free()
     icegun_probe.queue_free()
