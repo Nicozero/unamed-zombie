@@ -42,14 +42,22 @@ func _initialize() -> void:
             push_error("NPCSwat runtime animation length must match its original Unity clip: " + str(clip_name))
             quit(1)
             return
-    if animation_player.get_animation("Carry01").loop_mode != Animation.LOOP_LINEAR or animation_player.get_animation("Forward01").loop_mode != Animation.LOOP_LINEAR:
-        push_error("NPCSwat movement clips must loop like the original Unity Run state.")
-        quit(1)
-        return
-    if animation_player.get_animation("TakeUp01").loop_mode != Animation.LOOP_NONE or animation_player.get_animation("PutDown01").loop_mode != Animation.LOOP_NONE:
-        push_error("NPCSwat resource interaction clips must clamp instead of looping.")
-        quit(1)
-        return
+    var looping_source_states: Array[StringName] = [
+        &"Carry01", &"Carry02", &"Fear01", &"Forward01", &"Forward02", &"Idle01"
+    ]
+    for clip_name in looping_source_states:
+        if animation_player.get_animation(clip_name).loop_mode != Animation.LOOP_LINEAR:
+            push_error("NPCSwat locomotion, idle, and fear states must loop like their original Unity states: " + str(clip_name))
+            quit(1)
+            return
+    var clamped_source_states: Array[StringName] = [
+        &"Damage01", &"Death01", &"PutDown01", &"Take_Damage01", &"TakeUp01"
+    ]
+    for clip_name in clamped_source_states:
+        if animation_player.get_animation(clip_name).loop_mode != Animation.LOOP_NONE:
+            push_error("NPCSwat hit, death, and resource interaction states must clamp: " + str(clip_name))
+            quit(1)
+            return
     if not instance.has_method("play_animation") or not instance.has_method("advance_animation"):
         push_error("NPCSwat combined visual must expose animation playback controls")
         quit(1)
