@@ -56,7 +56,7 @@ func _run() -> void:
             quit(1)
             return
 
-    var health_before_lock := player.health
+    var health_before_lock: float = float(player.health)
     player.rpg_shoot_lock_remaining = 0.5
     player.take_damage(10.0)
     if not is_equal_approx(player.health, health_before_lock):
