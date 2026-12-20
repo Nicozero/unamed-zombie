@@ -26,7 +26,7 @@ Mesh:
     baseVertex: 0
     firstVertex: 0
     vertexCount: 3
-  m_Shapes: {}
+  m_Shapes: {{}}
   m_IndexFormat: 0
   m_IndexBuffer: {index_bytes.hex()}
   m_Skin:{skin}
