@@ -50,6 +50,8 @@ func _run() -> void:
     var report_variant = JSON.parse_string(FileAccess.get_file_as_string(REPORT_PATH))
     assert(report_variant is Dictionary, "Clown Attack01 source report must be valid JSON")
     assert(int(report_variant.get("source_curve_count", 0)) == 78)
+    assert(int(report_variant.get("source_key_count", 0)) == 4290)
+    assert(int(report_variant.get("key_count", 0)) == 3960)
     assert(int(report_variant.get("unbound_curve_count", 0)) == 6)
     assert(int(report_variant.get("unbound_key_count", 0)) == 330)
     var unbound_paths := {}
