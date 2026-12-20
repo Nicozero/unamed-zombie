@@ -850,6 +850,7 @@ func _spawn_zombie(type_name: String, spawn_kind: String, is_boss: bool = false)
 	zombie.died.connect(_on_zombie_died)
 	zombie.summon_minions_requested.connect(_on_boss_summon_requested)
 	zombie.miantuan_projectiles_requested.connect(_on_miantuan_projectiles_requested)
+	zombie.haoke_projectile_requested.connect(_on_haoke_projectile_requested)
 	if is_boss:
 		zombie.died.connect(func(_reward: int, _counts_as_player_kill: bool): _on_boss_died(0, type_name))
 	add_child(zombie)
@@ -1158,6 +1159,11 @@ func _on_player_died() -> void:
 	_save_progress()
 	if is_instance_valid(hud):
 		hud.show_message("YOU DIED — KILLS: %d" % kills)
+
+func _on_haoke_projectile_requested(origin: Vector3, target_position: Vector3, damage: float, source_boss: Node3D) -> void:
+	var projectile = HaokeProjectileScript.new()
+	add_child(projectile)
+	projectile.call("setup", origin, target_position, 12.0, damage, 2.0, source_boss)
 
 func _on_miantuan_projectiles_requested(source_boss: Node3D, origin: Vector3, directions: Array, speed: float, lifetime: float, freeze_duration: float) -> void:
 	for direction in directions:
