@@ -529,6 +529,7 @@ func _start_next_wave() -> void:
 		if not quest.is_empty() and campaign.is_boss_mission():
 			spawn_plan.append({"type": campaign.get_boss_to_spawn(), "count": 1, "spawn": "grave", "boss": true})
 			bosses_remaining += 1
+	_ensure_runtime_navigation()
 	spawn_group_index = 0
 	spawn_group_remaining = 0
 	spawn_group_waiting = false
