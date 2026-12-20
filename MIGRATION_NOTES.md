@@ -569,3 +569,8 @@ A new Godot 4.7.2 CI test verifies all three hit offsets, the cooldown start, th
 ## Original pickup mesh conversion (2026-12-20)
 
 Converted the original Unity static meshes `weapon_medicine.asset`, `Ammo_Large.asset`, `money.asset`, and `crystal.asset` into Godot-importable OBJ meshes. The conversion preserves source vertex positions, normals, UVs, and triangle indices, and applies the Unity-to-Godot forward-axis/winding conversion. World pickups now use these original mesh shapes with simple category-tinted materials and normalized display scale; the old sphere remains only as a fallback if a mesh fails to load. The original Unity materials, textures, glow/light child objects, and pickup VFX are still outstanding. The pickup CI test now verifies all four imported meshes load with non-empty surfaces.
+
+
+## Rescue follower death gating (2026-12-20)
+
+The Unity `FollowerController.OnHit` path moves a follower into `NPCStateType.Dead` when its HP reaches zero, and `DetermineState` explicitly keeps dead followers out of the normal rescue/follow state flow. Godot's campaign interaction previously checked only that the follower node existed and was nearby, so a dead survivor could still be marked as rescued. The interaction now rejects dead followers and reports `SURVIVOR DOWN`. The campaign runtime test kills the spawned survivor, verifies rescue is rejected, respawns the test fixture, and then verifies a living survivor can still be rescued and extracted.
