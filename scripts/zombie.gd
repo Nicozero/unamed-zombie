@@ -1116,6 +1116,7 @@ func _update_wrestler_special(delta: float) -> bool:
 		if rush_ready:
 			_wrestler_rush_stage = 1
 			_wrestler_rush_elapsed = 0.0
+			_wrestler_rush_cooldown = float(_boss_config_extra.get("rushCDTime", 8.0))
 			_wrestler_rush_hit_targets.clear()
 			_play_enemy_voice("attack")
 			return true
@@ -1169,7 +1170,6 @@ func _update_wrestler_rush(delta: float) -> bool:
 			_wrestler_rush_stage = 2
 			_wrestler_rush_elapsed = 0.0
 			_wrestler_rush_hit_targets.clear()
-			_wrestler_rush_cooldown = float(_boss_config_extra.get("rushCDTime", 8.0))
 		return true
 	if _wrestler_rush_stage == 2:
 		# WrestlerController.rush_time defaults to one second; the XML rushTime field is not read by Unity.
