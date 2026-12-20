@@ -104,6 +104,8 @@ func _run() -> void:
 	shark_area.set("_shark_rush_rest_timer", 0.0)
 	shark_area.target = nearby_player
 	shark_area.attack_range = 3.0
+	shark_area.set("_shark_dive_active", false)
+	shark_area.set("_shark_missile_active", false)
 	shark_area.call("_start_boss_rush", nearby_player.global_position - shark_area.global_position, 2.5, 2.0, 8.0, 1.0, 3.0)
 	if shark_area.get("_boss_rush_target_position") != nearby_player.global_position:
 		push_error("Shark rush must lock its source rush_target position at skill entry.")
