@@ -285,9 +285,17 @@ func _run_runtime_check() -> void:
         quit(1)
         return
     game.player.global_position = game.rescue_npc.global_position
+    game.rescue_npc.take_damage(100000.0)
+    game._try_extract()
+    if game.campaign.rescue_person_found or game.hud.message_label.text != "SURVIVOR DOWN":
+        push_error("A dead follower must not be accepted as a rescued campaign survivor.")
+        quit(1)
+        return
+    game._create_rescue_npc("Mike")
+    game.player.global_position = game.rescue_npc.global_position
     game._try_extract()
     if not game.campaign.rescue_person_found:
-        push_error("Player interaction did not rescue the campaign survivor.")
+        push_error("Player interaction did not rescue the living campaign survivor.")
         quit(1)
         return
     game.wave_cleared = true
