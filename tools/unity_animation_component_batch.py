@@ -160,7 +160,7 @@ def convert_all_components(
             scoped_inventory = skeleton_dir / f"{component_key}_inventory.json"
             scoped_inventory.write_text(json.dumps({
                 "components": [component],
-            }, indent=2) + "\\n", encoding="utf-8")
+            }, indent=2) + "\n", encoding="utf-8")
             result = convert_component_animations(
                 source_root, scoped_inventory, source_asset, game_object,
                 skeleton_path, component_dir, component_manifest,
