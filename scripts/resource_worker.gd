@@ -11,7 +11,9 @@ var carrying_resource := false
 var delivered_count := 0
 var target_resource_count := 2
 var worker_state := "idle"
+var _interaction_timer := 0.0
 var _base_move_speed := 3.2
+const RESOURCE_ACTION_DURATION := 0.95
 
 func _ready() -> void:
 	super._ready()
@@ -31,13 +33,23 @@ func configure_routes(resource_node: Node3D, home_node: Node3D, mission: Node, s
 	_follow_target = resource_target
 
 func _physics_process(delta: float) -> void:
-	if _injured_timer > 0.0:
-		_update_hit_reaction(delta)
-		return
 	if is_dead or worker_state == "finished" or worker_state == "idle":
+		_interaction_timer = 0.0
 		velocity.x = 0.0
 		velocity.z = 0.0
 		move_and_slide()
+		return
+	if _interaction_timer > 0.0:
+		_interaction_timer = maxf(0.0, _interaction_timer - delta)
+		velocity.x = 0.0
+		velocity.z = 0.0
+		velocity.y = -0.1 if is_on_floor() else velocity.y
+		move_and_slide()
+		if _interaction_timer <= 0.0:
+			_finish_resource_action()
+		return
+	if _injured_timer > 0.0:
+		_update_hit_reaction(delta)
 		return
 	if carrying_resource:
 		if not is_instance_valid(home_target):
@@ -56,16 +68,28 @@ func _physics_process(delta: float) -> void:
 		_follow_target = resource_target
 		move_speed = _base_move_speed
 	super._physics_process(delta)
-	if not is_instance_valid(_follow_target):
+	if is_dead or not is_instance_valid(_follow_target):
 		return
-	var distance := global_position.distance_squared_to(_follow_target.global_position)
-	if distance < ARRIVAL_DISTANCE_SQUARED:
-		if carrying_resource:
-			_deliver_resource()
-		else:
-			carrying_resource = true
-			worker_state = "carrying"
-			move_speed = _base_move_speed * 0.5
+	if global_position.distance_squared_to(_follow_target.global_position) < ARRIVAL_DISTANCE_SQUARED:
+		worker_state = "putting_down" if carrying_resource else "taking_up"
+		_interaction_timer = RESOURCE_ACTION_DURATION
+		velocity = Vector3.ZERO
+
+func _finish_resource_action() -> void:
+	if is_dead:
+		return
+	if worker_state == "taking_up":
+		carrying_resource = true
+		worker_state = "carrying"
+		_follow_target = home_target
+		move_speed = _base_move_speed * 0.5
+	elif worker_state == "putting_down":
+		_deliver_resource()
+
+func _should_react_to_damage() -> bool:
+	# Unity WorkerController.OnHit applies damage during TakeUp/PutDown but
+	# deliberately does not replace those animation states with Injured.
+	return worker_state != "taking_up" and worker_state != "putting_down"
 
 func _deliver_resource() -> void:
 	carrying_resource = false
