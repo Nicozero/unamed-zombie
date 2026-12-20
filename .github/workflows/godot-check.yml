@@ -38,6 +38,9 @@ jobs:
       - name: Parse and import project
         run: Godot_v4.7.2-stable_linux.x86_64 --headless --path . --editor --quit
 
+      - name: Test imported-art title screen
+        run: Godot_v4.7.2-stable_linux.x86_64 --headless --path . --script res://tests/test_title_screen.gd
+
       - name: Test imported enemy and wave configuration
         run: Godot_v4.7.2-stable_linux.x86_64 --headless --path . --script res://tests/test_enemy_catalog.gd
 
