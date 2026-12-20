@@ -8,6 +8,14 @@ class MeleeDummy:
     func take_damage(amount: float) -> void:
         health = maxf(0.0, health - amount)
 
+class TargetDummy:
+    extends CharacterBody3D
+    var health := 100.0
+    var is_dead := false
+    func take_damage(amount: float) -> void:
+        health = maxf(0.0, health - amount)
+        is_dead = health <= 0.0
+
 func _initialize() -> void:
     call_deferred("_run_checks")
 
@@ -63,6 +71,54 @@ func _run_checks() -> void:
     melee_charmed_attacker.queue_free()
     melee_uncharmed_target.queue_free()
     melee_charmed_target.queue_free()
+    # EnemyController retains a valid target between its two-second checks.
+    var target_probe = ZombieScript.new()
+    target_probe.setup("Zombie", EnemyCatalog.get_enemy_config("Zombie"), 55.0, 9.0, 10.0, false)
+    target_probe.attack_priority = "Hostage"
+    root.add_child(target_probe)
+    var first_hostage = TargetDummy.new()
+    first_hostage.add_to_group("npcs")
+    root.add_child(first_hostage)
+    first_hostage.global_position = Vector3(4.0, 0.0, 0.0)
+    var second_hostage = TargetDummy.new()
+    second_hostage.add_to_group("npcs")
+    root.add_child(second_hostage)
+    second_hostage.global_position = Vector3(8.0, 0.0, 0.0)
+    target_probe._refresh_target_if_needed(0.0)
+    if target_probe.target != first_hostage:
+        failures.append("Hostage-priority enemies should initially select the nearest live NPC.")
+    second_hostage.global_position = Vector3(1.0, 0.0, 0.0)
+    target_probe._refresh_target_if_needed(1.0)
+    if target_probe.target != first_hostage:
+        failures.append("EnemyController should retain its valid target instead of switching to a newly nearer NPC.")
+    first_hostage.free()
+    target_probe._refresh_target_if_needed(1.0)
+    if target_probe.target != second_hostage:
+        failures.append("EnemyController should reacquire a replacement target after its current target is lost.")
+    target_probe.free()
+    second_hostage.free()
+
+    # Charmed enemies reacquire another uncharmed zombie after their target dies.
+    var charmed_probe = ZombieScript.new()
+    charmed_probe.setup("Zombie", EnemyCatalog.get_enemy_config("Zombie"), 55.0, 9.0, 10.0, false)
+    charmed_probe.is_charmed = true
+    root.add_child(charmed_probe)
+    var charmed_target_a = ZombieScript.new()
+    charmed_target_a.setup("Zombie", EnemyCatalog.get_enemy_config("Zombie"), 55.0, 9.0, 10.0, false)
+    charmed_target_a.add_to_group("zombies")
+    root.add_child(charmed_target_a)
+    var charmed_target_b = ZombieScript.new()
+    charmed_target_b.setup("Zombie", EnemyCatalog.get_enemy_config("Zombie"), 55.0, 9.0, 10.0, false)
+    charmed_target_b.add_to_group("zombies")
+    root.add_child(charmed_target_b)
+    charmed_probe.target = charmed_target_a
+    charmed_target_a.free()
+    charmed_probe._refresh_target_if_needed(0.0)
+    if charmed_probe.target != charmed_target_b:
+        failures.append("Charmed enemies should reacquire another uncharmed zombie when their current enemy target disappears.")
+    charmed_probe.free()
+    charmed_target_b.free()
+
     if str(EnemyCatalog.get_enemy_config("Zombie").get("attack_priority", "")) != "Hostage":
         failures.append("Zombie attack priority should import the source Hostage target priority.")
     if EnemyCatalog.enemy_configs.size() < 20:
