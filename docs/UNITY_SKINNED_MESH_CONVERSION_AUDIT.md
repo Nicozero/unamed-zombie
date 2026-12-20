@@ -227,3 +227,23 @@ For `Attack01`, two helper Transform paths referenced by the Unity clip do not e
 The Godot import tests now validate the imported animated node paths against the source report's unique non-constant path list, rather than incorrectly equating source glTF channels with Godot's optimized animation track count. They also verify the Clown clip event metadata. Runtime event-to-method-track integration is still incomplete; the events are preserved in JSON/glTF extras and are not yet driving gameplay callbacks.
 
 The Clown Animation component on `Zombie_Clown.prefab` references 14 available clips. Walk01, Attack02 and Attack01 are the first three converted. The remaining damage, death, forward and show clips are the next batch for this rig. Fresh Godot 4.7.2 import checks for the regenerated rig and all three clips are pending.
+
+
+## Clown animation batch and character-skin pilot expansion
+
+The Clown Animation component inventory contains 14 available clips. The new component-scoped batch converter has now converted all 14 with zero conversion failures. Aggregate source/output audit:
+
+- 981 source transform channels; 903 channels bound to the selected prefab.
+- 78 curves explicitly reported as unbound because their Unity Transform paths are absent from the selected prefab.
+- 831 non-constant curves and 72 constant curves across the bound channels.
+- 297 unique animated Transform paths across the 14 clips.
+- 9 Unity animation events retained in the per-clip reports and glTF extras.
+- The batch manifest records each output, source path, track/path counts, unbound curves, duration and event count.
+
+The animation converter also now writes scalar accessor min/max bounds from the actual serialized float32 values. This fixes a Godot import edge case where the JSON accessor maximum could be slightly lower than the final float32 key time, causing `Animation.track_insert_key` to reject end-of-clip keys. Godot import verification is being rerun against the regenerated 14-clip batch.
+
+The same Clown prefab references two skinned mesh assets:
+- `Zombie_Clown_H_Body.asset`: 346 vertices, 346 skin records, 20 bind poses, renderer bone order of 20 joints, root bone `Bip01`.
+- `Zombie_Clown_H_Head.asset`: 319 vertices, 319 skin records, 10 bind poses, renderer bone order of 10 joints, root bone `Bip01 Spine`.
+
+The asset workflow now audits both renderer-specific bind-pose sets and exports separate animation-compatible skinned GLB pilots. Their Godot import tests verify Skeleton3D bone sets, Skin bind counts, mesh surfaces and bind-pose audit results. These two per-mesh GLBs are not yet merged with the full 34-node Clown animation rig; the integration step must preserve the shared Transform hierarchy and both renderer-specific inverse-bind matrices rather than treating the two skin exports as independent final character scenes.
