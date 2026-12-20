@@ -16,6 +16,8 @@ on:
       - tests/test_unity_skinned_mesh_batch_audit.py
       - tools/unity_animation_inventory.py
       - tests/test_unity_animation_inventory.py
+      - tools/unity_animation_component_inventory.py
+      - tests/test_unity_animation_component_inventory.py
       - .github/workflows/import-unity-meshes.yml
   workflow_dispatch:
 
@@ -43,6 +45,9 @@ jobs:
 
       - name: Inventory serialized Unity animation clips
         run: python3 tools/unity_animation_inventory.py --source-root unity-source --output assets/unity_import/animations/animation_inventory.json
+
+      - name: Map Unity legacy Animation components to source clips
+        run: python3 tools/unity_animation_component_inventory.py --source-root unity-source --clip-inventory assets/unity_import/animations/animation_inventory.json --output assets/unity_import/animations/animation_component_inventory.json
 
       - name: Convert supported static Unity meshes to GLB
         run: python3 tools/unity_mesh_to_gltf.py --source-root unity-source --output-dir assets/unity_import/meshes
