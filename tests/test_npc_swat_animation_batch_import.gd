@@ -34,6 +34,22 @@ func _run() -> void:
             "NPCSwat animation conversion reported source clip failures: " + str(failures)):
         return
 
+    var rig_path := "res://" + str(manifest.get("skeleton_glb", ""))
+    if not _require(FileAccess.file_exists(rig_path),
+            "Missing full NPCSwat animation rig: " + rig_path):
+        return
+    var rig_scene := load(rig_path) as PackedScene
+    if not _require(rig_scene != null, "NPCSwat rig must import as PackedScene"):
+        return
+    var rig_instance := rig_scene.instantiate()
+    for required_node in ["Bip01", "Spine_00", "Spine_0", "Head_0",
+            "Avatar_Swat_02_H_A_Skin", "Dummy_Swat02_Root", "Bone_Swat02_C"]:
+        if not _require(rig_instance.find_child(required_node, true, false) != null,
+                "NPCSwat animation rig is missing source Transform " + required_node):
+            rig_instance.free()
+            return
+    rig_instance.free()
+
     var imported_count := 0
     for export_entry in exports:
         var clip_name := str(export_entry["name"])
