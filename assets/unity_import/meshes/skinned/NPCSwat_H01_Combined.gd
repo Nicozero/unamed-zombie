@@ -27,6 +27,8 @@ var _rig_root: Node3D
 var _animation_player: AnimationPlayer
 var _main_skeleton: Skeleton3D
 var _bone_nodes: Array[Node3D] = []
+var _resource_box_attachment: BoneAttachment3D
+var _resource_box: MeshInstance3D
 var _ready_success := false
 
 
@@ -217,6 +219,41 @@ func _sync_skeleton() -> void:
             continue
         var rest := _main_skeleton.get_bone_rest(bone_index)
         _main_skeleton.set_bone_pose(bone_index, rest.affine_inverse() * rig_node.transform)
+
+
+func attach_resource_box() -> bool:
+    if _main_skeleton == null or _main_skeleton.find_bone("Bip01 Prop1") < 0:
+        push_error("NPCSwat shared skeleton is missing the Unity Bip01 Prop1 hand attachment.")
+        return false
+    if is_instance_valid(_resource_box):
+        return true
+
+    _resource_box_attachment = BoneAttachment3D.new()
+    _resource_box_attachment.name = "Resource_Box_Attachment"
+    _resource_box_attachment.bone_name = "Bip01 Prop1"
+    _main_skeleton.add_child(_resource_box_attachment)
+
+    _resource_box = MeshInstance3D.new()
+    _resource_box.name = "Cube"
+    var cube_mesh := BoxMesh.new()
+    cube_mesh.size = Vector3.ONE
+    _resource_box.mesh = cube_mesh
+    _resource_box.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    _resource_box.material_override = StandardMaterial3D.new()
+    _resource_box_attachment.add_child(_resource_box)
+    return true
+
+
+func remove_resource_box() -> void:
+    if is_instance_valid(_resource_box_attachment):
+        _main_skeleton.remove_child(_resource_box_attachment)
+        _resource_box_attachment.free()
+    _resource_box_attachment = null
+    _resource_box = null
+
+
+func has_resource_box() -> bool:
+    return is_instance_valid(_resource_box)
 
 
 func _on_animation_player_finished(animation_name: StringName) -> void:
