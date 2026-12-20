@@ -324,3 +324,18 @@ The source `HaokeController.CheckHit` launches a ballistic rock at speed 12, usi
 ## Shark missile, dive, and rush parity (2026-12-20)
 
 Shark bosses now prioritize the source dive skill, then homing missile, then rush. Dive uses imported range/cooldown/speed/time/damage values and applies its radius damage at the end of the submerged charge. Missile uses the source 20-unit speed, 5-second active lifetime, 720-degree-per-second homing turn, and imported missile damage ratio; it damages player/NPC collisions and ignores enemy bodies. Rush now uses the per-variant imported speed, range/minimum range, cooldown, and damage ratio. A headless test verifies the homing missile's player collision and damage.
+
+
+## Shark and Haoke state parity follow-up (2026-12-20)
+
+A direct comparison with `SharkDiveState`, `SharkRushState`, `HaokeRushState`, `HaokeTankState`, and their controllers produced several corrections:
+
+- Boss skill cooldowns tick in the main physics path before target-null and frozen-state early returns, matching the source `Dologic` update. Regression coverage exercises the real frozen/no-target path for Haoke and Shark.
+- Shark rush now captures the source `rush_target`, follows the navigation agent toward that position, and ends on source arrival distance (less than 1 unit) or the two-second safety timeout. The source two-second rest phase is retained.
+- Shark's rush and dive area damage now includes the Scarecrow `GuardianForce` target group as well as players, NPCs, and enchanted enemies.
+- Shark missile collision now uses a 0.3-unit spherical sweep and a 0.4-unit overlap check for the locked target, rather than a zero-width ray. Its effective lifetime is capped at the source `SharkProjectile.maxLifetime` of five seconds; the controller's `life = 10` assignment does not override that class-level maximum.
+- The Scarecrow decoy is registered as a GuardianForce so boss area attacks can interact with it.
+
+Godot 4.7.2 CI passes on commit `fd8923a8ab89b45295a1a8b22e9193119ad3bac0`, including the full 28-step validation workflow: https://github.com/Nicozero/unamed-zombie/actions/runs/50589299545.
+
+The original Unity models, textures, animation clips, VFX and audio are still not imported. The destination currently remains a systems/gameplay prototype with procedural placeholder meshes; visual asset conversion is a separate outstanding stage.
