@@ -56,5 +56,38 @@ func _run() -> void:
 		push_error("Shark homing missile did not hit and damage its player target.")
 		quit(1)
 		return
+	var shark_area := ZombieScript.new()
+	shark_area.setup("Shark", {
+		"move_speed": 4.5,
+		"extra": {"rushSpeedRatio": 2.5, "diveSpeedRatio": 3.0, "diveTime": 3.0, "rushDmgRatio": 1.5, "diveDmgRatio": 1.5, "diveDmgRange": 3.0}
+	}, 100.0, 10.0, 1.0, true)
+	root.add_child(shark_area)
+	shark_area.global_position = Vector3.ZERO
+	var nearby_player := DummyTarget.new()
+	nearby_player.add_to_group("player")
+	root.add_child(nearby_player)
+	nearby_player.global_position = Vector3(1.0, 0.0, 0.0)
+	var nearby_npc := DummyTarget.new()
+	nearby_npc.add_to_group("npcs")
+	root.add_child(nearby_npc)
+	nearby_npc.global_position = Vector3(2.0, 0.0, 0.0)
+	var charmed_enemy := ZombieScript.new()
+	charmed_enemy.setup("Zombie", EnemyCatalog.get_enemy_config("Zombie"), 55.0, 9.0, 1.0, false)
+	charmed_enemy.is_charmed = true
+	charmed_enemy.add_to_group("zombies")
+	root.add_child(charmed_enemy)
+	charmed_enemy.global_position = Vector3(1.5, 0.0, 0.0)
+	var player_health := nearby_player.health
+	var npc_health := nearby_npc.health
+	var charmed_health := charmed_enemy.health
+	shark_area.call("_damage_shark_targets", 3.0, 15.0)
+	if nearby_player.health != player_health - 15.0 or nearby_npc.health != npc_health - 15.0 or charmed_enemy.health != charmed_health - 15.0:
+		push_error("Shark rush/dive area impact must hit nearby players, hostages, and charmed enemies like the source controller.")
+		quit(1)
+		return
+	nearby_player.queue_free()
+	nearby_npc.queue_free()
+	charmed_enemy.queue_free()
+	shark_area.queue_free()
 	print("Shark projectile checks passed: homing collision and direct damage.")
 	quit(0)
