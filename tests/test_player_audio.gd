@@ -56,6 +56,14 @@ func _run() -> void:
             quit(1)
             return
 
+    var health_before_lock := player.health
+    player.rpg_shoot_lock_remaining = 0.5
+    player.take_damage(10.0)
+    if not is_equal_approx(player.health, health_before_lock):
+        push_error("Unity IDLE_SHOOT_LOCK must reject incoming player damage while the RPG firing lock is active.")
+        quit(1)
+        return
+    player.rpg_shoot_lock_remaining = 0.0
     player.call("_play_weapon_sound", "ShotShotGun01_a.wav")
     if not player._weapon_audio_players.any(func(channel): return channel.playing):
         push_error("Weapon audio test must have an active channel before death cleanup.")
