@@ -378,6 +378,26 @@ func _run_checks() -> void:
     if not is_zero_approx(injured_probe._injured_timer):
         failures.append("The injured state must release movement after its 0.9-second source animation window.")
 
+    var death_lifecycle_probe = ZombieScript.new()
+    death_lifecycle_probe.setup("Zombie", EnemyCatalog.get_enemy_config("Zombie"), 55.0, 9.0, 10.0, false)
+    death_lifecycle_probe.add_to_group("zombies")
+    root.add_child(death_lifecycle_probe)
+    var death_lifecycle_events := 0
+    death_lifecycle_probe.died.connect(func(_reward: int, _player_kill: bool): death_lifecycle_events += 1)
+    death_lifecycle_probe.take_damage(death_lifecycle_probe.max_health)
+    if not death_lifecycle_probe.is_dead or not is_equal_approx(death_lifecycle_probe._death_cleanup_timer, 3.0):
+        failures.append("A defeated enemy must enter the source death lifecycle instead of being freed immediately.")
+    if death_lifecycle_probe.collision_layer != 0 or death_lifecycle_probe.is_in_group("zombies"):
+        failures.append("A defeated enemy must leave target groups and stop colliding while its death presentation remains.")
+    if death_lifecycle_events != 1:
+        failures.append("Enemy death must emit its reward/kill event exactly once.")
+    death_lifecycle_probe._physics_process(2.99)
+    if death_lifecycle_probe.is_queued_for_deletion():
+        failures.append("The enemy corpse must remain for the source three-second cleanup interval.")
+    death_lifecycle_probe._physics_process(0.02)
+    if not death_lifecycle_probe.is_queued_for_deletion():
+        failures.append("The enemy corpse must be removed after the three-second cleanup interval.")
+
     var lethal_icegun_probe = ZombieScript.new()
     lethal_icegun_probe.setup("Zombie", EnemyCatalog.get_enemy_config("Zombie"), 55.0, 9.0, 10.0, false)
     root.add_child(lethal_icegun_probe)
@@ -389,6 +409,7 @@ func _run_checks() -> void:
 
     freeze_probe.queue_free()
     injured_probe.queue_free()
+    death_lifecycle_probe.queue_free()
     icegun_probe.queue_free()
     lethal_icegun_probe.queue_free()
 
