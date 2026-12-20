@@ -65,8 +65,12 @@ func _run() -> void:
 	clown.call("_start_clown_attack", "Attack01")
 	var clown_visual = clown.get("_clown_visual")
 	clown_visual.advance_animation(1.6)
-	if clown_projectiles.size() != 1 or bool(clown.get("_clown_is_firing")):
-		push_error("Clown Attack01 animation events must fire one projectile and clear is_firing.")
+	if clown_projectiles.size() != 1:
+		push_error("Clown Attack01 OnAttack event fired " + str(clown_projectiles.size()) + " projectiles; expected exactly one. Current animation: " + str(clown_visual.get_current_animation()))
+		quit(1)
+		return
+	if bool(clown.get("_clown_is_firing")):
+		push_error("Clown Attack01 OnAttackAfter event did not clear is_firing after 1.6 seconds.")
 		quit(1)
 		return
 	clown_visual.advance_animation(1.0)
