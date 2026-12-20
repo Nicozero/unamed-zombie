@@ -1,0 +1,67 @@
+extends SceneTree
+
+const PlayerScript = preload("res://scripts/player.gd")
+
+func _initialize() -> void:
+    call_deferred("_run")
+
+func _run() -> void:
+    var player = PlayerScript.new()
+    root.add_child(player)
+
+    if player._weapon_audio_players.size() != 4:
+        push_error("Player must create a four-channel 3D weapon audio pool.")
+        quit(1)
+        return
+
+    var fire_sounds := {
+        "Rifle": "ShotRifle01_a.wav",
+        "ShotGun": "ShotShotGun01_a.wav",
+        "Pistol": "ShotPistol01_a.wav",
+        "Gatlin": "ShotGatlin02.wav",
+        "RPG": "ShotRPG01_a.wav",
+        "IonCannon": "ShotIonGun01_a.wav",
+        "IceGun": "ShotCryoGun01_a.wav",
+        "Laser": "ShotLaserGun01.wav",
+        "Grenade": "ShotGrenade01_a.wav",
+    }
+    for weapon_kind in fire_sounds:
+        player.weapon_type = weapon_kind
+        var sound_file: String = player.call("_get_weapon_fire_sound")
+        if sound_file != fire_sounds[weapon_kind]:
+            push_error("Weapon fire sound mapping is incorrect for %s." % weapon_kind)
+            quit(1)
+            return
+        if not ResourceLoader.exists("res://assets/unity_import/Assets/AudioClip/%s" % sound_file):
+            push_error("Imported weapon sound is missing: %s." % sound_file)
+            quit(1)
+            return
+
+    var reload_sounds := {
+        "Rifle": "ReloadRifle01.wav",
+        "ShotGun": "ReloadShotGun01.wav",
+        "RPG": "ReloadRPG01.wav",
+        "Laser": "ReloadLaserGun01.wav",
+        "Grenade": "ReloadGrenade01.wav",
+    }
+    for weapon_kind in reload_sounds:
+        player.weapon_type = weapon_kind
+        var sound_file: String = player.call("_get_weapon_reload_sound")
+        if sound_file != reload_sounds[weapon_kind]:
+            push_error("Weapon reload sound mapping is incorrect for %s." % weapon_kind)
+            quit(1)
+            return
+        if not ResourceLoader.exists("res://assets/unity_import/Assets/AudioClip/%s" % sound_file):
+            push_error("Imported reload sound is missing: %s." % sound_file)
+            quit(1)
+            return
+
+    player.call("_play_weapon_sound", "ShotRifle01_a.wav")
+    if player._weapon_audio_players[0].stream == null:
+        push_error("Player audio pool must load and assign the imported weapon sound.")
+        quit(1)
+        return
+
+    print("Player audio checks passed: imported weapon and reload sounds.")
+    player.queue_free()
+    quit(0)
