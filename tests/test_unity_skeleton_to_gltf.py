@@ -174,6 +174,24 @@ AnimationClip:
         tangentMode: 0
         weightedMode: 0
     path: Bip01/NotThere
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: {x: 0, y: 0, z: 0}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
+        tangentMode: 0
+        weightedMode: 0
+      - serializedVersion: 3
+        time: 1
+        value: {x: 0, y: 0, z: 0}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
+        tangentMode: 0
+        weightedMode: 0
+    path: Bip01/Bip01 Footsteps
   m_ScaleCurves: []
   m_FloatCurves: []
   m_PPtrCurves: []
@@ -217,11 +235,13 @@ AnimationClip:
                 root / "animation.json",
                 allow_unbound_curves=True,
             )
-            self.assertEqual(report["track_count"], 1)
-            self.assertEqual(report["source_curve_count"], 2)
+            self.assertEqual(report["track_count"], 2)
+            self.assertEqual(report["source_curve_count"], 3)
             self.assertEqual(report["unbound_curve_count"], 1)
             self.assertEqual(report["unbound_key_count"], 2)
-            self.assertEqual(report["key_count"], 2)
+            self.assertEqual(report["key_count"], 4)
+            self.assertEqual(report["constant_curve_count"], 1)
+            self.assertEqual(report["animated_curve_count"], 1)
             self.assertEqual(report["glb_validation"]["has_skin"], False)
             self.assertTrue(animated_glb.is_file())
             animated_document = read_glb(animated_glb)
