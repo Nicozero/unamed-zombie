@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
 from unity_skinned_mesh_pilot import (
-    _audit_bind_pose_matrices, _decode_streams, _matrix_inverse, _matrix_multiply, _parse_bind_poses, _parse_skin, _trs_matrix,
+    _audit_bind_pose_matrices, _audit_rest_pose_deformation, _decode_streams, _matrix_inverse, _matrix_multiply, _parse_bind_poses, _parse_skin, _trs_matrix,
 )
 
 
@@ -220,6 +220,35 @@ SkinnedMeshRenderer:
         for row in range(4):
             for column in range(4):
                 self.assertAlmostEqual(identity[row][column], 1.0 if row == column else 0.0, places=7)
+
+    def test_audits_weighted_rest_pose_vertex_displacement(self):
+        identity = [
+            [1.0, 0.0, 0.0, 0.0],
+            [0.0, 1.0, 0.0, 0.0],
+            [0.0, 0.0, 1.0, 0.0],
+            [0.0, 0.0, 0.0, 1.0],
+        ]
+        skin = {
+            "weights": [[1.0, 0.0, 0.0, 0.0], [1.0, 0.0, 0.0, 0.0]],
+            "joint_indices": [[0, 0, 0, 0], [0, 0, 0, 0]],
+        }
+        exact = _audit_rest_pose_deformation(
+            [[0.0, 0.0, 0.0], [1.0, 2.0, 3.0]],
+            skin, [[value for row in identity for value in row]],
+            [identity], identity,
+        )
+        self.assertAlmostEqual(exact["max_displacement_units"], 0.0, places=8)
+        self.assertAlmostEqual(exact["rms_displacement_units"], 0.0, places=8)
+
+        offset_bind_pose = [row[:] for row in identity]
+        offset_bind_pose[0][3] = 0.001
+        offset = _audit_rest_pose_deformation(
+            [[0.0, 0.0, 0.0], [1.0, 2.0, 3.0]],
+            skin, [[value for row in offset_bind_pose for value in row]],
+            [identity], identity,
+        )
+        self.assertAlmostEqual(offset["max_displacement_units"], 0.001, places=7)
+        self.assertEqual(offset["max_displacement_vertex"], 0)
 
     def test_parses_all_sixteen_bind_pose_fields_including_e00(self):
         fields = "\n".join(
