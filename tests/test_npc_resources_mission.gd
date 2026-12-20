@@ -95,6 +95,15 @@ func _run() -> void:
 		push_error("The carried resource Cube must preserve the source unit size and identity local transform.")
 		quit(1)
 		return
+	var cube_material := resource_box_mesh.material_override as StandardMaterial3D
+	if cube_material == null or cube_material.albedo_texture == null or not cube_material.albedo_texture.resource_path.ends_with("/Box_02.png"):
+		push_error("The carried resource Cube must use the original Unity Box_02 texture material.")
+		quit(1)
+		return
+	if not cube_material.albedo_color.is_equal_approx(Color(0.60294116, 0.60294116, 0.60294116, 1.0)):
+		push_error("The carried resource Cube must preserve the original Box_02 material tint.")
+		quit(1)
+		return
 	worker.take_damage(10.0)
 	if worker._injured_timer > 0.0 or worker.worker_state != "taking_up":
 		push_error("Damage during TakeUp must not replace the source resource interaction state with Injured.")
