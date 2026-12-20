@@ -548,3 +548,10 @@ The Unity `FollowerController.OnHit` path has a 50/50 choice between the NPC inj
 ## Enemy repeated-hit injury-state parity (2026-12-20)
 
 A review of Unity `EnemyController.OnHit` and `EnemyInjuredState` found that additional hits while already injured update damage, hatred, and the last-hit time but do not re-enter `INJURED_STATE`; the current Damage01 animation continues rather than restarting. Godot now only starts its 0.9-second injury lock when the enemy is not already in that state. Regression coverage advances the first reaction, applies another hit, and verifies the remaining timer is preserved.
+
+
+## Enemy pickup drop and collection loop (2026-12-20)
+
+Unity `EnemyController.OnDead` calls the pickup manager for HP and primary-ammo drops on player-attributed kills; Endless adds crystal and gold rolls. The source drop chances are 0.5% HP, 0.75% ammo, 1% crystal, and 1.25% gold, with ammo chance halved in Endless. `GameItemController` heals by twice max HP (clamped to max), adds the current weapon's configured bullet package, grants 2,500 cash for Gold, and one crystal for Crystal.
+
+Godot now rolls those source chances when a player kills an enemy, spawns collectible 3D pickup areas at the corpse position, and applies the matching health/ammo/cash/crystal reward when the player collects one. Charmed/enemy-caused deaths and Boomer self-destruction do not generate player drops. Pickup objects are removed after one collection. The source Unity item meshes and add-item VFX remain unconverted; these are functional placeholder pickups. A new CI test verifies default and Endless probabilities, forced item-roll coverage, and one-shot collection.
