@@ -15,6 +15,7 @@ var _base_move_speed := 3.2
 
 func _ready() -> void:
 	super._ready()
+	fear_on_hit = false
 	add_to_group("npcs")
 
 func configure_routes(resource_node: Node3D, home_node: Node3D, mission: Node, starting_health: float, speed: float, target_count: int = 2) -> void:
@@ -31,7 +32,7 @@ func configure_routes(resource_node: Node3D, home_node: Node3D, mission: Node, s
 
 func _physics_process(delta: float) -> void:
 	if _injured_timer > 0.0:
-		_update_injury(delta)
+		_update_hit_reaction(delta)
 		return
 	if is_dead or worker_state == "finished" or worker_state == "idle":
 		velocity.x = 0.0
