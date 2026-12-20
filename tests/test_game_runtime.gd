@@ -660,8 +660,11 @@ func _run_runtime_check() -> void:
         var home_end := NavigationServer3D.map_get_closest_point(route_map, route_home)
         var pickup_path: PackedVector3Array = NavigationServer3D.map_get_path(route_map, pickup_start, pickup_end, true)
         var home_path: PackedVector3Array = NavigationServer3D.map_get_path(route_map, pickup_end, home_end, true)
-        if pickup_path.size() < 2 or home_path.size() < 2:
-            push_error("%s resource route is not connected. pickup=%d home=%d start_delta=%s pickup_delta=%s home_delta=%s" % [resource_scene, pickup_path.size(), home_path.size(), pickup_start.distance_to(route_start), pickup_end.distance_to(route_pickup), home_end.distance_to(route_home)])
+        var start_snap_error := pickup_start.distance_to(route_start)
+        var pickup_snap_error := pickup_end.distance_to(route_pickup)
+        var home_snap_error := home_end.distance_to(route_home)
+        if pickup_path.size() < 2 or home_path.size() < 2 or start_snap_error > 1.0 or pickup_snap_error > 1.0 or home_snap_error > 1.0:
+            push_error("%s resource route is not connected to its actual anchors. pickup=%d home=%d start_delta=%s pickup_delta=%s home_delta=%s" % [resource_scene, pickup_path.size(), home_path.size(), start_snap_error, pickup_snap_error, home_snap_error])
             quit(1)
             return
     if game.resource_pickup_marker.global_position.distance_to(Vector3(-26.68949, 0.15625, -6.6668034)) > 0.01 or game.resource_home_marker.global_position.distance_to(Vector3(29.786257, 0.10644531, 14.589769)) > 0.01:
