@@ -1,10 +1,8 @@
 name: Godot 4.7.2 headless checks
 
+# Run the full validation suite manually at the end of a development batch.
+# Do not launch a 56-step CI run for every incremental commit.
 on:
-  push:
-    branches: [godot-4.7.2-port]
-  pull_request:
-    branches: [godot-4.7.2-port]
   workflow_dispatch:
 
 concurrency:
