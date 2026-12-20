@@ -229,12 +229,27 @@ func advance_animation(delta: float) -> void:
 func _sync_skeleton() -> void:
     if _main_skeleton == null or _bone_nodes.size() != _main_skeleton.get_bone_count():
         return
+
+    # The Unity rig contains helper Transforms between several skinned joints
+    # (for example Spine_00/Spine_0 and Head_0). A Skeleton3D bone's local
+    # transform is relative to its parent bone, not its immediate source
+    # Transform parent. Resolve the full animated hierarchy before deriving
+    # the local pose or those helper transforms are silently discarded.
+    var skeleton_inverse := _main_skeleton.global_transform.affine_inverse()
     for bone_index in _main_skeleton.get_bone_count():
         var rig_node := _bone_nodes[bone_index]
         if rig_node == null:
             continue
+
+        var parent_bone := _main_skeleton.get_bone_parent(bone_index)
+        var rig_local: Transform3D
+        if parent_bone >= 0 and parent_bone < _bone_nodes.size() and _bone_nodes[parent_bone] != null:
+            rig_local = _bone_nodes[parent_bone].global_transform.affine_inverse() * rig_node.global_transform
+        else:
+            rig_local = skeleton_inverse * rig_node.global_transform
+
         var rest := _main_skeleton.get_bone_rest(bone_index)
-        _main_skeleton.set_bone_pose(bone_index, rest.affine_inverse() * rig_node.transform)
+        _main_skeleton.set_bone_pose(bone_index, rest.affine_inverse() * rig_local)
 
 
 func attach_resource_box() -> bool:
