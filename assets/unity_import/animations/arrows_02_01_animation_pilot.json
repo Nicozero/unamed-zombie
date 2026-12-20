@@ -16,6 +16,11 @@
   "unbound_key_count": 0,
   "constant_curve_count": 10,
   "animated_curve_count": 2,
+  "animated_path_count": 2,
+  "animated_paths": [
+    "Dummy_Root/Bone_Move01",
+    "Dummy_Root/Bone_Move01/Dummy_Rotate"
+  ],
   "unbound_curves": [],
   "allow_unbound_curves": false,
   "interpolation_counts": {
