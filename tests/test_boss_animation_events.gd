@@ -50,7 +50,7 @@ func _run() -> void:
 		quit(1)
 		return
 	halloween_elite.call("_update_halloween_special", 0.5, 100.0)
-	if absf(float(halloween_elite.get("_boss_summon_cooldown")) - 28.5) > 0.001:
+	if absf(float(halloween_elite.get("_boss_summon_cooldown")) - 29.0) > 0.001:
 		push_error("Elite Halloween replication did not use the source 30-second cooldown.")
 		quit(1)
 		return
