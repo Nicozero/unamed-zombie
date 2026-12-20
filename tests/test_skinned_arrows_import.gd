@@ -225,6 +225,7 @@ func _test_swat_h02_attachment() -> void:
     var packed := load(path) as PackedScene
     assert(packed != null, "Swat H02 accessory attachment scene must load")
     var instance := packed.instantiate()
+    root.add_child(instance)
 
     assert(instance.name == "Avatar_Swat_02_H_A_Skin")
     assert(instance.position.is_equal_approx(Vector3(0.89126015, 0.0061035, -0.0002860589)),
@@ -249,6 +250,10 @@ func _test_swat_h02_attachment() -> void:
     assert(skeletons[0].get_bone_name(0) == "Bone_Swat02_C")
     assert(meshes.size() == 1 and meshes[0].mesh != null)
     assert(meshes[0].mesh.get_surface_count() > 0 and meshes[0].skin != null)
+    var swat_material := meshes[0].material_override as StandardMaterial3D
+    assert(swat_material != null, "Swat H02 source material must be assigned")
+    assert(swat_material.albedo_texture != null, "Swat H02 original albedo texture must be loaded")
+    assert(swat_material.albedo_color.is_equal_approx(Color(0.41176468, 0.41176468, 0.41176468, 1.0)))
 
-    print("PASS: Swat H02 accessory preserves the Bip01 Head attachment transform chain and imports its one-bone skinned mesh.")
+    print("PASS: Swat H02 accessory preserves its head attachment transforms, one-bone skin, and original material texture.")
     instance.free()
