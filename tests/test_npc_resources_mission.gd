@@ -61,6 +61,10 @@ func _run() -> void:
 		push_error("ResourceWorker must start with the source Forward01 animation.")
 		quit(1)
 		return
+	if _worker_has_resource_box(worker):
+		push_error("ResourceWorker must not create the source cube before pickup starts.")
+		quit(1)
+		return
 	worker.global_position = resource_node.global_position
 	worker._physics_process(0.01)
 	var take_up_duration := _worker_animation_length(worker, "TakeUp01") * 0.95
@@ -70,6 +74,10 @@ func _run() -> void:
 		return
 	if _worker_animation(worker) != "TakeUp01":
 		push_error("ResourceWorker must play TakeUp01 during resource pickup.")
+		quit(1)
+		return
+	if not _worker_has_resource_box(worker):
+		push_error("ResourceWorker must attach the source Cube prefab equivalent to Bip01 Prop1 at pickup start.")
 		quit(1)
 		return
 	worker.take_damage(10.0)
@@ -109,6 +117,10 @@ func _run() -> void:
 		quit(1)
 		return
 	worker._physics_process(put_down_duration + 0.01)
+	if _worker_has_resource_box(worker):
+		push_error("ResourceWorker must remove the carried cube after PutDown reaches 95%.")
+		quit(1)
+		return
 	var staggered_worker := ResourceWorker.new()
 	root.add_child(staggered_worker)
 	staggered_worker.configure_routes(resource_node, home_node, mission, 400.0, float(worker_config.move_speed), 2)
@@ -151,6 +163,10 @@ func _run() -> void:
 	worker.global_position = resource_node.global_position
 	worker._physics_process(0.01)
 	worker._physics_process(take_up_duration + 0.01)
+	if not _worker_has_resource_box(worker):
+		push_error("ResourceWorker must recreate the source cube on its second pickup.")
+		quit(1)
+		return
 	if not worker.carrying_resource:
 		push_error("Worker second resource pickup did not complete its TakeUp animation state.")
 		quit(1)
@@ -158,6 +174,10 @@ func _run() -> void:
 	worker.global_position = home_node.global_position
 	worker._physics_process(0.01)
 	worker._physics_process(put_down_duration + 0.01)
+	if _worker_has_resource_box(worker):
+		push_error("ResourceWorker must remove the carried cube after the final PutDown.")
+		quit(1)
+		return
 	if mission.current_resources != 2 or not mission.is_finished or worker.worker_state != "finished":
 		push_error("Worker second PutDown animation did not finish the resource mission.")
 		quit(1)
@@ -173,6 +193,11 @@ func _run() -> void:
 func _worker_animation(worker: ResourceWorker) -> String:
 	var player := worker.find_child("AnimationPlayer", true, false) as AnimationPlayer
 	return str(player.current_animation) if player != null else ""
+
+
+func _worker_has_resource_box(worker: ResourceWorker) -> bool:
+	var visual := worker.get_node_or_null("NPCSwatVisual") as Node3D
+	return bool(visual.call("has_resource_box")) if visual != null and visual.has_method("has_resource_box") else false
 
 
 func _worker_animation_length(worker: ResourceWorker, animation_name: StringName) -> float:
