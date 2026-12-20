@@ -623,6 +623,20 @@ func _run_runtime_check() -> void:
         push_error("Church worker path query failed. polygons=%d map_iteration=%d waited_frames=%d start_error=%s target_error=%s start=%s target=%s" % [resource_navigation.navigation_mesh.get_polygon_count(), NavigationServer3D.map_get_iteration_id(church_nav_map), navigation_sync_wait, closest_worker_start.distance_to(game.resource_worker.global_position), closest_worker_target.distance_to(game.resource_pickup_marker.global_position), closest_worker_start, closest_worker_target])
         quit(1)
         return
+    var nav_zombie = ZombieScript.new()
+    nav_zombie.setup("Zombie", EnemyCatalog.get_enemy_config("Zombie"), 55.0, 9.0, 10.0, false)
+    nav_zombie.is_charmed = true
+    nav_zombie.target = game.resource_pickup_marker
+    game.add_child(nav_zombie)
+    nav_zombie.global_position = game.resource_worker.global_position + Vector3(2.0, 0.0, 0.0)
+    await physics_frame
+    await physics_frame
+    var zombie_navigation_path: PackedVector3Array = nav_zombie.get_node("NavigationAgent").get_current_navigation_path()
+    if zombie_navigation_path.size() < 2:
+        push_error("Enemy ControllerNavPath port did not produce a NavigationAgent path on the baked Church map.")
+        quit(1)
+        return
+    nav_zombie.queue_free()
     if game.resource_pickup_marker.global_position.distance_to(Vector3(-26.68949, 0.15625, -6.6668034)) > 0.01 or game.resource_home_marker.global_position.distance_to(Vector3(29.786257, 0.10644531, 14.589769)) > 0.01:
         push_error("Resource worker pickup or delivery marker did not preserve source scene transforms.")
         quit(1)
