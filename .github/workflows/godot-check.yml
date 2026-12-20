@@ -48,6 +48,8 @@ jobs:
         run: Godot_v4.7.2-stable_linux.x86_64 --headless --path . --script res://tests/test_crow_rush.gd
       - name: Test Clown and Nurse ranged attacks
         run: Godot_v4.7.2-stable_linux.x86_64 --headless --path . --script res://tests/test_clown_nurse_attacks.gd
+      - name: Test FatCook combo behavior
+        run: Godot_v4.7.2-stable_linux.x86_64 --headless --path . --script res://tests/test_fatcook_combo.gd
 
       - name: Test Miantuan projectile collision
         run: Godot_v4.7.2-stable_linux.x86_64 --headless --path . --script res://tests/test_miantuan_projectile.gd
