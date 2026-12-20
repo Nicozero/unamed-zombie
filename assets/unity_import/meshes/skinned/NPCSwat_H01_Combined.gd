@@ -37,7 +37,7 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-    if _ready_success:
+    if _ready_success and _animation_player != null and _animation_player.is_playing():
         advance_animation(delta)
 
 
@@ -191,7 +191,7 @@ func play_animation(animation_name: StringName, custom_blend: float = 0.12,
 
 
 func advance_animation(delta: float) -> void:
-    if _animation_player == null:
+    if _animation_player == null or not _animation_player.is_playing():
         return
     _animation_player.advance(delta)
     _sync_skeleton()
