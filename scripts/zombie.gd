@@ -72,7 +72,7 @@ var _wrestler_bellow_cooldown := 0.0
 var _wrestler_rush_cooldown := 0.0
 var _wrestler_rush_stage := 0
 var _wrestler_rush_elapsed := 0.0
-var _wrestler_rush_hit := false
+var _wrestler_rush_hit_targets: Dictionary = {}
 var _wrestler_rush_jump_target := Vector3.ZERO
 var _wrestler_rush_jump_velocity := Vector3.ZERO
 var _wrestler_rush_jump_duration := 0.0
@@ -629,7 +629,7 @@ func _update_wrestler_special(delta: float) -> bool:
 		if rush_ready:
 			_wrestler_rush_stage = 1
 			_wrestler_rush_elapsed = 0.0
-			_wrestler_rush_hit = false
+			_wrestler_rush_hit_targets.clear()
 			return true
 		if not rush_ready and _wrestler_wind_cooldown <= 0.0 and distance <= float(_boss_config_extra.get("windRange", 12.0)) and _has_clear_target_line():
 			_wrestler_skill = "wind"
@@ -679,7 +679,7 @@ func _update_wrestler_rush(delta: float) -> bool:
 		if _wrestler_rush_elapsed >= 0.9:
 			_wrestler_rush_stage = 2
 			_wrestler_rush_elapsed = 0.0
-			_wrestler_rush_hit = false
+			_wrestler_rush_hit_targets.clear()
 			_wrestler_rush_cooldown = float(_boss_config_extra.get("rushCDTime", 8.0))
 		return true
 	if _wrestler_rush_stage == 2:
@@ -704,14 +704,13 @@ func _update_wrestler_rush(delta: float) -> bool:
 			var direction := offset.normalized()
 			velocity.x = direction.x * move_speed * rush_speed
 			velocity.z = direction.z * move_speed * rush_speed
-			if not _wrestler_rush_hit and distance <= attack_range + 0.6:
-				_damage_target(attack_damage * float(_boss_config_extra.get("rushDmgRatio", 2.5)))
-				_wrestler_rush_hit = true
+		_damage_wrestler_rush_targets()
 		return true
 	if _wrestler_rush_stage == 3:
 		# Unity plays Rush_03 to completion before starting the ballistic jump.
 		_wrestler_rush_elapsed += delta
 		velocity = Vector3.ZERO
+		_damage_wrestler_rush_targets()
 		if _wrestler_rush_elapsed >= 1.0:
 			var jump_vector := _wrestler_rush_jump_target - global_position
 			var jump_distance := maxf(0.1, jump_vector.length() - 1.0)
@@ -724,6 +723,7 @@ func _update_wrestler_rush(delta: float) -> bool:
 		_wrestler_rush_elapsed += delta
 		_wrestler_rush_jump_velocity += Vector3.DOWN * gravity * delta
 		velocity = _wrestler_rush_jump_velocity
+		_damage_wrestler_rush_targets()
 		if _wrestler_rush_elapsed >= _wrestler_rush_jump_duration or global_position.distance_to(_wrestler_rush_jump_target) <= 1.0:
 			_wrestler_rush_stage = 5
 			_wrestler_rush_elapsed = 0.0
@@ -741,6 +741,27 @@ func _update_wrestler_rush(delta: float) -> bool:
 			attack_timer = attack_interval
 		return true
 	return false
+
+func _damage_wrestler_rush_targets() -> void:
+	# Unity's Dummy01 is a radius-2 trigger centered one unit above the boss.
+	# It remains enabled for the complete Rush state and hits players/NPCs on entry.
+	var trigger_center := global_position + Vector3.UP
+	var damage := attack_damage * float(_boss_config_extra.get("rushDmgRatio", 2.5))
+	for group_name in ["player", "npcs"]:
+		for candidate in get_tree().get_nodes_in_group(group_name):
+			if not candidate is Node3D or not candidate.has_method("take_damage"):
+				continue
+			var instance_id := candidate.get_instance_id()
+			if _wrestler_rush_hit_targets.has(instance_id):
+				continue
+			var candidate_center: Vector3 = candidate.global_position + Vector3.UP
+			if trigger_center.distance_to(candidate_center) > 2.0:
+				continue
+			_wrestler_rush_hit_targets[instance_id] = true
+			if candidate is ZombieEnemy:
+				candidate.take_damage(damage, false)
+			else:
+				candidate.take_damage(damage)
 
 func _damage_wrestler_skill_targets(radius: float, damage: float) -> void:
 	var victims: Array[Node] = []
