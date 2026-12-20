@@ -564,3 +564,8 @@ Mapped the actual `Zombie.prefab` Animation component GUIDs to `Assets/Animation
 Godot standard Zombies now choose the same three timing variants, apply melee damage at the corresponding source event, play the attack voice at its imported clip event offset, and hold movement for the one-second attack clip. The configured 1.6-second attack frequency starts at attack-state entry, not at the later hit event. Taking damage or being frozen/dead cancels the pending attack event. This is gameplay timing parity; the original rig animation itself is still unconverted.
 
 A new Godot 4.7.2 CI test verifies all three hit offsets, the cooldown start, the no-early-hit window, and the one-second state lock.
+
+
+## Original pickup mesh conversion (2026-12-20)
+
+Converted the original Unity static meshes `weapon_medicine.asset`, `Ammo_Large.asset`, `money.asset`, and `crystal.asset` into Godot-importable OBJ meshes. The conversion preserves source vertex positions, normals, UVs, and triangle indices, and applies the Unity-to-Godot forward-axis/winding conversion. World pickups now use these original mesh shapes with simple category-tinted materials and normalized display scale; the old sphere remains only as a fallback if a mesh fails to load. The original Unity materials, textures, glow/light child objects, and pickup VFX are still outstanding. The pickup CI test now verifies all four imported meshes load with non-empty surfaces.
