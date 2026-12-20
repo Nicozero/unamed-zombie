@@ -1,6 +1,7 @@
 extends SceneTree
 
 const ZombieScript = preload("res://scripts/zombie.gd")
+const PlayerScript = preload("res://scripts/player.gd")
 
 func _initialize() -> void:
 	call_deferred("_run")
@@ -47,9 +48,16 @@ func _run() -> void:
 	fatcook.setup("FatCook", {}, 100.0, 1.0, 1.0, true)
 	fatcook.set("_boss_phase_triggered", true)
 	fatcook.set("_boss_summon_cooldown", 0.0)
+	var fatcook_target := Node3D.new()
+	fatcook_target.position = Vector3(6.0, 0.0, 0.0)
+	fatcook.target = fatcook_target
 	var fatcook_events: Array = []
+	var projectile_events: Array = []
 	fatcook.summon_minions_requested.connect(func(kind: String, count: int, origin: Vector3) -> void:
 		fatcook_events.append({"kind": kind, "count": count})
+	)
+	fatcook.miantuan_projectiles_requested.connect(func(source_boss: Node3D, origin: Vector3, directions: Array, speed: float, lifetime: float, freeze_duration: float) -> void:
+		projectile_events.append({"directions": directions, "speed": speed, "lifetime": lifetime, "freeze": freeze_duration})
 	)
 	fatcook.call("_update_boss_animation_events", 0.7666, 6.0)
 	if not fatcook_events.is_empty():
@@ -62,10 +70,26 @@ func _run() -> void:
 		quit(1)
 		return
 	fatcook.call("_update_boss_animation_events", 0.2333, 6.0)
+	fatcook.call("_update_boss_animation_events", 1.3999, 6.0)
+	if not projectile_events.is_empty():
+		push_error("FatCook Miantuan projectiles fired before the source Skill03 1.4-second event.")
+		quit(1)
+		return
+	fatcook.call("_update_boss_animation_events", 0.0001, 6.0)
+	if projectile_events.size() != 1 or projectile_events[0].directions.size() != 3 or projectile_events[0].speed != 10.0 or projectile_events[0].lifetime != 4.0 or projectile_events[0].freeze != 180.0:
+		push_error("FatCook Skill03 event did not emit three source-speed freeze projectiles.")
+		quit(1)
+		return
 	fatcook.set("_boss_summon_cooldown", 0.0)
 	fatcook.call("_update_boss_animation_events", 0.1, 8.0)
 	if fatcook_events.size() != 1:
 		push_error("FatCook summoned minions outside the source 5-to-7-unit range.")
+		quit(1)
+		return
+	var frozen_player = PlayerScript.new()
+	frozen_player.apply_movement_lock(180.0)
+	if frozen_player.movement_lock_remaining != 180.0:
+		push_error("Miantuan projectile did not apply the source 180-second player movement lock.")
 		quit(1)
 		return
 	var fatcook_elite := ZombieScript.new()
@@ -81,5 +105,5 @@ func _run() -> void:
 		push_error("Elite FatCook did not spawn twelve elite Boomer minions at the summon event.")
 		quit(1)
 		return
-	print("Boss animation event checks passed: normal/elite Halloween replication and FatCook summons.")
+	print("Boss animation event checks passed: Halloween replication, FatCook summons, and Miantuan freeze projectiles.")
 	quit(0)
