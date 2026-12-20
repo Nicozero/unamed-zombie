@@ -40,13 +40,13 @@ func _initialize() -> void:
 		failures.append("Rescue mission did not unlock extraction after the survivor and wave objectives were complete.")
 	var completed: Array = []
 	director.mission_completed.connect(func(quest: Dictionary, reward: int): completed.append([quest.get("level", 0), reward]))
-	if not director.extract() or completed != [[2, 1000]]:
-		failures.append("Rescue extraction did not complete the mission and award its source-port reward.")
+	if not director.extract() or completed != [[2, 0]]:
+		failures.append("Rescue extraction should complete the mission without paying the preview-only finish reward.")
 	var boss_quest := director.begin_for_wave(3)
 	if boss_quest.is_empty() or director.get_boss_to_spawn() != "FatCook":
 		failures.append("Campaign director did not select the level 3 FatCook encounter.")
-	if not director.on_boss_defeated("FatCook") or completed.size() != 2 or completed[1] != [3, 1500]:
-		failures.append("Defeating the campaign boss did not complete the objective and award cash.")
+	if not director.on_boss_defeated("FatCook") or completed.size() != 2 or completed[1] != [3, 0]:
+		failures.append("Defeating the campaign boss should complete the objective without paying the preview-only finish reward.")
 	if director.on_boss_defeated("FatCook"):
 		failures.append("Campaign director accepted a duplicate boss completion.")
 	if failures.is_empty():
