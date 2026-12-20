@@ -129,21 +129,18 @@ def _build_animation_transform_nodes(
     node_start: int = 2,
 ) -> tuple[list[dict[str, Any]], dict[str, int], list[int]]:
     """Build the complete source Transform ancestry needed by a skinned renderer."""
-    required: set[str] = set()
     for joint_id in joint_ids:
-        current: str | None = joint_id
-        visited: set[str] = set()
-        while current != root_transform_id:
-            if current is None or current not in parents:
-                raise ValueError(
-                    f"animation root {root_transform_id} is not an ancestor of joint {joint_id}"
-                )
-            if current in visited:
-                raise ValueError(f"Transform parent cycle at {current}")
-            visited.add(current)
-            required.add(current)
-            current = parents[current]
-
+        if not _is_ancestor_or_self(root_transform_id, joint_id, parents):
+            raise ValueError(
+                f"animation root {root_transform_id} is not an ancestor of joint {joint_id}"
+            )
+    # Include every Transform below the selected root, not just weighted joints
+    # and their ancestors. This makes helper/attachment transforms animatable bones.
+    required = {
+        transform_id for transform_id in parents
+        if transform_id != root_transform_id
+        and _is_ancestor_or_self(root_transform_id, transform_id, parents)
+    }
     ordered = [transform_id for transform_id in parents if transform_id in required]
     node_index = {
         transform_id: node_start + index
@@ -558,23 +555,43 @@ def export_mesh(
             "root_transform_file_id": root_parent_id,
             "root_transform_name": names_by_id.get(root_parent_id, ""),
             "included_transform_count": len(animation_nodes),
-            "complete_joint_ancestry": True,
+            "expanded_skin_joint_count": len(joint_node_by_id),
+            "complete_transform_subtree": True,
         }
         report["validation"]["animation_root_hierarchy_preserved"] = True
     else:
         report["validation"]["animation_root_hierarchy_preserved"] = False
 
-    bind_matrices = [
-        [report["bind_poses_row_major"][index][row * 4:(row + 1) * 4] for row in range(4)]
-        for index in range(joint_count)
-    ]
+    skin_joint_ids = (
+        joint_ids + [transform_id for transform_id in joint_node_by_id if transform_id not in joint_set]
+        if full_animation_hierarchy else list(joint_ids)
+    )
+    source_bind_matrices = {
+        joint_id: [
+            report["bind_poses_row_major"][index][row * 4:(row + 1) * 4]
+            for row in range(4)
+        ]
+        for index, joint_id in enumerate(joint_ids)
+    }
+    bind_matrices = []
+    for transform_id in skin_joint_ids:
+        if transform_id in source_bind_matrices:
+            bind_matrices.append(source_bind_matrices[transform_id])
+        else:
+            # Helper joints carry no vertex weights; derive their inverse bind
+            # from the same Unity bone-world-to-local * renderer-local-to-world convention.
+            bind_matrices.append(_matrix_multiply(
+                _matrix_inverse(globals_by_id[transform_id]), renderer_global
+            ))
+
     ibm_payload = bytearray()
     for matrix in bind_matrices:
         converted = _basis_convert(matrix)
         ibm_payload.extend(struct.pack("<16f", *_column_major(converted)))
+    exported_joint_count = len(skin_joint_ids)
     ibm_accessor = _accessor(
         views, accessors, _append_binary(binary, bytes(ibm_payload)),
-        5126, joint_count, "MAT4",
+        5126, exported_joint_count, "MAT4",
     )
 
     gltf = {
@@ -585,7 +602,7 @@ def export_mesh(
         "meshes": [{"primitives": primitives}],
         "skins": [{
             "inverseBindMatrices": ibm_accessor,
-            "joints": [joint_node_by_id[joint_id] for joint_id in joint_ids],
+            "joints": [joint_node_by_id[joint_id] for joint_id in skin_joint_ids],
             **({"skeleton": skin_skeleton_node} if full_animation_hierarchy else
                {"skeleton": joint_node_by_id[root_joints[0]["transform_file_id"]]}
                if len(root_joints) == 1 else {}),
@@ -594,7 +611,7 @@ def export_mesh(
         "accessors": accessors,
     }
     glb = _glb_document(gltf, bytes(binary))
-    validation = _validate_glb(glb, vertex_count, joint_count)
+    validation = _validate_glb(glb, vertex_count, exported_joint_count)
     glb_path.parent.mkdir(parents=True, exist_ok=True)
     glb_path.write_bytes(glb)
     report["validation"]["coordinate_conversion_applied"] = True
@@ -602,6 +619,8 @@ def export_mesh(
     if animation_compatible_root:
         report["validation"]["animation_root_parent_transform_id"] = root_parent_id
     report["validation"]["gltf_exported"] = True
+    report["validation"]["source_renderer_joint_count"] = joint_count
+    report["validation"]["exported_skin_joint_count"] = exported_joint_count
     report["glb_validation"] = validation
     report_path.parent.mkdir(parents=True, exist_ok=True)
     report_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
