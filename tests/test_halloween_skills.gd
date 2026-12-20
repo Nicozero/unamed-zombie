@@ -60,7 +60,7 @@ func _run() -> void:
 		quit(1)
 		return
 	var center_direction: Vector3 = directions[1]
-	if center_direction.distance_to(Vector3.FORWARD) > 0.01 or not is_equal_approx(center_direction.length(), 1.0):
+	if center_direction.distance_to(Vector3.RIGHT) > 0.01 or not is_equal_approx(center_direction.length(), 1.0):
 		push_error("Halloween WindSword center projectile direction is invalid.")
 		quit(1)
 		return
