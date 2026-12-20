@@ -51,6 +51,8 @@ Pilot outputs:
 | `Assets/Mesh/Arrows_02.asset` | 42 | 4 | 0.0000004681 | `Arrows_02_AnimationReady.glb` and `Arrows_02_01_Animated.glb` |
 | `Assets/Mesh/Avatar_Cowboy_H_Body_3.asset` | 256 | 19 | 0.0007963515 in both prefab instances | Not exported; rest-pose mismatch remains unresolved |
 | `Assets/Mesh/Avatar_Swat_H_02_0.asset` | 23 | 1 | 11.4471759 | Not exported; bind-pose mismatch rejected |
+| `Assets/Mesh/Zombie_Clown_H_Body.asset` | 346 | 20 | 0.0007976044 | Not exported; shared rig bind-pose mismatch exceeds 0.0001 |
+| `Assets/Mesh/Zombie_Clown_H_Head.asset` | 319 | 10 | 0.0007976044 | Not exported; shared rig bind-pose mismatch exceeds 0.0001 |
 
 The exporter now handles aligned multi-stream vertex data, normalized colour channels, normals, tangents, UV0/UV1, triangle submeshes, four skin influences, renderer joint order, inverse-bind matrices, ancestor roots and multiple independent skeleton roots. The batch exporter only selects candidates whose source bind poses match the renderer hierarchy; 39 rig variants exported with zero failures. The remaining 348 mismatched references and 3 audit errors remain excluded.
 
