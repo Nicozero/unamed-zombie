@@ -1370,8 +1370,8 @@ func _update_haoke_tank(delta: float) -> bool:
 		_haoke_tank_hit = true
 	if _haoke_tank_hit or _haoke_tank_elapsed >= 2.0:
 		_haoke_tank_active = false
-		velocity.x = 0.0
-		velocity.z = 0.0
+		# HaokeTankState.OnTankSkillOver applies a backwards/upward VelocityChange impulse.
+		velocity = -global_transform.basis.z * 5.0 + Vector3.UP * 7.0
 		attack_timer = attack_interval
 	return true
 
