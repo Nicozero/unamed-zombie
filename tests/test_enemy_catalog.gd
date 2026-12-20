@@ -46,8 +46,8 @@ func _run_checks() -> void:
     distant_enemy.add_to_group("zombies")
     root.add_child(distant_enemy)
     distant_enemy.global_position = Vector3(10.0, 0.0, 0.0)
-    var nearby_health_before := nearby_enemy.health
-    var distant_health_before := distant_enemy.health
+    var nearby_health_before: float = nearby_enemy.health
+    var distant_health_before: float = distant_enemy.health
     charmed_boomer._explode()
     if nearby_enemy.health >= nearby_health_before:
         failures.append("A charmed Boomer explosion must damage nearby enemy zombies.")
@@ -59,7 +59,7 @@ func _run_checks() -> void:
     nearby_charmed_enemy.add_to_group("zombies")
     root.add_child(nearby_charmed_enemy)
     nearby_charmed_enemy.global_position = Vector3(1.5, 0.0, 0.0)
-    var nearby_charmed_health_before := nearby_charmed_enemy.health
+    var nearby_charmed_health_before: float = nearby_charmed_enemy.health
     var charmed_attacker = load("res://scripts/zombie.gd").new()
     charmed_attacker.setup("Boomer", EnemyCatalog.get_enemy_config("Boomer"), 55.0, 9.0, 17.0, false)
     charmed_attacker.is_charmed = true
