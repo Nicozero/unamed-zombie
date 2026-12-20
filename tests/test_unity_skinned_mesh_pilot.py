@@ -46,6 +46,55 @@ class SkinnedMeshPilotTests(unittest.TestCase):
         self.assertAlmostEqual(decoded["decoded_channels"]["2"][1][0], 0.3, places=6)
         self.assertAlmostEqual(decoded["decoded_channels"]["2"][1][1], 0.4, places=6)
 
+    def test_aligns_second_vertex_stream_to_sixteen_byte_boundary(self):
+        # 23 * 40 bytes in stream 0 ends at 920; Unity aligns stream 1 to 928.
+        payload = bytes(1388)
+        text = f"""  m_VertexData:
+    m_VertexCount: 23
+    m_Channels:
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 3
+    - stream: 0
+      offset: 12
+      format: 0
+      dimension: 3
+    - stream: 1
+      offset: 0
+      format: 2
+      dimension: 4
+    - stream: 1
+      offset: 4
+      format: 0
+      dimension: 2
+    - stream: 1
+      offset: 12
+      format: 0
+      dimension: 2
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 24
+      format: 0
+      dimension: 4
+    m_DataSize: {len(payload)}
+    _typelessdata: {payload.hex()}
+"""
+        decoded = _decode_streams(text)
+        self.assertEqual(decoded["streams"], [
+            {"stream": 0, "stride": 40, "byte_length": 920, "base_offset": 0},
+            {"stream": 1, "stride": 20, "byte_length": 460, "base_offset": 928},
+        ])
+        self.assertEqual(decoded["payload_bytes"], 1388)
+        self.assertEqual(decoded["decoded_channels"]["3"][0], [0.0, 0.0])
+
     def test_rejects_skin_weight_sum_that_is_not_one(self):
         record = """  m_Skin:
   - weight[0]: 0.5
