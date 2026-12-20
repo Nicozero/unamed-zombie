@@ -518,3 +518,8 @@ A follow-up damage-call audit found that charmed enemies damaged other enemies w
 ## Player death stop-fire parity (2026-12-20)
 
 Unity `PlayerController.OnDead` calls `StopFire()` before entering the dead state. Godot now stops every channel in its four-player weapon audio pool when lethal damage occurs, clears reload and active skill flags, clamps health to zero, and then emits the death signal. This prevents automatic weapon audio from continuing after the player has died. The player audio regression test verifies that all pooled channels stop.
+
+
+## Enemy-local weapon impact audio (2026-12-20)
+
+Unity `EnemyController.OnHit` calls `OnHitSound(weapon)` for every valid weapon hit. Assault rifle, pistol, shotgun, and machine-gun hits play the imported `BulletHitBody01` event; Baseball hits play `BluntHitBody01`. Godot now plays those effects from a dedicated 3D audio player on the enemy, and suppresses the previous player-origin duplicate for direct hitscan impacts. Regression checks verify both source event mappings. Other weapon types remain silent here, matching the inspected Unity mapping.
