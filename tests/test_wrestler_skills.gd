@@ -193,7 +193,15 @@ func _run() -> void:
 		return
 	boss.call("_damage_wrestler_rush_targets")
 	if not is_equal_approx(rush_npc.health, 75.0):
-		push_error("Wrestler Rush trigger must hit each target only once per Rush state.")
+		push_error("Wrestler Rush trigger must not repeat damage while a target remains inside it.")
+		quit(1)
+		return
+	rush_npc.global_position = Vector3(4.0, 0.0, 0.0)
+	boss.call("_damage_wrestler_rush_targets")
+	rush_npc.global_position = Vector3(1.0, 0.0, 0.0)
+	boss.call("_damage_wrestler_rush_targets")
+	if not is_equal_approx(rush_npc.health, 50.0):
+		push_error("Wrestler Rush trigger must damage an NPC again after it exits and re-enters.")
 		quit(1)
 		return
 	target.global_position = Vector3(7.0, 0.0, 0.0)
