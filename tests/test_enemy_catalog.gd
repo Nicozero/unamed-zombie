@@ -145,6 +145,16 @@ func _run_checks() -> void:
     var selected_normal_wave: Array = EnemyCatalog.get_campaign_wave(3, false)
     if selected_normal_wave.is_empty() or selected_normal_wave[0].get("type", "") != EnemyCatalog.get_wave(3)[0].get("type", ""):
         failures.append("Non-boss campaign missions should keep the normal wave composition.")
+    if EnemyCatalog.endless_wave_sets.size() != 15:
+        failures.append("Expected 15 source Endless enemy wave tiers; got %d." % EnemyCatalog.endless_wave_sets.size())
+    var endless_day_30: Array = EnemyCatalog.get_endless_wave(30)
+    if endless_day_30.size() != 3 or endless_day_30[0].get("type", "") != "Zombie_E" or int(endless_day_30[0].get("count", 0)) != 5:
+        failures.append("Endless day 30 enemy wave differs from source config.")
+    var endless_day_31: Array = EnemyCatalog.get_endless_wave(31)
+    if endless_day_31.is_empty() or endless_day_31[0].get("type", "") != "Zombie" or int(endless_day_31[0].get("count", 0)) != 6:
+        failures.append("Endless wave selection must use the next configured level tier.")
+    if not is_equal_approx(EnemyCatalog.endless_wave_interval, 6.0) or not is_equal_approx(EnemyCatalog.endless_line_interval, 1.0):
+        failures.append("Endless wave/line intervals differ from source config.")
     if EnemyCatalog.endless_boss_waves.size() != 25:
         failures.append("Expected 25 source Endless boss milestones; got %d." % EnemyCatalog.endless_boss_waves.size())
     var first_boss_wave: Array = EnemyCatalog.get_endless_boss_wave(45)
