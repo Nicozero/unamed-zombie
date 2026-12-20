@@ -623,7 +623,7 @@ func _update_boss_animation_events(delta: float, target_distance: float) -> bool
 				_boss_miantuan_throw_pending = false
 				_emit_fatcook_miantuan_projectiles()
 			return true
-		if not _boss_phase_triggered:
+		if not _boss_phase_triggered or not _fatcook_half_hp_completed:
 			return false
 		var combo_range := float(_boss_config_extra.get("comboViewRange", 10.0))
 		var miantuan_range := float(_boss_config_extra.get("miantuanViewRange", 12.0))
