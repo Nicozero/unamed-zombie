@@ -154,6 +154,145 @@ def _parse_bind_poses(text: str) -> list[list[float]]:
     return result
 
 
+
+def _matrix_multiply(a: list[list[float]], b: list[list[float]]) -> list[list[float]]:
+    return [[sum(a[r][k] * b[k][c] for k in range(4)) for c in range(4)] for r in range(4)]
+
+
+def _matrix_inverse(matrix: list[list[float]]) -> list[list[float]]:
+    work = [row[:] + [1.0 if r == c else 0.0 for c in range(4)]
+            for r, row in enumerate(matrix)]
+    for column in range(4):
+        pivot = max(range(column, 4), key=lambda row: abs(work[row][column]))
+        if abs(work[pivot][column]) < 1e-12:
+            raise ValueError("singular Unity transform matrix")
+        work[column], work[pivot] = work[pivot], work[column]
+        divisor = work[column][column]
+        work[column] = [value / divisor for value in work[column]]
+        for row in range(4):
+            if row == column:
+                continue
+            factor = work[row][column]
+            work[row] = [work[row][i] - factor * work[column][i] for i in range(8)]
+    return [row[4:] for row in work]
+
+
+def _trs_matrix(position: list[float], rotation: list[float], scale: list[float]) -> list[list[float]]:
+    x, y, z, w = rotation
+    xx, yy, zz = x*x, y*y, z*z
+    xy, xz, yz = x*y, x*z, y*z
+    wx, wy, wz = w*x, w*y, w*z
+    return [
+        [(1-2*(yy+zz))*scale[0], 2*(xy-wz)*scale[1], 2*(xz+wy)*scale[2], position[0]],
+        [2*(xy+wz)*scale[0], (1-2*(xx+zz))*scale[1], 2*(yz-wx)*scale[2], position[1]],
+        [2*(xz-wy)*scale[0], 2*(yz+wx)*scale[1], (1-2*(xx+yy))*scale[2], position[2]],
+        [0.0, 0.0, 0.0, 1.0],
+    ]
+
+
+def _yaml_vector(block: str, field: str, keys: tuple[str, ...]) -> list[float]:
+    match = re.search(rf"{field}:\\s*\\{{([^}}]+)\\}}", block)
+    if not match:
+        raise ValueError(f"missing Transform field {field}")
+    values = {key: float(value) for key, value in re.findall(
+        r"([xyzw]):\\s*([-+0-9.eE]+)", match.group(1)
+    )}
+    if any(key not in values for key in keys):
+        raise ValueError(f"incomplete Transform field {field}")
+    return [values[key] for key in keys]
+
+
+def _transform_matrices(prefab_text: str) -> tuple[dict[str, list[list[float]]], dict[str, str]]:
+    documents = re.split(r"(?=^--- !u!\\d+ &)", prefab_text, flags=re.MULTILINE)
+    names: dict[str, str] = {}
+    transforms: dict[str, dict[str, Any]] = {}
+    game_object_to_transform: dict[str, str] = {}
+    for document in documents:
+        header = re.search(r"^--- !u!(\\d+) &(\\d+)", document, re.MULTILINE)
+        if not header:
+            continue
+        class_id, file_id = int(header.group(1)), header.group(2)
+        if class_id == 1:
+            name = re.search(r"^\\s+m_Name:\\s*(.*)$", document, re.MULTILINE)
+            if name:
+                names[file_id] = name.group(1).strip()
+        elif class_id == 4:
+            game_object = re.search(r"m_GameObject:\\s*\\{fileID:\\s*(-?\\d+)", document)
+            father = re.search(r"m_Father:\\s*\\{fileID:\\s*(-?\\d+)", document)
+            if not game_object:
+                continue
+            position = _yaml_vector(document, "m_LocalPosition", ("x", "y", "z"))
+            rotation = _yaml_vector(document, "m_LocalRotation", ("x", "y", "z", "w"))
+            scale = _yaml_vector(document, "m_LocalScale", ("x", "y", "z"))
+            parent = father.group(1) if father and father.group(1) != "0" else None
+            transforms[file_id] = {
+                "game_object": game_object.group(1),
+                "parent": parent,
+                "local": _trs_matrix(position, rotation, scale),
+            }
+            game_object_to_transform[game_object.group(1)] = file_id
+
+    cache: dict[str, list[list[float]]] = {}
+    visiting: set[str] = set()
+
+    def global_matrix(transform_id: str) -> list[list[float]]:
+        if transform_id in cache:
+            return cache[transform_id]
+        if transform_id in visiting:
+            raise ValueError(f"Transform parent cycle at {transform_id}")
+        record = transforms.get(transform_id)
+        if record is None:
+            return [[1.0 if r == c else 0.0 for c in range(4)] for r in range(4)]
+        visiting.add(transform_id)
+        parent = record["parent"]
+        result = _matrix_multiply(global_matrix(parent), record["local"]) if parent in transforms else record["local"]
+        visiting.remove(transform_id)
+        cache[transform_id] = result
+        return result
+
+    for transform_id in transforms:
+        global_matrix(transform_id)
+    return cache, {transform_id: names.get(record["game_object"], "")
+                   for transform_id, record in transforms.items()}
+
+
+def _audit_bind_pose_matrices(
+    prefab_text: str, renderer_component_file_id: str,
+    joint_transform_ids: list[str], bind_poses: list[list[float]],
+) -> dict[str, Any]:
+    documents = re.split(r"(?=^--- !u!\\d+ &)", prefab_text, flags=re.MULTILINE)
+    renderer_block = next((block for block in documents
+                           if re.search(rf"^--- !u!\\d+ &{re.escape(renderer_component_file_id)}$", block, re.MULTILINE)), None)
+    if renderer_block is None:
+        raise ValueError("renderer component block not found for matrix audit")
+    game_object = re.search(r"m_GameObject:\\s*\\{fileID:\\s*(-?\\d+)", renderer_block)
+    if not game_object:
+        raise ValueError("renderer has no GameObject reference")
+    globals_by_id, names_by_id = _transform_matrices(prefab_text)
+    _, transform_to_name = _transform_matrices(prefab_text)
+    transform_id = next((key for key, name in transform_to_name.items()
+                         if name == "Arrows" and
+                         re.search(rf"m_GameObject:\\s*\\{{fileID:\\s*{re.escape(game_object.group(1))}\\b", 
+                                   next((d for d in documents if re.search(rf"^--- !u!4 &{key}$", d, re.MULTILINE)), ""))), None)
+    if transform_id is None:
+        raise ValueError("could not resolve renderer GameObject to its Transform")
+    mesh_global = globals_by_id[transform_id]
+    errors = []
+    for index, joint_id in enumerate(joint_transform_ids):
+        if joint_id not in globals_by_id:
+            raise ValueError(f"joint Transform {joint_id} missing from prefab")
+        expected = _matrix_multiply(_matrix_inverse(globals_by_id[joint_id]), mesh_global)
+        source = [bind_poses[index][row*4:(row+1)*4] for row in range(4)]
+        errors.append(max(abs(expected[r][c] - source[r][c])
+                          for r in range(4) for c in range(4)))
+    maximum = max(errors, default=0.0)
+    return {
+        "per_joint_max_abs_error": errors,
+        "max_abs_error": maximum,
+        "matches_inverse_joint_global_times_mesh_global": maximum < 1e-4,
+        "matrix_convention": "Unity row-major fields; column-vector TRS; bindPose = inverse(jointGlobal) * rendererGlobal",
+    }
+
 def build_pilot_report(source_root: Path, mesh_relative: str, renderer_relative: str) -> dict[str, Any]:
     mesh_path = source_root / mesh_relative
     renderer_path = source_root / renderer_relative
@@ -175,6 +314,12 @@ def build_pilot_report(source_root: Path, mesh_relative: str, renderer_relative:
         raise ValueError(
             f"bind pose count {len(bind_poses)} != renderer joint count {renderer['bone_reference_count']}"
         )
+    matrix_audit = _audit_bind_pose_matrices(
+        renderer_path.read_text(encoding="utf-8"),
+        renderer["component_file_id"],
+        [item["transform_file_id"] for item in renderer["bone_hierarchy"]],
+        bind_poses,
+    )
     return {
         "source_mesh": mesh_relative,
         "source_renderer": renderer_relative,
@@ -187,7 +332,7 @@ def build_pilot_report(source_root: Path, mesh_relative: str, renderer_relative:
         "decoded_channels": vertex["decoded_channels"],
         "skin": skin,
         "bind_pose_count": len(bind_poses),
-        "bind_poses_row_major": bind_poses,
+        "bind_poses_row_major": bind_poses,\n        "bind_pose_matrix_audit": matrix_audit,
         "validation": {
             "vertex_streams_contiguous": True,
             "skin_records_match_vertices": True,
