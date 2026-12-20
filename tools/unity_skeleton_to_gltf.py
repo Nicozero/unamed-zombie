@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import struct
 from pathlib import Path
 from typing import Any
 
@@ -19,6 +20,17 @@ from unity_skinned_mesh_export import (
 )
 from unity_skinned_mesh_inventory import _renderer_records
 from unity_skinned_mesh_pilot import _transform_matrices
+
+
+def _json_only_glb(gltf: dict[str, Any]) -> bytes:
+    json_chunk = json.dumps(gltf, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    json_chunk += b" " * ((4 - len(json_chunk) % 4) % 4)
+    total_length = 12 + 8 + len(json_chunk)
+    return (
+        struct.pack("<4sII", b"glTF", 2, total_length)
+        + struct.pack("<I4s", len(json_chunk), b"JSON")
+        + json_chunk
+    )
 
 
 def _identity() -> list[list[float]]:
@@ -143,7 +155,7 @@ def export_skeleton(
         "scenes": [{"nodes": [0]}],
         "nodes": nodes,
     }
-    glb = _glb_document(gltf, b"")
+    glb = _json_only_glb(gltf)
     # Re-read the JSON chunk and validate the full hierarchy before writing it.
     json_length = int.from_bytes(glb[12:16], "little")
     document = json.loads(glb[20:20 + json_length].decode("utf-8"))
