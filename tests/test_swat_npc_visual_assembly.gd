@@ -62,8 +62,9 @@ func _initialize() -> void:
         quit(1)
         return
     instance.call("advance_animation", 0.5)
-    if not _has_pose_changed(main_skeleton, pose_before):
-        push_error("NPCSwat Carry01 must change shared H01 Skeleton3D poses from their pre-play values")
+    var changed_bones := _count_changed_bones(main_skeleton, pose_before)
+    if changed_bones < 2:
+        push_error("NPCSwat Carry01 must propagate animation through multiple shared H01 bones; changed " + str(changed_bones))
         quit(1)
         return
     animation_player.stop()
@@ -166,13 +167,14 @@ func _find_skeleton(node: Node) -> Skeleton3D:
     return null
 
 
-func _has_pose_changed(skeleton: Skeleton3D, previous_poses: Array[Transform3D]) -> bool:
+func _count_changed_bones(skeleton: Skeleton3D, previous_poses: Array[Transform3D]) -> int:
     if previous_poses.size() != skeleton.get_bone_count():
-        return false
+        return 0
+    var changed := 0
     for bone_index in skeleton.get_bone_count():
         if not skeleton.get_bone_pose(bone_index).is_equal_approx(previous_poses[bone_index]):
-            return true
-    return false
+            changed += 1
+    return changed
 
 
 func _collect_meshes(node: Node, output: Array[MeshInstance3D]) -> void:
