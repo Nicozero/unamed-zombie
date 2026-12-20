@@ -194,9 +194,15 @@ func _run() -> void:
 		push_error("Wrestler jump must launch toward the captured target with an upward ballistic component.")
 		quit(1)
 		return
-	boss.call("_update_wrestler_special", expected_jump_duration)
+	boss.global_position = Vector3(6.5, 0.0, 0.0)
+	boss.call("_update_wrestler_special", 0.1)
+	if int(boss.get("_wrestler_rush_stage")) != 6:
+		push_error("Wrestler must stop translating inside the one-unit landing threshold while retaining the source jump timer.")
+		quit(1)
+		return
+	boss.call("_update_wrestler_special", expected_jump_duration - 0.1)
 	if int(boss.get("_wrestler_rush_stage")) != 5:
-		push_error("Wrestler jump must transition to its Rush_05 landing animation at the calculated duration.")
+		push_error("Wrestler must enter Rush_05 only when its calculated jump duration expires.")
 		quit(1)
 		return
 	if not is_equal_approx(target.health, health_before_jump - 25.0):
