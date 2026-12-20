@@ -9,7 +9,7 @@ var move_speed := 1.8
 var is_dead := false
 
 func _ready() -> void:
-	collision_layer = 2
+	collision_layer = 1
 	collision_mask = 1
 	var collision := CollisionShape3D.new()
 	var capsule := CapsuleShape3D.new()
