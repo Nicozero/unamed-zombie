@@ -314,8 +314,7 @@ func _physics_process(delta: float) -> void:
 		return
 	attack_timer = maxf(0.0, attack_timer - delta)
 	if is_boss:
-		_boss_skill_timer = maxf(0.0, _boss_skill_timer - delta)
-		_boss_wind_timer = maxf(0.0, _boss_wind_timer - delta)
+		_tick_boss_cooldowns(delta)
 		if enemy_type in ["Wrestler", "Wrestler_E"] and _update_wrestler_special(delta):
 			move_and_slide()
 			return
@@ -332,9 +331,6 @@ func _physics_process(delta: float) -> void:
 			move_and_slide()
 			return
 		_boss_rush_timer = maxf(0.0, _boss_rush_timer - delta)
-		if enemy_type in ["Haoke_A", "Haoke_B"]:
-			_haoke_summon_cooldown = maxf(0.0, _haoke_summon_cooldown - delta)
-			_haoke_tank_cooldown = maxf(0.0, _haoke_tank_cooldown - delta)
 		if _boss_rushing:
 			velocity.x = _boss_rush_direction.x * move_speed * _boss_rush_speed_ratio
 			velocity.z = _boss_rush_direction.z * move_speed * _boss_rush_speed_ratio
@@ -932,6 +928,16 @@ func take_damage(amount: float, caused_by_player: bool = true) -> void:
 		died.emit(reward_value, caused_by_player)
 		queue_free()
 
+func _tick_boss_cooldowns(delta: float) -> void:
+	_boss_skill_timer = maxf(0.0, _boss_skill_timer - delta)
+	_boss_wind_timer = maxf(0.0, _boss_wind_timer - delta)
+	if enemy_type in ["Haoke_A", "Haoke_B"]:
+		_haoke_summon_cooldown = maxf(0.0, _haoke_summon_cooldown - delta)
+		_haoke_tank_cooldown = maxf(0.0, _haoke_tank_cooldown - delta)
+	if enemy_type in ["Shark", "Shark_E"]:
+		_shark_dive_cooldown = maxf(0.0, _shark_dive_cooldown - delta)
+		_shark_missile_cooldown = maxf(0.0, _shark_missile_cooldown - delta)
+
 func _update_simple_boss_half_hp(delta: float) -> bool:
 	if not _boss_phase_triggered or _simple_half_hp_completed:
 		return false
@@ -1165,8 +1171,6 @@ func _has_clear_line_to(victim: Node3D) -> bool:
 	return hit.is_empty() or hit.get("collider") == victim
 
 func _update_shark_special(delta: float) -> bool:
-	_shark_dive_cooldown = maxf(0.0, _shark_dive_cooldown - delta)
-	_shark_missile_cooldown = maxf(0.0, _shark_missile_cooldown - delta)
 	if _shark_rush_rest_timer > 0.0:
 		_shark_rush_rest_timer = maxf(0.0, _shark_rush_rest_timer - delta)
 		velocity.x = 0.0
