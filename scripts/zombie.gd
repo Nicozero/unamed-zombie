@@ -284,10 +284,13 @@ func _physics_process(delta: float) -> void:
 	# Source boss Dologic ticks skill cooldowns even while the boss is idle, frozen, or in its half-HP animation.
 	if is_boss:
 		_tick_boss_cooldowns(delta)
-	if not is_charmed and taunt_timer <= 0.0 and not permanent_taunt_active:
+	if taunt_timer <= 0.0 and not permanent_taunt_active:
 		_target_refresh_timer = maxf(0.0, _target_refresh_timer - delta)
 		if _target_refresh_timer <= 0.0:
-			_select_target()
+			if is_charmed:
+				target = _find_nearest_other_zombie()
+			else:
+				_select_target()
 			_target_refresh_timer = 0.5
 	if not is_instance_valid(target):
 		return
