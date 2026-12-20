@@ -209,6 +209,57 @@ def _validate_glb(data: bytes, expected_vertices: int, expected_joints: int) -> 
     }
 
 
+def _validate_export_pose(
+    report: dict[str, Any],
+    max_rest_pose_displacement: float,
+    preserve_source_pose: bool = False,
+) -> None:
+    """Gate strict rest-pose exports or explicitly preserve Unity's authored pose.
+
+    A prefab can intentionally reference a mesh while its current Transform pose
+    differs from the mesh's original bind pose. In preservation mode the exporter
+    keeps the serialized inverse-bind matrices and hierarchy unchanged, records
+    the mismatch, and does not claim that the current pose is an undeformed rest pose.
+    """
+    matrix_match = bool(
+        report["bind_pose_matrix_audit"]["matches_inverse_joint_global_times_mesh_global"]
+    )
+    maximum_error = float(report["bind_pose_matrix_audit"]["max_abs_error"])
+    rest_displacement = float(report["rest_pose_deformation_audit"]["max_displacement_units"])
+    within_rest_tolerance = rest_displacement <= max_rest_pose_displacement
+
+    if not matrix_match and not preserve_source_pose:
+        raise ValueError(
+            "source bind poses do not match resolved prefab transform hierarchy "
+            f"(maximum absolute matrix error: {maximum_error:.9g}; "
+            "use --preserve-source-pose only when the prefab's current pose is intentional)"
+        )
+    if not within_rest_tolerance and not preserve_source_pose:
+        raise ValueError(
+            f"weighted rest-pose vertex displacement {rest_displacement:.9g} exceeds "
+            f"acceptance threshold {max_rest_pose_displacement:.9g} Unity units"
+        )
+
+    report["validation"]["rest_pose_deformation_within_export_tolerance"] = within_rest_tolerance
+    report["validation"]["max_rest_pose_displacement_tolerance_units"] = max_rest_pose_displacement
+    report["validation"]["source_pose_mismatch_preserved"] = bool(
+        preserve_source_pose and (not matrix_match or not within_rest_tolerance)
+    )
+    report["export_pose_policy"] = {
+        "mode": "preserve_source_pose" if preserve_source_pose else "strict_rest_pose",
+        "bind_pose_matches_current_prefab_hierarchy": matrix_match,
+        "bind_pose_max_abs_error": maximum_error,
+        "rest_pose_max_displacement_units": rest_displacement,
+        "rest_pose_within_export_tolerance": within_rest_tolerance,
+        "serialized_inverse_bind_matrices_preserved": True,
+        "warning": (
+            "The source prefab's current pose differs from the serialized bind pose; "
+            "the GLB preserves Unity's original inverse-bind matrices and current hierarchy."
+            if not matrix_match or not within_rest_tolerance else None
+        ),
+    }
+
+
 def export_mesh(
     source_root: Path, mesh_relative: str, renderer_relative: str,
     glb_path: Path, report_path: Path,
@@ -216,25 +267,13 @@ def export_mesh(
     animation_compatible_root: bool = False,
     bind_pose_tolerance: float = 1e-4,
     max_rest_pose_displacement: float = 1e-4,
+    preserve_source_pose: bool = False,
 ) -> dict[str, Any]:
     report = build_pilot_report(
         source_root, mesh_relative, renderer_relative, renderer_component_file_id,
         bind_pose_tolerance,
     )
-    if not report["bind_pose_matrix_audit"]["matches_inverse_joint_global_times_mesh_global"]:
-        maximum_error = report["bind_pose_matrix_audit"]["max_abs_error"]
-        raise ValueError(
-            "source bind poses do not match resolved prefab transform hierarchy "
-            f"(maximum absolute matrix error: {maximum_error:.9g}; acceptance threshold: {bind_pose_tolerance:.9g})"
-        )
-    rest_displacement = float(report["rest_pose_deformation_audit"]["max_displacement_units"])
-    if rest_displacement > max_rest_pose_displacement:
-        raise ValueError(
-            f"weighted rest-pose vertex displacement {rest_displacement:.9g} exceeds "
-            f"acceptance threshold {max_rest_pose_displacement:.9g} Unity units"
-        )
-    report["validation"]["rest_pose_deformation_within_export_tolerance"] = True
-    report["validation"]["max_rest_pose_displacement_tolerance_units"] = max_rest_pose_displacement
+    _validate_export_pose(report, max_rest_pose_displacement, preserve_source_pose)
 
     mesh_text = (source_root / mesh_relative).read_text(encoding="utf-8")
     prefab_text = (source_root / renderer_relative).read_text(encoding="utf-8")
@@ -477,6 +516,8 @@ def main() -> int:
                         help="Maximum accepted absolute bind-pose matrix error (default: 0.0001)")
     parser.add_argument("--max-rest-pose-displacement", type=float, default=1e-4,
                         help="Maximum accepted weighted rest-pose vertex displacement in Unity units")
+    parser.add_argument("--preserve-source-pose", action="store_true",
+                        help="Keep Unity's serialized inverse-bind matrices when the prefab's current pose differs from bind pose; mismatch remains explicit in the report")
     parser.add_argument("--output", type=Path, required=True, help="Output GLB file")
     parser.add_argument("--report", type=Path, required=True, help="Output pilot audit JSON")
     args = parser.parse_args()
@@ -484,6 +525,7 @@ def main() -> int:
         args.source_root, args.mesh, args.renderer, args.output, args.report,
         args.renderer_component_id, args.animation_compatible_root,
         args.bind_pose_tolerance, args.max_rest_pose_displacement,
+        args.preserve_source_pose,
     )
     print(
         f"Exported skinned GLB: {result['vertex_count']} vertices, "
