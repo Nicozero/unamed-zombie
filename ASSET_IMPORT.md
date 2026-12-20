@@ -30,3 +30,8 @@ Run the Godot editor after copying so it can import supported source files and g
 ## Current branch import status
 
 The first automated import has already been committed to this branch: 445 PNG textures and 240 audio files (685 files, 220,761,125 bytes) are present under `assets/unity_import/Assets/`. The generated manifest reports 25 unresolved Unity GUIDs. The cover artwork and menu soundtrack are wired into the default title screen. Player weapon firing, reload, and body/wood/metal/dirt bullet impacts use imported clips. Enemy and boss voice clips are used for several common attack/special events. Remaining audio and textures still need to be assigned to more enemy actions, HUD elements, materials, animation systems, and audio buses.
+
+
+## GUID-based resource lookup
+
+The project now includes `scripts/unity_asset_registry.gd`. It resolves original Unity GUIDs through `unity_asset_manifest.json` to the actual imported Godot paths, including files whose extensions were corrected from their binary signatures. Use this registry when rebuilding materials, prefabs, and scene references so source GUIDs remain traceable.
