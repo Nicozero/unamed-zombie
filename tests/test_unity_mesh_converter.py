@@ -94,6 +94,44 @@ class UnityMeshConverterTests(unittest.TestCase):
         self.assertIn("NORMAL", document["meshes"][0]["primitives"][0]["attributes"])
         self.assertIn("TEXCOORD_0", document["meshes"][0]["primitives"][0]["attributes"])
 
+    def test_merges_multiple_triangle_submeshes_into_one_godot_surface(self):
+        source = make_fixture()
+        old_submesh = """  m_SubMeshes:
+  - serializedVersion: 2
+    firstByte: 0
+    indexCount: 3
+    topology: 0
+    baseVertex: 0
+    firstVertex: 0
+    vertexCount: 3
+"""
+        two_submeshes = """  m_SubMeshes:
+  - serializedVersion: 2
+    firstByte: 0
+    indexCount: 3
+    topology: 0
+    baseVertex: 0
+    firstVertex: 0
+    vertexCount: 3
+  - serializedVersion: 2
+    firstByte: 6
+    indexCount: 3
+    topology: 0
+    baseVertex: 0
+    firstVertex: 0
+    vertexCount: 3
+"""
+        source = source.replace(old_submesh, two_submeshes)
+        six_indices = struct.pack("<6H", 0, 1, 2, 0, 2, 1).hex()
+        source = source.replace(struct.pack("<3H", 0, 1, 2).hex(), six_indices)
+
+        glb, metadata = convert_mesh_text(source)
+        self.assertIsNotNone(glb, metadata)
+        self.assertEqual(metadata["source_submeshes"], 2)
+        self.assertEqual(metadata["triangle_submeshes"], 2)
+        self.assertEqual(metadata["primitives"], 1)
+        self.assertEqual(metadata["triangles"], 2)
+
     def test_uses_legacy_uint16_default_when_index_format_is_omitted(self):
         glb, metadata = convert_mesh_text(make_fixture(include_index_format=False))
         self.assertIsNotNone(glb, metadata)
