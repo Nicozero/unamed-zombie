@@ -34,7 +34,7 @@ func _physics_process(delta: float) -> void:
 		return
 	var next_position := global_position + launch_direction * fly_speed * delta
 	var query := PhysicsRayQueryParameters3D.create(global_position, next_position, 1)
-	var excluded: Array[RID] = [get_rid()]
+	var excluded: Array[RID] = []
 	if is_instance_valid(source_boss) and source_boss.is_inside_tree():
 		excluded.append(source_boss.get_rid())
 	for group_name in ["enemies", "npcs", "projectiles"]:
