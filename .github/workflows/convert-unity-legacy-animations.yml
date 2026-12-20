@@ -1,0 +1,52 @@
+name: Bulk-convert Unity legacy Animation components
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: unity-legacy-animation-batch-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Checkout Godot port and conversion tools
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Checkout original Unity source
+        uses: actions/checkout@v4
+        with:
+          repository: ShadowOsmium/COM-Zombies-2-Overhauled
+          path: unity-source
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Run full legacy Animation component batch
+        id: convert
+        env:
+          PYTHONPATH: tools
+        run: |
+          set -o pipefail
+          python3 tools/unity_animation_component_batch.py \
+            --source-root unity-source \
+            --inventory assets/unity_import/animations/animation_component_inventory.json \
+            --output-dir build/legacy-animation-batch \
+            --manifest build/legacy-animation-batch-manifest.json
+
+      - name: Upload conversion output and manifest for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unity-legacy-animation-batch-${{ github.run_number }}
+          path: |
+            build/legacy-animation-batch/
+            build/legacy-animation-batch-manifest.json
+          if-no-files-found: warn
+          retention-days: 14
