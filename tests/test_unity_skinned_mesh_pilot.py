@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
 from unity_skinned_mesh_pilot import (
-    _decode_streams, _parse_bind_poses, _parse_skin,
+    _decode_streams, _matrix_inverse, _matrix_multiply, _parse_bind_poses, _parse_skin, _trs_matrix,
 )
 
 
@@ -59,6 +59,14 @@ class SkinnedMeshPilotTests(unittest.TestCase):
 """
         with self.assertRaisesRegex(ValueError, "not 1"):
             _parse_skin(record, 1, 1)
+
+
+    def test_transform_trs_and_matrix_inverse_round_trip(self):
+        matrix = _trs_matrix([3.0, -2.0, 5.0], [0.0, 0.0, 0.0, 1.0], [2.0, 3.0, 4.0])
+        identity = _matrix_multiply(matrix, _matrix_inverse(matrix))
+        for row in range(4):
+            for column in range(4):
+                self.assertAlmostEqual(identity[row][column], 1.0 if row == column else 0.0, places=7)
 
     def test_parses_all_sixteen_bind_pose_fields_including_e00(self):
         fields = "\n".join(
