@@ -362,7 +362,7 @@ def main() -> int:
     args = parser.parse_args()
     result = convert_animation(
         args.mesh_glb,
-        args.source_root / args.clip,
+        Path(args.clip),
         args.source_root,
         args.output,
         args.report,
