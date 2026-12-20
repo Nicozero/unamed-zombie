@@ -289,3 +289,8 @@ The Unity daily controller selects a separate `EnemyWaveCrazyDailyCfg` when Craz
 The daily spawner also now respects the source IntervalCfg values: 1 second between individual spawns, 1 second between normal daily spawn groups, and 3 seconds between Crazy Daily groups. Both modes enforce the source 12-live-enemy cap, pausing for 2 seconds while full. The imported wave and line interval values are covered by the catalog test.
 
 Crazy Daily's second assault now starts after the source CrazyDaily wave interval (1 second), rather than using the generic 3-second intermission.
+
+
+## Cleaner side-quest spawn scaling (2026-12-20)
+
+Source `CleanerMissionController` uses the normal wave table but scales each spawn entry independently with `ceil(count * clamp(0.2 + dayLevel / 300, 0.3, 0.4))`. It caps live enemies at 8, spawns each enemy every 0.2 seconds, and waits half the normal line interval between spawn entries. Side-quest mode 1 now uses that scaled wave instead of the unscaled campaign wave, applies the 8-enemy cap and source cadence, and imports the normal wave/line intervals. Tests validate the normal interval values and level-1 scaled counts.
