@@ -155,8 +155,14 @@ def convert_all_components(
             prefab_text = (source_root / source_asset).read_text(encoding="utf-8", errors="replace")
             skeleton = build_component_skeleton(prefab_text, str(component.get("game_object_file_id") or ""))
             skeleton_path.write_bytes(_json_only_glb(skeleton))
+            # The legacy helper selects by prefab + GameObject name. Scope its
+            # input to this exact component so duplicate names/components stay distinct.
+            scoped_inventory = skeleton_dir / f"{component_key}_inventory.json"
+            scoped_inventory.write_text(json.dumps({
+                "components": [component],
+            }, indent=2) + "\\n", encoding="utf-8")
             result = convert_component_animations(
-                source_root, inventory_path, source_asset, game_object,
+                source_root, scoped_inventory, source_asset, game_object,
                 skeleton_path, component_dir, component_manifest,
                 allow_unbound_curves=True,
             )
