@@ -984,6 +984,7 @@ func _start_zombie_melee_attack(attack_variant: int = -1) -> void:
 	attack_timer = attack_interval
 
 func _update_zombie_melee_attack_state(delta: float) -> void:
+	_face_target()
 	_melee_attack_state_timer = maxf(0.0, _melee_attack_state_timer - delta)
 	if _melee_hit_pending:
 		_melee_hit_timer = maxf(0.0, _melee_hit_timer - delta)
