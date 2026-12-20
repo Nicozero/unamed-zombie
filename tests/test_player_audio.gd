@@ -66,10 +66,9 @@ func _run() -> void:
     wood_surface.add_to_group("wood")
     var metal_surface := Node3D.new()
     metal_surface.add_to_group("metal")
-    var body_surface := player
     var dirt_surface := Node3D.new()
     var impact_sounds := [
-        player.call("_get_weapon_impact_sound", body_surface),
+        player.call("_get_weapon_impact_sound", player),
         player.call("_get_weapon_impact_sound", wood_surface),
         player.call("_get_weapon_impact_sound", metal_surface),
         player.call("_get_weapon_impact_sound", dirt_surface),
