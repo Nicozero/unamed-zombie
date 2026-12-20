@@ -307,6 +307,80 @@ def _audit_bind_pose_matrices(
         "matrix_convention": "Unity row-major fields; column-vector TRS; bindPose = inverse(jointGlobal) * rendererGlobal",
     }
 
+def _transform_point(matrix: list[list[float]], point: list[float]) -> list[float]:
+    vector = [float(point[0]), float(point[1]), float(point[2]), 1.0]
+    result = [
+        sum(matrix[row][column] * vector[column] for column in range(4))
+        for row in range(4)
+    ]
+    if abs(result[3]) < 1e-12:
+        raise ValueError("point transformed to an invalid homogeneous coordinate")
+    return [result[index] / result[3] for index in range(3)]
+
+
+def _audit_rest_pose_deformation(
+    positions: list[list[float]],
+    skin: dict[str, Any],
+    bind_poses: list[list[float]],
+    joint_globals: list[list[list[float]]],
+    renderer_global: list[list[float]],
+) -> dict[str, Any]:
+    renderer_inverse = _matrix_inverse(renderer_global)
+    matrices = [
+        [bind_pose[row * 4:(row + 1) * 4] for row in range(4)]
+        for bind_pose in bind_poses
+    ]
+    displacements: list[float] = []
+    weight_sums: list[float] = []
+    max_displacement = 0.0
+    max_vertex_index = -1
+
+    for vertex_index, source_position in enumerate(positions):
+        deformed = [0.0, 0.0, 0.0]
+        weight_sum = 0.0
+        for influence in range(4):
+            weight = float(skin["weights"][vertex_index][influence])
+            joint_index = int(skin["joint_indices"][vertex_index][influence])
+            if weight <= 0.0:
+                continue
+            if joint_index < 0 or joint_index >= len(joint_globals):
+                raise ValueError(
+                    f"vertex {vertex_index} references invalid joint {joint_index}"
+                )
+            bind_position = _transform_point(matrices[joint_index], source_position)
+            world_position = _transform_point(joint_globals[joint_index], bind_position)
+            mesh_position = _transform_point(renderer_inverse, world_position)
+            for axis in range(3):
+                deformed[axis] += mesh_position[axis] * weight
+            weight_sum += weight
+        if abs(weight_sum - 1.0) > 1e-4:
+            raise ValueError(
+                f"vertex {vertex_index} skin weights sum to {weight_sum}, expected 1"
+            )
+        weight_sums.append(weight_sum)
+        displacement = math.sqrt(sum(
+            (deformed[axis] - float(source_position[axis])) ** 2
+            for axis in range(3)
+        ))
+        displacements.append(displacement)
+        if displacement > max_displacement:
+            max_displacement = displacement
+            max_vertex_index = vertex_index
+
+    ordered = sorted(displacements)
+    rms = math.sqrt(sum(value * value for value in ordered) / len(ordered)) if ordered else 0.0
+    p95 = ordered[min(len(ordered) - 1, int(0.95 * len(ordered)))] if ordered else 0.0
+    return {
+        "vertex_count": len(positions),
+        "max_displacement_units": max_displacement,
+        "max_displacement_vertex": max_vertex_index,
+        "p95_displacement_units": p95,
+        "rms_displacement_units": rms,
+        "weight_sum_min": min(weight_sums) if weight_sums else 0.0,
+        "weight_sum_max": max(weight_sums) if weight_sums else 0.0,
+    }
+
+
 def build_pilot_report(
     source_root: Path, mesh_relative: str, renderer_relative: str,
     renderer_component_file_id: str | None = None,
