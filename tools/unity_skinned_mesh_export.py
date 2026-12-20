@@ -351,8 +351,8 @@ def export_mesh(source_root: Path, mesh_relative: str, renderer_relative: str, g
         raise ValueError("renderer joint list contains duplicate Transform IDs")
     joint_globals = {joint_id: globals_by_id[joint_id] for joint_id in joint_ids}
     root_joints = [item for item in hierarchy if item["parent_transform_file_id"] not in joint_set]
-    if len(root_joints) != 1:
-        raise ValueError("pilot requires exactly one root joint in the renderer bone hierarchy")
+    if not root_joints:
+        raise ValueError("renderer bone hierarchy has no root joints")
     identity = [[1.0 if row == column else 0.0 for column in range(4)] for row in range(4)]
     root_parent_id = root_joints[0]["parent_transform_file_id"]
     root_parent_global = (
@@ -371,7 +371,9 @@ def export_mesh(source_root: Path, mesh_relative: str, renderer_relative: str, g
     root_node_record: dict[str, Any] = {
         "name": f"{Path(mesh_relative).stem}_AnimationRoot" if animation_compatible_root
                 else f"{Path(mesh_relative).stem}_RendererRoot",
-        "children": [mesh_node, joint_node_by_id[root_joints[0]["transform_file_id"]]],
+        "children": [mesh_node] + [
+            joint_node_by_id[item["transform_file_id"]] for item in root_joints
+        ],
     }
     mesh_node_record: dict[str, Any] = {
         "name": f"{Path(mesh_relative).stem}_Mesh", "mesh": 0, "skin": 0,
@@ -382,7 +384,9 @@ def export_mesh(source_root: Path, mesh_relative: str, renderer_relative: str, g
     for item in hierarchy:
         joint_id = item["transform_file_id"]
         parent_id = item["parent_transform_file_id"]
-        parent_global = joint_globals[parent_id] if parent_id in joint_set else root_parent_global
+        parent_global = joint_globals[parent_id] if parent_id in joint_set else (
+            root_parent_global if animation_compatible_root else renderer_global
+        )
         local = _matrix_multiply(_matrix_inverse(parent_global), joint_globals[joint_id])
         converted = _basis_convert(local)
         node: dict[str, Any] = {"name": item["name"] or f"Joint_{joint_id}"}
@@ -423,7 +427,8 @@ def export_mesh(source_root: Path, mesh_relative: str, renderer_relative: str, g
         "skins": [{
             "inverseBindMatrices": ibm_accessor,
             "joints": [joint_node_by_id[joint_id] for joint_id in joint_ids],
-            "skeleton": joint_node_by_id[root_joints[0]["transform_file_id"]],
+            **({"skeleton": joint_node_by_id[root_joints[0]["transform_file_id"]]}
+               if len(root_joints) == 1 else {}),
         }],
         "bufferViews": views,
         "accessors": accessors,
