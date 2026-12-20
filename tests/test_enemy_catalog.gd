@@ -8,6 +8,8 @@ func _initialize() -> void:
 func _run_checks() -> void:
     EnemyCatalog.load_all()
     var failures: Array[String] = []
+    if str(EnemyCatalog.get_enemy_config("Zombie").get("attack_priority", "")) != "Hostage":
+        failures.append("Zombie attack priority should import the source Hostage target priority.")
     if EnemyCatalog.enemy_configs.size() < 20:
         failures.append("Expected at least 20 enemy archetype configs; got %d." % EnemyCatalog.enemy_configs.size())
     if not EnemyCatalog.enemy_configs.has("Nurse"):
