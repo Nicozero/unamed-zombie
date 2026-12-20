@@ -123,7 +123,7 @@ func _initialize() -> void:
             return
     else:
         print("SKIP: Arrows02 animated GLB has not been generated yet.")
-    if not _test_swat_h02_attachment():
+    if not await _test_swat_h02_attachment():
         quit(1)
         return
     assert(tested > 0, "No skinned GLB pilot assets were available to import.")
@@ -275,6 +275,7 @@ func _test_swat_h02_attachment() -> bool:
         return false
     var instance := packed.instantiate()
     root.add_child(instance)
+    await process_frame
 
     if instance.name != "Avatar_Swat_02_H_A_Skin" or not instance.position.is_equal_approx(
             Vector3(0.89126015, 0.0061035, -0.0002860589)):
