@@ -189,3 +189,11 @@ Animation-only outputs:
 - Simulated the batch exporter's component-key naming across all 369 selected components: 369 unique keys, zero collisions. This includes repeated GameObject names in the same prefab/scene; component file IDs are numeric for all selected records.
 - All selected source-asset paths are relative and contain no parent-directory traversal segments.
 - This confirms the current per-component output naming and scoped-inventory approach won't overwrite another selected component's output based on the present inventory. It does not validate the actual GLB exports.
+
+
+## Legacy Animation component playback metadata update (2026-12-21)
+
+- Extended each per-component bulk export manifest to retain Unity component settings alongside clip exports: enabled state, autoplay, raw Unity wrap mode, animate-physics flag, culling type and default-clip reference. The same metadata is recorded for failed components so a failed export does not erase source behavior information.
+- Inventory audit: among 369 components with available clips, 368 are enabled and one is disabled; 183 autoplay and 186 do not. The disabled component is retained in the export scope rather than silently omitted.
+- Added a regression assertion for preservation of all six metadata fields. Commits: `c06fbd4ec7aeab82d94a8f713fe426b200ebe42e`, `ec81378df301446b51e98c0677495c9b2af1e9d3`.
+- **Remaining gap:** the metadata is preserved in the manifest, but a Godot AnimationPlayer/scene assembly pass that applies autoplay and Unity wrap-mode semantics has not yet been implemented. No clip batch or tests have been executed.
