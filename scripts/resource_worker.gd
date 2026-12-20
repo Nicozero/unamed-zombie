@@ -54,7 +54,7 @@ func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
 	if not is_instance_valid(_follow_target):
 		return
-	var distance := Vector2(global_position.x - _follow_target.global_position.x, global_position.z - _follow_target.global_position.z).length_squared()
+	var distance := global_position.distance_squared_to(_follow_target.global_position)
 	if distance < ARRIVAL_DISTANCE_SQUARED:
 		if carrying_resource:
 			_deliver_resource()
