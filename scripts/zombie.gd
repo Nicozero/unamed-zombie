@@ -69,6 +69,13 @@ var _wrestler_skill_elapsed := 0.0
 var _wrestler_skill_tick := 0.0
 var _wrestler_wind_cooldown := 0.0
 var _wrestler_bellow_cooldown := 0.0
+var _wrestler_rush_cooldown := 0.0
+var _wrestler_rush_stage := 0
+var _wrestler_rush_elapsed := 0.0
+var _wrestler_rush_hit := false
+var _wrestler_rush_jump_target := Vector3.ZERO
+var _wrestler_rush_jump_velocity := Vector3.ZERO
+var _wrestler_rush_jump_duration := 0.0
 var _boss_config_extra: Dictionary = {}
 var _freeze_timer := 0.0
 var _pre_freeze_speed := 0.0
@@ -596,6 +603,9 @@ func trigger_boss_summon() -> void:
 func _update_wrestler_special(delta: float) -> bool:
 	_wrestler_wind_cooldown = maxf(0.0, _wrestler_wind_cooldown - delta)
 	_wrestler_bellow_cooldown = maxf(0.0, _wrestler_bellow_cooldown - delta)
+	_wrestler_rush_cooldown = maxf(0.0, _wrestler_rush_cooldown - delta)
+	if _wrestler_rush_stage > 0:
+		return _update_wrestler_rush(delta)
 	if _wrestler_skill == "":
 		var distance := global_position.distance_to(target.global_position)
 		# Unity prioritizes Bellow, then Rush, then Wind.
@@ -609,7 +619,13 @@ func _update_wrestler_special(delta: float) -> bool:
 			return true
 		var rush_min := float(_boss_config_extra.get("rushRangeMin", 12.0))
 		var rush_max := float(_boss_config_extra.get("rushRange", 25.0))
-		var rush_ready := _boss_skill_timer <= 0.0 and distance >= rush_min and distance <= rush_max
+		var rush_ready := _wrestler_rush_cooldown <= 0.0 and distance >= rush_min and distance <= rush_max and _has_clear_target_line()
+		if rush_ready:
+			_wrestler_rush_stage = 0
+			_wrestler_rush_elapsed = 0.0
+			_wrestler_rush_hit = false
+			_wrestler_rush_cooldown = float(_boss_config_extra.get("rushCDTime", 8.0))
+			return true
 		if not rush_ready and _wrestler_wind_cooldown <= 0.0 and distance <= float(_boss_config_extra.get("windRange", 12.0)) and _has_clear_target_line():
 			_wrestler_skill = "wind"
 			_wrestler_skill_elapsed = 0.0
@@ -647,6 +663,70 @@ func _update_wrestler_special(delta: float) -> bool:
 		velocity.z = 0.0
 		attack_timer = attack_interval
 	return true
+
+func _update_wrestler_rush(delta: float) -> bool:
+	var rush_speed := float(_boss_config_extra.get("rushSpeedRatio", 2.0))
+	if _wrestler_rush_stage == 1:
+		# Unity's Rush_01 wind-up advances into Rush_02 before the timed charge.
+		_wrestler_rush_elapsed += delta
+		velocity.x = 0.0
+		velocity.z = 0.0
+		if _wrestler_rush_elapsed >= 0.9:
+			_wrestler_rush_stage = 2
+			_wrestler_rush_elapsed = 0.0
+			_wrestler_rush_hit = false
+		return true
+	if _wrestler_rush_stage == 2:
+		var offset := target.global_position - global_position
+		offset.y = 0.0
+		var distance := offset.length()
+		var jump_min := float(_boss_config_extra.get("rushJumpRangeMin", 6.0))
+		var jump_max := float(_boss_config_extra.get("rushJumpRange", 8.0))
+		if distance >= jump_min and distance <= jump_max and _has_clear_target_line():
+			_wrestler_rush_jump_target = target.global_position
+			var jump_vector := _wrestler_rush_jump_target - global_position
+			var jump_distance := maxf(0.1, jump_vector.length() - 1.0)
+			_wrestler_rush_jump_duration = jump_distance / 10.0
+			_wrestler_rush_jump_velocity = jump_vector.normalized() * 10.0 + Vector3.UP * (4.905 * _wrestler_rush_jump_duration)
+			_wrestler_rush_stage = 3
+			_wrestler_rush_elapsed = 0.0
+			return true
+		if distance < jump_min or _wrestler_rush_elapsed >= float(_boss_config_extra.get("rushTime", 6.0)):
+			_wrestler_rush_stage = 5
+			_wrestler_rush_elapsed = 0.0
+			velocity.x = 0.0
+			velocity.z = 0.0
+			return true
+		if distance > 0.05:
+			var direction := offset.normalized()
+			velocity.x = direction.x * move_speed * rush_speed
+			velocity.z = direction.z * move_speed * rush_speed
+			if not _wrestler_rush_hit and distance <= attack_range + 0.6:
+				_damage_target(attack_damage * float(_boss_config_extra.get("rushDmgRatio", 2.5)))
+				_wrestler_rush_hit = true
+		return true
+	if _wrestler_rush_stage == 3:
+		_wrestler_rush_elapsed += delta
+		_wrestler_rush_jump_velocity += Vector3.DOWN * gravity * delta
+		velocity = _wrestler_rush_jump_velocity
+		if _wrestler_rush_elapsed >= _wrestler_rush_jump_duration or global_position.distance_to(_wrestler_rush_jump_target) <= 1.0:
+			_wrestler_rush_stage = 4
+			_wrestler_rush_elapsed = 0.0
+			velocity = Vector3.ZERO
+			if is_instance_valid(target) and global_position.distance_to(target.global_position) <= attack_range + 1.5:
+				_damage_target(attack_damage * float(_boss_config_extra.get("rushDmgRatio", 2.5)))
+			_wrestler_rush_hit = true
+		return true
+	if _wrestler_rush_stage == 4 or _wrestler_rush_stage == 5:
+		_wrestler_rush_elapsed += delta
+		velocity.x = move_toward(velocity.x, 0.0, move_speed * 8.0 * delta)
+		velocity.z = move_toward(velocity.z, 0.0, move_speed * 8.0 * delta)
+		if _wrestler_rush_elapsed >= 0.8:
+			_wrestler_rush_stage = 0
+			_wrestler_rush_elapsed = 0.0
+			attack_timer = attack_interval
+		return true
+	return false
 
 func _damage_wrestler_skill_targets(radius: float, damage: float) -> void:
 	var victims: Array[Node] = []
