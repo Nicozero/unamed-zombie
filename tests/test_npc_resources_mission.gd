@@ -63,8 +63,9 @@ func _run() -> void:
 		return
 	worker.global_position = resource_node.global_position
 	worker._physics_process(0.01)
-	if worker.worker_state != "taking_up" or worker.carrying_resource or not is_equal_approx(worker._interaction_timer, 0.95):
-		push_error("Worker must enter the source one-second TakeUp animation state on resource arrival.")
+	var take_up_duration := _worker_animation_length(worker, "TakeUp01") * 0.95
+	if worker.worker_state != "taking_up" or worker.carrying_resource or not is_equal_approx(worker._interaction_timer, take_up_duration):
+		push_error("Worker TakeUp timer must equal 95% of the imported TakeUp01 clip length.")
 		quit(1)
 		return
 	if _worker_animation(worker) != "TakeUp01":
@@ -76,13 +77,13 @@ func _run() -> void:
 		push_error("Damage during TakeUp must not replace the source resource interaction state with Injured.")
 		quit(1)
 		return
-	worker._physics_process(0.5)
-	worker._physics_process(0.44)
+	worker._physics_process(take_up_duration * 0.5)
+	worker._physics_process(take_up_duration * 0.44)
 	if worker.carrying_resource or worker.worker_state != "taking_up":
 		push_error("Worker must not finish TakeUp before 95% of the source clip has elapsed.")
 		quit(1)
 		return
-	worker._physics_process(0.01)
+	worker._physics_process(take_up_duration * 0.06 + 0.01)
 	if not worker.carrying_resource or worker.worker_state != "carrying":
 		push_error("Worker must start carrying only after the source TakeUp animation reaches 95%.")
 		quit(1)
@@ -148,7 +149,7 @@ func _run() -> void:
 		return
 	worker.global_position = resource_node.global_position
 	worker._physics_process(0.01)
-	worker._physics_process(0.96)
+	worker._physics_process(take_up_duration + 0.01)
 	if not worker.carrying_resource:
 		push_error("Worker second resource pickup did not complete its TakeUp animation state.")
 		quit(1)
@@ -171,6 +172,14 @@ func _run() -> void:
 func _worker_animation(worker: ResourceWorker) -> String:
 	var player := worker.find_child("AnimationPlayer", true, false) as AnimationPlayer
 	return str(player.current_animation) if player != null else ""
+
+
+func _worker_animation_length(worker: ResourceWorker, animation_name: StringName) -> float:
+	var player := worker.find_child("AnimationPlayer", true, false) as AnimationPlayer
+	if player == null:
+		return 0.0
+	var animation := player.get_animation(animation_name)
+	return animation.length if animation != null else 0.0
 
 
 func _check_source_resource_anchors() -> bool:
