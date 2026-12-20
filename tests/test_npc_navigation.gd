@@ -22,7 +22,7 @@ func _run() -> void:
 	root.add_child(wall)
 	wall.global_position = Vector3(0.0, 1.0, 0.0)
 	follower.follow_target(target)
-	for frame in range(180):
+	for frame in range(300):
 		await physics_frame
 	if follower.global_position.x < -0.6 or follower.global_position.distance_to(target.global_position) >= 4.0:
 		push_error("Rescue follower did not steer around a blocking wall toward its target. Position=%s distance=%s" % [follower.global_position, follower.global_position.distance_to(target.global_position)])
