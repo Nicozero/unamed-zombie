@@ -1124,7 +1124,9 @@ func _update_wrestler_rush(delta: float) -> bool:
 			attack_timer = attack_interval
 			return true
 		if distance > 0.05:
-			var direction := offset.normalized()
+			var direction := _get_navigation_direction(delta)
+			if direction.length_squared() <= 0.001:
+				direction = offset.normalized()
 			velocity.x = direction.x * move_speed * rush_speed
 			velocity.z = direction.z * move_speed * rush_speed
 		_damage_wrestler_rush_targets()
