@@ -25,6 +25,8 @@ class UnityAssetImporterTests(unittest.TestCase):
             texture.write_bytes(b"fake-png-bytes")
             guid = "0123456789abcdef0123456789abcdef"
             Path(str(texture) + ".meta").write_text(f"fileFormatVersion: 2\nguid: {guid}\n", encoding="utf-8")
+            mislabeled = assets / "Textures" / "box.png"
+            mislabeled.write_bytes(b"\\xff\\xd8\\xfffake-jpeg")
 
             material = assets / "Materials" / "zombie.mat"
             material.parent.mkdir(parents=True)
@@ -37,7 +39,7 @@ class UnityAssetImporterTests(unittest.TestCase):
 
             _all_files, guid_map, counts, unresolved, references = IMPORTER.audit(assets)
             self.assertEqual(guid_map[guid], "Assets/Textures/zombie.png")
-            self.assertEqual(counts["textures"], 1)
+            self.assertEqual(counts["textures"], 2)
             self.assertIn(missing_guid, unresolved)
             self.assertEqual(references[".mat"], 1)
 
@@ -54,9 +56,12 @@ class UnityAssetImporterTests(unittest.TestCase):
             copied = destination / "Assets" / "Textures" / "zombie.png"
             self.assertEqual(copied.read_bytes(), b"fake-png-bytes")
             self.assertFalse(Path(str(copied) + ".meta").exists())
+            self.assertTrue((destination / "Assets" / "Textures" / "box.jpg").exists())
+            self.assertFalse((destination / "Assets" / "Textures" / "box.png").exists())
             manifest = json.loads((destination / "unity_asset_manifest.json").read_text(encoding="utf-8"))
             self.assertEqual(manifest["guid_to_source"][guid], "Assets/Textures/zombie.png")
             self.assertIn(missing_guid, manifest["unresolved_guids"])
+            self.assertEqual(manifest["renamed_asset_count"], 1)
 
 
 if __name__ == "__main__":
