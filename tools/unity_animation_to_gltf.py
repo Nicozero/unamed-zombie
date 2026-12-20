@@ -391,7 +391,7 @@ def convert_animation(
     }
     gltf.setdefault("animations", []).append(animation)
     if not gltf.get("buffers"):
-        raise ValueError("input GLB has no buffer")
+        gltf["buffers"] = [{"byteLength": 0}]
     gltf["buffers"][0]["byteLength"] = len(binary)
     output = _glb_document(gltf, bytes(binary))
     if gltf.get("skins"):
