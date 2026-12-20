@@ -83,9 +83,10 @@ def convert_component_animations(
         previous = json.loads(manifest_path.read_text(encoding="utf-8"))
         for entry in previous.get("exports", []):
             for key in ("output", "report"):
-                previous_path = Path(str(entry.get(key, "")))
-                if not str(previous_path):
+                recorded_path = entry.get(key)
+                if not recorded_path or not str(recorded_path).strip():
                     continue
+                previous_path = Path(str(recorded_path))
                 if not previous_path.is_absolute():
                     previous_path = Path.cwd() / previous_path
                 if previous_path.resolve().parent == output_dir.resolve():
