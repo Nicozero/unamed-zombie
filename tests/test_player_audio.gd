@@ -56,6 +56,17 @@ func _run() -> void:
             quit(1)
             return
 
+    player.call("_play_weapon_sound", "ShotShotGun01_a.wav")
+    if not player._weapon_audio_players.any(func(channel): return channel.playing):
+        push_error("Weapon audio test must have an active channel before death cleanup.")
+        quit(1)
+        return
+    player._stop_weapon_audio()
+    for channel in player._weapon_audio_players:
+        if channel.playing:
+            push_error("StopFire/death cleanup must stop every pooled weapon audio channel.")
+            quit(1)
+            return
     player.call("_play_weapon_sound", "ShotRifle01_a.wav")
     if player._weapon_audio_players[0].stream == null:
         push_error("Player audio pool must load and assign the imported weapon sound.")
@@ -86,6 +97,6 @@ func _run() -> void:
     metal_surface.free()
     dirt_surface.free()
 
-    print("Player audio checks passed: imported weapon and reload sounds.")
+    print("Player audio checks passed: imported weapon/reload sounds and death stop-fire cleanup.")
     player.queue_free()
     quit(0)
