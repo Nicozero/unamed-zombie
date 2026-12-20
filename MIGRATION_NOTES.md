@@ -26,9 +26,9 @@ The Unity source is a Unity 2017.4.40f1 project. Relevant systems include:
 
 The Godot project now contains a playable systems port with source-derived configuration, weapon progression, enemy combat and boss skills, campaign/daily/endless/side-quest loops, NPC rescue/resource objectives, save data, imported audio and title-screen art. This is still a **partial conversion**, not a completed asset-and-animation port.
 
-The latest Godot 4.7.2 headless CI run completed all 33 validation steps successfully:
-- [CI run 50607992719](https://github.com/Nicozero/unamed-zombie/actions/runs/50607992719)
-- It covers project import, title screen, Unity GUID registry, player/enemy audio, enemy and boss behavior, projectiles, NPC missions/navigation, avatar skills, progression, quests, weapons, side quests, and a gameplay-scene smoke test.
+The latest Godot 4.7.2 headless CI run completed all 35 validation steps successfully:
+- [CI run 50613010063](https://github.com/Nicozero/unamed-zombie/actions/runs/50613010063)
+- It covers project import, title screen, Unity GUID registry, player/enemy audio, enemy and boss behavior, pickup drops and collection, source zombie melee animation-event timing, projectiles, NPC missions/navigation, avatar skills, progression, quests, weapons, side quests, and a gameplay-scene smoke test.
 - This validates the tested Linux headless path; it does not validate Windows/Android exports or actual-device performance.
 
 ### Remaining conversion work
