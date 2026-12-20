@@ -149,6 +149,21 @@ def main() -> int:
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(source, target)
 
+    material_sources = sorted(
+        (p for p in all_files if p.suffix.lower() == ".mat"),
+        key=lambda p: p.as_posix().lower(),
+    )
+    material_reference_files = []
+    material_reference_bytes = 0
+    for source in material_sources:
+        relative = source.relative_to(source_root)
+        target = destination / "_unity_reference" / relative
+        material_reference_files.append(relative.as_posix())
+        material_reference_bytes += source.stat().st_size
+        if not args.dry_run:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(source, target)
+
     unresolved_sorted = sorted(unresolved)
     manifest = {
         "format": 1,
@@ -159,6 +174,9 @@ def main() -> int:
         "importable_bytes": copied_bytes,
         "renamed_asset_count": len(renamed_assets),
         "renamed_assets": renamed_assets,
+        "material_reference_file_count": len(material_reference_files),
+        "material_reference_bytes": material_reference_bytes,
+        "material_reference_files": material_reference_files,
         "unity_reference_file_counts": dict(sorted(reference_counts.items())),
         "unresolved_guid_count": len(unresolved_sorted),
         "unresolved_guids": unresolved_sorted,
@@ -174,6 +192,7 @@ def main() -> int:
     print(f"Importable assets: {len(importable)} ({', '.join(f'{k}={v}' for k, v in sorted(category_counts.items()))})")
     print(f"Importable bytes: {copied_bytes}")
     print(f"Files renamed to match detected media signatures: {len(renamed_assets)}")
+    print(f"Unity material reference files copied: {len(material_reference_files)}")
     print(f"Unity reference files: {sum(reference_counts.values())}")
     print(f"Unresolved GUID references: {len(unresolved_sorted)}")
     if args.dry_run:
