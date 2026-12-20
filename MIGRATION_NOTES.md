@@ -198,3 +198,14 @@ The rescue follower no longer teleports along a straight vector in `_process`. I
 The Unity `ControllerNavPath` source was inspected. It updates its `NavMeshAgent` destination every 0.25 seconds when the agent is enabled and on the NavMesh, disables automatic off-mesh traversal, and contains custom jump traversal with a 2-unit jump height. The Unity repository contains per-scene binary `NavMesh.asset` files for the campaign maps, including COM2_ZERO_1, COM2_EASY_1, Junkyard, Depot, Church, and the lab arenas. These binary Unity navigation assets have not yet been decoded or converted into Godot `NavigationMesh` resources. Therefore the current tangent steering does not reproduce global path routing, navigation around multiple connected obstacles, or off-mesh jumps. Those remain explicit navigation parity tasks.
 
 Godot 4.7.2 CI passes on commit `f70b9ca8fc7d9bcd37a8ce15aaf5e4b7eb1be06c`, including the new NPC obstacle-steering test and the full gameplay runtime smoke test. Workflow: https://github.com/Nicozero/unamed-zombie/actions/runs/50566699974.
+
+
+## Resource-recovery side quest and worker NPC (2026-12-20)
+
+The source side-quest mode mapping identifies mode 3 as Npc_Resources (recover supplies), not a one-time supply-cache pickup. The old cache interaction has been replaced with the source worker loop. EnemyWaveNpcCfg.txt is imported as data/EnemyWaveNpcCfg.xml; the Godot catalog preserves all 28 WaveNpc entries, the level-threshold selection rules (including both level-9999 endless entries), and the source 3-second line / 4-second wave intervals.
+
+The worker uses the imported NPCCfg values (speed 3.2 and HP ratio 2), picks up at the resource anchor, returns at half speed while carrying, and delivers two resources before the mission completes. It is registered in the NPC target group and can be killed by Hostage-priority enemies. Resource-wave spawning uses the source enemy type/count/spawn entries, a 0.3-second per-enemy interval, a 3-second delay between spawn lines, and an eight-enemy active cap. The next wave uses the source 4-second interval after the current wave is cleared.
+
+Unity scene anchors were extracted from the source Npc_Res_Spawn, Npc_Res_Resource, and Npc_Res_Home tags and added to the Godot map data for all four maps used by resource side quests: Church, Depot, Junkyard, and COM2_KILL_3. Tests verify all twelve anchor positions, source wave selection, worker stats, resource delivery, objective completion, and the integrated Church resource side quest. The resource worker currently uses the same collision-aware steering approximation as the rescue follower; exact Unity NavMesh routing and off-mesh jump traversal remain outstanding, especially for elevated routes such as the Depot drop-off.
+
+The full Godot 4.7.2 CI suite passes on commit 9ea5f50788562b376bd2e13c767cbee2cc4b41df. Workflow: https://github.com/Nicozero/unamed-zombie/actions/runs/50567542051.
