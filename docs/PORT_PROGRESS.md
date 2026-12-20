@@ -201,7 +201,7 @@ Animation-only outputs:
 
 ## Manual bulk legacy Animation conversion workflow (2026-12-21)
 
-- Fixed a dormant recursion defect in `_batch_exit_code()`; it now returns 1 for an empty conversion, 2 for partial/failed output, and 0 only for a fully successful batch. The CLI now uses this single helper. Commit: `f8dce9eecd6ceae324c0b88bdf13a3508eca11b8`.
+- During post-commit source review, caught that the helper still recursed and the CLI retained its inline logic. Corrected the helper and routed the CLI through it in commit `0ee6a21daaa49017c6860512f1bd130b6acaeed6`. The earlier `f8dce9eecd6ceae324c0b88bdf13a3508eca11b8` commit alone did not complete this fix.
 - Added `.github/workflows/convert-unity-legacy-animations.yml`, a separate manual-only workflow. It checks out this Godot port and the original Unity source, runs the existing batch exporter across the checked-in 369-component selection, and uploads the component GLBs, skeletons, reports, and summary manifest as a reviewable artifact. Commit: `389b32fc3920cb239d5023d44fd5d0a8563b63d4`.
 - The workflow does not modify the repository with generated outputs and does not launch the full Godot validation workflow. The batch has **not** been executed: this GitHub connection cannot dispatch workflows. It must be started from the repository's Actions page. Review its artifact and failure manifest before importing or committing the generated assets.
 - **Verification:** workflow and script source were inspected; no Python tests, batch export, Godot import, or runtime checks were executed in this session.
