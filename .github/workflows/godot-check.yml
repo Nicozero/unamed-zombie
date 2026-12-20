@@ -28,6 +28,9 @@ jobs:
       - name: Test Unity static mesh GLB converter
         run: python3 -m unittest discover -s tests -p 'test_unity_mesh_converter.py'
 
+      - name: Test Unity skinned mesh pilot decoder
+        run: python3 -m unittest discover -s tests -p 'test_unity_skinned_mesh_pilot.py'
+
       - name: Install Godot 4.7.2
         shell: bash
         run: |
