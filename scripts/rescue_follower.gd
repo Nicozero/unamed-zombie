@@ -135,10 +135,7 @@ func _update_injury(delta: float) -> void:
 	_injured_timer = maxf(0.0, _injured_timer - delta)
 	velocity.x = 0.0
 	velocity.z = 0.0
-	if is_on_floor():
-		velocity.y = -0.1
-	else:
-		velocity.y -= 9.8 * delta
+	velocity.y = 0.0
 	move_and_slide()
 
 func take_damage(amount: float) -> void:
