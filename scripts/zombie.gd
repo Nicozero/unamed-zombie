@@ -1260,8 +1260,10 @@ func take_damage(amount: float, caused_by_player: bool = true, attacker: Node3D 
 		# A non-Ice-Gun hit interrupts FROZEN_STATE and enters injury; an Ice Gun hit in the same state does neither.
 		if _freeze_timer > 0.0:
 			_exit_frozen_state()
-		# Unity EnemyController.OnHit enters EnemyInjuredState for any valid attacker, not just player firearms.
-		_injured_timer = 0.9
+		# Unity OnHit only enters INJURED_STATE when not already injured; another hit
+		# updates damage/hate but does not restart the active Damage01 animation.
+		if _injured_timer <= 0.0:
+			_injured_timer = 0.9
 		velocity = Vector3.ZERO
 
 func _tick_boss_cooldowns(delta: float) -> void:
