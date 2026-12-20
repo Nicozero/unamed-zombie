@@ -22,6 +22,8 @@ static var crazy_daily_wave_interval := 1.0
 static var crazy_daily_line_interval := 3.0
 static var normal_wave_interval := 6.0
 static var normal_line_interval := 1.0
+static var boss_wave_interval := 3.0
+static var boss_line_interval := 8.0
 static var standard_reward_parameters: Dictionary = {"para_a": -13875.70021, "para_b": -48.37001713, "para_c": 50.0, "para_k": -1.5}
 static var mission_reward_ratios: Dictionary = {"main": 0.0, "side": 1.0, "daily_a": 0.7, "daily_b": 2.0}
 static var mission_finish_reward_ratios: Dictionary = {"side": 3.5, "daily_a": 2.0, "daily_b": 10.0}
@@ -42,6 +44,8 @@ static func load_all() -> void:
 	crazy_daily_line_interval = 3.0
 	normal_wave_interval = 6.0
 	normal_line_interval = 1.0
+	boss_wave_interval = 3.0
+	boss_line_interval = 8.0
 	standard_reward_parameters = {"para_a": -13875.70021, "para_b": -48.37001713, "para_c": 50.0, "para_k": -1.5}
 	mission_reward_ratios = {"main": 0.0, "side": 1.0, "daily_a": 0.7, "daily_b": 2.0}
 	mission_finish_reward_ratios = {"side": 3.5, "daily_a": 2.0, "daily_b": 10.0}
@@ -181,7 +185,10 @@ static func _load_campaign_boss_waves() -> void:
 	while parser.read() == OK:
 		if parser.get_node_type() == XMLParser.NODE_ELEMENT:
 			var node_name := parser.get_node_name()
-			if node_name == "WaveBoss":
+			if node_name == "IntervalCfg":
+				boss_wave_interval = _number(parser, "wave", 3.0)
+				boss_line_interval = _number(parser, "line", 8.0)
+			elif node_name == "WaveBoss":
 				current_level = int(parser.get_named_attribute_value_safe("level"))
 				current_groups = []
 			elif node_name == "enemy" and current_level > 0:
