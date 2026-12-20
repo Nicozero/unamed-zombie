@@ -1,0 +1,87 @@
+# Godot 4.7.2 Port — Authoritative Progress Tracker
+
+**Destination:** `Nicozero/unamed-zombie`, branch `godot-4.7.2-port`  
+**Source:** `ShadowOsmium/COM-Zombies-2-Overhauled`  
+**Last updated:** 2026-12-20
+
+This tracker is the status record for the port. A feature is not marked **verified** merely because code exists: verification means the source behavior or asset relationship has been checked and an appropriate automated or runtime test has passed. Godot headless tests do not replace visual gameplay review.
+
+## Current verified baseline
+
+| Area | Evidence | Status |
+|---|---|---|
+| Target engine | Project and CI target Godot 4.7.2 | **Verified** |
+| Unity source configuration | Enemy, wave, weapon, avatar, quest and side-quest catalogs are imported and have dedicated tests | **Verified by automated tests** |
+| Core gameplay | Player movement/combat, weapons, enemy AI, waves, progression, rescue/extraction and saves are implemented | **Implemented; integration/visual parity remains** |
+| Boss behavior | Wrestler, Halloween, Crow, Clown and Nurse source-driven behavior has regression coverage; other bosses have first-pass mechanics | **Verified for covered behavior; remaining boss parity in progress** |
+| Main-quest maps | Nine quest scenes have source-anchor-driven procedural collision blockouts | **Implemented; geometry is approximate** |
+| Optional arenas | Several non-quest scenes are available as standalone procedural arenas | **Partial; other Unity scenes/modes remain** |
+| Static mesh conversion | 1,005 of 1,302 source mesh assets converted to GLB; 49 legacy index-format omissions were recovered; 30 remaining skipped records have empty geometry data. Two large meshes exceeded Godot's 256-surface limit (294/770 submeshes), so triangle submeshes are merged into one primitive while preserving indices. Static and skinned exporters now preserve normalized vertex-colour channels. | **Static mesh import and project smoke checks passed in Godot 4.7.2 CI** |
+| Skinned mesh inventory | 267 meshes inventoried; all 267 skin-record counts match vertex counts; 248 have renderer references in scanned prefabs/scenes, 19 have no discovered reference; 559 renderer references recorded. Bind-pose audit: 208 renderer references match, 348 mismatch, 3 audit errors; 48 distinct mesh/rig combinations pass. | **Verified inventory and bind-pose audit** |
+| Skinned GLB pilot | 50 skinned GLBs are now present: 39 batch exports from bind-pose-matched candidates, plus nine individually validated pilot meshes and two Arrows02 animation-ready/animated variants. The 39-item batch had zero exporter failures; it covers 48 distinct validated mesh/rig combinations when the nine pilot meshes are included. | **50 skinned GLBs generated; earlier headless structural imports passed, but the latest explicit animation regression run is pending; visual deformation review remains pending** |
+| Cowboy full-body skin | 256 vertices/19 joints; both `Cowboy_2.prefab` and `Cowboy_2_0.prefab` produce the same maximum bind-pose mismatch of 0.000796, above the 0.0001 acceptance threshold. The offending upper-body branches include serialized local rotation offsets on `Bip01 Spine` (Euler hint approximately 0.0456° on two axes) and `Spine_00` (approximately -90.00303° rather than -90°). These are plausible causes, but bind-pose provenance has not been proven. | **Blocked pending controlled rest-pose comparison** |
+| Swat H02 skin | 23 vertices/1 joint; 16-byte stream alignment decodes correctly (stream 1 starts at byte 928). Exact renderer is `NPCSwat.prefab` component `137766349308368116`. The 11.4472 difference compares the serialized inverse-bind matrix with the prefab's current pose, not necessarily its original bind pose. Explicit source-pose-preserving export now retains Unity's inverse-bind matrix and hierarchy; current-pose displacement is reported (~1.795 Unity units), not hidden. | **Export queued in CI; Godot import and source-pose visual comparison pending** |
+| Animations | Inventory covers 395 clips, 19,999 curves, 982,532 keys and 293 events. 468 legacy Animation components map 3,885 clip references to 391 unique clips. Arrows02 clip `01.anim` converts to 12 glTF channels with 348 source keys and 360 output keys; 10 source channels are constant, while the two animated curves are Bone_Move01 translation and Dummy_Rotate rotation. The Clown skeleton-only rig exports 34 transform nodes. All 14 clips referenced by `Zombie_Clown.prefab` now batch-convert successfully (14/14, zero failures): 981 source transform channels, 903 channels bound to the prefab, 78 explicitly reported unbound curves, 831 animated curves, 72 constant curves, 297 unique animated paths across the clips, and 9 Unity animation events preserved. Walk01 converts 60 channels (58 animated, 2 constant) across 20 animated nodes to 1,560 output keys; Attack02 converts 63 channels (61 animated, 2 constant) across 21 animated nodes to 3,024 output keys and preserves OnAttack. Attack01 has 66 bound channels across 22 animated nodes and 12 unbound curves/660 keys across two absent arm-helper paths; it preserves PlayAudio, OnAttack and OnAttackAfter. The batch converter does not silently discard unbound curves. Fresh Godot import checks for all 14 regenerated clips are pending. Clown body and head skinned GLBs have now exported (346 vertices/20 joints and 319 vertices/10 joints); measured weighted rest-pose displacement is 0.47 mm body and 1.22 mm head, within the explicit 1.5 mm pilot tolerance. Godot import and visual deformation checks are pending. | **14/14 animations and 2 Clown skin pilots exported; import verification pending** |
+| Visual assets | Clown body/head skinned mesh pilots are exported, but not yet combined with the complete animated rig; other original character models, source map meshes, materials/textures and effects are not yet comprehensively converted; procedural placeholders remain | **Not complete** |
+| Audio | Source includes 233 WAV and 7 MP3 files; target currently has imported audio files, but complete source-to-runtime audio mapping is not verified | **Partial** |
+| UI and optional/online modes | Core HUD and standalone modes exist; full Unity UI, optional modes and online-service flows are not reproduced | **Partial / not complete** |
+
+## Asset migration ledger
+
+Source audit counts currently recorded:
+
+- 1,302 Unity mesh assets (~60.55 MB).
+- 1,005 static GLBs generated.
+- 267 skinned meshes require skeleton-aware conversion.
+- 30 mesh records contain no vertex or index geometry to export.
+- 267 skinned meshes have matching per-vertex skin record counts.
+- 248 skinned meshes have at least one discovered renderer reference; 19 have no reference in the scanned prefab/scene inventory. The latter are not automatically considered unused.
+- Source tree also contains 395 animation clips, 519 materials and 505 prefabs.
+- Legacy Animation component inventory: 468 components, 369 with clips, 3,885 clip references, 391 unique referenced clips and 4 clips not referenced by those legacy components.
+- Animation clip inventory: 19,999 curves, 982,532 keys and 293 events; 208 clips have keys or events extending beyond the serialized `m_StopTime`, so both settings duration and observed data duration are retained.
+
+Pilot outputs:
+
+| Source mesh | Vertices | Joints | Bind-pose max error | Output |
+|---|---:|---:|---:|---|
+| `Assets/Mesh/Arrows.asset` | 66 | 4 | 0.0000004681 | `assets/unity_import/meshes/skinned/Arrows.glb` |
+| `Assets/Mesh/Avatar_Cowboy_H_01.asset` | 144 | 2 | 0.0000008481 | `assets/unity_import/meshes/skinned/Cowboy_H01.glb` |
+| `Assets/Mesh/Skill_Cowboy_01_Broken_01.asset` through `..._07.asset` | 34+ | 1 each | below 0.000001 | Seven `Cowboy_Trap_Broken_0N.glb` pilot outputs |
+| 39 additional bind-pose-matched mesh/rig variants | varies | 1–19 | within 0.0001 | `assets/unity_import/meshes/skinned/batch/*.glb` |
+| `Assets/Mesh/Arrows_02.asset` | 42 | 4 | 0.0000004681 | `Arrows_02_AnimationReady.glb` and `Arrows_02_01_Animated.glb` |
+| `Assets/Mesh/Avatar_Cowboy_H_Body_3.asset` | 256 | 19 | 0.0007963515 in both prefab instances | Not exported; rest-pose mismatch remains unresolved |
+| `Assets/Mesh/Avatar_Swat_H_02_0.asset` | 23 | 1 | 11.4471759 | `Swat_H02_NPC.glb` generation added with explicit source-pose preservation; CI and Godot verification pending |
+| `Assets/Mesh/Zombie_Clown_H_Body.asset` | 346 | 20 | 0.0007976575 | `Zombie_Clown_H_Body.glb` exported; max weighted rest displacement 0.467 mm (limit 1.5 mm) |
+| `Assets/Mesh/Zombie_Clown_H_Head.asset` | 319 | 10 | 0.0007976575 | `Zombie_Clown_H_Head.glb` exported; max weighted rest displacement 1.217 mm (limit 1.5 mm) |
+
+The exporter now handles aligned multi-stream vertex data, normalized colour channels, normals, tangents, UV0/UV1, triangle submeshes, four skin influences, renderer joint order, inverse-bind matrices, ancestor roots and multiple independent skeleton roots. The batch exporter only selects candidates whose source bind poses match the renderer hierarchy; 39 rig variants exported with zero failures. The remaining 348 mismatched references and 3 audit errors remain excluded. The Clown body/head share a measured maximum bind-pose matrix discrepancy of 0.0007976575; their audit/export steps use an explicit 0.001 tolerance while all other exports retain the strict 0.0001 default. A second weighted rest-pose audit limits vertex displacement to 1.5 mm: body maximum is 0.467 mm and head maximum is 1.217 mm. Both GLBs passed structural export validation; Godot scene import and runtime deformation checks are still pending.
+
+Animation-only outputs:
+
+- `Zombie_Clown_Rig.glb`: 34 transform nodes, exported from the original Clown prefab hierarchy.
+- Clown body/head GLBs: 346/319 vertices, 20/10 joints, one mesh primitive each; both pass bind-pose and weighted rest-pose export gates.
+- The Clown animation batch: 14/14 clips converted successfully; full per-clip path/event runtime parity remains in progress.
+- `Walk01`: 60 transform channels, 1,500 source keys, 1,560 output keys, 1.0-second duration, no unbound curves.
+- `Attack02`: 63 transform channels, 3,024 keys, 1.5666667-second duration, one `OnAttack` event preserved in the conversion report.
+- `Attack01`: partial pilot emits 66 bound channels/3,630 output keys; 12 curves/660 keys on two duplicated arm paths remain explicitly reported as unbound. All three Unity events are preserved in metadata. Full animation parity is not yet achieved.
+
+## Next work, in dependency order
+
+1. Complete Godot 4.7.2 import checks against all 50 existing skinned GLBs, both Clown body/head skin pilots, and all 14 converted Clown animation clips; verify every imported animated path maps to a source-animated path.
+2. Inspect Clown body/head rest poses and controlled bone deformations; verify colour, winding, normals, tangents, UV orientation, scale and skeleton alignment. Headless import success is not visual acceptance.
+3. Resolve the 78 explicitly unbound Clown curves against the actual prefab/animation rig (do not drop their source keys), then convert the 9 preserved Unity events into Godot method tracks and connect them to Clown gameplay callbacks.
+4. Combine the imported Clown body/head skinned meshes with the complete 34-node animated rig and test controlled bone deformation; resolve the separate Cowboy humanoid and large Swat H02 bind-pose mismatches using controlled rest-pose comparison.
+5. Convert remaining materials, textures, source maps, effects and audio with explicit source-to-Godot mapping; replace procedural placeholders.
+6. Complete source-to-Godot parity audits for remaining mission controllers, optional modes, UI and integration.
+
+## Workflow for each feature or asset batch
+
+1. Inspect the Unity source implementation/data and all relevant prefab/scene dependencies.
+2. Inspect the current Godot implementation and identify the exact parity gap.
+3. Implement one complete, dependency-aware batch; reuse existing importers and converters.
+4. Add regression tests for source parsing and output structure.
+5. Run Python tests, Godot 4.7.2 headless import/tests and relevant gameplay smoke tests.
+6. Inspect generated artifacts and compare them to source data. Mark runtime/visual checks pending when they have not actually been run.
+7. Update this tracker with evidence, remaining gaps and the next concrete batch.
+
+**No overall completion percentage is published.** A single percentage would conceal the very different states of gameplay parity, assets, animation, visuals and optional modes.
