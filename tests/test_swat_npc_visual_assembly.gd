@@ -35,6 +35,14 @@ func _initialize() -> void:
         push_error("NPCSwat combined visual must expose all 11 source Animation clips")
         quit(1)
         return
+    if animation_player.get_animation("Carry01").loop_mode != Animation.LOOP_LINEAR or animation_player.get_animation("Forward01").loop_mode != Animation.LOOP_LINEAR:
+        push_error("NPCSwat movement clips must loop like the original Unity Run state.")
+        quit(1)
+        return
+    if animation_player.get_animation("TakeUp01").loop_mode != Animation.LOOP_NONE or animation_player.get_animation("PutDown01").loop_mode != Animation.LOOP_NONE:
+        push_error("NPCSwat resource interaction clips must clamp instead of looping.")
+        quit(1)
+        return
     if not instance.has_method("play_animation") or not instance.has_method("advance_animation"):
         push_error("NPCSwat combined visual must expose animation playback controls")
         quit(1)
