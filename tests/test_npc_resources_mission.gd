@@ -100,8 +100,8 @@ func _run() -> void:
 		push_error("The carried resource Cube must use the original Unity Box_02 texture material.")
 		quit(1)
 		return
-	if not cube_material.albedo_color.is_equal_approx(Color(0.60294116, 0.60294116, 0.60294116, 1.0)):
-		push_error("The carried resource Cube must preserve the original Box_02 material tint.")
+	if not cube_material.albedo_color.is_equal_approx(Color(0.60294116, 0.60294116, 0.60294116, 1.0)) or not cube_material.disable_receive_shadows:
+		push_error("The carried resource Cube must preserve the original Box_02 tint and receive-shadow setting.")
 		quit(1)
 		return
 	worker.take_damage(10.0)
