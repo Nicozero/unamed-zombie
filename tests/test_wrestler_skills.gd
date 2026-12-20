@@ -67,6 +67,14 @@ func _run() -> void:
 		push_error("Wrestler Wind must apply its movement-speed multiplier after startup.")
 		quit(1)
 		return
+	boss.set("_wrestler_skill", "wind")
+	boss.set("_wrestler_skill_elapsed", 0.0)
+	boss.set("_wrestler_skill_tick", 0.3)
+	boss.call("_update_wrestler_special", 4.0)
+	if boss.get("_wrestler_skill") != "":
+		push_error("Wrestler Wind must use the source two-second active duration, not the unused XML windTime field.")
+		quit(1)
+		return
 	boss.set("_wrestler_skill", "bellow")
 	boss.set("_wrestler_skill_elapsed", 0.7)
 	boss.set("_wrestler_skill_tick", 0.3)
