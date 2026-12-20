@@ -398,3 +398,10 @@ The Unity media is now present in the destination repository, but is not yet wir
 The default project entry scene is now `scenes/title.tscn`. It uses the imported `GameCoverUI_1024.png` as the cover background and loops the original `Menu.mp3` soundtrack. Start opens the existing gameplay scene; Options displays the converted keyboard/mouse controls; Back and Quit are wired. The original gameplay scene remains `scenes/main.tscn`.
 
 A new headless title-screen test verifies the imported texture/music resources and button navigation. The complete 30-step Godot 4.7.2 pipeline passes on commit `f67e0a6cd88d815efbd26f8fd29106d004287851`: https://github.com/Nicozero/unamed-zombie/actions/runs/50592411188.
+
+
+## Original weapon and reload audio wired (2026-12-20)
+
+Player firing and reload now use the imported Unity audio clips. Weapon type selects the matching rifle, shotgun, pistol, Gatling, RPG, ion cannon, cryo gun, laser, or grenade sound; reload selects the corresponding rifle/shotgun/RPG/laser/grenade clip. Playback uses a four-channel `AudioStreamPlayer3D` pool attached to the player so rapid fire does not continually cut off one audio player.
+
+A new headless regression verifies every mapped sound path exists and the player audio pool loads a source clip. The complete 31-step Godot 4.7.2 workflow passes on commit `9287e5cc8c7eeaeb8511353bc987445e2e58ce99`: https://github.com/Nicozero/unamed-zombie/actions/runs/50592670208.
