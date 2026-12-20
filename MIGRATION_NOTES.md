@@ -299,3 +299,8 @@ Source `CleanerMissionController` uses the normal wave table but scales each spa
 ## Boss mission spawn order and repeating support waves (2026-12-20)
 
 Source `BossMissionController` creates the boss first, then spawns its configured support wave while the boss remains alive. Support spawning pauses at 8 live enemies, uses 0.3-second per-enemy cadence, 8-second line gaps, and repeats the support wave after the 3-second wave interval until the boss dies. The Godot port now prepends the boss at the map's boss spawn, applies those cap/cadence values, repeats its imported support wave, and cancels future support spawns when the boss is defeated. Boss interval values are imported and tested.
+
+
+## Time Alive side-quest objective and wave loop (2026-12-20)
+
+Source `TimeAliveMissionController` sets mission time to 60 seconds plus 10 seconds per 15 levels, requires `20 + floor(level / 2)` player kills, and reduces per-enemy spawn delay from 1.0 seconds to a 0.3-second floor as level rises. It continuously chooses the normal wave composition, waits the configured line/wave intervals, and caps live enemies at 16. Side-quest mode 2 now uses those parameters, waits the source 4.5-second objective intro, repeats the normal wave while the timer is active, tracks player-attributed kills, and fails if the kill target is missed when time expires. Tests cover level 1, 15, and 50 parameter boundaries.
