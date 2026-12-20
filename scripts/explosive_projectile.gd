@@ -63,7 +63,11 @@ func explode_at(position: Vector3) -> void:
 		if distance > blast_radius:
 			continue
 		var falloff: float = 1.0 - (distance / blast_radius) * 0.65
-		enemy.take_damage(damage * maxf(0.35, falloff))
+		var hit_damage := damage * maxf(0.35, falloff)
+		if is_instance_valid(source_player) and enemy.has_method("take_weapon_damage"):
+			enemy.take_weapon_damage(hit_damage, str(source_player.weapon_type))
+		else:
+			enemy.take_damage(hit_damage)
 		hit_any = true
 	if hit_any and is_instance_valid(source_player) and source_player.has_method("add_combo_value"):
 		source_player.add_combo_value(combo_gain)
