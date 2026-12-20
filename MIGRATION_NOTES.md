@@ -372,3 +372,6 @@ The target damage routing is also aligned:
 - Wind applies its ratio to players/NPCs, but uses the unscaled base damage for GuardianForce and enchanted enemies, matching the C# branches.
 
 New regressions cover the Wind duration, Bellow GuardianForce damage, and Wind's different damage scaling. The full Godot 4.7.2 workflow passes on commit `5c502e0e979f70d0bbcbbc5c4885808c1f5f5c16`: https://github.com/Nicozero/unamed-zombie/actions/runs/50591292730.
+
+
+Wrestler Rush's active charge now also requests movement through the NavigationAgent path toward its target, matching the source `OnWrestlerRushReady` navigation-speed/path behavior instead of relying only on a straight-line vector. The regression verifies the rush destination as well as the configured two-times speed. The complete 28-step Godot 4.7.2 workflow passes on commit `89cc8e1b00439b75a5f2ccdbe4bc8d4e1aff9612`: https://github.com/Nicozero/unamed-zombie/actions/runs/50591419651.
