@@ -80,6 +80,9 @@ jobs:
       - name: Test imported Clown Attack01 animation and events
         run: Godot_v4.7.2-stable_linux.x86_64 --headless --path . --script res://tests/test_clown_attack_animation_import.gd
 
+      - name: Test all converted Clown Animation component clips
+        run: Godot_v4.7.2-stable_linux.x86_64 --headless --path . --script res://tests/test_clown_animation_batch_import.gd
+
       - name: Test imported-art title screen
         run: Godot_v4.7.2-stable_linux.x86_64 --headless --path . --script res://tests/test_title_screen.gd
 
