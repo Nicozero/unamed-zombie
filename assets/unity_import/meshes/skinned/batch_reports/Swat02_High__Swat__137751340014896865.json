@@ -1111,7 +1111,8 @@
     "bind_pose_count_matches_renderer_joints": true,
     "bind_pose_matrices_match_transform_hierarchy": true,
     "coordinate_conversion_applied": true,
-    "gltf_exported": true
+    "gltf_exported": true,
+    "animation_compatible_root_frame": false
   },
   "glb_validation": {
     "glb_bytes": 4688,

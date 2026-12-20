@@ -14,8 +14,8 @@
     "Assets/Mesh/Skill_Cowboy_01_Broken_06.asset",
     "Assets/Mesh/Skill_Cowboy_01_Broken_07.asset"
   ],
-  "export_count": 31,
-  "failure_count": 8,
+  "export_count": 39,
+  "failure_count": 0,
   "exports": [
     {
       "source_mesh": "Assets/Mesh/Arrows_02.asset",
@@ -99,6 +99,26 @@
       }
     },
     {
+      "source_mesh": "Assets/Mesh/Box01_17.asset",
+      "renderer": "Assets/Resources/prefabs/npc/Res_Home.prefab",
+      "renderer_component_file_id": "137862755402202975",
+      "joint_order": [
+        "Dummy_Move02",
+        "Dummy_Root"
+      ],
+      "reference_count_with_matching_bind_pose": 2,
+      "output": "assets/unity_import/meshes/skinned/batch/Box01_17__Res_Home__137862755402202975.glb",
+      "report": "assets/unity_import/meshes/skinned/batch_reports/Box01_17__Res_Home__137862755402202975.json",
+      "validation": {
+        "glb_bytes": 4196,
+        "vertex_count": 24,
+        "joint_count": 2,
+        "primitive_count": 1,
+        "skin_attribute_counts_valid": true,
+        "inverse_bind_matrix_count_valid": true
+      }
+    },
+    {
       "source_mesh": "Assets/Mesh/Box01_18.asset",
       "renderer": "Assets/PrefabInstance/Cowboy_2.prefab",
       "renderer_component_file_id": "137672059603398180",
@@ -150,6 +170,26 @@
         "glb_bytes": 3832,
         "vertex_count": 24,
         "joint_count": 1,
+        "primitive_count": 1,
+        "skin_attribute_counts_valid": true,
+        "inverse_bind_matrix_count_valid": true
+      }
+    },
+    {
+      "source_mesh": "Assets/Mesh/Box01_22.asset",
+      "renderer": "Assets/PrefabInstance/Boss_FatCook.prefab",
+      "renderer_component_file_id": "137582154784244488",
+      "joint_order": [
+        "Bone_Scart_A_02",
+        "Dummy_Scart_All"
+      ],
+      "reference_count_with_matching_bind_pose": 2,
+      "output": "assets/unity_import/meshes/skinned/batch/Box01_22__Boss_FatCook__137582154784244488.glb",
+      "report": "assets/unity_import/meshes/skinned/batch_reports/Box01_22__Boss_FatCook__137582154784244488.json",
+      "validation": {
+        "glb_bytes": 4176,
+        "vertex_count": 24,
+        "joint_count": 2,
         "primitive_count": 1,
         "skin_attribute_counts_valid": true,
         "inverse_bind_matrix_count_valid": true
@@ -358,6 +398,61 @@
       }
     },
     {
+      "source_mesh": "Assets/Mesh/Skill_Cowboy_Trap_01.asset",
+      "renderer": "Assets/PrefabInstance/CowboyTrap.prefab",
+      "renderer_component_file_id": "137814480291428441",
+      "joint_order": [
+        "Bip01 R Forearm",
+        "Ik_R_Hand",
+        "Swivel_Angle_R_Hand",
+        "Bip01",
+        "Bip02",
+        "Bip01 Spine",
+        "Bip01 R UpperArm",
+        "Bip01 Spine1",
+        "Bip01 R Clavicle",
+        "Bip01 Neck",
+        "Bip01 L UpperArm",
+        "Bip01 L Clavicle",
+        "Ik_L_Hand",
+        "Swivel_Angle_L_Hand",
+        "Bip01 L Forearm",
+        "Bip01 Head"
+      ],
+      "reference_count_with_matching_bind_pose": 2,
+      "output": "assets/unity_import/meshes/skinned/batch/Skill_Cowboy_Trap_01__CowboyTrap__137814480291428441.glb",
+      "report": "assets/unity_import/meshes/skinned/batch_reports/Skill_Cowboy_Trap_01__CowboyTrap__137814480291428441.json",
+      "validation": {
+        "glb_bytes": 27952,
+        "vertex_count": 264,
+        "joint_count": 16,
+        "primitive_count": 1,
+        "skin_attribute_counts_valid": true,
+        "inverse_bind_matrix_count_valid": true
+      }
+    },
+    {
+      "source_mesh": "Assets/Mesh/Skill_Cowboy_Trap_02.asset",
+      "renderer": "Assets/PrefabInstance/CowboyTrap.prefab",
+      "renderer_component_file_id": "137864358703764286",
+      "joint_order": [
+        "Bone_Trap_L",
+        "Bone_Trap_R",
+        "Dummy_Trap_01"
+      ],
+      "reference_count_with_matching_bind_pose": 2,
+      "output": "assets/unity_import/meshes/skinned/batch/Skill_Cowboy_Trap_02__CowboyTrap__137864358703764286.glb",
+      "report": "assets/unity_import/meshes/skinned/batch_reports/Skill_Cowboy_Trap_02__CowboyTrap__137864358703764286.json",
+      "validation": {
+        "glb_bytes": 36584,
+        "vertex_count": 446,
+        "joint_count": 3,
+        "primitive_count": 1,
+        "skin_attribute_counts_valid": true,
+        "inverse_bind_matrix_count_valid": true
+      }
+    },
+    {
       "source_mesh": "Assets/Mesh/Stone.asset",
       "renderer": "Assets/PrefabInstance/Groud_Stone.prefab",
       "renderer_component_file_id": "137598731439447669",
@@ -427,6 +522,31 @@
       }
     },
     {
+      "source_mesh": "Assets/Mesh/Zombie_Broken_Clown_Body.asset",
+      "renderer": "Assets/PrefabInstance/Zombie_Clown_Broken.prefab",
+      "renderer_component_file_id": "137809281960624964",
+      "joint_order": [
+        "Dummy_Body_Broken_03",
+        "Dummy_Body_Broken_06",
+        "Dummy_Body_Broken_05",
+        "Dummy_Body_Broken_02",
+        "Dummy_Body_Broken_01",
+        "Dummy_Body_Broken_07",
+        "Dummy_Body_Broken_04"
+      ],
+      "reference_count_with_matching_bind_pose": 2,
+      "output": "assets/unity_import/meshes/skinned/batch/Zombie_Broken_Clown_Body__Zombie_Clown_Broken__137809281960624964.glb",
+      "report": "assets/unity_import/meshes/skinned/batch_reports/Zombie_Broken_Clown_Body__Zombie_Clown_Broken__137809281960624964.json",
+      "validation": {
+        "glb_bytes": 45772,
+        "vertex_count": 439,
+        "joint_count": 7,
+        "primitive_count": 2,
+        "skin_attribute_counts_valid": true,
+        "inverse_bind_matrix_count_valid": true
+      }
+    },
+    {
       "source_mesh": "Assets/Mesh/Zombie_Broken_Clown_Head02.asset",
       "renderer": "Assets/PrefabInstance/Zombie_Broken_Clown_Head02_Skin.prefab",
       "renderer_component_file_id": "137421096985667242",
@@ -445,6 +565,31 @@
         "glb_bytes": 33668,
         "vertex_count": 321,
         "joint_count": 6,
+        "primitive_count": 2,
+        "skin_attribute_counts_valid": true,
+        "inverse_bind_matrix_count_valid": true
+      }
+    },
+    {
+      "source_mesh": "Assets/Mesh/Zombie_Broken_Normal_Body.asset",
+      "renderer": "Assets/PrefabInstance/Zombie_New_Broken.prefab",
+      "renderer_component_file_id": "137346946111977049",
+      "joint_order": [
+        "Dummy_Body_Broken_01",
+        "Dummy_Body_Broken_02",
+        "Dummy_Body_Broken_03",
+        "Dummy_Body_Broken_06",
+        "Dummy_Body_Broken_07",
+        "Dummy_Body_Broken_05",
+        "Dummy_Body_Broken_04"
+      ],
+      "reference_count_with_matching_bind_pose": 4,
+      "output": "assets/unity_import/meshes/skinned/batch/Zombie_Broken_Normal_Body__Zombie_New_Broken__137346946111977049.glb",
+      "report": "assets/unity_import/meshes/skinned/batch_reports/Zombie_Broken_Normal_Body__Zombie_New_Broken__137346946111977049.json",
+      "validation": {
+        "glb_bytes": 40672,
+        "vertex_count": 387,
+        "joint_count": 7,
         "primitive_count": 2,
         "skin_attribute_counts_valid": true,
         "inverse_bind_matrix_count_valid": true
@@ -599,6 +744,46 @@
       }
     },
     {
+      "source_mesh": "Assets/Mesh/Zombie_Guter_Trennung_01.asset",
+      "renderer": "Assets/PrefabInstance/Shark.prefab",
+      "renderer_component_file_id": "137032408657456278",
+      "joint_order": [
+        "Bip01 Head",
+        "Jaw"
+      ],
+      "reference_count_with_matching_bind_pose": 1,
+      "output": "assets/unity_import/meshes/skinned/batch/Zombie_Guter_Trennung_01__Shark__137032408657456278.glb",
+      "report": "assets/unity_import/meshes/skinned/batch_reports/Zombie_Guter_Trennung_01__Shark__137032408657456278.json",
+      "validation": {
+        "glb_bytes": 26600,
+        "vertex_count": 259,
+        "joint_count": 2,
+        "primitive_count": 1,
+        "skin_attribute_counts_valid": true,
+        "inverse_bind_matrix_count_valid": true
+      }
+    },
+    {
+      "source_mesh": "Assets/Mesh/Zombie_Guter_Trennung_E_01.asset",
+      "renderer": "Assets/PrefabInstance/Shark_E.prefab",
+      "renderer_component_file_id": "137631382035703618",
+      "joint_order": [
+        "Bip01 Head",
+        "Jaw"
+      ],
+      "reference_count_with_matching_bind_pose": 1,
+      "output": "assets/unity_import/meshes/skinned/batch/Zombie_Guter_Trennung_E_01__Shark_E__137631382035703618.glb",
+      "report": "assets/unity_import/meshes/skinned/batch_reports/Zombie_Guter_Trennung_E_01__Shark_E__137631382035703618.json",
+      "validation": {
+        "glb_bytes": 26604,
+        "vertex_count": 259,
+        "joint_count": 2,
+        "primitive_count": 1,
+        "skin_attribute_counts_valid": true,
+        "inverse_bind_matrix_count_valid": true
+      }
+    },
+    {
       "source_mesh": "Assets/Mesh/Zombie_Weapon_Broken.asset",
       "renderer": "Assets/PrefabInstance/Zombie.prefab",
       "renderer_component_file_id": "137621991816262061",
@@ -709,46 +894,5 @@
       }
     }
   ],
-  "failures": [
-    {
-      "source_mesh": "Assets/Mesh/Box01_17.asset",
-      "renderer": "Assets/Resources/prefabs/npc/Res_Home.prefab",
-      "error": "pilot requires exactly one root joint in the renderer bone hierarchy"
-    },
-    {
-      "source_mesh": "Assets/Mesh/Box01_22.asset",
-      "renderer": "Assets/PrefabInstance/Boss_FatCook.prefab",
-      "error": "pilot requires exactly one root joint in the renderer bone hierarchy"
-    },
-    {
-      "source_mesh": "Assets/Mesh/Skill_Cowboy_Trap_01.asset",
-      "renderer": "Assets/PrefabInstance/CowboyTrap.prefab",
-      "error": "pilot requires exactly one root joint in the renderer bone hierarchy"
-    },
-    {
-      "source_mesh": "Assets/Mesh/Skill_Cowboy_Trap_02.asset",
-      "renderer": "Assets/PrefabInstance/CowboyTrap.prefab",
-      "error": "pilot requires exactly one root joint in the renderer bone hierarchy"
-    },
-    {
-      "source_mesh": "Assets/Mesh/Zombie_Broken_Clown_Body.asset",
-      "renderer": "Assets/PrefabInstance/Zombie_Clown_Broken.prefab",
-      "error": "pilot requires exactly one root joint in the renderer bone hierarchy"
-    },
-    {
-      "source_mesh": "Assets/Mesh/Zombie_Broken_Normal_Body.asset",
-      "renderer": "Assets/PrefabInstance/Zombie_New_Broken.prefab",
-      "error": "pilot requires exactly one root joint in the renderer bone hierarchy"
-    },
-    {
-      "source_mesh": "Assets/Mesh/Zombie_Guter_Trennung_01.asset",
-      "renderer": "Assets/PrefabInstance/Shark.prefab",
-      "error": "pilot requires exactly one root joint in the renderer bone hierarchy"
-    },
-    {
-      "source_mesh": "Assets/Mesh/Zombie_Guter_Trennung_E_01.asset",
-      "renderer": "Assets/PrefabInstance/Shark_E.prefab",
-      "error": "pilot requires exactly one root joint in the renderer bone hierarchy"
-    }
-  ]
+  "failures": []
 }
