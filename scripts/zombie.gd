@@ -5,6 +5,7 @@ signal died(reward: int, counts_as_player_kill: bool)
 signal summon_minions_requested(minion_type: String, count: int, origin: Vector3)
 signal miantuan_projectiles_requested(source_boss: Node3D, origin: Vector3, directions: Array, speed: float, lifetime: float, freeze_duration: float)
 signal haoke_projectile_requested(origin: Vector3, target_position: Vector3, damage: float, source_boss: Node3D)
+signal shark_missile_requested(origin: Vector3, target: Node3D, damage: float, source_boss: Node3D)
 
 const BASE_HP := 55.0
 const BASE_DAMAGE := 9.0
@@ -54,6 +55,13 @@ var _haoke_tank_elapsed := 0.0
 var _haoke_tank_direction := Vector3.ZERO
 var _haoke_tank_target_position := Vector3.ZERO
 var _haoke_tank_hit := false
+var _shark_missile_cooldown := 0.0
+var _shark_missile_active := false
+var _shark_missile_elapsed := 0.0
+var _shark_missile_event_fired := false
+var _shark_dive_cooldown := 0.0
+var _shark_dive_active := false
+var _shark_dive_elapsed := 0.0
 var _boss_wind_timer := 0.0
 var _boss_config_extra: Dictionary = {}
 var _freeze_timer := 0.0
@@ -243,9 +251,20 @@ func _physics_process(delta: float) -> void:
 		if enemy_type in ["Haoke_A", "Haoke_B"] and _update_haoke_tank(delta):
 			move_and_slide()
 			return
+		if enemy_type in ["Shark", "Shark_E"] and _update_shark_special(delta):
+			move_and_slide()
+			return
 		if enemy_type in ["Wrestler", "Wrestler_E"] and _boss_wind_timer <= 0.0 and global_position.distance_to(target.global_position) <= float(_boss_config_extra.get("windRange", 12.0)):
 			_start_wrestler_wind()
-		if _boss_skill_timer <= 0.0 and enemy_type in ["Shark", "Shark_E", "Wrestler", "Wrestler_E"] and global_position.distance_to(target.global_position) > 4.0 and global_position.distance_to(target.global_position) < 15.0:
+		if enemy_type in ["Shark", "Shark_E"] and _boss_skill_timer <= 0.0:
+			var shark_distance := global_position.distance_to(target.global_position)
+			var shark_rush_range := float(_boss_config_extra.get("rushRange", 10.0))
+			var shark_rush_min := float(_boss_config_extra.get("rushRangeMin", 0.0))
+			if shark_distance <= shark_rush_range and shark_distance >= shark_rush_min and shark_distance > attack_range and _has_clear_target_line():
+				_start_boss_rush(target.global_position - global_position, float(_boss_config_extra.get("rushSpeedRatio", 2.5)), 2.0, float(_boss_config_extra.get("rushCDTime", 8.0)), float(_boss_config_extra.get("rushDmgRatio", 1.0)))
+				move_and_slide()
+				return
+		if _boss_skill_timer <= 0.0 and enemy_type in ["Wrestler", "Wrestler_E"] and global_position.distance_to(target.global_position) > 4.0 and global_position.distance_to(target.global_position) < 15.0:
 			_start_boss_rush(target.global_position - global_position)
 			move_and_slide()
 			return
@@ -565,6 +584,62 @@ func trigger_boss_summon() -> void:
 			summon_minions_requested.emit("HalloweenSub", 2, summon_origin)
 		"Halloween_E":
 			summon_minions_requested.emit("HalloweenSub_E", 3, summon_origin)
+
+func _update_shark_special(delta: float) -> bool:
+	_shark_dive_cooldown = maxf(0.0, _shark_dive_cooldown - delta)
+	_shark_missile_cooldown = maxf(0.0, _shark_missile_cooldown - delta)
+	if _shark_dive_active:
+		_shark_dive_elapsed += delta
+		var dive_direction := (target.global_position - global_position).normalized()
+		velocity.x = dive_direction.x * move_speed * float(_boss_config_extra.get("diveSpeedRatio", 3.0))
+		velocity.z = dive_direction.z * move_speed * float(_boss_config_extra.get("diveSpeedRatio", 3.0))
+		if not is_on_floor():
+			velocity.y -= gravity * delta
+		if _shark_dive_elapsed >= float(_boss_config_extra.get("diveTime", 1.0)):
+			_damage_shark_dive_targets()
+			_shark_dive_active = false
+			velocity.x = 0.0
+			velocity.z = 0.0
+			attack_timer = attack_interval
+		return true
+	if _shark_missile_active:
+		_shark_missile_elapsed += delta
+		velocity.x = 0.0
+		velocity.z = 0.0
+		if not _shark_missile_event_fired and _shark_missile_elapsed >= 0.75:
+			_shark_missile_event_fired = true
+			var distance := global_position.distance_to(target.global_position)
+			var spawn_height := clampf(0.1 + distance * 0.05, 0.1, 2.0)
+			var forward := -global_transform.basis.z.normalized()
+			var origin := global_position + Vector3.UP * (1.6 + spawn_height) + forward * 0.6
+			shark_missile_requested.emit(origin, target, attack_damage * float(_boss_config_extra.get("missileDmgRatio", 1.0)), self)
+		if _shark_missile_elapsed >= 1.0:
+			_shark_missile_active = false
+		return true
+	var distance := global_position.distance_to(target.global_position)
+	var dive_range := float(_boss_config_extra.get("diveRange", 10.0))
+	if _shark_dive_cooldown <= 0.0 and distance <= dive_range and distance > attack_range and _has_clear_target_line():
+		_shark_dive_active = true
+		_shark_dive_elapsed = 0.0
+		_shark_dive_cooldown = float(_boss_config_extra.get("diveCDTime", 8.0))
+		return true
+	var missile_range := float(_boss_config_extra.get("missileRange", 15.0))
+	if _shark_missile_cooldown <= 0.0 and distance <= missile_range and distance > attack_range and _has_clear_target_line():
+		_shark_missile_active = true
+		_shark_missile_elapsed = 0.0
+		_shark_missile_event_fired = false
+		_shark_missile_cooldown = float(_boss_config_extra.get("missileCDTime", 8.0))
+		return true
+	return false
+
+func _damage_shark_dive_targets() -> void:
+	var radius := float(_boss_config_extra.get("diveDmgRange", 3.0))
+	var damage := attack_damage * float(_boss_config_extra.get("diveDmgRatio", 1.0))
+	for target_node in get_tree().get_nodes_in_group("player") + get_tree().get_nodes_in_group("npcs"):
+		if is_instance_valid(target_node) and target_node.has_method("take_damage"):
+			var target_point: Vector3 = target_node.global_position + Vector3.UP * 0.8
+			if global_position.distance_to(target_point) <= radius:
+				target_node.call("take_damage", damage)
 
 func _has_clear_target_line() -> bool:
 	if not is_instance_valid(target) or get_world_3d() == null:
