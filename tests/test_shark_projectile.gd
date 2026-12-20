@@ -85,6 +85,12 @@ func _run() -> void:
 		push_error("Shark rush/dive area impact must hit nearby players, hostages, and charmed enemies like the source controller.")
 		quit(1)
 		return
+	shark_area.set("_shark_rush_rest_timer", 2.0)
+	shark_area.velocity = Vector3(5.0, 0.0, 5.0)
+	if not bool(shark_area.call("_update_shark_special", 0.1)) or not is_equal_approx(float(shark_area.get("_shark_rush_rest_timer")), 1.9) or shark_area.velocity.x != 0.0 or shark_area.velocity.z != 0.0:
+		push_error("Shark rush must preserve its source two-second stationary recovery phase.")
+		quit(1)
+		return
 	shark_area.target = nearby_player
 	shark_area.attack_range = 3.0
 	shark_area.set("_shark_dive_cooldown", 0.0)
