@@ -104,11 +104,11 @@ def parse_animation_clip(path: Path, source_root: Path) -> dict[str, Any]:
         time_match = re.match(r"([-+0-9.eE]+)", record)
 
         def event_scalar(field: str) -> str | None:
-            match = re.search(rf"(?m)^\s+{field}:\s*(.*)$", record)
+            match = re.search(rf"(?m)^[ \\t]+{field}:[ \\t]*(.*)$", record)
             return match.group(1).strip() if match else None
 
         object_reference = re.search(
-            r"(?m)^\s+objectReferenceParameter:\s*\{fileID:\s*(-?\d+)",
+            r"(?m)^[ \\t]+objectReferenceParameter:[ \\t]*\\{fileID:[ \\t]*(-?\\d+)",
             record,
         )
         float_parameter = event_scalar("floatParameter")
