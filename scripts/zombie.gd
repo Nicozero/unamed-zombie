@@ -287,13 +287,7 @@ func _physics_process(delta: float) -> void:
 	if taunt_timer <= 0.0 and not permanent_taunt_active:
 		_target_refresh_timer = maxf(0.0, _target_refresh_timer - delta)
 		if _target_refresh_timer <= 0.0:
-			if is_charmed:
-				var target_is_charmed := target.get("is_charmed") == true if is_instance_valid(target) else true
-				var target_is_dead := target.get("is_dead") == true if is_instance_valid(target) else true
-				if not is_instance_valid(target) or target_is_charmed or target_is_dead:
-					target = _find_nearest_other_zombie()
-			else:
-				_select_target()
+			_refresh_target()
 			_target_refresh_timer = 0.5
 	if not is_instance_valid(target):
 		return
@@ -730,6 +724,15 @@ func _emit_fatcook_miantuan_projectiles() -> void:
 	var projectile_speed := float(_boss_config_extra.get("miantuanSpeed", 35.0))
 	var freeze_duration := float(_boss_config_extra.get("CDAvatarFreeze", 3.0))
 	miantuan_projectiles_requested.emit(self, boss_origin, directions, projectile_speed, 4.0, freeze_duration)
+
+func _refresh_target() -> void:
+	if is_charmed:
+		var target_is_charmed := target.get("is_charmed") == true if is_instance_valid(target) else true
+		var target_is_dead := target.get("is_dead") == true if is_instance_valid(target) else true
+		if not is_instance_valid(target) or target_is_charmed or target_is_dead:
+			target = _find_nearest_other_zombie()
+	else:
+		_select_target()
 
 func _select_target() -> void:
 	var preferred_group := "npcs" if attack_priority == "Hostage" else "player"
