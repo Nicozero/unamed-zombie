@@ -284,3 +284,6 @@ The source `SwatController.SpawnGrenade` launches the skill grenade with 12 unit
 ## Crazy Daily source wave and two-loop completion (2026-12-20)
 
 The Unity daily controller selects a separate `EnemyWaveCrazyDailyCfg` when Crazy Daily is enabled and repeats its complete wave list twice. The Godot port previously reused ordinary daily compositions and ended after one clear. The separate 26-level Crazy Daily configuration is now imported and selected through the daily wave catalog. Crazy Daily tracks two complete assaults, resets the spawn cursor for the second pass, and only awards completion after both assaults are cleared. Tests verify all 26 crazy waves and the level-1 elite composition/count.
+
+
+The daily spawner also now respects the source IntervalCfg values: 1 second between individual spawns, 1 second between normal daily spawn groups, and 3 seconds between Crazy Daily groups. Both modes enforce the source 12-live-enemy cap, pausing for 2 seconds while full. The imported wave and line interval values are covered by the catalog test.
