@@ -63,7 +63,7 @@ Animation-only outputs:
 
 ## Next work, in dependency order
 
-1. Run Godot 4.7.2 import checks against all 50 skinned GLBs and the Clown skeleton-only Walk01, Attack02 and partial Attack01 scenes; confirm every reported animated transform path is present.
+1. Run Godot 4.7.2 import checks against all 50 skinned GLBs and the Clown skeleton-only Walk01, Attack02 and partial Attack01 scenes; verify every imported track maps to a source-animated path while accounting for Godot's track merging and optimization.
 2. Inspect representative rest poses and controlled bone deformations; verify colour, winding, normals, tangents, UV orientation, scale and skeleton alignment. Headless import success is not visual acceptance.
 3. Resolve the two duplicated Attack01 arm paths against the source rig (do not drop their 660 keys), then convert preserved Unity events into Godot method tracks. Extend the converter to remaining compatible Clown clips after the three pilots pass Godot import tests.
 4. Resolve the small 0.000796 Cowboy/Clown humanoid bind-pose mismatch and the large Swat H02 mismatch using controlled rest-pose comparison; do not silently relax the tolerance.
