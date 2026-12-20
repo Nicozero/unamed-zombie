@@ -166,6 +166,15 @@ func _build_animation_library() -> bool:
     return true
 
 
+func _configure_animation_wrap(animation_name: StringName, animation: Animation) -> void:
+    if animation == null:
+        return
+    var looping: Array[StringName] = [
+        &"Carry01", &"Carry02", &"Fear01", &"Forward01", &"Forward02", &"Idle01"
+    ]
+    animation.loop_mode = Animation.LOOP_LINEAR if looping.has(animation_name) else Animation.LOOP_NONE
+
+
 func _build_bone_map(skeleton: Skeleton3D, rig: Node3D) -> Array[Node3D]:
     var name_counts: Dictionary = {}
     for bone_index in skeleton.get_bone_count():
