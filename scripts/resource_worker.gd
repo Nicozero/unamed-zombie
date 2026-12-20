@@ -4,6 +4,11 @@ class_name ResourceWorker
 signal resource_delivered(total_delivered: int)
 
 const ARRIVAL_DISTANCE_SQUARED := 2.0
+const RESOURCE_ACTION_DURATION := 0.95
+const SWAT_VISUAL_SCENE: PackedScene = preload(
+    "res://assets/unity_import/meshes/skinned/NPCSwat_H01_Combined.tscn"
+)
+
 var resource_target: Node3D
 var home_target: Node3D
 var mission_controller: Node
@@ -13,84 +18,120 @@ var target_resource_count := 2
 var worker_state := "idle"
 var _interaction_timer := 0.0
 var _base_move_speed := 3.2
-const RESOURCE_ACTION_DURATION := 0.95
-const SWAT_VISUAL_SCENE: PackedScene = preload(
-    "res://assets/unity_import/meshes/skinned/NPCSwat_H01_Combined.tscn"
-)
-
 var _visual: Node3D
 var _visual_animation: StringName = &""
 
-func _ready() -> void:
-	super._ready()
-	fear_on_hit = false
-	add_to_group("npcs")
 
-func configure_routes(resource_node: Node3D, home_node: Node3D, mission: Node, starting_health: float, speed: float, target_count: int = 2) -> void:
-	resource_target = resource_node
-	home_target = home_node
-	mission_controller = mission
-	target_resource_count = maxi(1, target_count)
-	_base_move_speed = maxf(0.0, speed)
-	setup(starting_health, _base_move_speed)
-	carrying_resource = false
-	delivered_count = 0
-	worker_state = "to_resource"
-	_follow_target = resource_target
+func _ready() -> void:
+    super._ready()
+    fear_on_hit = false
+    add_to_group("npcs")
+    _visual = SWAT_VISUAL_SCENE.instantiate() as Node3D
+    if _visual == null:
+        push_error("ResourceWorker could not instantiate the source NPCSwat visual.")
+        return
+    _visual.name = "NPCSwatVisual"
+    add_child(_visual)
+    _update_visual_animation()
+
+
+func configure_routes(
+    resource_node: Node3D,
+    home_node: Node3D,
+    mission: Node,
+    starting_health: float,
+    speed: float,
+    target_count: int = 2,
+) -> void:
+    resource_target = resource_node
+    home_target = home_node
+    mission_controller = mission
+    target_resource_count = maxi(1, target_count)
+    _base_move_speed = maxf(0.0, speed)
+    setup(starting_health, _base_move_speed)
+    carrying_resource = false
+    delivered_count = 0
+    worker_state = "to_resource"
+    _follow_target = resource_target
+    _update_visual_animation()
+
 
 func _physics_process(delta: float) -> void:
-	if is_dead or worker_state == "finished" or worker_state == "idle":
-		_interaction_timer = 0.0
-		velocity.x = 0.0
-		velocity.z = 0.0
-		move_and_slide()
-		return
-	if _interaction_timer > 0.0:
-		_interaction_timer = maxf(0.0, _interaction_timer - delta)
-		velocity.x = 0.0
-		velocity.z = 0.0
-		velocity.y = -0.1 if is_on_floor() else velocity.y
-		move_and_slide()
-		if _interaction_timer <= 0.0:
-			_finish_resource_action()
-		return
-	if _injured_timer > 0.0:
-		_update_hit_reaction(delta)
-		return
-	if carrying_resource:
-		if not is_instance_valid(home_target):
-			velocity.x = 0.0
-			velocity.z = 0.0
-			move_and_slide()
-			return
-		_follow_target = home_target
-		move_speed = _base_move_speed * 0.5
-	else:
-		if not is_instance_valid(resource_target):
-			velocity.x = 0.0
-			velocity.z = 0.0
-			move_and_slide()
-			return
-		_follow_target = resource_target
-		move_speed = _base_move_speed
-	super._physics_process(delta)
-	if is_dead or not is_instance_valid(_follow_target):
-		return
-	if global_position.distance_squared_to(_follow_target.global_position) < ARRIVAL_DISTANCE_SQUARED:
-		worker_state = "putting_down" if carrying_resource else "taking_up"
-		_interaction_timer = RESOURCE_ACTION_DURATION
-		velocity = Vector3.ZERO
+    _update_visual_animation()
+    if is_dead or worker_state == "finished" or worker_state == "idle":
+        _interaction_timer = 0.0
+        velocity.x = 0.0
+        velocity.z = 0.0
+        move_and_slide()
+        return
+    if _interaction_timer > 0.0:
+        _interaction_timer = maxf(0.0, _interaction_timer - delta)
+        velocity.x = 0.0
+        velocity.z = 0.0
+        velocity.y = -0.1 if is_on_floor() else velocity.y
+        move_and_slide()
+        if _interaction_timer <= 0.0:
+            _finish_resource_action()
+        return
+    if _injured_timer > 0.0:
+        _update_hit_reaction(delta)
+        return
+    if carrying_resource:
+        if not is_instance_valid(home_target):
+            velocity.x = 0.0
+            velocity.z = 0.0
+            move_and_slide()
+            return
+        _follow_target = home_target
+        move_speed = _base_move_speed * 0.5
+    else:
+        if not is_instance_valid(resource_target):
+            velocity.x = 0.0
+            velocity.z = 0.0
+            move_and_slide()
+            return
+        _follow_target = resource_target
+        move_speed = _base_move_speed
+    super._physics_process(delta)
+    if is_dead or not is_instance_valid(_follow_target):
+        return
+    if global_position.distance_squared_to(_follow_target.global_position) < ARRIVAL_DISTANCE_SQUARED:
+        worker_state = "putting_down" if carrying_resource else "taking_up"
+        _interaction_timer = RESOURCE_ACTION_DURATION
+        velocity = Vector3.ZERO
+        _update_visual_animation()
+
 
 func _finish_resource_action() -> void:
-	if is_dead:
-		return
-	if worker_state == "taking_up":
-		carrying_resource = true
-		worker_state = "carrying"
-		_follow_target = home_target
-		move_speed = _base_move_speed * 0.5
-	elif worker_state == "putting_down":
-		_deliver_resource()
+    if is_dead:
+        return
+    if worker_state == "taking_up":
+        carrying_resource = true
+        worker_state = "carrying"
+        _follow_target = home_target
+        move_speed = _base_move_speed * 0.5
+        _update_visual_animation()
+    elif worker_state == "putting_down":
+        _deliver_resource()
+
+
+func _deliver_resource() -> void:
+    carrying_resource = false
+    delivered_count += 1
+    resource_delivered.emit(delivered_count)
+    var mission_complete := false
+    if is_instance_valid(mission_controller) and mission_controller.has_method("add_resources"):
+        mission_complete = bool(mission_controller.call("add_resources", 1))
+    if mission_complete or delivered_count >= target_resource_count:
+        worker_state = "finished"
+        _follow_target = null
+        velocity = Vector3.ZERO
+    else:
+        worker_state = "to_resource"
+        _follow_target = resource_target
+        move_speed = _base_move_speed
+    _update_visual_animation()
+
 
 func take_damage(amount: float) -> void:
     super.take_damage(amount)
@@ -100,6 +141,7 @@ func take_damage(amount: float) -> void:
 func _update_visual_animation() -> void:
     if _visual == null or not _visual.has_method("play_animation"):
         return
+
     var desired: StringName = &"Idle01"
     if is_dead:
         desired = &"Death01"
@@ -121,22 +163,6 @@ func _update_visual_animation() -> void:
 
 
 func _should_react_to_damage() -> bool:
-	# Unity WorkerController.OnHit applies damage during TakeUp/PutDown but
-	# deliberately does not replace those animation states with Injured.
-	return worker_state != "taking_up" and worker_state != "putting_down"
-
-func _deliver_resource() -> void:
-	carrying_resource = false
-	delivered_count += 1
-	resource_delivered.emit(delivered_count)
-	var mission_complete := false
-	if is_instance_valid(mission_controller) and mission_controller.has_method("add_resources"):
-		mission_complete = bool(mission_controller.call("add_resources", 1))
-	if mission_complete or delivered_count >= target_resource_count:
-		worker_state = "finished"
-		_follow_target = null
-		velocity = Vector3.ZERO
-	else:
-		worker_state = "to_resource"
-		_follow_target = resource_target
-		move_speed = _base_move_speed
+    # Unity WorkerController.OnHit applies damage during TakeUp/PutDown but
+    # deliberately does not replace those animation states with Injured.
+    return worker_state != "taking_up" and worker_state != "putting_down"
