@@ -78,6 +78,7 @@ var _wrestler_bellow_cooldown := 0.0
 var _wrestler_rush_cooldown := 0.0
 var _wrestler_rush_stage := 0
 var _wrestler_rush_elapsed := 0.0
+var _wrestler_rush_recovery_elapsed := 0.0
 var _wrestler_rush_hit_targets: Dictionary = {}
 var _wrestler_rush_jump_target := Vector3.ZERO
 var _wrestler_rush_jump_velocity := Vector3.ZERO
@@ -1222,21 +1223,26 @@ func _update_wrestler_rush(delta: float) -> bool:
 			_wrestler_rush_elapsed = 0.0
 			velocity = Vector3.ZERO
 		elif global_position.distance_to(_wrestler_rush_jump_target) <= 1.0:
-			# Unity stops translating once the jump is almost finished, but keeps
-			# the jump timer running until its calculated duration expires.
+			# Unity starts Rush_05 immediately at the almost-finished threshold.
+			# Its one-second animation runs concurrently with the remaining jump timer.
 			_wrestler_rush_stage = 6
+			_wrestler_rush_recovery_elapsed = 0.0
 			velocity = Vector3.ZERO
 		# Unity applies Rush damage through its enabled rush trigger, not a
 		# second synthetic landing hit.
 		return true
 	if _wrestler_rush_stage == 6:
 		_wrestler_rush_elapsed += delta
+		_wrestler_rush_recovery_elapsed += delta
 		velocity = Vector3.ZERO
-		# Unity's Dummy01 trigger stays enabled until WrestlerRushState exits.
+		# Dummy01 remains enabled while Rush_05 plays. Unity exits when this
+		# animation finishes; the remaining jump timer runs concurrently.
 		_damage_wrestler_rush_targets()
-		if _wrestler_rush_elapsed >= _wrestler_rush_jump_duration:
-			_wrestler_rush_stage = 5
+		if _wrestler_rush_recovery_elapsed >= 1.0:
+			_wrestler_rush_stage = 0
 			_wrestler_rush_elapsed = 0.0
+			_wrestler_rush_recovery_elapsed = 0.0
+			attack_timer = attack_interval
 		return true
 	if _wrestler_rush_stage == 5:
 		# Rush_05 is the one-second landing/recovery animation. Unity keeps
