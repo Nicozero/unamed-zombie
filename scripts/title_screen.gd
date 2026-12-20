@@ -3,6 +3,10 @@ extends Control
 const COVER_TEXTURE := "res://assets/unity_import/Assets/Resources/tui/textures/GameCoverUI_1024.png"
 const MENU_MUSIC := "res://assets/unity_import/Assets/AudioClip/Menu.mp3"
 const GAME_SCENE := "res://scenes/main.tscn"
+const COVER_GUID := "4e947d5f407caae43b5c5f15df885161"
+const MENU_MUSIC_GUID := "a6a44295d6159024e94e5289632b34eb"
+
+var asset_registry: UnityAssetRegistry
 
 var options_panel: PanelContainer
 var menu_music: AudioStreamPlayer
@@ -10,10 +14,13 @@ var menu_music: AudioStreamPlayer
 func _ready() -> void:
     set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+    asset_registry = UnityAssetRegistry.new()
 
     var background := TextureRect.new()
     background.name = "Background"
-    background.texture = load(COVER_TEXTURE)
+    background.texture = asset_registry.load_asset(COVER_GUID) as Texture2D
+    if background.texture == null:
+        background.texture = load(COVER_TEXTURE)
     background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     background.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
     background.stretch_mode = TextureRect.STRETCH_SCALE
@@ -27,7 +34,9 @@ func _ready() -> void:
 
     menu_music = AudioStreamPlayer.new()
     menu_music.name = "MenuMusic"
-    menu_music.stream = load(MENU_MUSIC)
+    menu_music.stream = asset_registry.load_asset(MENU_MUSIC_GUID) as AudioStream
+    if menu_music.stream == null:
+        menu_music.stream = load(MENU_MUSIC)
     if menu_music.stream is AudioStreamMP3:
         (menu_music.stream as AudioStreamMP3).loop = true
     add_child(menu_music)
