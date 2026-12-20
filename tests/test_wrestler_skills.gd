@@ -1,6 +1,7 @@
 extends SceneTree
 
 const ZombieScript = preload("res://scripts/zombie.gd")
+const EnemyCatalog = preload("res://scripts/enemy_catalog.gd")
 
 class DummyTarget:
 	extends Node3D
@@ -150,6 +151,36 @@ func _run() -> void:
 		push_error("Wrestler Rush must exit after its one-second landing recovery.")
 		quit(1)
 		return
+	var elite_boss = ZombieScript.new()
+	elite_boss.setup("Wrestler_E", EnemyCatalog.get_enemy_config("Wrestler_E"), 100.0, 10.0, 1.0, true)
+	root.add_child(elite_boss)
+	var elite_target := DummyTarget.new()
+	root.add_child(elite_target)
+	elite_target.global_position = Vector3(4.0, 0.0, 0.0)
+	elite_boss.target = elite_target
+	if not elite_boss.call("_update_wrestler_special", 0.01) or elite_boss.get("_wrestler_skill") != "bellow":
+		push_error("Elite Wrestler must preserve its source Bellow-first skill priority.")
+		quit(1)
+		return
+	if not is_equal_approx(float(elite_boss.get("_wrestler_bellow_cooldown")), 12.0):
+		push_error("Elite Wrestler must use its configured 12-second Bellow cooldown.")
+		quit(1)
+		return
+	elite_boss.set("_wrestler_skill", "")
+	elite_boss.set("_wrestler_bellow_cooldown", 5.0)
+	elite_boss.set("_wrestler_wind_cooldown", 0.0)
+	if not elite_boss.call("_update_wrestler_special", 0.01) or elite_boss.get("_wrestler_skill") != "wind":
+		push_error("Elite Wrestler must select Wind when Bellow and Rush are unavailable.")
+		quit(1)
+		return
+	elite_boss.call("_update_wrestler_special", 0.9)
+	var elite_expected_speed := float(elite_boss.move_speed) * 1.5
+	if not is_equal_approx(Vector2(elite_boss.velocity.x, elite_boss.velocity.z).length(), elite_expected_speed):
+		push_error("Elite Wrestler Wind must use its configured 1.5 movement-speed multiplier.")
+		quit(1)
+		return
+	elite_boss.queue_free()
+	elite_target.queue_free()
 	var phase_boss = ZombieScript.new()
 	phase_boss.setup("Wrestler", {"extra": {"bellowCDTime": 16.0, "rushCDTime": 8.0}}, 100.0, 10.0, 1.0, true)
 	root.add_child(phase_boss)
