@@ -200,6 +200,20 @@ func _run() -> void:
 		push_error("Wrestler Rush must exit after its one-second landing recovery.")
 		quit(1)
 		return
+	# Unity uses WrestlerController.rush_time = 1 second; the XML rushTime key is not read.
+	boss.set("_wrestler_rush_stage", 2)
+	boss.set("_wrestler_rush_elapsed", 0.0)
+	target.global_position = Vector3(16.0, 0.0, 0.0)
+	boss.call("_update_wrestler_special", 0.99)
+	if int(boss.get("_wrestler_rush_stage")) != 2:
+		push_error("Wrestler Rush charge must remain active until its source one-second timeout.")
+		quit(1)
+		return
+	boss.call("_update_wrestler_special", 0.02)
+	if int(boss.get("_wrestler_rush_stage")) != 0:
+		push_error("Wrestler Rush charge must exit after the source one-second timeout, ignoring unused rushTime config.")
+		quit(1)
+		return
 	var elite_boss = ZombieScript.new()
 	elite_boss.setup("Wrestler_E", EnemyCatalog.get_enemy_config("Wrestler_E"), 100.0, 10.0, 1.0, true)
 	root.add_child(elite_boss)
