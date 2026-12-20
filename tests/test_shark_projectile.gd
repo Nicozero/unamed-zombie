@@ -12,6 +12,27 @@ func _initialize() -> void:
 	call_deferred("_run")
 
 func _run() -> void:
+	const ZombieScript = preload("res://scripts/zombie.gd")
+	const EnemyCatalog = preload("res://scripts/enemy_catalog.gd")
+	EnemyCatalog.load_all()
+	var shark := ZombieScript.new()
+	shark.setup("Shark", {
+		"move_speed": 4.5,
+		"extra": {"rushSpeedRatio": 2.5, "diveSpeedRatio": 3.0, "diveTime": 3.0}
+	}, 100.0, 10.0, 1.0, true)
+	var dive_target := Node3D.new()
+	root.add_child(dive_target)
+	root.add_child(shark)
+	dive_target.global_position = Vector3(10.0, 0.0, 0.0)
+	shark.target = dive_target
+	shark.set("_shark_dive_active", true)
+	shark.call("_update_shark_special", 0.1)
+	if not is_equal_approx(shark.velocity.x, 11.25):
+		push_error("Shark dive movement must use source rushSpeedRatio (2.5), not the unused diveSpeedRatio.")
+		quit(1)
+		return
+	shark.queue_free()
+	dive_target.queue_free()
 	var player_target := DummyTarget.new()
 	var shape := CollisionShape3D.new()
 	var capsule := CapsuleShape3D.new()
