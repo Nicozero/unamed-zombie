@@ -19,6 +19,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Test Unity asset import helper
+        run: python3 -m unittest discover -s tests -p 'test_unity_asset_importer.py'
+
       - name: Install Godot 4.7.2
         shell: bash
         run: |
