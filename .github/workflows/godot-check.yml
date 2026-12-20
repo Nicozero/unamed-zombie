@@ -89,6 +89,9 @@ jobs:
       - name: Test assembled NPCSwat H01 and H02 visuals
         run: Godot_v4.7.2-stable_linux.x86_64 --headless --path . --script res://tests/test_swat_npc_visual_assembly.gd
 
+      - name: Test NPC resource mission and worker
+        run: Godot_v4.7.2-stable_linux.x86_64 --headless --path . --script res://tests/test_npc_resources_mission.gd
+
       - name: Test imported Clown body and head skinned meshes
         run: Godot_v4.7.2-stable_linux.x86_64 --headless --path . --script res://tests/test_clown_skin_pilots_import.gd
       - name: Inspect Clown rig and skinned mesh alignment
@@ -156,9 +159,6 @@ jobs:
 
       - name: Test rescue follower obstacle steering
         run: Godot_v4.7.2-stable_linux.x86_64 --headless --path . --script res://tests/test_npc_navigation.gd
-
-      - name: Test NPC resource mission and worker
-        run: Godot_v4.7.2-stable_linux.x86_64 --headless --path . --script res://tests/test_npc_resources_mission.gd
 
       - name: Test imported avatar and skill configuration
         run: Godot_v4.7.2-stable_linux.x86_64 --headless --path . --script res://tests/test_avatar_catalog.gd
