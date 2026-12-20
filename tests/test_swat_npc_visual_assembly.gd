@@ -54,13 +54,16 @@ func _initialize() -> void:
         push_error("NPCSwat combined visual must expose animation playback controls")
         quit(1)
         return
+    var pose_before: Array[Transform3D] = []
+    for bone_index in main_skeleton.get_bone_count():
+        pose_before.append(main_skeleton.get_bone_pose(bone_index))
     if not bool(instance.call("play_animation", "Carry01", 0.0)):
         push_error("NPCSwat must be able to play the source Carry01 animation")
         quit(1)
         return
     instance.call("advance_animation", 0.5)
-    if _count_pose_changes(main_skeleton) == 0:
-        push_error("NPCSwat Carry01 must drive the shared H01 Skeleton3D bone poses")
+    if not _has_pose_changed(main_skeleton, pose_before):
+        push_error("NPCSwat Carry01 must change shared H01 Skeleton3D poses from their pre-play values")
         quit(1)
         return
     animation_player.stop()
@@ -163,12 +166,13 @@ func _find_skeleton(node: Node) -> Skeleton3D:
     return null
 
 
-func _count_pose_changes(skeleton: Skeleton3D) -> int:
-    var changed := 0
+func _has_pose_changed(skeleton: Skeleton3D, previous_poses: Array[Transform3D]) -> bool:
+    if previous_poses.size() != skeleton.get_bone_count():
+        return false
     for bone_index in skeleton.get_bone_count():
-        if not skeleton.get_bone_pose(bone_index).is_equal_approx(Transform3D.IDENTITY):
-            changed += 1
-    return changed
+        if not skeleton.get_bone_pose(bone_index).is_equal_approx(previous_poses[bone_index]):
+            return true
+    return false
 
 
 func _collect_meshes(node: Node, output: Array[MeshInstance3D]) -> void:
