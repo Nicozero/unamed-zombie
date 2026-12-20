@@ -412,3 +412,10 @@ A new headless regression verifies every mapped sound path exists and the player
 Imported source voice clips are now used for generic Zombie and Hook attacks, plus Wrestler Bellow/attacks, Haoke attacks/damage, FatCook attacks/damage, Clown, Nurse, and Crow attacks. A positional voice player and per-enemy cooldown/cache prevent repeated sound creation and excessive voice overlap. The new headless test verifies the expected source clips load for each supported enemy type.
 
 The full Godot 4.7.2 workflow now passes all 32 steps, including asset import, title screen, weapon/reload audio, enemy voice audio, all gameplay tests, and the gameplay smoke test. Passing commit: `e7f79f3a8b9e92b78f2e8adf95a0a9d26a28d6d4`; run: https://github.com/Nicozero/unamed-zombie/actions/runs/50592934776.
+
+
+## Media signature repair and bullet impacts (2026-12-20)
+
+The asset importer now inspects file signatures and corrects mislabeled media extensions. It found 26 Unity texture files stored as JPEG data but named `.png`; these are now imported with `.jpg` destinations and recorded in the manifest, avoiding Godot PNG decode errors. The GUID map still points back to each original Unity source path.
+
+Player hits now play imported surface-aware impact sounds: body, wood, metal, or dirt. The player audio regression checks these mappings and their resources. Godot 4.7.2 re-imports the corrected media and the full 32-step workflow passes on commit `7129f39abc71be471527aaf392022180e0361a20`: https://github.com/Nicozero/unamed-zombie/actions/runs/50593458491.
