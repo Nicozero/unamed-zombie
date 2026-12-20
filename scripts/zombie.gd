@@ -86,6 +86,12 @@ var _halloween_windsword_event_fired := false
 var _halloween_half_hp_elapsed := 0.0
 var _halloween_half_hp_completed := false
 var _halloween_minion_lifetime := 0.0
+var _crow_rush_speed := 20.0
+var _crow_rush_cooldown := 0.0
+var _crow_rush_active := false
+var _crow_rush_elapsed := 0.0
+var _crow_rush_duration := 0.0
+var _crow_rush_hit_targets: Dictionary = {}
 var _boss_config_extra: Dictionary = {}
 var _freeze_timer := 0.0
 var _pre_freeze_speed := 0.0
@@ -114,6 +120,8 @@ func setup(type_name: String, config: Dictionary, standard_hp: float, standard_d
 	if enemy_type in ["HalloweenSub", "HalloweenSub_E"]:
 		_halloween_minion_lifetime = float(extra.get("LifeTime", 20.0))
 		_halloween_windsword_cooldown = randf_range(0.0, float(extra.get("WindSwordCDTime", 8.0)))
+	if enemy_type == "Crow":
+		_crow_rush_speed = float(extra.get("rushSpeed", 20.0))
 	if enemy_type.begins_with("Boomer") and randi_range(0, 99) % 2 == 1:
 		move_speed *= float(extra.get("speedUpRatio", 1.0))
 	explode_range = float(extra.get("explodeRange", 3.0))
@@ -253,6 +261,17 @@ func _physics_process(delta: float) -> void:
 		if _update_halloween_sub_windsword(delta, halloween_sub_distance):
 			move_and_slide()
 			return
+	if enemy_type == "Crow":
+		_crow_rush_cooldown = maxf(0.0, _crow_rush_cooldown - delta)
+		if _update_crow_rush(delta):
+			move_and_slide()
+			return
+		var crow_target_point := target.global_position + Vector3.UP
+		if _crow_rush_cooldown <= 0.0 and global_position.distance_to(crow_target_point) > attack_range and _has_clear_target_line():
+			_start_crow_rush()
+			_update_crow_rush(delta)
+			move_and_slide()
+			return
 	if _update_freeze(delta):
 		move_and_slide()
 		return
@@ -360,6 +379,46 @@ func _get_navigation_direction(delta: float) -> Vector3:
 	if direction.length_squared() < 0.02:
 		return Vector3.ZERO
 	return direction.normalized()
+
+func _start_crow_rush() -> void:
+	var rush_target := target.global_position + Vector3.UP
+	var displacement := rush_target - global_position
+	_crow_rush_duration = displacement.length() / maxf(0.1, _crow_rush_speed)
+	_crow_rush_elapsed = 0.0
+	_crow_rush_active = true
+	_crow_rush_hit_targets.clear()
+
+func _update_crow_rush(delta: float) -> bool:
+	if not _crow_rush_active:
+		return false
+	if not is_instance_valid(target) or not _has_clear_target_line():
+		_crow_rush_active = false
+		_crow_rush_cooldown = 2.0
+		velocity = Vector3.ZERO
+		return true
+	_crow_rush_elapsed += delta
+	var rush_target := target.global_position + Vector3.UP
+	var displacement := rush_target - global_position
+	if displacement.length_squared() > 0.001:
+		velocity = displacement.normalized() * _crow_rush_speed
+	var hit_center := global_position + Vector3.UP * 1.2
+	for group_name in ["player", "npcs"]:
+		for candidate in get_tree().get_nodes_in_group(group_name):
+			if not (candidate is Node3D) or not candidate.has_method("take_damage"):
+				continue
+			var instance_id := candidate.get_instance_id()
+			if _crow_rush_hit_targets.has(instance_id):
+				continue
+			var candidate_center: Vector3 = candidate.global_position + Vector3.UP * 1.0
+			if hit_center.distance_to(candidate_center) <= 1.5:
+				_crow_rush_hit_targets[instance_id] = true
+				candidate.take_damage(attack_damage)
+	if _crow_rush_elapsed >= _crow_rush_duration:
+		_crow_rush_active = false
+		_crow_rush_cooldown = 2.0
+		velocity = Vector3.ZERO
+		attack_timer = 0.0
+	return true
 
 func _update_halloween_sub_windsword(delta: float, target_distance: float) -> bool:
 	_halloween_windsword_cooldown = maxf(0.0, _halloween_windsword_cooldown - delta)
