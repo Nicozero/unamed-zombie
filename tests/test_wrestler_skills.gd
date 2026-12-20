@@ -85,9 +85,14 @@ func _run() -> void:
 	boss.set("_wrestler_skill", "wind")
 	boss.set("_wrestler_skill_elapsed", 0.0)
 	boss.set("_wrestler_skill_tick", 0.3)
-	boss.call("_update_wrestler_special", 4.0)
+	boss.call("_update_wrestler_special", 4.89)
+	if boss.get("_wrestler_skill") != "wind":
+		push_error("Wrestler Wind must remain active through its configured three-second window and one-second exit animation.")
+		quit(1)
+		return
+	boss.call("_update_wrestler_special", 0.02)
 	if boss.get("_wrestler_skill") != "":
-		push_error("Wrestler Wind must use the source two-second active duration, not the unused XML windTime field.")
+		push_error("Wrestler Wind must exit after its configured windTime plus the one-second exit animation.")
 		quit(1)
 		return
 	boss.set("_wrestler_skill", "bellow")
