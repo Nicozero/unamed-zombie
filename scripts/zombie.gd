@@ -47,6 +47,7 @@ var _boss_skill_timer := 0.0
 var _boss_rush_timer := 0.0
 var _boss_rushing := false
 var _boss_rush_direction := Vector3.ZERO
+var _boss_rush_target_position := Vector3.ZERO
 var _boss_rush_speed_ratio := 3.2
 var _boss_rush_damage_ratio := 1.8
 var _boss_rush_hit_radius := 3.5
@@ -334,16 +335,30 @@ func _physics_process(delta: float) -> void:
 			return
 		_boss_rush_timer = maxf(0.0, _boss_rush_timer - delta)
 		if _boss_rushing:
-			velocity.x = _boss_rush_direction.x * move_speed * _boss_rush_speed_ratio
-			velocity.z = _boss_rush_direction.z * move_speed * _boss_rush_speed_ratio
-			if _boss_rush_timer <= 0.0:
+			var rush_offset := _boss_rush_target_position - global_position
+			rush_offset.y = 0.0
+			var rush_reached := rush_offset.length_squared() < 1.0
+			if _boss_rush_timer <= 0.0 or rush_reached:
 				_boss_rushing = false
+				velocity.x = 0.0
+				velocity.z = 0.0
 				attack_timer = attack_interval
 				if enemy_type in ["Shark", "Shark_E"]:
 					_damage_shark_targets(_boss_rush_hit_radius, attack_damage * _boss_rush_damage_ratio)
 					_shark_rush_rest_timer = float(_boss_config_extra.get("rushRestTime", 2.0))
 				elif is_instance_valid(target) and global_position.distance_to(target.global_position) <= _boss_rush_hit_radius and target.has_method("take_damage"):
 					_damage_target(attack_damage * _boss_rush_damage_ratio)
+			else:
+				var rush_direction := rush_offset.normalized()
+				if is_instance_valid(_navigation_agent) and _navigation_agent.is_navigation_finished() == false:
+					var next_rush_point := _navigation_agent.get_next_path_position()
+					var path_direction := next_rush_point - global_position
+					path_direction.y = 0.0
+					if path_direction.length_squared() > 0.001:
+						rush_direction = path_direction.normalized()
+				velocity.x = rush_direction.x * move_speed * _boss_rush_speed_ratio
+				velocity.z = rush_direction.z * move_speed * _boss_rush_speed_ratio
+				_boss_rush_timer = maxf(0.0, _boss_rush_timer - delta)
 			move_and_slide()
 			return
 		if enemy_type in ["Haoke_A", "Haoke_B"]:
@@ -1321,6 +1336,13 @@ func _update_haoke_tank(delta: float) -> bool:
 func _start_boss_rush(direction: Vector3, speed_ratio: float = 3.2, duration: float = 1.25, cooldown: float = 8.0, damage_ratio: float = 1.8, hit_radius: float = 3.5) -> void:
 	_boss_rushing = true
 	_boss_rush_direction = direction.normalized()
+	_boss_rush_target_position = global_position + direction
+	if is_instance_valid(target):
+		_boss_rush_target_position = target.global_position
+	if is_instance_valid(_navigation_agent):
+		_navigation_agent.target_position = _boss_rush_target_position
+		_navigation_target = null
+		_navigation_refresh_timer = 0.25
 	_boss_rush_speed_ratio = speed_ratio
 	_boss_rush_damage_ratio = damage_ratio
 	_boss_rush_hit_radius = hit_radius
