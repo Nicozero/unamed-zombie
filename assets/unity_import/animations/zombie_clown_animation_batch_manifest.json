@@ -2,7 +2,7 @@
   "source_asset": "Assets/PrefabInstance/Zombie_Clown.prefab",
   "game_object": "Zombie_Clown",
   "component_file_id": "111536789669685151",
-  "skeleton_glb": "/home/runner/work/unamed-zombie/unamed-zombie/assets/unity_import/animations/Zombie_Clown_Rig.glb",
+  "skeleton_glb": "assets/unity_import/animations/Zombie_Clown_Rig.glb",
   "allow_unbound_curves": true,
   "clip_count": 14,
   "converted_count": 14,
