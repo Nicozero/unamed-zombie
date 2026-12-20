@@ -118,15 +118,31 @@ func _run() -> void:
 	# Reset the NPC after the earlier Bellow/Wind area-damage checks; it must only take the Rush hit below.
 	rush_npc.health = 100.0
 	rush_npc.global_position = Vector3(1.0, 0.0, 0.0)
-	boss.set("_wrestler_rush_stage", 1)
-	boss.set("_wrestler_rush_elapsed", 0.0)
-	boss.call("_update_wrestler_special", 1.0)
-	if int(boss.get("_wrestler_rush_stage")) != 2:
-		push_error("Wrestler Rush wind-up must transition into its charge phase.")
+	boss.set("_wrestler_skill", "")
+	boss.set("_wrestler_bellow_cooldown", 5.0)
+	boss.set("_wrestler_wind_cooldown", 20.0)
+	boss.set("_wrestler_rush_cooldown", 0.0)
+	boss.call("_update_wrestler_special", 0.01)
+	if int(boss.get("_wrestler_rush_stage")) != 1:
+		push_error("Wrestler must enter Rush when its configured range and cooldown conditions are met.")
 		quit(1)
 		return
 	if not is_equal_approx(float(boss.get("_wrestler_rush_cooldown")), 8.0):
-		push_error("Wrestler Rush cooldown must begin when the Unity Rush-ready phase starts.")
+		push_error("Wrestler Rush cooldown must begin on state entry, not after the wind-up animation.")
+		quit(1)
+		return
+	boss.call("_update_wrestler_special", 0.89)
+	if int(boss.get("_wrestler_rush_stage")) != 1:
+		push_error("Wrestler Rush wind-up must remain in its startup stage until 90 percent of the source animation.")
+		quit(1)
+		return
+	boss.call("_update_wrestler_special", 0.02)
+	if int(boss.get("_wrestler_rush_stage")) != 2:
+		push_error("Wrestler Rush wind-up must transition into its charge phase after 90 percent of the source animation.")
+		quit(1)
+		return
+	if not is_equal_approx(float(boss.get("_wrestler_rush_cooldown")), 7.09):
+		push_error("Wrestler Rush cooldown must elapse during its wind-up, matching Unity Dologic.")
 		quit(1)
 		return
 	target.global_position = Vector3(16.0, 0.0, 0.0)
