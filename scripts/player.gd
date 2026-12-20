@@ -603,10 +603,13 @@ func _fire_ice_beam(direction: Vector3) -> void:
 		query.collision_mask = 1
 		var hit := get_world_3d().direct_space_state.intersect_ray(query)
 		if hit.is_empty() or hit.get("collider") == enemy:
-			enemy.take_damage(weapon_damage)
+			if enemy.has_method("take_weapon_damage"):
+				enemy.take_weapon_damage(weapon_damage, "icegun", freeze_duration, true)
+			else:
+				enemy.take_damage(weapon_damage)
+				if enemy.has_method("apply_freeze"):
+					enemy.apply_freeze(freeze_duration)
 			hit_any = true
-			if enemy.has_method("apply_freeze"):
-				enemy.apply_freeze(freeze_duration)
 	if hit_any:
 		add_combo_value(float(weapon_config.get("combo_base", 0.0)))
 
