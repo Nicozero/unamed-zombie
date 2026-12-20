@@ -66,6 +66,12 @@ jobs:
       - name: Export and validate Arrows skinned mesh pilot
         run: python3 tools/unity_skinned_mesh_export.py --source-root unity-source --output assets/unity_import/meshes/skinned/Arrows.glb --report assets/unity_import/meshes/arrows_skinned_pilot.json
 
+      - name: Audit Arrows02 animation-compatible skinned mesh
+        run: python3 tools/unity_skinned_mesh_pilot.py --source-root unity-source --mesh Assets/Mesh/Arrows_02.asset --renderer Assets/PrefabInstance/NPC.prefab --renderer-component-id 137232822440682359 --output assets/unity_import/meshes/arrows_02_animation_pilot.json
+
+      - name: Export Arrows02 with animation-compatible skeleton root
+        run: python3 tools/unity_skinned_mesh_export.py --source-root unity-source --mesh Assets/Mesh/Arrows_02.asset --renderer Assets/PrefabInstance/NPC.prefab --renderer-component-id 137232822440682359 --animation-compatible-root --output assets/unity_import/meshes/skinned/Arrows_02_AnimationReady.glb --report assets/unity_import/meshes/arrows_02_animation_pilot.json
+
       - name: Audit Cowboy avatar skinned mesh pilot
         run: python3 tools/unity_skinned_mesh_pilot.py --source-root unity-source --mesh Assets/Mesh/Avatar_Cowboy_H_01.asset --renderer Assets/PrefabInstance/Cowboy_2.prefab --output assets/unity_import/meshes/cowboy_h01_skinned_pilot.json
 
