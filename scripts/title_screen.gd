@@ -77,7 +77,7 @@ func _ready() -> void:
     options_layout.add_child(options_title)
 
     var controls := Label.new()
-    controls.text = "WASD  Move\\nMouse  Aim\\nLeft Mouse  Fire\\nR  Reload\\nF  Character skill\\nE  Rescue / extract\\n1–9  Equip weapon\\nESC  Release cursor"
+    controls.text = "WASD  Move\nMouse  Aim\nLeft Mouse  Fire\nR  Reload\nF  Character skill\nE  Rescue / extract\n1–9  Equip weapon\nESC  Release cursor"
     controls.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     controls.add_theme_font_size_override("font_size", 20)
     controls.add_theme_color_override("font_color", Color(0.9, 0.96, 0.86))
