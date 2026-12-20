@@ -65,6 +65,7 @@ var _shark_missile_event_fired := false
 var _shark_dive_cooldown := 0.0
 var _shark_dive_active := false
 var _shark_dive_elapsed := 0.0
+var _shark_rush_rest_timer := 0.0
 var _boss_wind_timer := 0.0
 var _wrestler_skill := ""
 var _wrestler_skill_elapsed := 0.0
@@ -330,6 +331,7 @@ func _physics_process(delta: float) -> void:
 				attack_timer = attack_interval
 				if enemy_type in ["Shark", "Shark_E"]:
 					_damage_shark_targets(_boss_rush_hit_radius, attack_damage * _boss_rush_damage_ratio)
+					_shark_rush_rest_timer = float(_boss_config_extra.get("rushRestTime", 2.0))
 				elif is_instance_valid(target) and global_position.distance_to(target.global_position) <= _boss_rush_hit_radius and target.has_method("take_damage"):
 					_damage_target(attack_damage * _boss_rush_damage_ratio)
 			move_and_slide()
@@ -1141,6 +1143,11 @@ func _has_clear_line_to(victim: Node3D) -> bool:
 func _update_shark_special(delta: float) -> bool:
 	_shark_dive_cooldown = maxf(0.0, _shark_dive_cooldown - delta)
 	_shark_missile_cooldown = maxf(0.0, _shark_missile_cooldown - delta)
+	if _shark_rush_rest_timer > 0.0:
+		_shark_rush_rest_timer = maxf(0.0, _shark_rush_rest_timer - delta)
+		velocity.x = 0.0
+		velocity.z = 0.0
+		return true
 	if _shark_dive_active:
 		_shark_dive_elapsed += delta
 		var dive_direction := _get_navigation_direction(delta)
