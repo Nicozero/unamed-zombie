@@ -109,6 +109,7 @@ func _run() -> void:
 	fatcook_elite.setup("FatCook_E", EnemyCatalog.get_enemy_config("FatCook_E"), 100.0, 1.0, 1.0, true)
 	fatcook_elite.set("_boss_phase_triggered", true)
 	fatcook_elite.set("_fatcook_half_hp_completed", true)
+	fatcook_elite.set("_boss_config_extra", EnemyCatalog.get_enemy_config("FatCook_E").get("extra", {}))
 	fatcook_elite.set("_boss_summon_cooldown", 0.0)
 	var fatcook_elite_events: Array = []
 	fatcook_elite.summon_minions_requested.connect(func(kind: String, count: int, origin: Vector3) -> void:
