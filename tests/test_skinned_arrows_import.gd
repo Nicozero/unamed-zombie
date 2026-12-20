@@ -12,6 +12,16 @@ const ASSET_CASES := [
         "label": "Arrows_02_AnimationReady",
     },
     {
+        "path": "res://assets/unity_import/meshes/skinned/Arrows_02_AnimationReady.glb",
+        "bones": ["Bone_Move01", "Dummy_Move02", "Dummy_Root", "Dummy_Rotate"],
+        "label": "Arrows_02_AnimationReady",
+    },
+    {
+        "path": "res://assets/unity_import/meshes/skinned/Arrows_02_01_Animated.glb",
+        "bones": ["Bone_Move01", "Dummy_Move02", "Dummy_Root", "Dummy_Rotate"],
+        "label": "Arrows_02_01_Animated",
+    },
+    {
         "path": "res://assets/unity_import/meshes/skinned/Cowboy_H01.glb",
         "bones": ["Cowboy_01_C01", "Cowboy_01_C00"],
         "label": "Cowboy_H01",
@@ -78,9 +88,44 @@ func _initialize() -> void:
             })
             tested += 1
         print("PASS: Imported " + str(exports.size()) + " bind-pose-validated batch skinned mesh(es).")
+    var animated_path := "res://assets/unity_import/meshes/skinned/Arrows_02_01_Animated.glb"
+    if FileAccess.file_exists(animated_path):
+        _test_animation_scene(animated_path)
+    else:
+        print("SKIP: Arrows02 animated GLB has not been generated yet.")
     assert(tested > 0, "No skinned GLB pilot assets were available to import.")
     print("PASS: Imported and checked " + str(tested) + " skinned GLB asset(s).")
     quit(0)
+
+
+func _test_animation_scene(path: String) -> void:
+    var packed := load(path) as PackedScene
+    assert(packed != null, "Arrows02 animated GLB must import as a PackedScene")
+    var instance := packed.instantiate()
+    var players: Array[AnimationPlayer] = []
+    _collect_animation_players(instance, players)
+    assert(players.size() == 1,
+        "Arrows02 animated GLB must import exactly one AnimationPlayer")
+    var player := players[0]
+    var animation_names := player.get_animation_list()
+    assert(animation_names.has("01"),
+        "Arrows02 imported AnimationPlayer must contain Unity clip 01")
+    var animation := player.get_animation("01")
+    assert(animation != null, "Unity clip 01 must import as an Animation")
+    assert(animation.get_track_count() == 12,
+        "Unity clip 01 must import its 12 position/rotation/scale tracks")
+    assert(animation.length >= 0.9,
+        "Unity clip 01 imported animation must retain its one-second timeline")
+    print("PASS: Arrows02 Unity clip 01 imported with "
+        + str(animation.get_track_count()) + " transform tracks.")
+    instance.free()
+
+
+func _collect_animation_players(node: Node, players: Array[AnimationPlayer]) -> void:
+    if node is AnimationPlayer:
+        players.append(node as AnimationPlayer)
+    for child in node.get_children():
+        _collect_animation_players(child, players)
 
 
 func _test_skinned_scene(asset_case: Dictionary) -> void:
