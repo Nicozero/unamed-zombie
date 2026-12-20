@@ -117,6 +117,31 @@ func _run() -> void:
                 instance.free()
                 return
 
+        # Check both directions: no unexpected imported tracks AND no missing
+        # source-animated paths. The previous one-way check could pass when a
+        # valid but important limb track was silently absent from the GLB.
+        var animated_paths: Array = report.get("animated_paths", [])
+        if not _require(animated_paths.size() == int(report.get("animated_path_count", -1)),
+                clip_name + " animated path count does not match its source report"):
+            instance.free()
+            return
+        for source_path_value in animated_paths:
+            var source_path := str(source_path_value)
+            if not _require(source_paths.has(source_path),
+                    clip_name + " source animated path has no resolved GLB binding: " + source_path):
+                instance.free()
+                return
+            var expected_suffix := EXPECTED_SOURCE_ROOT + source_path
+            var found_imported_track := false
+            for imported_path in imported_paths.keys():
+                if str(imported_path).ends_with(expected_suffix):
+                    found_imported_track = true
+                    break
+            if not _require(found_imported_track,
+                    clip_name + " is missing imported tracks for source-animated path " + source_path):
+                instance.free()
+                return
+
         var events: Array = report.get("events", [])
         if not _require(int(report.get("event_count", 0)) == events.size(),
                 clip_name + " event count does not match its preserved event metadata"):
