@@ -466,7 +466,7 @@ func _update_fatcook_combo(delta: float, target_distance: float) -> bool:
 			var last_cycle := int(floor(current / cycle_length))
 			for cycle in range(first_cycle, last_cycle + 1):
 				for event_time in [float(cycle) * cycle_length + 0.2, float(cycle) * cycle_length + 0.8333333]:
-					if previous < event_time and current >= event_time and is_instance_valid(target) and global_position.distance_to(target.global_position) <= 3.5:
+					if previous + 0.0001 < event_time and current + 0.0001 >= event_time and is_instance_valid(target) and global_position.distance_to(target.global_position) <= 3.5:
 						_damage_target(attack_damage * float(_boss_config_extra.get("damageRatioCombo", 0.6)))
 			var combo_time := float(_boss_config_extra.get("comboAttackTime", 4.0))
 			if _fatcook_combo_total >= combo_time:
