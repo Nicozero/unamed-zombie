@@ -122,6 +122,7 @@ func _run() -> void:
 	boss.set("_wrestler_bellow_cooldown", 5.0)
 	boss.set("_wrestler_wind_cooldown", 20.0)
 	boss.set("_wrestler_rush_cooldown", 0.0)
+	target.global_position = Vector3(16.0, 0.0, 0.0)
 	boss.call("_update_wrestler_special", 0.01)
 	if int(boss.get("_wrestler_rush_stage")) != 1:
 		push_error("Wrestler must enter Rush when its configured range and cooldown conditions are met.")
