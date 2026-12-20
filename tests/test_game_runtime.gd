@@ -365,12 +365,12 @@ func _run_runtime_check() -> void:
         quit(1)
         return
     game._spawn_zombie("Haoke_B", "grave", true)
-    var haoke_probe: Node3D = game.get_child(game.get_child_count() - 1) as Node3D
-    if haoke_probe.global_position.distance_to(Vector3(27.866288, -4.77539075, -39.83679197)) > 3.1:
+    var haoke_spawn_probe: Node3D = game.get_child(game.get_child_count() - 1) as Node3D
+    if haoke_spawn_probe.global_position.distance_to(Vector3(27.866288, -4.77539075, -39.83679197)) > 3.1:
         push_error("Haoke_B did not spawn near the extracted Lab Boss 01 boss anchor.")
         quit(1)
         return
-    haoke_probe.queue_free()
+    haoke_spawn_probe.queue_free()
     game.alive_zombies = maxi(0, game.alive_zombies - 1)
 
     game.wave = 44
