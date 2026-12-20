@@ -63,13 +63,14 @@ def _parse_submeshes(text: str) -> list[dict[str, int]]:
         r"firstByte:\s*(\d+)\s+"
         r"indexCount:\s*(\d+)\s+"
         r"topology:\s*(\d+)\s+"
-        r"baseVertex:\s*(-?\d+)\s+"
+        r"(?:baseVertex:\s*(-?\d+)\s+)?"
         r"firstVertex:\s*\d+\s+vertexCount:\s*\d+",
         re.MULTILINE,
     )
     result = []
     for match in pattern.finditer(block_match.group(1)):
-        first_byte, count, topology, base_vertex = map(int, match.groups())
+        first_byte, count, topology = map(int, match.groups()[:3])
+        base_vertex = int(match.group(4)) if match.group(4) is not None else 0
         result.append(
             {
                 "first_byte": first_byte,
