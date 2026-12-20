@@ -97,7 +97,7 @@ class UnityMeshConverterTests(unittest.TestCase):
         self.assertIn("skinned mesh", metadata["skipped"])
 
     def test_rejects_missing_vertex_data(self):
-        glb, metadata = convert_mesh_text("Mesh:\n  m_VertexCount: 3\n")
+        glb, metadata = convert_mesh_text("Mesh:\n  m_VertexCount: 3\n  m_IndexFormat: 0\n")
         self.assertIsNone(glb)
         self.assertIn("vertex channels", metadata["skipped"])
 
