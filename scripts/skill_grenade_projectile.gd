@@ -54,8 +54,13 @@ func explode_at(position: Vector3) -> void:
 			continue
 		var ray_start: Vector3 = position + Vector3.UP * 0.05
 		var query := PhysicsRayQueryParameters3D.create(ray_start, target_point, 1)
+		var excluded: Array[RID] = []
 		if owner_rid.is_valid():
-			query.exclude = [owner_rid]
+			excluded.append(owner_rid)
+		for other in get_tree().get_nodes_in_group("zombies"):
+			if other != enemy and other is CollisionObject3D:
+				excluded.append((other as CollisionObject3D).get_rid())
+		query.exclude = excluded
 		var hit := get_world_3d().direct_space_state.intersect_ray(query)
 		if hit.is_empty() or hit.get("collider") == enemy:
 			enemy.call("take_damage", damage)
