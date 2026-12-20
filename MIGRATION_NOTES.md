@@ -461,6 +461,19 @@ Regression checks cover non-positive damage, the default hit-reaction interval, 
 Still outstanding in this subsystem: actual Unity injury/death animation playback, Clown/Nurse randomized injury clip selection, original ice-skin/body-break meshes, chainsaw-specific injured state, blood/head/body breakup effects, and co-op attacker/hatred bookkeeping. The procedural effects and timing locks are gameplay approximations, not replacements for the original rig animation system.
 
 
+## Weapon handling parity follow-up (2026-12-20)
+
+Audited Unity `WeaponConfig`, `WeaponData`, `WeaponController`, `ShotGunController`, and `PlayerController.ResetMotorSpeed`.
+
+- Imported weapon config now includes `moveSpeedDrag`, `AfterFireTime`, `AutoLock`, and `infinityAmmo` in addition to existing fire interval, magazine, recoil, stretch, and range fields. Infinite-ammo behavior is supported, although all currently imported primary weapons are configured with it disabled.
+- Player forward speed now subtracts the equipped weapon's drag. Sideways and backward movement use the source 0.8 and 0.5 ratios relative to forward speed. This is especially noticeable on Gatling/RPG weapons.
+- Unity's Winchester/Xm1014 behavior is a 60-degree forward cone check against all enemies in range, not eight random pellets. Godot now uses the same cone and full per-enemy damage, with world-obstacle line-of-sight checks and no enemy-to-enemy blocking.
+- Gatlin's source config spelling is `Gatlin`; its recoil fire direction is now handled with the other automatic weapons.
+
+Regression tests verify imported movement drag/weapon flags, directional speed ratios, shotgun cone boundaries, and full damage per target. Weapon reload still transfers ammo immediately and uses the source 85% interrupt threshold.
+
+Still outstanding: original per-weapon animation/after-fire state playback, fire-ready animation timing, weapon-specific hit/VFX and reload clip durations, and the full Unity weapon rig/model conversion.
+
 ## Enemy threat and hate-target parity (2026-12-20)
 
 Audited Unity `EnemyController.FindTargetPlayer`, `CheckTargetPlayer`, `SetTargetPlayer`, `UpdataHateSet`, `OnHit`, and `GameConfig.monster_hatred_ratio`.

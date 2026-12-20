@@ -11,6 +11,7 @@ const WeaponCatalogScript = preload("res://scripts/weapon_catalog.gd")
 signal died
 
 @export var move_speed := 6.0
+var avatar_base_move_speed := 6.0
 @export var mouse_sensitivity := 0.0022
 @export var max_health := 100.0
 @export var magazine_size := 30
@@ -72,6 +73,7 @@ var _weapon_audio_cache: Dictionary = {}
 func _ready() -> void:
 	health = max_health
 	ammo = magazine_size
+	avatar_base_move_speed = move_speed
 	_build_character()
 	_build_weapon_audio_pool()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -149,6 +151,7 @@ func setup_weapon(config: Dictionary) -> void:
 	if not current_weapon_id.is_empty() and weapon_inventory.has(current_weapon_id):
 		weapon_inventory[current_weapon_id] = _current_weapon_save_data()
 	weapon_config = config.duplicate(true)
+	_apply_weapon_movement_drag()
 	current_weapon_id = next_weapon_id
 	var display_name := str(config.get("display_name", next_weapon_id))
 	weapon_name = display_name
@@ -303,7 +306,8 @@ func configure_avatar(config: Dictionary) -> void:
 	var source_hp := float(hp_stats.get("base", 500.0))
 	max_health = maxf(1.0, source_hp / 5.0)
 	health = max_health
-	move_speed = float(speed_stats.get("base", move_speed))
+	avatar_base_move_speed = float(speed_stats.get("base", move_speed))
+	_apply_weapon_movement_drag()
 	avatar_damage_multiplier = maxf(0.1, float(damage_stats.get("base", 10.0)) / 10.0)
 	avatar_armor = maxf(0.0, float(armor_stats.get("base", 0.0)))
 	weapon_damage = WeaponCatalogScript.get_weapon_damage_per_shot(weapon_config, weapon_damage_level) * avatar_damage_multiplier
@@ -342,10 +346,15 @@ func apply_avatar_progression(levels: Dictionary) -> void:
 	avatar_armor = maxf(0.0, lerpf(armor_base, armor_max, armor_progress))
 	var speed_base := float(speed_stats.get("base", move_speed))
 	var speed_max := float(speed_stats.get("max", speed_base))
-	move_speed = lerpf(speed_base, speed_max, float(avatar_level - 1) / float(maxi(1, max_level - 1)))
+	avatar_base_move_speed = lerpf(speed_base, speed_max, float(avatar_level - 1) / float(maxi(1, max_level - 1)))
+	_apply_weapon_movement_drag()
 	health = max_health
 	base_weapon_damage = WeaponCatalogScript.get_weapon_damage_per_shot(weapon_config, weapon_damage_level) * avatar_damage_multiplier
 	weapon_damage = base_weapon_damage * combo_damage_ratio
+
+func _apply_weapon_movement_drag() -> void:
+	var drag := float(weapon_config.get("move_speed_drag", 0.0))
+	move_speed = maxf(0.0, avatar_base_move_speed - drag)
 
 func configure_skill(config: Dictionary, level: int = 1) -> void:
 	skill_config = config.duplicate(true)
@@ -473,9 +482,10 @@ func _physics_process(delta: float) -> void:
 	if movement_lock_remaining > 0.0:
 		input_2d = Vector2.ZERO
 	_update_weapon_sight_origin(false, not input_2d.is_zero_approx())
-	var direction := (transform.basis * Vector3(input_2d.x, 0, input_2d.y)).normalized()
-	velocity.x = direction.x * move_speed
-	velocity.z = direction.z * move_speed
+	var local_movement := _get_directional_movement_velocity(input_2d)
+	var world_movement := transform.basis * local_movement
+	velocity.x = world_movement.x
+	velocity.z = world_movement.z
 	if not is_on_floor():
 		velocity.y -= gravity * delta
 	elif Input.is_action_just_pressed("jump"):
@@ -488,16 +498,25 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("reload"):
 		reload()
 
+func _get_directional_movement_velocity(input_2d: Vector2) -> Vector3:
+	return Vector3(
+		input_2d.x * move_speed * 0.8,
+		0.0,
+		input_2d.y * (move_speed * 0.5 if input_2d.y > 0.0 else move_speed)
+	)
+
 func apply_movement_lock(duration: float) -> void:
 	movement_lock_remaining = maxf(movement_lock_remaining, maxf(0.0, duration))
 
 func fire() -> void:
 	if is_dead or is_reloading or fire_cooldown > 0.0:
 		return
-	if ammo <= 0:
+	var infinite_ammo := bool(weapon_config.get("infinite_ammo", false))
+	if ammo <= 0 and not infinite_ammo:
 		reload()
 		return
-	ammo -= 1
+	if not infinite_ammo:
+		ammo -= 1
 	fire_cooldown = fire_interval
 	_play_weapon_sound(_get_weapon_fire_sound())
 	if weapon_type.to_lower() == "rocketlauncher" or current_weapon_id.to_lower() == "rpg":
@@ -505,7 +524,7 @@ func fire() -> void:
 	var hit_any := false
 	var weapon_type_lower := weapon_type.to_lower()
 	var direction: Vector3 = -camera.global_transform.basis.z
-	if weapon_type_lower == "rifle" or weapon_type_lower == "pistol" or weapon_type_lower == "gatling":
+	if weapon_type_lower == "rifle" or weapon_type_lower == "pistol" or weapon_type_lower == "gatling" or weapon_type_lower == "gatlin":
 		direction = _get_recoil_fire_direction()
 	_apply_weapon_recoil()
 	if weapon_type_lower == "icegun":
@@ -513,6 +532,9 @@ func fire() -> void:
 		return
 	if weapon_type_lower == "laser":
 		_fire_piercing_beam(direction)
+		return
+	if weapon_type_lower == "shotgun":
+		_fire_shotgun_cone()
 		return
 	if weapon_type_lower == "rpg" or weapon_type_lower == "m32" or weapon_type_lower == "ioncannon" or weapon_type_lower == "pgm":
 		var projectile_damage := weapon_damage
@@ -535,30 +557,21 @@ func fire() -> void:
 		get_parent().add_child(projectile)
 		projectile.global_position = camera.global_position + direction * 0.8
 		return
-	var pellet_count := 8 if weapon_type.to_lower() == "shotgun" else 1
-	var damage_per_pellet := weapon_damage / float(pellet_count)
-	var impact_sound_played := false
-	for pellet in range(pellet_count):
-		var spread_x := randf_range(-0.045, 0.045) if pellet_count > 1 else 0.0
-		var spread_y := randf_range(-0.045, 0.045) if pellet_count > 1 else 0.0
-		var pellet_direction := (direction + camera.global_transform.basis.x * spread_x + camera.global_transform.basis.y * spread_y).normalized()
-		var from := camera.global_position
-		var to := from + pellet_direction * weapon_range
-		var query := PhysicsRayQueryParameters3D.create(from, to)
-		query.exclude = [get_rid()]
-		query.collision_mask = 1
-		var hit := get_world_3d().direct_space_state.intersect_ray(query)
-		if not hit.is_empty():
-			var collider = hit.get("collider")
-			if not impact_sound_played:
-				_play_weapon_sound(_get_weapon_impact_sound(collider))
-				impact_sound_played = true
-			if collider and collider.has_method("take_weapon_damage"):
-				collider.take_weapon_damage(damage_per_pellet, weapon_type_lower, 0.0, true, self)
-				hit_any = true
-			elif collider and collider.has_method("take_damage"):
-				collider.take_damage(damage_per_pellet)
-				hit_any = true
+	var from := camera.global_position
+	var to := from + direction * weapon_range
+	var query := PhysicsRayQueryParameters3D.create(from, to)
+	query.exclude = [get_rid()]
+	query.collision_mask = 1
+	var hit := get_world_3d().direct_space_state.intersect_ray(query)
+	if not hit.is_empty():
+		var collider = hit.get("collider")
+		_play_weapon_sound(_get_weapon_impact_sound(collider))
+		if collider and collider.has_method("take_weapon_damage"):
+			collider.take_weapon_damage(weapon_damage, weapon_type_lower, 0.0, true, self)
+			hit_any = true
+		elif collider and collider.has_method("take_damage"):
+			collider.take_damage(weapon_damage, true, self)
+			hit_any = true
 	if hit_any:
 		add_combo_value(float(weapon_config.get("combo_base", 0.0)))
 
@@ -613,6 +626,43 @@ func _fire_ice_beam(direction: Vector3) -> void:
 				if enemy.has_method("apply_freeze"):
 					enemy.apply_freeze(freeze_duration)
 			hit_any = true
+	if hit_any:
+		add_combo_value(float(weapon_config.get("combo_base", 0.0)))
+
+func _is_within_shotgun_cone(target_position: Vector3) -> bool:
+	var local_position := to_local(target_position)
+	if local_position.z >= 0.0:
+		return false
+	return absf(local_position.x) < (-local_position.z / tan(PI / 3.0))
+
+func _has_shotgun_line_of_sight(target_position: Vector3) -> bool:
+	var origin := global_position + Vector3.UP * 0.9
+	var query := PhysicsRayQueryParameters3D.create(origin, target_position)
+	query.collision_mask = 0xFFFFFFFF
+	var excluded: Array[RID] = [get_rid()]
+	for group_name in ["zombies", "npcs", "players"]:
+		for candidate in get_tree().get_nodes_in_group(group_name):
+			if is_instance_valid(candidate) and candidate is CollisionObject3D:
+				excluded.append(candidate.get_rid())
+	query.exclude = excluded
+	return get_world_3d().direct_space_state.intersect_ray(query).is_empty()
+
+func _fire_shotgun_cone() -> void:
+	var hit_any := false
+	var origin := global_position + Vector3.UP * 0.9
+	for enemy in get_tree().get_nodes_in_group("zombies"):
+		if not is_instance_valid(enemy) or bool(enemy.get("is_dead")):
+			continue
+		var target_position: Vector3 = enemy.global_position + Vector3.UP * 0.9
+		if origin.distance_to(target_position) >= weapon_range:
+			continue
+		if not _is_within_shotgun_cone(target_position) or not _has_shotgun_line_of_sight(target_position):
+			continue
+		if enemy.has_method("take_weapon_damage"):
+			enemy.take_weapon_damage(weapon_damage, "shotgun", 0.0, true, self)
+		elif enemy.has_method("take_damage"):
+			enemy.take_damage(weapon_damage, true, self)
+		hit_any = true
 	if hit_any:
 		add_combo_value(float(weapon_config.get("combo_base", 0.0)))
 
@@ -679,7 +729,7 @@ func _apply_combo_tier() -> void:
 	fire_interval = maxf(0.05, base_fire_interval / combo_rate_ratio)
 
 func _transfer_reload_ammo() -> int:
-	if ammo >= magazine_size or reserve_ammo <= 0:
+	if bool(weapon_config.get("infinite_ammo", false)) or ammo >= magazine_size or reserve_ammo <= 0:
 		return 0
 	var loaded := mini(magazine_size - ammo, reserve_ammo)
 	ammo += loaded
@@ -687,7 +737,7 @@ func _transfer_reload_ammo() -> int:
 	return loaded
 
 func can_start_reload() -> bool:
-	if is_dead or is_reloading or ammo >= magazine_size or reserve_ammo <= 0:
+	if is_dead or is_reloading or bool(weapon_config.get("infinite_ammo", false)) or ammo >= magazine_size or reserve_ammo <= 0:
 		return false
 	if (weapon_type.to_lower() == "rocketlauncher" or current_weapon_id.to_lower() == "rpg") and rpg_shoot_lock_remaining > 0.0:
 		return false

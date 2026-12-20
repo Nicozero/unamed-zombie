@@ -47,6 +47,10 @@ func _run_checks() -> void:
             failures.append("MP5 stretch maximum base/max values were not imported.")
         if not is_equal_approx(float(mp5.get("recoil", 0.0)), 10.0):
             failures.append("MP5 recoil was not imported from source WeaponCfg.")
+        if not is_equal_approx(float(mp5.get("move_speed_drag", 0.0)), 0.5) or not is_equal_approx(float(WeaponCatalog.get_weapon("Gatlin").get("move_speed_drag", 0.0)), 2.0):
+            failures.append("MP5/Gatlin weapon movement drag does not match source WeaponCfg.")
+        if not is_equal_approx(float(mp5.get("after_fire_time", 0.0)), 1.0) or bool(mp5.get("auto_lock", true)) or bool(mp5.get("infinite_ammo", true)):
+            failures.append("Weapon after-fire, auto-lock, or infinite-ammo flags were not imported from source WeaponCfg.")
         if not is_equal_approx(float(mp5.get("fire_interval", 0.0)), 0.13):
             failures.append("MP5 fire interval does not match source config.")
     if not is_equal_approx(float(shotgun.get("buy_currency_type", 0.0)), 1.0):

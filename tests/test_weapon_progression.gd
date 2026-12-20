@@ -2,6 +2,8 @@ extends SceneTree
 
 const PlayerScript = preload("res://scripts/player.gd")
 const WeaponCatalog = preload("res://scripts/weapon_catalog.gd")
+const ZombieScript = preload("res://scripts/zombie.gd")
+const EnemyCatalog = preload("res://scripts/enemy_catalog.gd")
 
 func _initialize() -> void:
 	call_deferred("_run_checks")
@@ -10,8 +12,11 @@ func _run_checks() -> void:
 	WeaponCatalog.load_all()
 	var failures: Array[String] = []
 	var player = PlayerScript.new()
+	root.add_child(player)
 	var shotgun := WeaponCatalog.get_weapon("Winchester1200")
 	player.setup_weapon(shotgun)
+	if not is_equal_approx(player.move_speed, player.avatar_base_move_speed - 0.5):
+		failures.append("Shotgun movement drag was not subtracted from avatar forward speed.")
 	var initial_range: float = player.weapon_range
 	var upgrade_price: int = player.get_weapon_upgrade_price("range")
 	if upgrade_price <= 0:
@@ -32,6 +37,18 @@ func _run_checks() -> void:
 		failures.append("Range upgrade did not persist when switching weapons.")
 	var mp5 := WeaponCatalog.get_weapon("MP5")
 	player.setup_weapon(mp5)
+	if not is_equal_approx(player.move_speed, player.avatar_base_move_speed - 0.5):
+		failures.append("MP5 movement drag was not applied when switching weapons.")
+	var gatlin := WeaponCatalog.get_weapon("Gatlin")
+	player.setup_weapon(gatlin)
+	if not is_equal_approx(player.move_speed, player.avatar_base_move_speed - 2.0):
+		failures.append("Gatlin movement drag does not match Unity's larger weapon slowdown.")
+	player.setup_weapon(mp5)
+	var forward_velocity := player._get_directional_movement_velocity(Vector2(0.0, -1.0))
+	var side_velocity := player._get_directional_movement_velocity(Vector2(1.0, 0.0))
+	var backward_velocity := player._get_directional_movement_velocity(Vector2(0.0, 1.0))
+	if not is_equal_approx(-forward_velocity.z, player.move_speed) or not is_equal_approx(side_velocity.x, player.move_speed * 0.8) or not is_equal_approx(backward_velocity.z, player.move_speed * 0.5):
+		failures.append("Player forward/side/back movement speeds do not match Unity's directional motor ratios.")
 	var initial_stretch_max: float = player.weapon_stretch_max
 	var stretch_price: int = player.get_weapon_upgrade_price("stretch")
 	player.weapon_sight_position = 20.0
@@ -79,6 +96,31 @@ func _run_checks() -> void:
 	player.avatar_reload_ratio = 1.4
 	if not is_equal_approx(player.get_reload_animation_duration(), player.reload_seconds / 1.4):
 		failures.append("Avatar reloadRatio did not scale the reload animation duration.")
+	EnemyCatalog.load_all()
+	player.setup_weapon(shotgun)
+	player.global_position = Vector3.ZERO
+	player.rotation = Vector3.ZERO
+	var inside_cone := ZombieScript.new()
+	inside_cone.setup("Zombie", EnemyCatalog.get_enemy_config("Zombie"), 55.0, 9.0, 10.0, false)
+	inside_cone.add_to_group("zombies")
+	root.add_child(inside_cone)
+	inside_cone.global_position = Vector3(3.0, 0.0, -6.0)
+	var outside_cone := ZombieScript.new()
+	outside_cone.setup("Zombie", EnemyCatalog.get_enemy_config("Zombie"), 55.0, 9.0, 10.0, false)
+	outside_cone.add_to_group("zombies")
+	root.add_child(outside_cone)
+	outside_cone.global_position = Vector3(4.0, 0.0, -6.0)
+	var inside_health_before: float = inside_cone.health
+	var outside_health_before: float = outside_cone.health
+	var shotgun_damage: float = player.weapon_damage
+	player._fire_shotgun_cone()
+	if not is_equal_approx(inside_cone.health, inside_health_before - shotgun_damage):
+		failures.append("Shotgun cone must apply one full source damage value to each enemy inside its 60-degree arc.")
+	if not is_equal_approx(outside_cone.health, outside_health_before):
+		failures.append("Shotgun cone must not hit an enemy outside the source 60-degree arc.")
+	inside_cone.queue_free()
+	outside_cone.queue_free()
+	player.weapon_type = "RocketLauncher"
 	player.weapon_type = "RocketLauncher"
 	player.current_weapon_id = "RPG"
 	player.ammo = 0
