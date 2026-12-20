@@ -84,6 +84,7 @@ AnimationClip:
             self.assertEqual(result["curves"]["m_FloatCurves"][0]["attribute"], "m_Enabled")
             self.assertEqual(result["event_count"], 2)
             self.assertEqual(result["events"][0]["function_name"], "ApplyHit")
+            self.assertEqual(result["events"][0]["data"], "")
             self.assertEqual(result["events"][1]["data"], "SFX_Attack")
             self.assertEqual(result["events"][1]["int_parameter"], 0)
 
