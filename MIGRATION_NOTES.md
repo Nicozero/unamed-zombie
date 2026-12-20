@@ -526,3 +526,8 @@ Unity `PlayerController.OnDead` calls `StopFire()` before entering the dead stat
 ## Enemy-local weapon impact audio (2026-12-20)
 
 Unity `EnemyController.OnHit` calls `OnHitSound(weapon)` for every valid weapon hit. Assault rifle, pistol, shotgun, and machine-gun hits play the imported `BulletHitBody01` event; Baseball hits play `BluntHitBody01`. Godot now plays those effects from a dedicated 3D audio player on the enemy, and suppresses the previous player-origin duplicate for direct hitscan impacts. Regression checks verify both source event mappings. Other weapon types remain silent here, matching the inspected Unity mapping.
+
+
+## RPG firing-lock damage immunity (2026-12-20)
+
+Unity `PlayerController.OnHit` rejects incoming hits while `EnableControll()` is false, including the `IDLE_SHOOT_LOCK_STATE` used during the RPG firing lock. Godot now applies the same guard while `rpg_shoot_lock_remaining` is active, and rejects non-positive damage. A player regression test verifies that health is unchanged during this lock.
