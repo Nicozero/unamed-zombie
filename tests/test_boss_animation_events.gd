@@ -138,5 +138,9 @@ func _run() -> void:
 		push_error("Elite FatCook did not spawn twelve elite Boomer minions at the summon event.")
 		quit(1)
 		return
+	if not is_equal_approx(float(fatcook_elite.get("_fatcook_miantuan_cooldown")), 10.0):
+		push_error("Elite FatCook must reset its shared summon/Miantuan cooldown to the configured 10 seconds.")
+		quit(1)
+		return
 	print("Boss animation event checks passed: Halloween replication, FatCook summons, and Miantuan freeze projectiles.")
 	quit(0)
