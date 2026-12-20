@@ -396,15 +396,16 @@ func _trigger_boss_phase() -> void:
 func trigger_boss_summon() -> void:
 	# Mirrors FatCook.SummonTimerBoomer and Halloween.OnReplicationCast,
 	# both called by their respective summon animation events.
+	var summon_origin := global_position if is_inside_tree() else position
 	match enemy_type:
 		"FatCook":
-			summon_minions_requested.emit("BoomerTimer", 8, global_position)
+			summon_minions_requested.emit("BoomerTimer", 8, summon_origin)
 		"FatCook_E":
-			summon_minions_requested.emit("BoomerTimer_E", 12, global_position)
+			summon_minions_requested.emit("BoomerTimer_E", 12, summon_origin)
 		"Halloween":
-			summon_minions_requested.emit("HalloweenSub", 2, global_position)
+			summon_minions_requested.emit("HalloweenSub", 2, summon_origin)
 		"Halloween_E":
-			summon_minions_requested.emit("HalloweenSub_E", 3, global_position)
+			summon_minions_requested.emit("HalloweenSub_E", 3, summon_origin)
 
 func _start_boss_rush(direction: Vector3) -> void:
 	_boss_rushing = true
