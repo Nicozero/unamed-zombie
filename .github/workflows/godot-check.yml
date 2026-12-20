@@ -31,6 +31,9 @@ jobs:
       - name: Test Unity skinned mesh pilot decoder
         run: python3 -m unittest discover -s tests -p 'test_unity_skinned_mesh_pilot.py'
 
+      - name: Test Unity skinned GLB exporter
+        run: python3 -m unittest discover -s tests -p 'test_unity_skinned_mesh_export.py'
+
       - name: Install Godot 4.7.2
         shell: bash
         run: |
