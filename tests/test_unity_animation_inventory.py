@@ -64,7 +64,7 @@ AnimationClip:
     messageOptions: 0
 """, encoding="utf-8")
             Path(str(clip) + ".meta").write_text(
-                "fileFormatVersion: 2\\nguid: 0123456789abcdef0123456789abcdef\\n",
+                "fileFormatVersion: 2\nguid: 0123456789abcdef0123456789abcdef\n",
                 encoding="utf-8",
             )
             result = INVENTORY.parse_animation_clip(clip, root)
