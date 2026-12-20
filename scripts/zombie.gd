@@ -1190,8 +1190,7 @@ func _damage_wrestler_skill_targets(radius: float, damage: float) -> void:
 	var victims: Array[Node] = []
 	victims.append_array(get_tree().get_nodes_in_group("player"))
 	victims.append_array(get_tree().get_nodes_in_group("npcs"))
-	if _wrestler_skill == "wind":
-		victims.append_array(get_tree().get_nodes_in_group("guardian_forces"))
+	victims.append_array(get_tree().get_nodes_in_group("guardian_forces"))
 	for enemy in get_tree().get_nodes_in_group("zombies"):
 		if enemy != self and is_instance_valid(enemy) and enemy.is_charmed:
 			victims.append(enemy)
@@ -1201,10 +1200,14 @@ func _damage_wrestler_skill_targets(radius: float, damage: float) -> void:
 		var point: Vector3 = victim.global_position + Vector3.UP * 0.8
 		if global_position.distance_to(point) > radius or not _has_clear_line_to(victim as Node3D):
 			continue
+		var victim_damage := damage
+		# Source Wind applies the unscaled base damage to GuardianForce and enchanted enemies.
+		if _wrestler_skill == "wind" and (victim.is_in_group("guardian_forces") or victim is ZombieEnemy):
+			victim_damage = attack_damage
 		if victim is ZombieEnemy:
-			victim.take_damage(damage, false)
+			victim.take_damage(victim_damage, false)
 		else:
-			victim.take_damage(damage)
+			victim.take_damage(victim_damage)
 
 func _has_clear_line_to(victim: Node3D) -> bool:
 	if get_world_3d() == null:
