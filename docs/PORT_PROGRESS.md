@@ -197,3 +197,11 @@ Animation-only outputs:
 - Inventory audit: among 369 components with available clips, 368 are enabled and one is disabled; 183 autoplay and 186 do not. The disabled component is retained in the export scope rather than silently omitted.
 - Added a regression assertion for preservation of all six metadata fields. Commits: `c06fbd4ec7aeab82d94a8f713fe426b200ebe42e`, `ec81378df301446b51e98c0677495c9b2af1e9d3`.
 - **Remaining gap:** the metadata is preserved in the manifest, but a Godot AnimationPlayer/scene assembly pass that applies autoplay and Unity wrap-mode semantics has not yet been implemented. No clip batch or tests have been executed.
+
+
+## Manual bulk legacy Animation conversion workflow (2026-12-21)
+
+- Fixed a dormant recursion defect in `_batch_exit_code()`; it now returns 1 for an empty conversion, 2 for partial/failed output, and 0 only for a fully successful batch. The CLI now uses this single helper. Commit: `f8dce9eecd6ceae324c0b88bdf13a3508eca11b8`.
+- Added `.github/workflows/convert-unity-legacy-animations.yml`, a separate manual-only workflow. It checks out this Godot port and the original Unity source, runs the existing batch exporter across the checked-in 369-component selection, and uploads the component GLBs, skeletons, reports, and summary manifest as a reviewable artifact. Commit: `389b32fc3920cb239d5023d44fd5d0a8563b63d4`.
+- The workflow does not modify the repository with generated outputs and does not launch the full Godot validation workflow. The batch has **not** been executed: this GitHub connection cannot dispatch workflows. It must be started from the repository's Actions page. Review its artifact and failure manifest before importing or committing the generated assets.
+- **Verification:** workflow and script source were inspected; no Python tests, batch export, Godot import, or runtime checks were executed in this session.
