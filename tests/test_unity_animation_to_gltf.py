@@ -2,11 +2,13 @@ import importlib.util
 import json
 import math
 import struct
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
 MODULE_PATH = ROOT / "tools" / "unity_animation_to_gltf.py"
 SPEC = importlib.util.spec_from_file_location("unity_animation_to_gltf", MODULE_PATH)
 CONVERTER = importlib.util.module_from_spec(SPEC)
