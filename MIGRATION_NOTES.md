@@ -319,3 +319,8 @@ An optional `--mode=endless` entry point now uses the imported Endless wave tier
 ## Haoke rock projectile and summon skill (2026-12-20)
 
 The source `HaokeController.CheckHit` launches a ballistic rock at speed 12, using the target-centroid distance to calculate its upward velocity, with a 2-unit blast radius and damage scaled by `summonDmgRatio`. Haoke can enter the summon state within `summonRange` when outside normal attack range and with clear line of sight; it uses `summonCDTime`. The Godot boss now follows those range/cooldown gates and emits a rock projectile at the attack event. The projectile uses the source ballistic trajectory and applies its blast damage to the player and NPCs with line-of-sight checks. A headless test validates direct collision and splash damage. The tank state now uses the source jump impulse, rush-speed ratio, 2-second movement window, and tank damage ratio; exact animation event timing remains approximate.
+
+
+## Shark missile, dive, and rush parity (2026-12-20)
+
+Shark bosses now prioritize the source dive skill, then homing missile, then rush. Dive uses imported range/cooldown/speed/time/damage values and applies its radius damage at the end of the submerged charge. Missile uses the source 20-unit speed, 10-second lifetime, 720-degree-per-second homing turn, and imported missile damage ratio; it damages player/NPC collisions and ignores enemy bodies. Rush now uses the per-variant imported speed, range/minimum range, cooldown, and damage ratio. A headless test verifies the homing missile's player collision and damage.
