@@ -118,6 +118,11 @@ var _boss_config_extra: Dictionary = {}
 var _freeze_timer := 0.0
 var _pre_freeze_speed := 0.0
 var _injured_timer := 0.0
+var _melee_attack_state_timer := 0.0
+var _melee_hit_timer := 0.0
+var _melee_voice_timer := 0.0
+var _melee_hit_pending := false
+var _melee_voice_pending := false
 var _freeze_shell: MeshInstance3D
 var _freeze_break_particles: GPUParticles3D
 var _body_material: StandardMaterial3D
@@ -317,6 +322,9 @@ func apply_freeze(duration: float) -> void:
 	if duration <= 0.0 or is_dead:
 		return
 	_injured_timer = 0.0
+	_melee_attack_state_timer = 0.0
+	_melee_hit_pending = false
+	_melee_voice_pending = false
 	var entering_frozen_state := _freeze_timer <= 0.0
 	if entering_frozen_state:
 		_pre_freeze_speed = move_speed
@@ -402,6 +410,13 @@ func _physics_process(delta: float) -> void:
 	if _update_freeze(delta):
 		move_and_slide()
 		return
+	if _melee_attack_state_timer > 0.0:
+		_update_zombie_melee_attack_state(delta)
+		if _melee_attack_state_timer > 0.0:
+			if not is_on_floor():
+				velocity.y -= gravity * delta
+			move_and_slide()
+			return
 	if not is_instance_valid(target):
 		return
 	if enemy_type in ["HalloweenSub", "HalloweenSub_E"]:
@@ -541,7 +556,10 @@ func _physics_process(delta: float) -> void:
 			velocity.x = move_toward(velocity.x, 0.0, move_speed * 5.0 * delta)
 			velocity.z = move_toward(velocity.z, 0.0, move_speed * 5.0 * delta)
 			if attack_timer <= 0.0:
-				_melee_attack()
+				if _uses_timed_zombie_melee():
+					_start_zombie_melee_attack()
+				else:
+					_melee_attack()
 	move_and_slide()
 
 func _get_navigation_direction(delta: float) -> Vector3:
@@ -951,8 +969,38 @@ func _face_target() -> void:
 		return
 	look_at(Vector3(target.global_position.x, global_position.y, target.global_position.z), Vector3.UP)
 
-func _melee_attack() -> void:
-	_play_enemy_voice("attack")
+func _uses_timed_zombie_melee() -> bool:
+	return enemy_type in ["Zombie", "Zombie_E"]
+
+func _start_zombie_melee_attack(attack_variant: int = -1) -> void:
+	var selected_variant := attack_variant if attack_variant >= 0 and attack_variant <= 2 else randi_range(0, 2)
+	var hit_delays := [1.0, 0.43333334, 0.36666667]
+	var voice_delays := [0.9666666, 0.5, 0.3]
+	_melee_attack_state_timer = 1.0
+	_melee_hit_timer = float(hit_delays[selected_variant])
+	_melee_voice_timer = float(voice_delays[selected_variant])
+	_melee_hit_pending = true
+	_melee_voice_pending = true
+	attack_timer = attack_interval
+
+func _update_zombie_melee_attack_state(delta: float) -> void:
+	_melee_attack_state_timer = maxf(0.0, _melee_attack_state_timer - delta)
+	if _melee_hit_pending:
+		_melee_hit_timer = maxf(0.0, _melee_hit_timer - delta)
+		if _melee_hit_timer <= 0.0:
+			_melee_hit_pending = false
+			_melee_attack(false, false)
+	if _melee_voice_pending:
+		_melee_voice_timer = maxf(0.0, _melee_voice_timer - delta)
+		if _melee_voice_timer <= 0.0:
+			_melee_voice_pending = false
+			_play_enemy_voice("attack")
+	velocity.x = 0.0
+	velocity.z = 0.0
+
+func _melee_attack(reset_cooldown: bool = true, play_voice: bool = true) -> void:
+	if play_voice:
+		_play_enemy_voice("attack")
 	if enemy_type.begins_with("Boomer"):
 		_explode()
 		return
@@ -962,7 +1010,8 @@ func _melee_attack() -> void:
 		_damage_target(attack_damage)
 	if enemy_type.begins_with("Clown"):
 		_clown_special_mode = true
-	attack_timer = attack_interval
+	if reset_cooldown:
+		attack_timer = attack_interval
 
 func _damage_zombie_melee_targets() -> void:
 	var victims: Array = []
@@ -1230,6 +1279,9 @@ func _complete_death(reward: int, counts_as_player_kill: bool) -> void:
 	if _freeze_timer > 0.0:
 		_exit_frozen_state()
 	_injured_timer = 0.0
+	_melee_attack_state_timer = 0.0
+	_melee_hit_pending = false
+	_melee_voice_pending = false
 	is_dead = true
 	_death_cleanup_timer = 3.0
 	velocity = Vector3.ZERO
