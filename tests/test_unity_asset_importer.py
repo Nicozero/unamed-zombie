@@ -58,10 +58,13 @@ class UnityAssetImporterTests(unittest.TestCase):
             self.assertFalse(Path(str(copied) + ".meta").exists())
             self.assertTrue((destination / "Assets" / "Textures" / "box.jpg").exists())
             self.assertFalse((destination / "Assets" / "Textures" / "box.png").exists())
+            copied_material = destination / "_unity_reference" / "Assets" / "Materials" / "zombie.mat"
+            self.assertTrue(copied_material.exists())
             manifest = json.loads((destination / "unity_asset_manifest.json").read_text(encoding="utf-8"))
             self.assertEqual(manifest["guid_to_source"][guid], "Assets/Textures/zombie.png")
             self.assertIn(missing_guid, manifest["unresolved_guids"])
             self.assertEqual(manifest["renamed_asset_count"], 1)
+            self.assertEqual(manifest["material_reference_file_count"], 1)
 
 
 if __name__ == "__main__":
