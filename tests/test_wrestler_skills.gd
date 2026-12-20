@@ -240,14 +240,25 @@ func _run() -> void:
 		return
 	target.global_position = Vector3(12.0, 0.0, 0.0)
 	boss.call("_update_wrestler_special", expected_jump_duration - 0.11)
-	if int(boss.get("_wrestler_rush_stage")) != 5:
-		push_error("Wrestler must enter Rush_05 only when its calculated jump duration expires.")
+	if int(boss.get("_wrestler_rush_stage")) != 6:
+		push_error("Rush_05 must overlap the remaining jump timer instead of starting after it.")
 		quit(1)
 		return
+	boss.call("_update_wrestler_special", 0.5)
+	if int(boss.get("_wrestler_rush_stage")) != 0:
+		push_error("Wrestler must exit when the one-second Rush_05 animation finishes.")
+		quit(1)
+		return
+	# Exercise the direct jump-complete path: Unity also keeps Dummy01 active
+	# throughout Rush_05 when the jump timer ends before the almost-finished check.
+	boss.set("_wrestler_rush_stage", 5)
+	boss.set("_wrestler_rush_elapsed", 0.0)
+	target.global_position = Vector3(12.0, 0.0, 0.0)
+	boss.call("_damage_wrestler_rush_targets")
 	target.global_position = Vector3(6.5, 0.0, 0.0)
 	boss.call("_update_wrestler_special", 0.01)
 	if not is_equal_approx(target.health, health_before_jump - 75.0):
-		push_error("Wrestler Rush trigger must remain active during Rush_05 recovery.")
+		push_error("Wrestler Rush trigger must remain active during direct Rush_05 recovery.")
 		quit(1)
 		return
 	boss.call("_update_wrestler_special", 0.99)
