@@ -155,3 +155,13 @@ Animation-only outputs:
 - Extended the visual assembly test to validate the converted `Arrows_0` material retains the source opaque white Standard defaults and 0.5 roughness, and that the Arrows02 `01` clip loops as declared by its Unity `WrapMode.Loop` source.
 - Commit: `31d8b2c888a99eb1e0340a2a828569134596602d`.
 - **Verification:** source material and Animation component metadata inspected; runtime test remains pending.
+
+
+## Bulk legacy Animation exporter audit (2026-12-21)
+
+- Re-read the current 468-component inventory and the generic batch exporter before widening conversion beyond the Clown/NPCSwat pilots. The inventory contains 369 components with available clip references across 146 source prefabs, 3,868 available component-to-clip references, and 391 unique referenced clip assets. The separate 3,885 total reference figure also includes 17 default-clip references; the batch currently selects the available-clip role.
+- Found and fixed a blocking serialization defect: per-component scoped inventory files were being written with a literal `\\n` suffix instead of a newline, which made the generated JSON invalid and prevented the component converter from reading it.
+- Fixed batch accounting so a component is reported as `partial` when some clips fail, `converted` only when all selected clips convert, and `failed` when the component-level conversion raises. Added component-level partial/failed totals and retained per-clip failure details in the top-level manifest.
+- Added a regression test that parses the generated scoped inventory through the component converter mock and verifies partial clip failures are not reported as complete success.
+- Commits: `6d5c3957146021b37510a5766870026c42d1c4a1` (status accounting), `5989c3ec7d34d7b24f5c89453fd1b8ba0da937a2` (partial-result regression), `dcd0c5b3e45b1045a9e0f29de92f3ca83eb71d03` (valid JSON newline), `8c4c3b0bcd655a6aa038bb679e30043798524e6b` (scoped JSON parsing regression).
+- **Verification:** source inventory and exporter logic inspected; Python regression tests have been added but not executed in this session. The 369-component bulk conversion has not yet been run, and no new animation GLBs are claimed from this audit.
