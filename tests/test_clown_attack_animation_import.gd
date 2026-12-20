@@ -1,0 +1,62 @@
+extends SceneTree
+
+const ANIMATED_SCENE := "res://assets/unity_import/animations/Zombie_Clown_Attack01.glb"
+const REPORT_PATH := "res://assets/unity_import/animations/zombie_clown_attack01_pilot.json"
+const EXPECTED_TRACKS := 78
+const EXPECTED_KEYS_PER_TRACK := 55
+const EXPECTED_DURATION := 1.8
+
+
+func _initialize() -> void:
+    call_deferred("_run")
+
+
+func _run() -> void:
+    assert(FileAccess.file_exists(ANIMATED_SCENE),
+        "Clown Attack01 animation GLB has not been generated")
+    assert(FileAccess.file_exists(REPORT_PATH),
+        "Clown Attack01 source event report has not been generated")
+
+    var packed := load(ANIMATED_SCENE) as PackedScene
+    assert(packed != null, "Clown Attack01 GLB must import as a PackedScene")
+    var instance := packed.instantiate()
+    var player := instance.find_child("AnimationPlayer", true, false) as AnimationPlayer
+    assert(player != null, "Clown Attack01 GLB must import an AnimationPlayer")
+
+    var animation: Animation
+    for animation_name in player.get_animation_list():
+        if str(animation_name) == "Attack01":
+            animation = player.get_animation(animation_name)
+            break
+    assert(animation != null, "Imported AnimationPlayer is missing Attack01")
+    assert(animation.track_get_count() == EXPECTED_TRACKS,
+        "Attack01 must import all 26 rotation, position and scale curves")
+    assert(is_equal_approx(animation.length, EXPECTED_DURATION),
+        "Attack01 must retain the observed 1.8-second source duration")
+
+    for track_index in animation.track_get_count():
+        assert(animation.track_get_key_count(track_index) == EXPECTED_KEYS_PER_TRACK,
+            "Attack01 track " + str(track_index) + " lost source keyframes")
+        assert(str(animation.track_get_path(track_index)).contains("Bip01"),
+            "Attack01 contains a track outside the Bip01 hierarchy")
+
+    var root_bone := instance.find_child("Bip01", true, false)
+    var head_bone := instance.find_child("Bip01 Head", true, false)
+    var footsteps := instance.find_child("Bip01 Footsteps", true, false)
+    assert(root_bone is Node3D, "Full Clown rig must include Bip01")
+    assert(head_bone is Node3D, "Full Clown rig must include Bip01 Head")
+    assert(footsteps is Node3D, "Full Clown rig must include animated helper Bip01 Footsteps")
+
+    var report_variant = JSON.parse_string(FileAccess.get_file_as_string(REPORT_PATH))
+    assert(report_variant is Dictionary, "Clown Attack01 source report must be valid JSON")
+    var events: Array = report_variant.get("events", [])
+    assert(events.size() == 3, "Clown Attack01 must retain all three Unity animation events")
+    assert(events[0]["function_name"] == "PlayAudio")
+    assert(events[0]["data"] == "VoClownAttack01")
+    assert(is_equal_approx(float(events[1]["time"]), 1.3333334))
+    assert(events[1]["function_name"] == "OnAttack")
+    assert(events[2]["function_name"] == "OnAttackAfter")
+
+    instance.free()
+    print("PASS: Clown Attack01 imported with 78 tracks, 4,290 keys and all three source events.")
+    quit(0)
