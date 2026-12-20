@@ -16,6 +16,19 @@ SPEC.loader.exec_module(BATCH)
 
 
 class UnityAnimationComponentBatchTests(unittest.TestCase):
+    def test_batch_exit_code_distinguishes_success_partial_and_failure(self):
+        base = {
+            "clips_converted": 3,
+            "clips_failed": 0,
+            "components_failed": 0,
+            "components_partial": 0,
+        }
+        self.assertEqual(BATCH._batch_exit_code(base), 0)
+        partial = {**base, "clips_failed": 1, "components_partial": 1}
+        self.assertEqual(BATCH._batch_exit_code(partial), 2)
+        failed = {**base, "clips_converted": 0, "clips_failed": 3}
+        self.assertEqual(BATCH._batch_exit_code(failed), 1)
+
     def test_builds_rooted_hierarchy_from_animation_gameobject(self):
         identity = [[1.0 if row == col else 0.0 for col in range(4)] for row in range(4)]
         child = [[1.0 if row == col else 0.0 for col in range(4)] for row in range(4)]
