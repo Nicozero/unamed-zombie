@@ -576,7 +576,9 @@ func fire() -> void:
 	var hit := get_world_3d().direct_space_state.intersect_ray(query)
 	if not hit.is_empty():
 		var collider = hit.get("collider")
-		_play_weapon_sound(_get_weapon_impact_sound(collider))
+		# Unity EnemyController.OnHitSound emits body impacts at the enemy position.
+		if not collider is ZombieEnemy:
+			_play_weapon_sound(_get_weapon_impact_sound(collider))
 		if collider and collider.has_method("take_weapon_damage"):
 			collider.take_weapon_damage(weapon_damage, weapon_type_lower, 0.0, true, self)
 			hit_any = true
