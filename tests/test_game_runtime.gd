@@ -107,8 +107,13 @@ func _run_runtime_check() -> void:
     var summon_events: Array = []
     boss_probe.summon_minions_requested.connect(func(minion_type: String, count: int, _origin: Vector3): summon_events.append([minion_type, count]))
     boss_probe.take_damage(boss_probe.max_health * 0.51)
+    if not summon_events.is_empty():
+        push_error("FatCook must enter its half-health phase before the summon animation event.")
+        quit(1)
+        return
+    boss_probe.trigger_boss_summon()
     if summon_events.size() != 1 or summon_events[0] != ["BoomerTimer", 8]:
-        push_error("FatCook half-health phase did not request the source eight BoomerTimer minions.")
+        push_error("FatCook summon animation event did not request the source eight BoomerTimer minions.")
         quit(1)
         return
     var halloween_probe = ZombieScript.new()
