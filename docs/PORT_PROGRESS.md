@@ -85,3 +85,11 @@ Animation-only outputs:
 7. Update this tracker with evidence, remaining gaps and the next concrete batch.
 
 **No overall completion percentage is published.** A single percentage would conceal the very different states of gameplay parity, assets, animation, visuals and optional modes.
+
+
+## NPCSwat conversion update (2026-12-20)
+
+- **Swat H02 accessory:** `Avatar_Swat_H_02_0.asset` (23 vertices, one joint) exports to `Swat_H02_NPC.glb` with the original inverse-bind matrix preserved. `Swat_H02_NPC_Accessory.tscn` preserves the Unity `Bip01 Head -> Avatar_Swat_02_H_A_Skin -> Dummy_Swat02_All -> Dummy_Swat02_Root` attachment chain. The original `Avatar_Swat_A_02.mat` and `Avatar_Swat_A_02.png` are assigned by the scene script. Latest headless attachment/material test is running.
+- **Swat H01 mesh set:** four enabled renderers exported: accessory (114 vertices/15 joints), body (256/19), head (106/11), and neck (16/9). All use the common `NPCSwat` root Transform (`4559906574062533`) and preserve all intermediate Transform ancestors needed by their joints. The exported ancestry counts are 22, 23, 16, and 16 transforms. Each export passed GLB structural checks with a 0.001 bind-matrix tolerance and 0.0015 Unity-unit rest-displacement tolerance. The shared original material is `Avatar_Swat_A_1.mat` using `Avatar_Swat_A.png`; the Godot material resource exists, but visual assignment to the assembled H01 character remains pending.
+- **NPCSwat rig and animation:** `NPCSwat_Rig.glb` contains 42 source Transform nodes. All 11 clips referenced by the NPCSwat legacy Animation component convert successfully with zero conversion failures and component-specific filenames. Five clips retain 27–33 explicitly reported unbound curves for paths not present in the source NPCSwat prefab. The Godot animation import regression is pending.
+- **Not yet complete:** the H01 meshes have not yet been merged onto one shared Skeleton3D, animation tracks have not yet been remapped to that shared skeleton, and no visual comparison against Unity has been performed. The H02 accessory's separate one-bone skeleton follows the animated head through its preserved attachment parent chain.
