@@ -55,6 +55,9 @@ jobs:
       - name: Audit Cowboy full-body skinned mesh pilot
         run: python3 tools/unity_skinned_mesh_pilot.py --source-root unity-source --mesh Assets/Mesh/Avatar_Cowboy_H_Body_3.asset --renderer Assets/PrefabInstance/Cowboy_2.prefab --output assets/unity_import/meshes/cowboy_body_skinned_pilot.json
 
+      - name: Audit Cowboy full-body mesh against alternate prefab instance
+        run: python3 tools/unity_skinned_mesh_pilot.py --source-root unity-source --mesh Assets/Mesh/Avatar_Cowboy_H_Body_3.asset --renderer Assets/PrefabInstance/Cowboy_2_0.prefab --output assets/unity_import/meshes/cowboy_body_alt_skinned_pilot.json
+
       - name: Commit converted GLB assets and skin inventory
         shell: bash
         run: |
