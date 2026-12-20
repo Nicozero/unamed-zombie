@@ -56,6 +56,23 @@ func _run() -> void:
 		push_error("Haoke must ignore incoming damage during its source tank skill state.")
 		quit(1)
 		return
+	var tank_target := DummyTarget.new()
+	root.add_child(tank_target)
+	tank_target.global_position = Vector3(0.0, 0.0, 8.0)
+	var tank_probe := ZombieScript.new()
+	tank_probe.setup("Haoke_A", EnemyCatalog.get_enemy_config("Haoke_A"), 100.0, 10.0, 1.0, true)
+	tank_probe.attack_range = 1.0
+	root.add_child(tank_probe)
+	tank_probe.target = tank_target
+	tank_probe.set("_haoke_tank_cooldown", 0.0)
+	tank_probe.call("_update_haoke_tank", 0.1)
+	var tank_agent := tank_probe.get_node("NavigationAgent") as NavigationAgent3D
+	if tank_agent.target_position.distance_to(tank_target.global_position) > 0.01:
+		push_error("Haoke tank charge must set the NavigationAgent destination to its captured source tank_target.")
+		quit(1)
+		return
+	tank_probe.queue_free()
+	tank_target.queue_free()
 	var shark_boss := ZombieScript.new()
 	shark_boss.setup("Shark", EnemyCatalog.get_enemy_config("Shark"), 100.0, 10.0, 1.0, true)
 	shark_boss.set("_shark_dive_active", true)
