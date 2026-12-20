@@ -71,6 +71,8 @@ var daily_challenge_mode := false
 var daily_challenge_level := 1
 var daily_challenge_crazy := false
 var daily_challenge_loops_remaining := 1
+var boss_minion_spawn_plan: Array = []
+var boss_wave_loop_timer := 0.0
 var selected_avatar_name := "Human"
 var selected_skill_level := 1
 var skill_level_was_overridden := false
@@ -243,16 +245,28 @@ func _process(delta: float) -> void:
 			if side_quest_mode and int(active_side_quest.get("mode", 0)) == 1 and alive_zombies >= 8:
 				spawn_timer = 0.3
 				return
+			if _is_boss_mission_active() and alive_zombies >= 8:
+				spawn_timer = 1.0
+				return
 			var group: Dictionary = spawn_plan[spawn_group_index]
 			var is_boss := bool(group.get("boss", false))
 			_spawn_zombie(str(group.get("type", "Zombie")), str(group.get("spawn", "grave")), is_boss)
 			spawn_group_remaining -= 1
-			spawn_timer = 1.0 if daily_challenge_mode else (0.2 if side_quest_mode and int(active_side_quest.get("mode", 0)) == 1 else 0.55)
+			spawn_timer = 1.0 if daily_challenge_mode else (0.2 if side_quest_mode and int(active_side_quest.get("mode", 0)) == 1 else (0.3 if _is_boss_mission_active() else 0.55))
 			if spawn_group_remaining <= 0:
 				spawn_group_index += 1
 				_advance_spawn_plan()
 	elif spawn_group_index < spawn_plan.size():
 		_advance_spawn_plan()
+	elif _is_boss_mission_active() and not boss_minion_spawn_plan.is_empty():
+		boss_wave_loop_timer -= delta
+		if boss_wave_loop_timer <= 0.0:
+			spawn_plan = boss_minion_spawn_plan.duplicate(true)
+			spawn_group_index = 0
+			spawn_group_remaining = 0
+			spawn_group_waiting = false
+			_advance_spawn_plan()
+			spawn_timer = 0.0
 	elif alive_zombies == 0:
 		intermission -= delta
 		if intermission <= 0.0:
@@ -477,6 +491,8 @@ func _build_world() -> void:
 
 func _start_next_wave() -> void:
 	wave += 1
+	boss_minion_spawn_plan.clear()
+	boss_wave_loop_timer = 0.0
 	wave_cleared = false
 	bosses_remaining = 0
 	if daily_challenge_mode:
@@ -514,12 +530,16 @@ func _start_next_wave() -> void:
 				_start_resource_enemy_loop()
 			spawn_plan = []
 		else:
-			spawn_plan = EnemyCatalog.get_cleaner_wave(side_quest_level) if side_mode == 1 else EnemyCatalog.get_campaign_wave(side_quest_level, side_mode == 5)
-		if side_mode == 5:
-			var side_boss := str(active_side_quest.get("boss", ""))
-			if not side_boss.is_empty() and side_boss != "0":
-				spawn_plan.append({"type": side_boss, "count": 1, "spawn": "grave", "boss": true})
-				bosses_remaining += 1
+			if side_mode == 5:
+				var side_boss := str(active_side_quest.get("boss", ""))
+				boss_minion_spawn_plan = EnemyCatalog.get_campaign_boss_wave(side_quest_level)
+				spawn_plan = []
+				if not side_boss.is_empty() and side_boss != "0":
+					spawn_plan.append({"type": side_boss, "count": 1, "spawn": "grave", "boss": true})
+					bosses_remaining += 1
+				spawn_plan.append_array(boss_minion_spawn_plan.duplicate(true))
+			else:
+				spawn_plan = EnemyCatalog.get_cleaner_wave(side_quest_level) if side_mode == 1 else EnemyCatalog.get_campaign_wave(side_quest_level, false)
 		if spawn_plan.is_empty() and side_mode != 3:
 			game_over = true
 			if is_instance_valid(hud):
@@ -529,17 +549,20 @@ func _start_next_wave() -> void:
 		var quest_data := QuestCatalog.get_quest(wave)
 		_ensure_map_for_quest(quest_data)
 		var quest := campaign.begin_for_wave(wave)
-		spawn_plan = EnemyCatalog.get_campaign_wave(wave, not quest.is_empty() and campaign.is_boss_mission())
+		if not quest.is_empty() and campaign.is_boss_mission():
+			boss_minion_spawn_plan = EnemyCatalog.get_campaign_boss_wave(wave)
+			spawn_plan = [{"type": campaign.get_boss_to_spawn(), "count": 1, "spawn": "grave", "boss": true}]
+			spawn_plan.append_array(boss_minion_spawn_plan.duplicate(true))
+			bosses_remaining += 1
+		else:
+			spawn_plan = EnemyCatalog.get_campaign_wave(wave, false)
 		var boss_groups := EnemyCatalog.get_endless_boss_wave(wave)
 		for boss_group in boss_groups:
 			var marked_group: Dictionary = boss_group.duplicate(true)
 			marked_group["boss"] = true
 			bosses_remaining += int(marked_group.get("count", 1))
 			spawn_plan.append(marked_group)
-		if not quest.is_empty() and campaign.is_boss_mission():
-			spawn_plan.append({"type": campaign.get_boss_to_spawn(), "count": 1, "spawn": "grave", "boss": true})
-			bosses_remaining += 1
-	_ensure_runtime_navigation()
+			_ensure_runtime_navigation()
 	spawn_group_index = 0
 	spawn_group_remaining = 0
 	spawn_group_waiting = false
@@ -562,7 +585,14 @@ func _advance_spawn_plan() -> void:
 		var group: Dictionary = spawn_plan[spawn_group_index]
 		spawn_group_remaining = int(group.get("count", 1))
 		if spawn_group_remaining > 0:
-			if daily_challenge_mode:
+			if _is_boss_mission_active():
+				if spawn_group_index == 0:
+					spawn_timer = 0.0
+				elif spawn_group_index == 1:
+					spawn_timer = 1.0
+				else:
+					spawn_timer = EnemyCatalog.boss_line_interval
+			elif daily_challenge_mode:
 				spawn_timer = 1.0 if spawn_group_index == 0 else (EnemyCatalog.crazy_daily_line_interval if daily_challenge_crazy else EnemyCatalog.daily_line_interval)
 			elif side_quest_mode and int(active_side_quest.get("mode", 0)) == 1:
 				spawn_timer = 0.2 if spawn_group_index == 0 else EnemyCatalog.normal_line_interval * 0.5
@@ -570,7 +600,9 @@ func _advance_spawn_plan() -> void:
 				spawn_timer = 0.3 if side_quest_mode and int(active_side_quest.get("mode", 0)) == 3 else 0.35
 			return
 		spawn_group_index += 1
-	if spawn_group_index >= spawn_plan.size() and alive_zombies == 0:
+	if spawn_group_index >= spawn_plan.size() and _is_boss_mission_active() and not boss_minion_spawn_plan.is_empty():
+		boss_wave_loop_timer = EnemyCatalog.boss_wave_interval
+	elif spawn_group_index >= spawn_plan.size() and alive_zombies == 0:
 		intermission = NpcResourceWaveCatalog.wave_interval if side_quest_mode and int(active_side_quest.get("mode", 0)) == 3 else 3.0
 
 func _start_resource_enemy_loop() -> void:
@@ -682,8 +714,16 @@ func _get_active_boss() -> Node:
 			return boss
 	return null
 
+func _is_boss_mission_active() -> bool:
+	return bosses_remaining > 0 and ((campaign != null and campaign.is_boss_mission()) or (side_quest_mode and int(active_side_quest.get("mode", 0)) == 5))
+
 func _on_boss_died(_reward: int, enemy_type: String = "") -> void:
 	bosses_remaining = maxi(0, bosses_remaining - 1)
+	boss_minion_spawn_plan.clear()
+	boss_wave_loop_timer = 0.0
+	spawn_plan.clear()
+	spawn_group_index = 0
+	spawn_group_remaining = 0
 	if side_quest_mode and int(active_side_quest.get("mode", 0)) == 5 and str(active_side_quest.get("boss", "")) == enemy_type:
 		_complete_side_quest()
 	elif not enemy_type.is_empty():
