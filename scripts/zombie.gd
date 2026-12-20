@@ -280,6 +280,9 @@ func _physics_process(delta: float) -> void:
 		if taunt_timer <= 0.0 and not permanent_taunt_active:
 			target = _original_target if is_instance_valid(_original_target) else get_tree().get_first_node_in_group("player")
 			_original_target = null
+	# Source boss Dologic ticks skill cooldowns even while the boss is idle, frozen, or in its half-HP animation.
+	if is_boss:
+		_tick_boss_cooldowns(delta)
 	if not is_charmed and taunt_timer <= 0.0 and not permanent_taunt_active:
 		_target_refresh_timer = maxf(0.0, _target_refresh_timer - delta)
 		if _target_refresh_timer <= 0.0:
@@ -314,7 +317,6 @@ func _physics_process(delta: float) -> void:
 		return
 	attack_timer = maxf(0.0, attack_timer - delta)
 	if is_boss:
-		_tick_boss_cooldowns(delta)
 		if enemy_type in ["Wrestler", "Wrestler_E"] and _update_wrestler_special(delta):
 			move_and_slide()
 			return
