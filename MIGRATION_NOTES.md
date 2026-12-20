@@ -531,3 +531,10 @@ Unity `EnemyController.OnHit` calls `OnHitSound(weapon)` for every valid weapon 
 ## RPG firing-lock damage immunity (2026-12-20)
 
 Unity `PlayerController.OnHit` rejects incoming hits while `EnableControll()` is false, including the `IDLE_SHOOT_LOCK_STATE` used during the RPG firing lock. Godot now applies the same guard while `rpg_shoot_lock_remaining` is active, and rejects non-positive damage. A player regression test verifies that health is unchanged during this lock.
+
+
+## NPC injury-state movement lock (2026-12-20)
+
+Audited Unity `NPCController`, `NPCInjuredState`, `WorkerController.OnHit`, and the source `Damage01` / `Take_Damage01` clips. The default NPC damage clip is one second; `NPCInjuredState` exits at 95% playback and disables path catching while it plays. Godot's rescue followers and resource workers now stop steering for 0.95 seconds after a surviving hit, then resume their route. Worker pickup/carry transitions are also held during this reaction so a hit cannot silently trigger a resource pickup through the interrupted state. Lethal damage clears the injury timer and keeps the NPC stationary in its dead state.
+
+Regression coverage verifies the exact injury duration, paused movement, resumed navigation, and blocked/resumed resource pickup. Original NPC hit/death animation playback remains part of the outstanding rig/animation conversion.
