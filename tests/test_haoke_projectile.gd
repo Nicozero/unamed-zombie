@@ -71,6 +71,19 @@ func _run() -> void:
 	for boss_type in ["Haoke_A", "Shark"]:
 		var phase_boss := ZombieScript.new()
 		phase_boss.setup(boss_type, EnemyCatalog.get_enemy_config(boss_type), 100.0, 10.0, 1.0, true)
+		if boss_type == "Haoke_A":
+			phase_boss.set("_haoke_summon_cooldown", 3.0)
+			phase_boss.set("_haoke_tank_cooldown", 4.0)
+		else:
+			phase_boss.set("_shark_dive_cooldown", 5.0)
+			phase_boss.set("_shark_missile_cooldown", 6.0)
+		phase_boss.call("_tick_boss_cooldowns", 0.5)
+		var first_cooldown := float(phase_boss.get("_haoke_summon_cooldown")) if boss_type == "Haoke_A" else float(phase_boss.get("_shark_dive_cooldown"))
+		var second_cooldown := float(phase_boss.get("_haoke_tank_cooldown")) if boss_type == "Haoke_A" else float(phase_boss.get("_shark_missile_cooldown"))
+		if first_cooldown >= (2.5 if boss_type == "Haoke_A" else 4.5) or second_cooldown >= (3.5 if boss_type == "Haoke_A" else 5.5):
+			push_error("%s skill cooldowns must tick during its source half-health animation." % boss_type)
+			quit(1)
+			return
 		phase_boss.take_damage(phase_boss.max_health * 0.51)
 		if not bool(phase_boss.get("_boss_phase_triggered")):
 			push_error("%s must enter its source half-health phase after crossing 50 percent HP." % boss_type)
