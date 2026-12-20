@@ -41,5 +41,5 @@ jobs:
             echo "No new Unity assets to import."
             exit 0
           fi
-          git commit -m "Import Unity textures and audio assets [skip ci]"
+          git commit -m "Import Unity textures and audio assets"
           git push origin "HEAD:${GITHUB_REF_NAME}"
