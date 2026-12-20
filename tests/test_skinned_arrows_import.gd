@@ -21,6 +21,36 @@ const ASSET_CASES := [
         "bones": ["Dummy_Broken_01"],
         "label": "Cowboy_Trap_Broken_01",
     },
+    {
+        "path": "res://assets/unity_import/meshes/skinned/Cowboy_Trap_Broken_02.glb",
+        "bones": ["Dummy_Broken_02"],
+        "label": "Cowboy_Trap_Broken_02",
+    },
+    {
+        "path": "res://assets/unity_import/meshes/skinned/Cowboy_Trap_Broken_03.glb",
+        "bones": ["Dummy_Broken_03"],
+        "label": "Cowboy_Trap_Broken_03",
+    },
+    {
+        "path": "res://assets/unity_import/meshes/skinned/Cowboy_Trap_Broken_04.glb",
+        "bones": ["Dummy_Broken_04"],
+        "label": "Cowboy_Trap_Broken_04",
+    },
+    {
+        "path": "res://assets/unity_import/meshes/skinned/Cowboy_Trap_Broken_05.glb",
+        "bones": ["Dummy_Broken_05"],
+        "label": "Cowboy_Trap_Broken_05",
+    },
+    {
+        "path": "res://assets/unity_import/meshes/skinned/Cowboy_Trap_Broken_06.glb",
+        "bones": ["Dummy_Broken_06"],
+        "label": "Cowboy_Trap_Broken_06",
+    },
+    {
+        "path": "res://assets/unity_import/meshes/skinned/Cowboy_Trap_Broken_07.glb",
+        "bones": ["Dummy_Broken_07"],
+        "label": "Cowboy_Trap_Broken_07",
+    },
 ]
 
 
