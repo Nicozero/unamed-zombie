@@ -363,6 +363,21 @@ func _run_checks() -> void:
     if not is_equal_approx(icegun_probe.health, health_before_invalid_damage):
         failures.append("Non-positive damage must not heal or otherwise change enemy health.")
 
+    var injured_probe = ZombieScript.new()
+    injured_probe.setup("Zombie", EnemyCatalog.get_enemy_config("Zombie"), 55.0, 9.0, 10.0, false)
+    root.add_child(injured_probe)
+    injured_probe.take_weapon_damage(3.0, "rifle")
+    if not is_equal_approx(injured_probe._injured_timer, 0.9):
+        failures.append("A non-lethal firearm hit must enter the 90%-of-one-second Unity Damage01 reaction.")
+    injured_probe.target = null
+    injured_probe._target_refresh_timer = 3.0
+    injured_probe._physics_process(0.4)
+    if not is_equal_approx(injured_probe._injured_timer, 0.5):
+        failures.append("The injured state must continue its source-timed recovery without a target.")
+    injured_probe._physics_process(0.5)
+    if not is_zero_approx(injured_probe._injured_timer):
+        failures.append("The injured state must release movement after its 0.9-second source animation window.")
+
     var lethal_icegun_probe = ZombieScript.new()
     lethal_icegun_probe.setup("Zombie", EnemyCatalog.get_enemy_config("Zombie"), 55.0, 9.0, 10.0, false)
     root.add_child(lethal_icegun_probe)
@@ -373,6 +388,7 @@ func _run_checks() -> void:
         failures.append("A lethal Ice Gun hit must play the imported Unity freeze-burst sound.")
 
     freeze_probe.queue_free()
+    injured_probe.queue_free()
     icegun_probe.queue_free()
     lethal_icegun_probe.queue_free()
 
