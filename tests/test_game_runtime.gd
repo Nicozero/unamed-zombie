@@ -635,6 +635,10 @@ func _run_runtime_check() -> void:
         push_error("Resource mission did not begin spawning its first source wave after the one-second start delay.")
         quit(1)
         return
+    game.resource_spawn_active = false
+    for spawned_enemy in get_nodes_in_group("zombies"):
+        spawned_enemy.queue_free()
+    game.alive_zombies = 0
     var nav_zombie = ZombieScript.new()
     nav_zombie.setup("Zombie", EnemyCatalog.get_enemy_config("Zombie"), 55.0, 9.0, 10.0, false)
     nav_zombie.is_charmed = true
