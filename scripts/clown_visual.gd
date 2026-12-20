@@ -18,6 +18,7 @@ var _body_bone_nodes: Array[Node3D] = []
 var _head_bone_nodes: Array[Node3D] = []
 var _body_mesh: MeshInstance3D
 var _head_mesh: MeshInstance3D
+var _body_material: StandardMaterial3D
 var _ready_success := false
 
 
@@ -90,11 +91,11 @@ func _build_visual() -> bool:
     if texture == null:
         push_error("Missing original Clown texture: " + BODY_TEXTURE)
         return false
-    var material := StandardMaterial3D.new()
-    material.albedo_texture = texture
-    material.roughness = 0.88
-    _body_mesh.material_override = material
-    _head_mesh.material_override = material
+    _body_material = StandardMaterial3D.new()
+    _body_material.albedo_texture = texture
+    _body_material.roughness = 0.88
+    _body_mesh.material_override = _body_material
+    _head_mesh.material_override = _body_material
 
     _animation_player = _rig_root.find_child("AnimationPlayer", true, false) as AnimationPlayer
     if _animation_player == null:
@@ -246,6 +247,18 @@ func _on_animation_player_finished(animation_name: StringName) -> void:
 
 func get_animation_player() -> AnimationPlayer:
     return _animation_player
+
+
+func get_current_animation() -> StringName:
+    return _animation_player.current_animation if _animation_player != null else &""
+
+
+func get_rig_bone(bone_name: StringName) -> Node3D:
+    return _rig_root.find_child(bone_name, true, false) as Node3D if _rig_root != null else null
+
+
+func get_body_material() -> StandardMaterial3D:
+    return _body_material
 
 
 func get_body_skeleton() -> Skeleton3D:
