@@ -555,3 +555,12 @@ A review of Unity `EnemyController.OnHit` and `EnemyInjuredState` found that add
 Unity `EnemyController.OnDead` calls the pickup manager for HP and primary-ammo drops on player-attributed kills; Endless adds crystal and gold rolls. The source drop chances are 0.5% HP, 0.75% ammo, 1% crystal, and 1.25% gold, with ammo chance halved in Endless. `GameItemController` heals by twice max HP (clamped to max), adds the current weapon's configured bullet package, grants 2,500 cash for Gold, and one crystal for Crystal.
 
 Godot now rolls those source chances when a player kills an enemy, spawns collectible 3D pickup areas at the corpse position, and applies the matching health/ammo/cash/crystal reward when the player collects one. Charmed/enemy-caused deaths and Boomer self-destruction do not generate player drops. Pickup objects are removed after one collection. The source Unity item meshes and add-item VFX remain unconverted; these are functional placeholder pickups. A new CI test verifies default and Endless probabilities, forced item-roll coverage, and one-shot collection.
+
+
+## Standard Zombie melee animation-event timing (2026-12-20)
+
+Mapped the actual `Zombie.prefab` Animation component GUIDs to `Assets/AnimationClip/4/Attack01.anim`, `Assets/AnimationClip/0/Attack02.anim`, and `Assets/AnimationClip/0/Attack03.anim`. `ZombieController.RandomAttackAnimation` chooses these three variants uniformly. Their `OnAttack` event offsets are respectively 1.0, 0.43333334, and 0.36666667 seconds; all three clips are one second long. Unity `FireUpdate` exits the attack state at 90% clip playback and the after-attack state waits for the clip to finish.
+
+Godot standard Zombies now choose the same three timing variants, apply melee damage at the corresponding source event, play the attack voice at its imported clip event offset, and hold movement for the one-second attack clip. The configured 1.6-second attack frequency starts at attack-state entry, not at the later hit event. Taking damage or being frozen/dead cancels the pending attack event. This is gameplay timing parity; the original rig animation itself is still unconverted.
+
+A new Godot 4.7.2 CI test verifies all three hit offsets, the cooldown start, the no-early-hit window, and the one-second state lock.
