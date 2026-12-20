@@ -3,7 +3,8 @@ extends SceneTree
 const AvatarCatalogScript = preload("res://scripts/avatar_catalog.gd")
 const PlayerScript = preload("res://scripts/player.gd")
 const WeaponCatalogScript = preload("res://scripts/weapon_catalog.gd")
-const PlayerScript = preload("res://scripts/player.gd")
+const ZombieScript = preload("res://scripts/zombie.gd")
+const EnemyCatalogScript = preload("res://scripts/enemy_catalog.gd")
 
 func _initialize() -> void:
 	call_deferred("_run_checks")
@@ -38,6 +39,7 @@ func _run_checks() -> void:
 		failures.append("Enchant max-level whitelist differs from the source ordered enemy list.")
 	var whirlwind := AvatarCatalogScript.get_skill("Whirlwind")
 	var whirlwind_player := PlayerScript.new()
+	root.add_child(whirlwind_player)
 	var pulse_times := whirlwind_player._get_whirlwind_pulse_times(4.0, 0.5)
 	if pulse_times.size() != 8 or not is_equal_approx(pulse_times[0], 0.5) or not is_equal_approx(pulse_times[7], 4.0):
 		failures.append("Whirlwind must tick every configured interval starting after the first interval and include the final tick at its lifetime boundary.")
@@ -52,7 +54,20 @@ func _run_checks() -> void:
 	whirlwind_player.use_skill()
 	if whirlwind_player.ammo != whirlwind_ammo_before or whirlwind_player.can_start_reload() or whirlwind_player.current_weapon_id != whirlwind_weapon_before or not is_zero_approx(whirlwind_player.skill_cooldown):
 		failures.append("Whirlwind state must block firing, reloading, skill activation, and weapon switching until its non-interruptible state ends.")
-	whirlwind_player.free()
+	whirlwind_player.active_whirlwind = false
+	EnemyCatalogScript.load_all()
+	var charmed_whirlwind_target := ZombieScript.new()
+	charmed_whirlwind_target.setup("Zombie", EnemyCatalogScript.get_enemy_config("Zombie"), 55.0, 9.0, 10.0, false)
+	charmed_whirlwind_target.is_charmed = true
+	charmed_whirlwind_target.add_to_group("zombies")
+	root.add_child(charmed_whirlwind_target)
+	charmed_whirlwind_target.global_position = Vector3(1.5, 0.0, 0.0)
+	var charmed_health_before: float = charmed_whirlwind_target.health
+	whirlwind_player._damage_enemies_in_radius(Vector3.ZERO, 5.0, 10.0)
+	if not is_equal_approx(charmed_whirlwind_target.health, charmed_health_before - 10.0):
+		failures.append("Unity Whirlwind must hit charmed enemies as well as normal enemies in its radius.")
+	charmed_whirlwind_target.queue_free()
+	whirlwind_player.queue_free()
 	if not is_equal_approx(AvatarCatalogScript.get_skill_stat_value(whirlwind, "damage", 1), 90.0):
 		failures.append("Whirlwind level-1 damage differs from source SkillData.")
 	var expected_whirlwind_level_20 := 90.0 * pow(float(whirlwind.get("damagePara", 1.0)), 19.0)

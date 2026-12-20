@@ -806,6 +806,8 @@ func _start_whirlwind(stats: Dictionary) -> void:
 	if active_whirlwind:
 		return
 	active_whirlwind = true
+	if is_instance_valid(weapon_root):
+		weapon_root.visible = false
 	var duration := _skill_stat(stats.get("lifetime", {}), "base", 4.0)
 	var frequency := maxf(0.1, _skill_stat(stats.get("frequency", {}), "base", 0.5))
 	var damage := _get_whirlwind_tick_damage(stats)
@@ -830,6 +832,8 @@ func _run_whirlwind(duration: float, frequency: float, damage: float, radius: fl
 			break
 		_damage_enemies_in_radius(global_position, radius, damage)
 	active_whirlwind = false
+	if is_instance_valid(weapon_root):
+		weapon_root.visible = not is_dead
 
 func _throw_skill_grenade(stats: Dictionary) -> void:
 	var damage := _skill_stat(stats.get("damage", {}), "base", 21.0)
@@ -911,7 +915,7 @@ func _find_pitcher_target(turret: Node3D) -> Node3D:
 	var nearest: Node3D
 	var best_distance := INF
 	for enemy in get_tree().get_nodes_in_group("zombies"):
-		if not is_instance_valid(enemy) or enemy.is_dead or enemy.is_charmed:
+		if not is_instance_valid(enemy) or enemy.is_dead:
 			continue
 		var distance := turret.global_position.distance_to(enemy.global_position)
 		if distance < best_distance and not _pitcher_target_is_blocked(turret, enemy):

@@ -486,7 +486,7 @@ Direct hitscan, Ice Gun, laser, player explosive weapons, Swat skill grenades, a
 
 Audited Unity `SkillWhirlwinController.OnSkilllogic` and `PlayerWhirlwindState`. The source accumulates time and applies a damage pulse only after each configured `frequency`; it does not apply an immediate hit on state entry. Godot now schedules pulses at `frequency, 2*frequency, ...` through the skill lifetime, including the final boundary tick when it aligns. Damage still uses `total_damage / life_time * frequency`, matching the source formula, and the radius check uses player/enemy centroids with a strict less-than comparison.
 
-The Unity Whirlwind state is non-interruptible. Godot now blocks firing, reloading, skill activation, and weapon switching until the Whirlwind duration ends. Regression checks verify pulse timestamps and those action locks.
+The Unity Whirlwind state is non-interruptible. Godot now blocks firing, reloading, skill activation, and weapon switching until the Whirlwind duration ends, and hides/restores the equipped weapon during the skill. The source hits charmed enemies too; Godot no longer filters them out. Regression checks verify pulse timestamps, action locks, and charmed-target damage. The source also damages wood boxes with a separate wall-blocking check; the current Godot port has no wood-box gameplay entity yet.
 
 This brings the single-player attacker/target bookkeeping closer to Unity. Full network co-op PlayerID accounting, remote-hit replication, and all non-weapon skill/guardian `AddHateTarget` call paths remain separate work.
 
