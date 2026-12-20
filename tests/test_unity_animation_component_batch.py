@@ -67,7 +67,13 @@ class UnityAnimationComponentBatchTests(unittest.TestCase):
             }
             with patch.object(BATCH, "build_component_skeleton", return_value={"nodes": []}), \
                  patch.object(BATCH, "_json_only_glb", return_value=b"glb"), \
-                 patch.object(BATCH, "convert_component_animations", return_value=partial_result):
+                 patch.object(
+                     BATCH,
+                     "convert_component_animations",
+                     side_effect=lambda *args, **kwargs: (
+                         json.loads(args[1].read_text(encoding="utf-8")) and partial_result
+                     ),
+                 ):
                 manifest = BATCH.convert_all_components(
                     root, inventory, output, manifest_path
                 )
