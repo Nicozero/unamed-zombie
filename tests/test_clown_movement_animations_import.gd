@@ -11,6 +11,16 @@ func _initialize() -> void:
 
 
 func _run() -> void:
+    var has_walk := FileAccess.file_exists(WALK_SCENE)
+    var has_attack := FileAccess.file_exists(ATTACK_SCENE)
+    if not has_walk and not has_attack:
+        print("SKIP: Clown animation GLBs have not been generated yet.")
+        quit(0)
+        return
+    if not has_walk or not has_attack:
+        push_error("Clown animation export is incomplete: Walk01 and Attack02 must be generated together.")
+        quit(1)
+        return
     if not _validate_clip(WALK_SCENE, WALK_REPORT, "Walk01", 55, 0.99, 60, 1500, 0):
         quit(1)
         return
