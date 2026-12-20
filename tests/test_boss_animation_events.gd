@@ -142,5 +142,35 @@ func _run() -> void:
 		push_error("Elite FatCook must reset its shared summon/Miantuan cooldown to the configured 10 seconds.")
 		quit(1)
 		return
+	var death_probe := ZombieScript.new()
+	death_probe.setup("FatCook", EnemyCatalog.get_enemy_config("FatCook"), 100.0, 1.0, 1.0, true)
+	var death_stages: Array[String] = []
+	death_probe.boss_death_half.connect(func() -> void: death_stages.append("half"))
+	death_probe.boss_death_finished.connect(func(_enemy_type: String) -> void: death_stages.append("finished"))
+	death_probe.take_damage(1000.0)
+	if not death_probe.is_dead or not death_stages.is_empty():
+		push_error("Boss death sequence must begin on lethal damage and defer its 30%/100% callbacks.")
+		quit(1)
+		return
+	death_probe._physics_process(0.29)
+	if not death_stages.is_empty():
+		push_error("Boss death half callback fired before the source 30% Death01 point.")
+		quit(1)
+		return
+	death_probe._physics_process(0.02)
+	if death_stages != ["half"]:
+		push_error("Boss death half callback did not fire at the source 30% Death01 point.")
+		quit(1)
+		return
+	death_probe._physics_process(0.68)
+	if death_stages != ["half"]:
+		push_error("Boss death completion fired before the source Death01 clip ended.")
+		quit(1)
+		return
+	death_probe._physics_process(0.02)
+	if death_stages != ["half", "finished"]:
+		push_error("Boss death completion did not fire at the source 100% Death01 point.")
+		quit(1)
+		return
 	print("Boss animation event checks passed: Halloween replication, FatCook summons, and Miantuan freeze projectiles.")
 	quit(0)
