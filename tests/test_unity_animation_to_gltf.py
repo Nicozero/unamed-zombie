@@ -69,7 +69,7 @@ AnimationClip:
         outSlope: {x: 0, y: 0, z: 0, w: 0}
         tangentMode: 0
       - serializedVersion: 2
-        time: 1
+        time: 0.5
         value: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
         inSlope: {x: 0, y: 0, z: 0, w: 0}
         outSlope: {x: 0, y: 0, z: 0, w: 0}
@@ -89,7 +89,7 @@ AnimationClip:
         outSlope: {x: 0, y: 0, z: 0}
         tangentMode: 0
       - serializedVersion: 2
-        time: 1
+        time: 0.5
         value: {x: 2, y: 3, z: 4}
         inSlope: {x: 0, y: 0, z: 0}
         outSlope: {x: 0, y: 0, z: 0}
@@ -115,7 +115,8 @@ AnimationClip:
             report_path = root / "report.json"
             report = CONVERTER.convert_animation(mesh_glb, clip, root, output, report_path)
             self.assertEqual(report["track_count"], 2)
-            self.assertEqual(report["key_count"], 4)
+            self.assertEqual(report["source_key_count"], 4)
+            self.assertEqual(report["key_count"], 6)
             self.assertEqual(report["interpolation_counts"]["CUBICSPLINE"], 2)
             self.assertEqual(report["clip_wrap_mode"], 2)
             self.assertEqual(report["node_path_bindings"][0]["unity_path"], "Dummy_Root")
@@ -129,7 +130,8 @@ AnimationClip:
                                     if c["target"]["path"] == "rotation")
             rotation_sampler = animation["samplers"][rotation_channel["sampler"]]
             rotation_accessor = gltf["accessors"][rotation_sampler["output"]]
-            self.assertEqual(rotation_accessor["count"], 6)
+            self.assertEqual(rotation_accessor["count"], 9)
+            self.assertEqual(gltf["accessors"][rotation_sampler["input"]]["max"], [1.0])
             rotation_view = gltf["bufferViews"][rotation_accessor["bufferView"]]
             first_rotation = struct.unpack_from(
                 "<4f", binary, rotation_view["byteOffset"]
