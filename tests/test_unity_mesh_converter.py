@@ -13,8 +13,8 @@ def make_fixture(skinned: bool = False) -> str:
     ]
     vertex_bytes = b"".join(struct.pack("<12f", *vertex) for vertex in vertices)
     index_bytes = struct.pack("<3H", 0, 1, 2)
-    skin = "- {weight: 1}" if skinned else "[]"
-    bind_pose = "- {matrix: 1}" if skinned else "[]"
+    skin = "\n  - {weight: 1}" if skinned else " []"
+    bind_pose = "\n  - {matrix: 1}" if skinned else " []"
     return f"""%YAML 1.1
 Mesh:
   m_Name: TestTriangle
@@ -28,8 +28,8 @@ Mesh:
     vertexCount: 3
   m_IndexFormat: 0
   m_IndexBuffer: {index_bytes.hex()}
-  m_Skin: {skin}
-  m_BindPose: {bind_pose}
+  m_Skin:{skin}
+  m_BindPose:{bind_pose}
   m_VertexData:
     m_VertexCount: 3
     m_Channels:
@@ -42,9 +42,25 @@ Mesh:
       format: 0
       dimension: 3
     - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
       offset: 24
       format: 0
       dimension: 2
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
     - stream: 0
       offset: 32
       format: 0
