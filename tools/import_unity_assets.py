@@ -33,6 +33,39 @@ def category_for(path: Path) -> str:
     return "other"
 
 
+def detect_file_format(path: Path) -> tuple[str, str]:
+    """Return the actual extension and format for common mislabeled media files."""
+    try:
+        head = path.read_bytes()[:16]
+    except OSError:
+        return path.suffix.lower(), "unknown"
+    if head.startswith(b"\\x89PNG\\r\\n\\x1a\\n"):
+        return ".png", "png"
+    if head.startswith(b"\\xff\\xd8\\xff"):
+        return ".jpg", "jpeg"
+    if head.startswith((b"GIF87a", b"GIF89a")):
+        return ".gif", "gif"
+    if head.startswith(b"BM"):
+        return ".bmp", "bmp"
+    if head.startswith(b"8BPS"):
+        return ".psd", "psd"
+    if len(head) >= 12 and head[:4] == b"RIFF" and head[8:12] == b"WEBP":
+        return ".webp", "webp"
+    if head.startswith(b"\\x76\\x2f\\x31\\x01"):
+        return ".exr", "exr"
+    if head.startswith(b"RIFF") and head[8:12] == b"WAVE":
+        return ".wav", "wav"
+    if head.startswith(b"ID3") or (len(head) > 1 and head[0] == 0xFF and head[1] & 0xE0 == 0xE0):
+        return ".mp3", "mp3"
+    if head.startswith(b"OggS"):
+        return ".ogg", "ogg"
+    if head.startswith(b"fLaC"):
+        return ".flac", "flac"
+    if len(head) >= 12 and head[:4] == b"FORM" and head[8:12] in (b"AIFF", b"AIFC"):
+        return ".aiff", "aiff"
+    return path.suffix.lower(), "unknown"
+
+
 def read_guid(meta_path: Path) -> str | None:
     try:
         match = GUID_PATTERN.search(meta_path.read_text(encoding="utf-8", errors="ignore"))
@@ -87,20 +120,31 @@ def main() -> int:
     copied_bytes = 0
     entries = []
 
+    renamed_assets = []
     for source in importable:
         relative = source.relative_to(source_root)
-        target = destination / relative
+        detected_extension, detected_format = detect_file_format(source)
+        target_relative = relative.with_suffix(detected_extension) if detected_format != "unknown" else relative
+        target = destination / target_relative
+        original_target = destination / relative
         size = source.stat().st_size
         copied_bytes += size
         guid = read_guid(Path(str(source) + ".meta"))
-        entries.append({
+        entry = {
             "source": relative.as_posix(),
-            "destination": target.relative_to(destination).as_posix(),
+            "destination": target_relative.as_posix(),
             "category": category_for(source),
             "guid": guid,
             "size_bytes": size,
-        })
+            "detected_format": detected_format,
+            "renamed_for_signature": target_relative != relative,
+        }
+        entries.append(entry)
+        if target_relative != relative:
+            renamed_assets.append(entry)
         if not args.dry_run:
+            if target_relative != relative and original_target.exists():
+                original_target.unlink()
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(source, target)
 
@@ -112,6 +156,8 @@ def main() -> int:
         "importable_file_count": len(importable),
         "importable_counts": dict(sorted(category_counts.items())),
         "importable_bytes": copied_bytes,
+        "renamed_asset_count": len(renamed_assets),
+        "renamed_assets": renamed_assets,
         "unity_reference_file_counts": dict(sorted(reference_counts.items())),
         "unresolved_guid_count": len(unresolved_sorted),
         "unresolved_guids": unresolved_sorted,
@@ -126,6 +172,7 @@ def main() -> int:
     print(f"Unity source files: {len(all_files)}")
     print(f"Importable assets: {len(importable)} ({', '.join(f'{k}={v}' for k, v in sorted(category_counts.items()))})")
     print(f"Importable bytes: {copied_bytes}")
+    print(f"Files renamed to match detected media signatures: {len(renamed_assets)}")
     print(f"Unity reference files: {sum(reference_counts.values())}")
     print(f"Unresolved GUID references: {len(unresolved_sorted)}")
     if args.dry_run:
