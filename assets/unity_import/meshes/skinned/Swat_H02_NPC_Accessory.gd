@@ -1,13 +1,20 @@
 extends Node3D
-## Applies the original Unity Avatar_Swat_A_02 material to the imported skinned mesh.
+## Instantiates the original skinned Swat H02 mesh under its Unity-authored transform parent.
 
+const SWAT_H02_SCENE: PackedScene = preload(
+    "res://assets/unity_import/meshes/skinned/Swat_H02_NPC.glb"
+)
 const SWAT_H02_MATERIAL: StandardMaterial3D = preload(
     "res://assets/unity_import/materials/Swat_H02_NPC.tres"
 )
 
 
 func _ready() -> void:
-    _apply_swat_material(self)
+    var root_node := get_node("Dummy_Swat02_All/Dummy_Swat02_Root")
+    var swat_instance := SWAT_H02_SCENE.instantiate()
+    swat_instance.name = "Swat_H02_NPC"
+    root_node.add_child(swat_instance)
+    _apply_swat_material(swat_instance)
 
 
 func _apply_swat_material(node: Node) -> void:
