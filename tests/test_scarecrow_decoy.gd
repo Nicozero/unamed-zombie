@@ -23,6 +23,7 @@ func _initialize() -> void:
 	call_deferred("_run")
 
 func _run() -> void:
+	print("Scarecrow test: setup")
 	var enemy = DummyEnemy.new()
 	var enemy_shape := CollisionShape3D.new()
 	var capsule := CapsuleShape3D.new()
@@ -39,14 +40,19 @@ func _run() -> void:
 	root.add_child(decoy)
 	decoy.global_position = Vector3.ZERO
 	decoy.setup(100.0, 10.0, 5.0, 30.0, 5.0)
+	print("Scarecrow test: waiting for initial physics sync")
 	await physics_frame
+	print("Scarecrow test: activating taunt")
 	decoy.activate()
 	await physics_frame
+	print("Scarecrow test: checking taunt")
 	if not enemy.permanent_taunt_active or enemy.target != decoy:
 		push_error("Scarecrow birth must establish a persistent taunt target.")
 		quit(1)
 		return
+	print("Scarecrow test: applying lethal damage")
 	decoy.take_damage(100.0)
+	print("Scarecrow test: checking death burst")
 	if not is_equal_approx(enemy.health, 70.0):
 		push_error("Scarecrow destruction must apply its configured 5-unit death burst.")
 		quit(1)
