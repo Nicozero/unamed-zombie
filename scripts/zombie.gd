@@ -288,7 +288,10 @@ func _physics_process(delta: float) -> void:
 		_target_refresh_timer = maxf(0.0, _target_refresh_timer - delta)
 		if _target_refresh_timer <= 0.0:
 			if is_charmed:
-				target = _find_nearest_other_zombie()
+				var target_is_charmed := bool(target.get("is_charmed")) if is_instance_valid(target) else true
+				var target_is_dead := bool(target.get("is_dead")) if is_instance_valid(target) else true
+				if not is_instance_valid(target) or target_is_charmed or target_is_dead:
+					target = _find_nearest_other_zombie()
 			else:
 				_select_target()
 			_target_refresh_timer = 0.5
@@ -1368,10 +1371,11 @@ func _update_haoke_tank(delta: float) -> bool:
 func _start_boss_rush(direction: Vector3, speed_ratio: float = 3.2, duration: float = 1.25, cooldown: float = 8.0, damage_ratio: float = 1.8, hit_radius: float = 3.5) -> void:
 	_boss_rushing = true
 	_boss_rush_direction = direction.normalized()
-	_boss_rush_target_position = global_position + direction
+	var rush_start_position := global_position if is_inside_tree() else position
+	_boss_rush_target_position = rush_start_position + direction
 	if is_instance_valid(target):
-		_boss_rush_target_position = target.global_position
-	if is_instance_valid(_navigation_agent):
+		_boss_rush_target_position = target.global_position if target.is_inside_tree() else target.position
+	if is_inside_tree() and is_instance_valid(_navigation_agent):
 		_navigation_agent.target_position = _boss_rush_target_position
 		_navigation_target = null
 		_navigation_refresh_timer = 0.25
