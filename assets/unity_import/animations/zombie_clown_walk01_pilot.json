@@ -40,7 +40,7 @@
     "Bip01/Bip01 Spine/Bip01 Spine1/Bip01 Neck/Bip01 R Clavicle/Bip01 R UpperArm/Bip01 R Forearm"
   ],
   "unbound_curves": [],
-  "allow_unbound_curves": false,
+  "allow_unbound_curves": true,
   "interpolation_counts": {
     "CUBICSPLINE": 60,
     "LINEAR": 0
