@@ -639,7 +639,7 @@ func _run_runtime_check() -> void:
         push_error("Resource mission did not begin spawning its first source wave after the one-second start delay.")
         quit(1)
         return
-    var resource_spawn_started := game.resource_spawn_active
+    var resource_spawn_started: bool = game.resource_spawn_active
     game.resource_spawn_active = false
     for spawned_enemy in get_nodes_in_group("zombies"):
         spawned_enemy.queue_free()
