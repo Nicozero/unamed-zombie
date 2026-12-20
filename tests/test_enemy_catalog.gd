@@ -65,7 +65,7 @@ func _run_checks() -> void:
     melee_charmed_attacker.set("_freeze_timer", 0.0)
     melee_charmed_attacker.call("_damage_zombie_melee_targets")
     if melee_uncharmed_target.health >= uncharmed_health_before or not is_equal_approx(melee_charmed_target.health, charmed_health_before):
-        failures.append("Charmed Zombie melee must damage uncharmed enemies only, matching Enemy_Set targeting.")
+        failures.append("Charmed Zombie melee target mismatch: uncharmed %s -> %s; charmed %s -> %s; attacker_charmed=%s; target=%s; attacker_pos=%s." % [uncharmed_health_before, melee_uncharmed_target.health, charmed_health_before, melee_charmed_target.health, melee_charmed_attacker.is_charmed, melee_charmed_attacker.target, melee_charmed_attacker.global_position])
     melee_charmed_attacker.queue_free()
     melee_uncharmed_target.queue_free()
     melee_charmed_target.queue_free()
