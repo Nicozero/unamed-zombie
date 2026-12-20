@@ -1,0 +1,100 @@
+extends SceneTree
+
+const SCENE_PATH := "res://assets/unity_import/meshes/skinned/NPCSwat_H01_Combined.tscn"
+const H01_MATERIAL: StandardMaterial3D = preload(
+    "res://assets/unity_import/materials/Swat_H01_NPC.tres"
+)
+const H02_MATERIAL: StandardMaterial3D = preload(
+    "res://assets/unity_import/materials/Swat_H02_NPC.tres"
+)
+
+
+func _initialize() -> void:
+    var packed := load(SCENE_PATH) as PackedScene
+    if packed == null:
+        push_error("NPCSwat combined visual scene must load")
+        quit(1)
+        return
+
+    var instance := packed.instantiate()
+    root.add_child(instance)
+
+    var main_skeleton := _find_skeleton(instance)
+    if main_skeleton == null:
+        push_error("NPCSwat combined visual must contain its main Skeleton3D")
+        quit(1)
+        return
+    if main_skeleton.get_bone_count() < 19 or main_skeleton.find_bone("Bip01 Head") < 0:
+        push_error("NPCSwat main skeleton is missing its full H01 rig")
+        quit(1)
+        return
+
+    var meshes: Array[MeshInstance3D] = []
+    _collect_meshes(instance, meshes)
+    if meshes.size() != 5:
+        push_error("NPCSwat combined visual must contain four H01 meshes and one H02 accessory mesh")
+        quit(1)
+        return
+
+    var h01_count := 0
+    var h02_count := 0
+    for mesh in meshes:
+        if mesh.mesh == null or mesh.mesh.get_surface_count() == 0 or mesh.skin == null:
+            push_error("Every NPCSwat mesh must have geometry and a Skin resource")
+            quit(1)
+            return
+        if mesh.material_override == H01_MATERIAL:
+            h01_count += 1
+            var linked_skeleton := mesh.get_node_or_null(mesh.skeleton) as Skeleton3D
+            if linked_skeleton != main_skeleton:
+                push_error("Every H01 mesh must use the shared NPCSwat Skeleton3D")
+                quit(1)
+                return
+        elif mesh.material_override == H02_MATERIAL:
+            h02_count += 1
+        else:
+            push_error("NPCSwat mesh is missing its original Unity material")
+            quit(1)
+            return
+
+    if h01_count != 4 or h02_count != 1:
+        push_error("NPCSwat visual material assignment counts are incorrect")
+        quit(1)
+        return
+
+    var attachment := main_skeleton.get_node_or_null("H02_Head_Attachment") as BoneAttachment3D
+    if attachment == null or attachment.bone_name != "Bip01 Head":
+        push_error("H02 accessory must attach to the animated Bip01 Head bone")
+        quit(1)
+        return
+
+    var accessory_skeleton := _find_skeleton(attachment)
+    if accessory_skeleton == null or accessory_skeleton.get_bone_count() != 1:
+        push_error("H02 accessory must retain its separate one-bone skeleton")
+        quit(1)
+        return
+    if accessory_skeleton.get_bone_name(0) != "Bone_Swat02_C":
+        push_error("H02 accessory joint must match the Unity source")
+        quit(1)
+        return
+
+    print("PASS: NPCSwat combines four H01 meshes on one shared Skeleton3D, preserves both original materials, and attaches the H02 accessory to Bip01 Head.")
+    instance.free()
+    quit(0)
+
+
+func _find_skeleton(node: Node) -> Skeleton3D:
+    if node is Skeleton3D:
+        return node as Skeleton3D
+    for child in node.get_children():
+        var found := _find_skeleton(child)
+        if found != null:
+            return found
+    return null
+
+
+func _collect_meshes(node: Node, output: Array[MeshInstance3D]) -> void:
+    if node is MeshInstance3D:
+        output.append(node as MeshInstance3D)
+    for child in node.get_children():
+        _collect_meshes(child, output)
