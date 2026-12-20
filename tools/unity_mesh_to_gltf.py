@@ -198,6 +198,7 @@ def convert_mesh_text(text: str) -> tuple[bytes | None, dict[str, Any]]:
         if position is None:
             raise ValueError("position channel is missing or unsupported")
         normal = _read_channel(vertex_data, vertex_count, stride, channels[1], 3) if len(channels) > 1 else None
+        color = _read_channel(vertex_data, vertex_count, stride, channels[2], 4) if len(channels) > 2 else None
         uv = _read_channel(vertex_data, vertex_count, stride, channels[3], 2) if len(channels) > 3 else None
         tangent = _read_channel(vertex_data, vertex_count, stride, channels[7], 4) if len(channels) > 7 else None
 
@@ -244,6 +245,8 @@ def convert_mesh_text(text: str) -> tuple[bytes | None, dict[str, Any]]:
         attributes = {"POSITION": position_accessor}
         if normal is not None:
             attributes["NORMAL"] = add_float_attribute(normal, "VEC3", 34962)
+        if color is not None:
+            attributes["COLOR_0"] = add_float_attribute(color, "VEC4", 34962)
         if uv is not None:
             attributes["TEXCOORD_0"] = add_float_attribute(uv, "VEC2", 34962)
         if tangent_values is not None:
