@@ -22,6 +22,7 @@ func _run() -> void:
 	root.add_child(wall)
 	wall.global_position = Vector3(0.0, 1.0, 0.0)
 	follower.follow_target(target)
+	follower.fear_on_hit = false
 	follower.take_damage(10.0)
 	if not is_equal_approx(follower._injured_timer, 0.95):
 		push_error("NPC hit reaction must use 95% of Unity's one-second Damage01 clip.")
@@ -41,6 +42,22 @@ func _run() -> void:
 	follower._physics_process(0.1)
 	if follower.global_position.distance_to(injured_position) <= 0.001:
 		push_error("NPC navigation must resume after the injured state exits.")
+		quit(1)
+		return
+	follower._start_hit_reaction(true)
+	if not is_equal_approx(follower._fear_timer, 5.0) or follower._injured_timer > 0.0:
+		push_error("Follower fear reaction must use the source five-second Fear state.")
+		quit(1)
+		return
+	var fear_position := follower.global_position
+	follower._physics_process(4.99)
+	if follower.global_position.distance_to(fear_position) > 0.001:
+		push_error("Follower must remain stopped throughout the source Fear state.")
+		quit(1)
+		return
+	follower._physics_process(0.02)
+	if follower._fear_timer > 0.001:
+		push_error("Follower Fear state must expire after five seconds.")
 		quit(1)
 		return
 	for frame in range(300):
