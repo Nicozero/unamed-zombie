@@ -94,12 +94,13 @@ func _run() -> void:
 	await physics_frame
 	target.global_position = Vector3(7.0, 0.0, 0.0)
 	var health_before_jump := target.health
+	var expected_jump_duration := maxf(0.1, boss.global_position.distance_to(target.global_position) - 1.0) / 10.0
 	boss.call("_update_wrestler_special", 0.1)
 	if int(boss.get("_wrestler_rush_stage")) != 3:
 		push_error("Wrestler must enter its jump phase inside the 6-8 unit jump window.")
 		quit(1)
 		return
-	if not is_equal_approx(float(boss.get("_wrestler_rush_jump_duration")), 0.6):
+	if not is_equal_approx(float(boss.get("_wrestler_rush_jump_duration")), expected_jump_duration):
 		push_error("Wrestler jump duration must use the source 10-unit-per-second travel calculation.")
 		quit(1)
 		return
