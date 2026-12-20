@@ -85,6 +85,7 @@ var _halloween_windsword_elapsed := 0.0
 var _halloween_windsword_event_fired := false
 var _halloween_half_hp_elapsed := 0.0
 var _halloween_half_hp_completed := false
+var _halloween_minion_lifetime := 0.0
 var _boss_config_extra: Dictionary = {}
 var _freeze_timer := 0.0
 var _pre_freeze_speed := 0.0
@@ -110,6 +111,9 @@ func setup(type_name: String, config: Dictionary, standard_hp: float, standard_d
 	is_boss = boss
 	_boss_config_extra = config.get("extra", {}).duplicate(true)
 	var extra: Dictionary = config.get("extra", {})
+	if enemy_type in ["HalloweenSub", "HalloweenSub_E"]:
+		_halloween_minion_lifetime = float(extra.get("LifeTime", 20.0))
+		_halloween_windsword_cooldown = randf_range(0.0, float(extra.get("WindSwordCDTime", 8.0)))
 	if enemy_type.begins_with("Boomer") and randi_range(0, 99) % 2 == 1:
 		move_speed *= float(extra.get("speedUpRatio", 1.0))
 	explode_range = float(extra.get("explodeRange", 3.0))
@@ -209,6 +213,13 @@ func _update_freeze(delta: float) -> bool:
 func _physics_process(delta: float) -> void:
 	if is_dead:
 		return
+	if _halloween_minion_lifetime > 0.0:
+		_halloween_minion_lifetime = maxf(0.0, _halloween_minion_lifetime - delta)
+		if _halloween_minion_lifetime <= 0.0:
+			is_dead = true
+			died.emit(0, false)
+			queue_free()
+			return
 	if charm_timer > 0.0:
 		charm_timer = maxf(0.0, charm_timer - delta)
 		if charm_timer <= 0.0:
@@ -237,6 +248,11 @@ func _physics_process(delta: float) -> void:
 			_target_refresh_timer = 0.5
 	if not is_instance_valid(target):
 		return
+	if enemy_type in ["HalloweenSub", "HalloweenSub_E"]:
+		var halloween_sub_distance := global_position.distance_to(target.global_position)
+		if _update_halloween_sub_windsword(delta, halloween_sub_distance):
+			move_and_slide()
+			return
 	if _update_freeze(delta):
 		move_and_slide()
 		return
@@ -344,6 +360,38 @@ func _get_navigation_direction(delta: float) -> Vector3:
 	if direction.length_squared() < 0.02:
 		return Vector3.ZERO
 	return direction.normalized()
+
+func _update_halloween_sub_windsword(delta: float, target_distance: float) -> bool:
+	_halloween_windsword_cooldown = maxf(0.0, _halloween_windsword_cooldown - delta)
+	if _halloween_windsword_active:
+		_halloween_windsword_elapsed += delta
+		velocity = Vector3.ZERO
+		_face_target()
+		if not _halloween_windsword_event_fired and _halloween_windsword_elapsed >= 3.1:
+			_halloween_windsword_event_fired = true
+			var forward := -global_transform.basis.z
+			var directions: Array = [
+				forward.rotated(Vector3.UP, deg_to_rad(25.0)).normalized(),
+				forward.normalized(),
+				forward.rotated(Vector3.UP, deg_to_rad(-25.0)).normalized()
+			]
+			var projectile_speed := float(_boss_config_extra.get("WindSwordSpeed", 8.0))
+			var projectile_damage := attack_damage * float(_boss_config_extra.get("WindSwordDmgRatio", 0.5))
+			halloween_projectiles_requested.emit(global_position + Vector3.UP, directions, projectile_speed, 4.0, projectile_damage, self)
+		if _halloween_windsword_elapsed >= 4.3:
+			_halloween_windsword_active = false
+			_halloween_windsword_elapsed = 0.0
+			attack_timer = attack_interval
+		return true
+	var wind_range := float(_boss_config_extra.get("WindSwordRange", 12.0))
+	if _halloween_windsword_cooldown <= 0.0 and target_distance <= wind_range and _has_clear_target_line():
+		_halloween_windsword_active = true
+		_halloween_windsword_elapsed = 0.0
+		_halloween_windsword_event_fired = false
+		_halloween_windsword_cooldown = float(_boss_config_extra.get("WindSwordCDTime", 17.0))
+		velocity = Vector3.ZERO
+		return true
+	return false
 
 func _update_halloween_special(delta: float, target_distance: float) -> bool:
 	_halloween_windsword_cooldown = maxf(0.0, _halloween_windsword_cooldown - delta)
