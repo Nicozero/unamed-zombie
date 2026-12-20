@@ -124,27 +124,29 @@ func _test_animation_scene(path: String) -> bool:
     var track_count := animation.get_track_count()
     print("Arrows02 Unity clip 01 diagnostics: tracks=", track_count,
         " length=", animation.length)
-    var expected_bones := ["Dummy_Root", "Bone_Move01", "Dummy_Rotate", "Dummy_Move02"]
-    var matched_bones: Dictionary = {}
+    var has_bone_move_translation := false
+    var has_dummy_rotate_rotation := false
     var animated_track_count := 0
     for track_index in range(track_count):
         var track_path := str(animation.track_get_path(track_index))
+        var track_type := animation.track_get_type(track_index)
         var key_count := animation.track_get_key_count(track_index)
-        print("  track ", track_index, " type=", animation.track_get_type(track_index),
+        print("  track ", track_index, " type=", track_type,
             " path=", track_path, " keys=", key_count)
         if key_count > 1:
             animated_track_count += 1
-        for bone_name in expected_bones:
-            if track_path.contains(bone_name):
-                matched_bones[bone_name] = true
+        if track_path.contains("Bone_Move01") and track_type == Animation.TYPE_POSITION_3D:
+            has_bone_move_translation = key_count > 1
+        if track_path.contains("Dummy_Rotate") and track_type == Animation.TYPE_ROTATION_3D:
+            has_dummy_rotate_rotation = key_count > 1
 
-    if matched_bones.size() != expected_bones.size():
-        push_error("Unity clip 01 did not import tracks for all four source bones. Found: "
-            + str(matched_bones.keys()))
+    if not has_bone_move_translation or not has_dummy_rotate_rotation:
+        push_error("Unity clip 01 must retain its two non-constant source curves: "
+            + "Bone_Move01 translation and Dummy_Rotate rotation")
         instance.free()
         return false
-    if animated_track_count == 0:
-        push_error("Unity clip 01 imported without animated key tracks")
+    if animated_track_count < 2:
+        push_error("Unity clip 01 imported fewer than two animated tracks")
         instance.free()
         return false
     if animation.length < 0.9:
