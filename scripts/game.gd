@@ -84,6 +84,14 @@ var resource_worker: Node3D
 var resource_mission: Node
 var resource_pickup_marker: Node3D
 var resource_home_marker: Node3D
+var resource_spawn_active := false
+var resource_spawn_phase := "idle"
+var resource_spawn_timer := 0.0
+var resource_spawn_entries: Array = []
+var resource_spawn_entry_index := 0
+var resource_spawn_remaining := 0
+var resource_spawn_type := ""
+var resource_spawn_kind := "grave"
 var standalone_map_name := ""
 
 func _ready() -> void:
@@ -222,26 +230,19 @@ func _process(delta: float) -> void:
 	if save_timer >= 10.0:
 		save_timer = 0.0
 		_save_progress()
-	if spawn_group_remaining > 0:
+	if side_quest_mode and int(active_side_quest.get("mode", 0)) == 3:
+		_process_resource_wave_spawning(delta)
+	elif spawn_group_remaining > 0:
 		spawn_timer -= delta
-		if spawn_timer <= 0.0 and not (side_quest_mode and int(active_side_quest.get("mode", 0)) == 3 and alive_zombies >= 8):
+		if spawn_timer <= 0.0:
 			var group: Dictionary = spawn_plan[spawn_group_index]
 			var is_boss := bool(group.get("boss", false))
 			_spawn_zombie(str(group.get("type", "Zombie")), str(group.get("spawn", "grave")), is_boss)
 			spawn_group_remaining -= 1
-			spawn_timer = 0.3 if side_quest_mode and int(active_side_quest.get("mode", 0)) == 3 else 0.55
+			spawn_timer = 0.55
 			if spawn_group_remaining <= 0:
 				spawn_group_index += 1
-				if side_quest_mode and int(active_side_quest.get("mode", 0)) == 3 and spawn_group_index < spawn_plan.size():
-					spawn_group_waiting = true
-					spawn_timer = NpcResourceWaveCatalog.line_interval
-				else:
-					_advance_spawn_plan()
-	elif spawn_group_waiting:
-		spawn_timer -= delta
-		if spawn_timer <= 0.0:
-			spawn_group_waiting = false
-			_advance_spawn_plan()
+				_advance_spawn_plan()
 	elif spawn_group_index < spawn_plan.size():
 		_advance_spawn_plan()
 	elif alive_zombies == 0:
@@ -500,9 +501,8 @@ func _start_next_wave() -> void:
 						hud.show_message("RESOURCE MISSION DATA UNAVAILABLE")
 					return
 				_create_resource_worker()
-			else:
-				resource_mission.set("selected_wave", NpcResourceWaveCatalog.get_random_wave_for_day(side_quest_level))
-			spawn_plan = _get_resource_mission_spawn_plan()
+				_start_resource_enemy_loop()
+			spawn_plan = []
 		else:
 			spawn_plan = EnemyCatalog.get_campaign_wave(side_quest_level, side_mode == 5)
 		if side_mode == 5:
@@ -510,7 +510,7 @@ func _start_next_wave() -> void:
 			if not side_boss.is_empty() and side_boss != "0":
 				spawn_plan.append({"type": side_boss, "count": 1, "spawn": "grave", "boss": true})
 				bosses_remaining += 1
-		if spawn_plan.is_empty():
+		if spawn_plan.is_empty() and side_mode != 3:
 			game_over = true
 			if is_instance_valid(hud):
 				hud.show_message("SIDE QUEST WAVE DATA UNAVAILABLE")
@@ -535,7 +535,8 @@ func _start_next_wave() -> void:
 	spawn_group_waiting = false
 	spawn_timer = 0.25
 	intermission = 4.0
-	_advance_spawn_plan()
+	if not (side_quest_mode and int(active_side_quest.get("mode", 0)) == 3):
+		_advance_spawn_plan()
 	if is_instance_valid(hud):
 		if side_quest_mode:
 			if int(active_side_quest.get("mode", 0)) == 3 and is_instance_valid(resource_mission):
@@ -556,6 +557,64 @@ func _advance_spawn_plan() -> void:
 		spawn_group_index += 1
 	if spawn_group_index >= spawn_plan.size() and alive_zombies == 0:
 		intermission = NpcResourceWaveCatalog.wave_interval if side_quest_mode and int(active_side_quest.get("mode", 0)) == 3 else 3.0
+
+func _start_resource_enemy_loop() -> void:
+	resource_spawn_active = true
+	resource_spawn_phase = "initial_wait"
+	resource_spawn_timer = 1.0
+	resource_spawn_entries.clear()
+	resource_spawn_entry_index = 0
+	resource_spawn_remaining = 0
+	resource_spawn_type = ""
+	resource_spawn_kind = "grave"
+
+func _process_resource_wave_spawning(delta: float) -> void:
+	if not resource_spawn_active or not is_instance_valid(resource_mission) or bool(resource_mission.get("is_finished")):
+		return
+	resource_spawn_timer -= delta
+	if resource_spawn_timer > 0.0:
+		return
+	if resource_spawn_phase == "initial_wait" or resource_spawn_phase == "wave_wait":
+		var wave_data := NpcResourceWaveCatalog.get_random_wave_for_day(side_quest_level)
+		resource_spawn_entries = wave_data.get("spawn_info_list", [])
+		resource_spawn_entry_index = 0
+		resource_spawn_remaining = 0
+		resource_spawn_phase = "entry"
+		resource_spawn_timer = 0.0
+	if resource_spawn_phase == "line_wait":
+		resource_spawn_phase = "entry"
+		resource_spawn_timer = 0.0
+	if resource_spawn_phase != "entry":
+		return
+	if resource_spawn_entry_index >= resource_spawn_entries.size():
+		resource_spawn_phase = "wave_wait"
+		resource_spawn_timer = NpcResourceWaveCatalog.wave_interval
+		return
+	if resource_spawn_remaining <= 0:
+		var entry: Dictionary = resource_spawn_entries[resource_spawn_entry_index]
+		resource_spawn_type = str(entry.get("type", "Zombie"))
+		resource_spawn_kind = str(entry.get("spawn", "grave"))
+		resource_spawn_remaining = maxi(0, int(entry.get("count", 0)))
+		if resource_spawn_remaining <= 0:
+			resource_spawn_entry_index += 1
+			resource_spawn_phase = "line_wait"
+			resource_spawn_timer = NpcResourceWaveCatalog.line_interval
+			return
+	if alive_zombies >= 8:
+		resource_spawn_timer = 1.0
+		return
+	_spawn_zombie(resource_spawn_type, resource_spawn_kind, false)
+	resource_spawn_remaining -= 1
+	if resource_spawn_remaining > 0:
+		resource_spawn_timer = 0.3
+	else:
+		resource_spawn_entry_index += 1
+		if resource_spawn_entry_index < resource_spawn_entries.size():
+			resource_spawn_phase = "line_wait"
+			resource_spawn_timer = NpcResourceWaveCatalog.line_interval
+		else:
+			resource_spawn_phase = "wave_wait"
+			resource_spawn_timer = NpcResourceWaveCatalog.wave_interval
 
 func _get_standard_enemy_reward() -> int:
 	if daily_challenge_mode:
@@ -620,7 +679,7 @@ func _on_zombie_died(reward: int, counts_as_player_kill: bool) -> void:
 		kills += 1
 		cash += reward
 	alive_zombies = maxi(0, alive_zombies - 1)
-	if alive_zombies == 0 and spawn_group_index >= spawn_plan.size() and spawn_group_remaining <= 0:
+	if not (side_quest_mode and int(active_side_quest.get("mode", 0)) == 3) and alive_zombies == 0 and spawn_group_index >= spawn_plan.size() and spawn_group_remaining <= 0:
 		if side_quest_mode and int(active_side_quest.get("mode", 0)) in [1, 8]:
 			_complete_side_quest()
 		elif side_quest_mode and int(active_side_quest.get("mode", 0)) == 2:
@@ -1018,19 +1077,6 @@ func _create_rescue_npc(avatar_name: String) -> void:
 	add_child(rescue_npc)
 
 
-func _get_resource_mission_spawn_plan() -> Array:
-	var plan: Array = []
-	if not is_instance_valid(resource_mission):
-		return plan
-	var selected: Dictionary = resource_mission.get("selected_wave")
-	for entry in selected.get("spawn_info_list", []):
-		plan.append({
-			"type": str(entry.get("type", "Zombie")),
-			"count": int(entry.get("count", 1)),
-			"spawn": str(entry.get("spawn", "grave"))
-		})
-	return plan
-
 
 func _ensure_runtime_navigation() -> void:
 	if not is_instance_valid(map_root):
@@ -1107,6 +1153,7 @@ func _on_resource_worker_died() -> void:
 	if game_over:
 		return
 	game_over = true
+	resource_spawn_active = false
 	_save_progress()
 	if is_instance_valid(hud):
 		hud.update_objective("SUPPLY WORKER LOST")
@@ -1166,6 +1213,7 @@ func _complete_side_quest() -> void:
 	if game_over or active_side_quest.is_empty():
 		return
 	game_over = true
+	resource_spawn_active = false
 	if is_instance_valid(resource_worker):
 		resource_worker.queue_free()
 		resource_worker = null
