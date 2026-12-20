@@ -30,6 +30,9 @@ func configure_routes(resource_node: Node3D, home_node: Node3D, mission: Node, s
 	_follow_target = resource_target
 
 func _physics_process(delta: float) -> void:
+	if _injured_timer > 0.0:
+		_update_injury(delta)
+		return
 	if is_dead or worker_state == "finished" or worker_state == "idle":
 		velocity.x = 0.0
 		velocity.z = 0.0
