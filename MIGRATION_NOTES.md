@@ -264,3 +264,8 @@ A source audit of `SkillData.ResetData` and the five `SkillController` implement
 ## Enchant targeting and permanent conversion (2026-12-20)
 
 The source Doctor skill is not a nearest-target radius charm. `DoctorController.EnchantFire` raycasts along the player's aim, converts up to two eligible enemies, and the ordered whitelist in `GameConfig.Skill_Enchant_Monster_List` unlocks one additional enemy type per skill level (the first two at level 1). The Godot implementation now uses the same 12-entry source whitelist and level gate, checks visibility along the camera aim ray, selects at most two aimed targets, and permanently charms them. Bosses and enemy types outside the unlocked whitelist are excluded. The permanent charm path has no automatic timeout, matching `EnemyController.EnchantMonster`; the existing timed charm method remains available for other gameplay effects. Catalog tests verify the level-1 and max-level whitelist boundaries.
+
+
+## Baseball Robot projectile parity (2026-12-20)
+
+The source `BaseballRobotController` fires a real projectile at the nearest uncharmed enemy with line of sight, checks/reacquires its target at 0.1-second intervals, and uses projectile speed 35 and lifetime 5 seconds. Its per-baseball damage is `skill_damage / skill_lifetime * skill_frequency`, not the full skill damage on every firing interval. The Godot turret now emits ray-tested baseball projectiles with those source speed/lifetime values, source per-shot damage, a 0.1-second target refresh, nearest-visible-enemy selection, and the configured firing interval. A dedicated headless test validates the source damage calculation and actual projectile collision against an enemy body.
