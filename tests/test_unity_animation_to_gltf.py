@@ -188,6 +188,16 @@ AnimationClip:
         self.assertEqual(len(curves), 1)
         self.assertEqual(curves[0]["path"], "")
 
+    def test_empty_unity_path_is_not_assumed_to_be_skinned_skeleton_root(self):
+        gltf = {
+            "asset": {"version": "2.0"},
+            "nodes": [{"name": "SkinRoot"}],
+            "skins": [{"skeleton": 0, "joints": [0]}],
+        }
+        paths = CONVERTER._node_path_map(gltf)
+        self.assertEqual(paths["SkinRoot"], 0)
+        self.assertNotIn("", paths)
+
     def test_skips_explicitly_empty_transform_curves(self):
         clip_text = """--- !u!74 &7400000
 AnimationClip:
