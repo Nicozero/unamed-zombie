@@ -6,6 +6,7 @@ signal summon_minions_requested(minion_type: String, count: int, origin: Vector3
 signal miantuan_projectiles_requested(source_boss: Node3D, origin: Vector3, directions: Array, speed: float, lifetime: float, freeze_duration: float)
 signal haoke_projectile_requested(origin: Vector3, target_position: Vector3, damage: float, source_boss: Node3D)
 signal shark_missile_requested(origin: Vector3, target: Node3D, damage: float, source_boss: Node3D)
+signal halloween_projectiles_requested(origin: Vector3, directions: Array, speed: float, lifetime: float, damage: float, source_boss: Node3D)
 
 const BASE_HP := 55.0
 const BASE_DAMAGE := 9.0
@@ -78,6 +79,12 @@ var _wrestler_rush_jump_velocity := Vector3.ZERO
 var _wrestler_rush_jump_duration := 0.0
 var _wrestler_half_hp_elapsed := 0.0
 var _wrestler_half_hp_completed := false
+var _halloween_windsword_cooldown := 0.0
+var _halloween_windsword_active := false
+var _halloween_windsword_elapsed := 0.0
+var _halloween_windsword_event_fired := false
+var _halloween_half_hp_elapsed := 0.0
+var _halloween_half_hp_completed := false
 var _boss_config_extra: Dictionary = {}
 var _freeze_timer := 0.0
 var _pre_freeze_speed := 0.0
@@ -240,6 +247,15 @@ func _physics_process(delta: float) -> void:
 		if enemy_type in ["Wrestler", "Wrestler_E"] and _update_wrestler_special(delta):
 			move_and_slide()
 			return
+		var boss_target_distance := global_position.distance_to(target.global_position)
+		if enemy_type in ["Halloween", "Halloween_E"] and _update_halloween_special(delta, boss_target_distance):
+			move_and_slide()
+			return
+		if enemy_type in ["FatCook", "FatCook_E"] and _update_boss_animation_events(delta, boss_target_distance):
+			velocity.x = 0.0
+			velocity.z = 0.0
+			move_and_slide()
+			return
 		_boss_rush_timer = maxf(0.0, _boss_rush_timer - delta)
 		if enemy_type in ["Haoke_A", "Haoke_B"]:
 			_haoke_summon_cooldown = maxf(0.0, _haoke_summon_cooldown - delta)
@@ -329,24 +345,68 @@ func _get_navigation_direction(delta: float) -> Vector3:
 		return Vector3.ZERO
 	return direction.normalized()
 
-func _update_boss_animation_events(delta: float, target_distance: float) -> bool:
-	if enemy_type in ["Halloween", "Halloween_E"]:
-		if not _boss_summon_animation_active:
-			_boss_summon_cooldown = maxf(0.0, _boss_summon_cooldown - delta)
-			if _boss_summon_cooldown <= 0.0:
-				_boss_summon_animation_active = true
-				_boss_summon_animation_elapsed = 0.0
-				_boss_summon_event_fired = false
-		if not _boss_summon_animation_active:
-			return false
+func _update_halloween_special(delta: float, target_distance: float) -> bool:
+	_halloween_windsword_cooldown = maxf(0.0, _halloween_windsword_cooldown - delta)
+	_boss_summon_cooldown = maxf(0.0, _boss_summon_cooldown - delta)
+	if _halloween_windsword_active:
+		_halloween_windsword_elapsed += delta
+		velocity.x = 0.0
+		velocity.z = 0.0
+		_face_target()
+		if not _halloween_windsword_event_fired and _halloween_windsword_elapsed >= 3.1:
+			_halloween_windsword_event_fired = true
+			var forward := -global_transform.basis.z
+			var directions: Array = [
+				forward.rotated(Vector3.UP, deg_to_rad(25.0)).normalized(),
+				forward.normalized(),
+				forward.rotated(Vector3.UP, deg_to_rad(-25.0)).normalized()
+			]
+			var projectile_speed := float(_boss_config_extra.get("WindSwordSpeed", 8.0))
+			var projectile_damage := attack_damage * float(_boss_config_extra.get("WindSwordDmgRatio", 1.0))
+			halloween_projectiles_requested.emit(global_position + Vector3.UP, directions, projectile_speed, 4.0, projectile_damage, self)
+		if _halloween_windsword_elapsed >= 4.3:
+			_halloween_windsword_active = false
+			_halloween_windsword_elapsed = 0.0
+			attack_timer = attack_interval
+		return true
+	if _boss_summon_animation_active:
 		_boss_summon_animation_elapsed += delta
+		velocity.x = 0.0
+		velocity.z = 0.0
 		if not _boss_summon_event_fired and _boss_summon_animation_elapsed >= 0.5:
 			_boss_summon_event_fired = true
 			trigger_boss_summon()
 		if _boss_summon_animation_elapsed >= 1.0:
 			_boss_summon_animation_active = false
-			_boss_summon_cooldown = maxf(0.0, float(_boss_config_extra.get("replicationCDTime", 8.0)))
+			_boss_summon_animation_elapsed = 0.0
+			attack_timer = attack_interval
 		return true
+	if _boss_phase_triggered and not _halloween_half_hp_completed:
+		_halloween_half_hp_elapsed += delta
+		velocity = Vector3.ZERO
+		if _halloween_half_hp_elapsed >= 1.0:
+			_halloween_half_hp_completed = true
+		return true
+	var wind_range := float(_boss_config_extra.get("WindSwordRange", 20.0))
+	if _halloween_windsword_cooldown <= 0.0 and target_distance <= wind_range and _has_clear_target_line():
+		_halloween_windsword_active = true
+		_halloween_windsword_elapsed = 0.0
+		_halloween_windsword_event_fired = false
+		_halloween_windsword_cooldown = float(_boss_config_extra.get("WindSwordCDTime", 8.0))
+		velocity.x = 0.0
+		velocity.z = 0.0
+		return true
+	if _boss_summon_cooldown <= 0.0:
+		_boss_summon_animation_active = true
+		_boss_summon_animation_elapsed = 0.0
+		_boss_summon_event_fired = false
+		_boss_summon_cooldown = float(_boss_config_extra.get("replicationCDTime", 25.0))
+		velocity.x = 0.0
+		velocity.z = 0.0
+		return true
+	return false
+
+func _update_boss_animation_events(delta: float, target_distance: float) -> bool:
 	if enemy_type in ["FatCook", "FatCook_E"]:
 		_boss_summon_cooldown = maxf(0.0, _boss_summon_cooldown - delta)
 		if _boss_miantuan_throw_pending:
