@@ -209,8 +209,17 @@ def _validate_glb(data: bytes, expected_vertices: int, expected_joints: int) -> 
     }
 
 
-def export_mesh(source_root: Path, mesh_relative: str, renderer_relative: str, glb_path: Path, report_path: Path, renderer_component_file_id: str | None = None, animation_compatible_root: bool = False) -> dict[str, Any]:
-    report = build_pilot_report(source_root, mesh_relative, renderer_relative, renderer_component_file_id)
+def export_mesh(
+    source_root: Path, mesh_relative: str, renderer_relative: str,
+    glb_path: Path, report_path: Path,
+    renderer_component_file_id: str | None = None,
+    animation_compatible_root: bool = False,
+    bind_pose_tolerance: float = 1e-4,
+) -> dict[str, Any]:
+    report = build_pilot_report(
+        source_root, mesh_relative, renderer_relative, renderer_component_file_id,
+        bind_pose_tolerance,
+    )
     if not report["bind_pose_matrix_audit"]["matches_inverse_joint_global_times_mesh_global"]:
         maximum_error = report["bind_pose_matrix_audit"]["max_abs_error"]
         raise ValueError(
@@ -455,10 +464,16 @@ def main() -> int:
     parser.add_argument("--renderer", default="Assets/Resources/prefabs/npc/Res_Home.prefab", help="Prefab or scene containing the matching SkinnedMeshRenderer")
     parser.add_argument("--renderer-component-id", help="Select an exact SkinnedMeshRenderer component when a prefab contains duplicate mesh references")
     parser.add_argument("--animation-compatible-root", action="store_true", help="Use the actual parent of the skeleton root as the GLB coordinate frame and emit animated joints as TRS")
+    parser.add_argument("--bind-pose-tolerance", type=float, default=1e-4,
+                        help="Maximum accepted absolute bind-pose matrix error (default: 0.0001)")
     parser.add_argument("--output", type=Path, required=True, help="Output GLB file")
     parser.add_argument("--report", type=Path, required=True, help="Output pilot audit JSON")
     args = parser.parse_args()
-    result = export_mesh(args.source_root, args.mesh, args.renderer, args.output, args.report, args.renderer_component_id, args.animation_compatible_root)
+    result = export_mesh(
+        args.source_root, args.mesh, args.renderer, args.output, args.report,
+        args.renderer_component_id, args.animation_compatible_root,
+        args.bind_pose_tolerance,
+    )
     print(
         f"Exported skinned GLB: {result['vertex_count']} vertices, "
         f"{result['joint_count']} joints, {result['primitive_count']} primitives."
