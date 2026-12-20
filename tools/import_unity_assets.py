@@ -36,7 +36,8 @@ def category_for(path: Path) -> str:
 def detect_file_format(path: Path) -> tuple[str, str]:
     """Return the actual extension and format for common mislabeled media files."""
     try:
-        head = path.read_bytes()[:16]
+        with path.open("rb") as handle:
+            head = handle.read(16)
     except OSError:
         return path.suffix.lower(), "unknown"
     if head.startswith(b"\x89PNG\r\n\x1a\n"):
