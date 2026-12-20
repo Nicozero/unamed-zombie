@@ -653,11 +653,13 @@ func use_skill() -> void:
 func _skill_stat(stats: Dictionary, key: String, fallback: float) -> float:
 	if not stats.has("base"):
 		return fallback
-	var base_value := float(stats.get("base", fallback))
-	var max_value := float(stats.get("max", base_value))
-	var max_level := maxi(1, int(skill_config.get("maxLevel", 20)))
-	var progress := float(skill_level - 1) / float(maxi(1, max_level - 1))
-	return lerpf(base_value, max_value, clampf(progress, 0.0, 1.0))
+	return AvatarCatalogScript.get_skill_stat_value(skill_config, key, skill_level, fallback)
+
+func _get_whirlwind_tick_damage(stats: Dictionary) -> float:
+	var duration := maxf(0.01, _skill_stat(stats.get("lifetime", {}), "base", 4.0))
+	var frequency := maxf(0.1, _skill_stat(stats.get("frequency", {}), "base", 0.5))
+	var total_damage := _skill_stat(stats.get("damage", {}), "base", 90.0)
+	return total_damage / duration * frequency
 
 func _start_whirlwind(stats: Dictionary) -> void:
 	if active_whirlwind:
@@ -665,7 +667,7 @@ func _start_whirlwind(stats: Dictionary) -> void:
 	active_whirlwind = true
 	var duration := _skill_stat(stats.get("lifetime", {}), "base", 4.0)
 	var frequency := maxf(0.1, _skill_stat(stats.get("frequency", {}), "base", 0.5))
-	var damage := _skill_stat(stats.get("damage", {}), "base", 90.0) * avatar_damage_multiplier
+	var damage := _get_whirlwind_tick_damage(stats)
 	var radius := _skill_stat(stats.get("range", {}), "base", 5.0)
 	_run_whirlwind(duration, frequency, damage, radius)
 
@@ -679,7 +681,7 @@ func _run_whirlwind(duration: float, frequency: float, damage: float, radius: fl
 	active_whirlwind = false
 
 func _throw_skill_grenade(stats: Dictionary) -> void:
-	var damage := _skill_stat(stats.get("damage", {}), "base", 21.0) * avatar_damage_multiplier
+	var damage := _skill_stat(stats.get("damage", {}), "base", 21.0)
 	var radius := _skill_stat(stats.get("range", {}), "base", 3.0)
 	var origin := camera.global_position + (-camera.global_transform.basis.z) * 1.0
 	var marker := MeshInstance3D.new()
@@ -704,7 +706,7 @@ func _throw_skill_grenade(stats: Dictionary) -> void:
 func _deploy_pitcher(stats: Dictionary) -> void:
 	var duration := _skill_stat(stats.get("lifetime", {}), "base", 12.0)
 	var frequency := maxf(0.1, _skill_stat(stats.get("frequency", {}), "base", 0.2))
-	var damage := _skill_stat(stats.get("damage", {}), "base", 60.0) * avatar_damage_multiplier
+	var damage := _skill_stat(stats.get("damage", {}), "base", 60.0)
 	var radius := _skill_stat(stats.get("range", {}), "base", 30.0)
 	var turret := Node3D.new()
 	turret.name = "RoboPitcher"
