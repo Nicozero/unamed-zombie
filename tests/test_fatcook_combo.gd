@@ -73,7 +73,7 @@ func _run() -> void:
 	phase_boss.setup("FatCook", EnemyCatalog.get_enemy_config("FatCook"), 100.0, 10.0, 1.0, true)
 	root.add_child(phase_boss)
 	phase_boss.target = target
-	phase_boss.take_damage(51.0)
+	phase_boss.take_damage(1101.0)
 	if phase_boss.call("_update_boss_animation_events", 0.1, 11.0):
 		push_error("FatCook must not summon before completing its half-health phase.")
 		quit(1)
