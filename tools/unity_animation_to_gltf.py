@@ -217,6 +217,9 @@ def _append_accessor(
     while len(binary) % 4:
         binary.append(0)
     payload = struct.pack("<" + "f" * len(values), *values)
+    # glTF accessor bounds must describe the serialized float32 values, not
+    # the higher-precision Python floats used before packing.
+    serialized_values = struct.unpack("<" + "f" * len(values), payload)
     offset = len(binary)
     binary.extend(payload)
     view_index = len(gltf.setdefault("bufferViews", []))
@@ -233,8 +236,8 @@ def _append_accessor(
         "type": accessor_type,
     }
     if accessor_type == "SCALAR" and count:
-        accessor["min"] = [min(values)]
-        accessor["max"] = [max(values)]
+        accessor["min"] = [min(serialized_values)]
+        accessor["max"] = [max(serialized_values)]
     gltf["accessors"].append(accessor)
     return accessor_index
 
