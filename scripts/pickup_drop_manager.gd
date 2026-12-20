@@ -19,8 +19,9 @@ func get_drop_chances(is_endless: bool) -> Dictionary:
 
 func roll_drops(is_endless: bool, rng: RandomNumberGenerator) -> Array[Dictionary]:
 	var drops: Array[Dictionary] = []
-	for item_type in get_drop_chances(is_endless):
-		var chance := float(get_drop_chances(is_endless)[item_type])
+	var chances := get_drop_chances(is_endless)
+	for item_type in chances:
+		var chance := float(chances[item_type])
 		if chance > 0.0 and rng.randf_range(0.0, 100.0) <= chance:
 			drops.append({"item_type": item_type, "value": 0})
 	return drops
