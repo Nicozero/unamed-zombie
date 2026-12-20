@@ -95,6 +95,20 @@ SkinnedMeshRenderer:
         self.assertTrue(result["matches_inverse_joint_global_times_mesh_global"])
         self.assertAlmostEqual(result["max_abs_error"], 0.0, places=7)
 
+    def test_rejects_out_of_range_joint_even_when_its_weight_is_zero(self):
+        record = """  m_Skin:
+  - weight[0]: 1
+    weight[1]: 0
+    weight[2]: 0
+    weight[3]: 0
+    boneIndex[0]: 0
+    boneIndex[1]: 9
+    boneIndex[2]: 0
+    boneIndex[3]: 0
+"""
+        with self.assertRaisesRegex(ValueError, "outside renderer bone order"):
+            _parse_skin(record, 1, 1)
+
     def test_transform_trs_and_matrix_inverse_round_trip(self):
         matrix = _trs_matrix([3.0, -2.0, 5.0], [0.0, 0.0, 0.0, 1.0], [2.0, 3.0, 4.0])
         identity = _matrix_multiply(matrix, _matrix_inverse(matrix))
