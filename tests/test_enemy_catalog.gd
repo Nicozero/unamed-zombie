@@ -382,14 +382,14 @@ func _run_checks() -> void:
     death_lifecycle_probe.setup("Zombie", EnemyCatalog.get_enemy_config("Zombie"), 55.0, 9.0, 10.0, false)
     death_lifecycle_probe.add_to_group("zombies")
     root.add_child(death_lifecycle_probe)
-    var death_lifecycle_events := 0
-    death_lifecycle_probe.died.connect(func(_reward: int, _player_kill: bool): death_lifecycle_events += 1)
+    var death_lifecycle_events: Array = []
+    death_lifecycle_probe.died.connect(func(_reward: int, _player_kill: bool): death_lifecycle_events.append(true))
     death_lifecycle_probe.take_damage(death_lifecycle_probe.max_health)
     if not death_lifecycle_probe.is_dead or not is_equal_approx(death_lifecycle_probe._death_cleanup_timer, 3.0):
         failures.append("A defeated enemy must enter the source death lifecycle instead of being freed immediately.")
     if death_lifecycle_probe.collision_layer != 0 or death_lifecycle_probe.is_in_group("zombies"):
         failures.append("A defeated enemy must leave target groups and stop colliding while its death presentation remains.")
-    if death_lifecycle_events != 1:
+    if death_lifecycle_events.size() != 1:
         failures.append("Enemy death must emit its reward/kill event exactly once.")
     death_lifecycle_probe._physics_process(2.99)
     if death_lifecycle_probe.is_queued_for_deletion():
