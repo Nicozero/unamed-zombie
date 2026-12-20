@@ -163,6 +163,22 @@ AnimationClip:
             )
             self.assertEqual(first_position, (1.0, 2.0, -3.0))
 
+    def test_duplicate_transform_paths_keep_first_hierarchy_match(self):
+        gltf = {
+            "asset": {"version": "2.0", "extras": {"unityAnimationRootNode": 0}},
+            "nodes": [
+                {"name": "SceneRoot", "children": [1, 2]},
+                {"name": "Channel", "children": [3]},
+                {"name": "Channel", "children": [4]},
+                {"name": "Light", "children": [5]},
+                {"name": "Light", "children": [6]},
+                {"name": "Point light"},
+                {"name": "Point light"},
+            ],
+        }
+        paths = CONVERTER._node_path_map(gltf)
+        self.assertEqual(paths["SceneRoot/Channel/Light/Point light"], 5)
+
     def test_empty_unity_path_targets_animation_root_node(self):
         gltf = {
             "asset": {"version": "2.0", "extras": {"unityAnimationRootNode": 0}},
