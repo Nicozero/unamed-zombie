@@ -137,6 +137,8 @@ func _run_checks() -> void:
     var campaign_boss_one: Array = EnemyCatalog.get_campaign_boss_wave(1)
     if campaign_boss_one.size() != 6 or campaign_boss_one[0].get("type", "") != "Zombie_Commis":
         failures.append("Campaign boss wave 1 composition differs from source config.")
+    if not is_equal_approx(EnemyCatalog.boss_wave_interval, 3.0) or not is_equal_approx(EnemyCatalog.boss_line_interval, 8.0):
+        failures.append("Boss mission wave and line intervals differ from the source IntervalCfg.")
     var selected_boss_wave: Array = EnemyCatalog.get_campaign_wave(3, true)
     if selected_boss_wave.is_empty() or selected_boss_wave[0].get("type", "") != "Zombie":
         failures.append("Boss missions should select their source campaign boss-wave composition.")
