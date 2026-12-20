@@ -125,6 +125,10 @@ func _validate_clip(
             push_error(clip_name + " lost animated source path: " + str(source_path))
             instance.free()
             return false
+    if int(report.get("animated_path_count", -1)) != unique_track_paths.size():
+        push_error(clip_name + " imported unique paths do not match source animated Transform paths")
+        instance.free()
+        return false
     if int(report.get("source_key_count", 0)) != source_key_count:
         push_error(clip_name + " report has unexpected source key count")
         instance.free()
