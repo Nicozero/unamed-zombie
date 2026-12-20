@@ -62,6 +62,31 @@ func _run() -> void:
         quit(1)
         return
 
+    var wood_surface := Node3D.new()
+    wood_surface.add_to_group("wood")
+    var metal_surface := Node3D.new()
+    metal_surface.add_to_group("metal")
+    var body_surface := player
+    var dirt_surface := Node3D.new()
+    var impact_sounds := [
+        player.call("_get_weapon_impact_sound", body_surface),
+        player.call("_get_weapon_impact_sound", wood_surface),
+        player.call("_get_weapon_impact_sound", metal_surface),
+        player.call("_get_weapon_impact_sound", dirt_surface),
+    ]
+    if not str(impact_sounds[0]).begins_with("BulletHitBody01_") or impact_sounds[1] != "BulletHitWood01_a.wav" or impact_sounds[2] != "BulletHitMetal01_a.wav" or not str(impact_sounds[3]).begins_with("BulletHitDirt01_"):
+        push_error("Bullet impact sound mapping must distinguish body, wood, metal, and dirt surfaces.")
+        quit(1)
+        return
+    for impact_sound in impact_sounds:
+        if not ResourceLoader.exists("res://assets/unity_import/Assets/AudioClip/%s" % impact_sound):
+            push_error("Imported bullet impact sound is missing: %s." % impact_sound)
+            quit(1)
+            return
+    wood_surface.free()
+    metal_surface.free()
+    dirt_surface.free()
+
     print("Player audio checks passed: imported weapon and reload sounds.")
     player.queue_free()
     quit(0)
