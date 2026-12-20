@@ -20,6 +20,8 @@ static var daily_wave_interval := 6.0
 static var daily_line_interval := 1.0
 static var crazy_daily_wave_interval := 1.0
 static var crazy_daily_line_interval := 3.0
+static var normal_wave_interval := 6.0
+static var normal_line_interval := 1.0
 static var standard_reward_parameters: Dictionary = {"para_a": -13875.70021, "para_b": -48.37001713, "para_c": 50.0, "para_k": -1.5}
 static var mission_reward_ratios: Dictionary = {"main": 0.0, "side": 1.0, "daily_a": 0.7, "daily_b": 2.0}
 static var mission_finish_reward_ratios: Dictionary = {"side": 3.5, "daily_a": 2.0, "daily_b": 10.0}
@@ -38,6 +40,8 @@ static func load_all() -> void:
 	daily_line_interval = 1.0
 	crazy_daily_wave_interval = 1.0
 	crazy_daily_line_interval = 3.0
+	normal_wave_interval = 6.0
+	normal_line_interval = 1.0
 	standard_reward_parameters = {"para_a": -13875.70021, "para_b": -48.37001713, "para_c": 50.0, "para_k": -1.5}
 	mission_reward_ratios = {"main": 0.0, "side": 1.0, "daily_a": 0.7, "daily_b": 2.0}
 	mission_finish_reward_ratios = {"side": 3.5, "daily_a": 2.0, "daily_b": 10.0}
@@ -120,7 +124,10 @@ static func _load_normal_waves() -> void:
 	while parser.read() == OK:
 		if parser.get_node_type() == XMLParser.NODE_ELEMENT:
 			var node_name := parser.get_node_name()
-			if node_name == "WaveNormal":
+			if node_name == "IntervalCfg":
+				normal_wave_interval = _number(parser, "wave", 6.0)
+				normal_line_interval = _number(parser, "line", 1.0)
+			elif node_name == "WaveNormal":
 				current_level = int(parser.get_named_attribute_value_safe("level"))
 				current_groups = []
 			elif node_name == "enemy" and current_level > 0:
@@ -249,6 +256,13 @@ static func _load_crazy_daily_waves() -> void:
 static func get_daily_wave(level: int, crazy_daily: bool = false) -> Array:
 	var source: Dictionary = crazy_daily_waves if crazy_daily else daily_waves
 	return source.get(level, []).duplicate(true)
+
+static func get_cleaner_wave(level: int) -> Array:
+	var groups := get_wave(level)
+	var scale_factor := clampf(0.2 + float(level) / 300.0, 0.3, 0.4)
+	for group in groups:
+		group["count"] = maxi(1, int(ceil(float(group.get("count", 1)) * scale_factor)))
+	return groups
 
 static func get_campaign_boss_wave(level: int) -> Array:
 	return campaign_boss_waves.get(level, []).duplicate(true)
