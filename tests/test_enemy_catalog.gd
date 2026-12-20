@@ -39,30 +39,30 @@ func _run_checks() -> void:
     melee_guardian.queue_free()
     melee_attacker.queue_free()
 
-    var charmed_attacker = ZombieScript.new()
-    charmed_attacker.setup("Zombie", EnemyCatalog.get_enemy_config("Zombie"), 55.0, 9.0, 10.0, false)
-    charmed_attacker.is_charmed = true
-    charmed_attacker.add_to_group("zombies")
-    root.add_child(charmed_attacker)
-    var uncharmed_enemy = ZombieScript.new()
-    uncharmed_enemy.setup("Zombie", EnemyCatalog.get_enemy_config("Zombie"), 55.0, 9.0, 10.0, false)
-    uncharmed_enemy.add_to_group("zombies")
-    root.add_child(uncharmed_enemy)
-    uncharmed_enemy.global_position = Vector3(0.0, 0.0, -0.9)
-    var charmed_enemy = ZombieScript.new()
-    charmed_enemy.setup("Zombie", EnemyCatalog.get_enemy_config("Zombie"), 55.0, 9.0, 10.0, false)
-    charmed_enemy.is_charmed = true
-    charmed_enemy.add_to_group("zombies")
-    root.add_child(charmed_enemy)
-    charmed_enemy.global_position = Vector3(0.0, 0.0, 0.9)
-    var uncharmed_health_before: float = uncharmed_enemy.health
-    var charmed_health_before: float = charmed_enemy.health
-    charmed_attacker.call("_damage_zombie_melee_targets")
-    if uncharmed_enemy.health >= uncharmed_health_before or not is_equal_approx(charmed_enemy.health, charmed_health_before):
+    var melee_charmed_attacker = ZombieScript.new()
+    melee_charmed_attacker.setup("Zombie", EnemyCatalog.get_enemy_config("Zombie"), 55.0, 9.0, 10.0, false)
+    melee_charmed_attacker.is_charmed = true
+    melee_charmed_attacker.add_to_group("zombies")
+    root.add_child(melee_charmed_attacker)
+    var melee_uncharmed_target = ZombieScript.new()
+    melee_uncharmed_target.setup("Zombie", EnemyCatalog.get_enemy_config("Zombie"), 55.0, 9.0, 10.0, false)
+    melee_uncharmed_target.add_to_group("zombies")
+    root.add_child(melee_uncharmed_target)
+    melee_uncharmed_target.global_position = Vector3(0.0, 0.0, -0.9)
+    var melee_charmed_target = ZombieScript.new()
+    melee_charmed_target.setup("Zombie", EnemyCatalog.get_enemy_config("Zombie"), 55.0, 9.0, 10.0, false)
+    melee_charmed_target.is_charmed = true
+    melee_charmed_target.add_to_group("zombies")
+    root.add_child(melee_charmed_target)
+    melee_charmed_target.global_position = Vector3(0.0, 0.0, 0.9)
+    var uncharmed_health_before: float = melee_uncharmed_target.health
+    var charmed_health_before: float = melee_charmed_target.health
+    melee_charmed_attacker.call("_damage_zombie_melee_targets")
+    if melee_uncharmed_target.health >= uncharmed_health_before or not is_equal_approx(melee_charmed_target.health, charmed_health_before):
         failures.append("Charmed Zombie melee must damage uncharmed enemies only, matching Enemy_Set targeting.")
-    charmed_attacker.queue_free()
-    uncharmed_enemy.queue_free()
-    charmed_enemy.queue_free()
+    melee_charmed_attacker.queue_free()
+    melee_uncharmed_target.queue_free()
+    melee_charmed_target.queue_free()
     if str(EnemyCatalog.get_enemy_config("Zombie").get("attack_priority", "")) != "Hostage":
         failures.append("Zombie attack priority should import the source Hostage target priority.")
     if EnemyCatalog.enemy_configs.size() < 20:
@@ -122,22 +122,22 @@ func _run_checks() -> void:
         failures.append("A charmed Boomer explosion must damage nearby enemy zombies.")
     if not is_equal_approx(distant_enemy.health, distant_health_before):
         failures.append("A charmed Boomer explosion must not damage enemies outside its configured radius.")
-    var nearby_charmed_enemy = load("res://scripts/zombie.gd").new()
-    nearby_charmed_enemy.setup("Zombie", EnemyCatalog.get_enemy_config("Zombie"), 55.0, 9.0, 12.0, false)
-    nearby_charmed_enemy.is_charmed = true
-    nearby_charmed_enemy.add_to_group("zombies")
-    root.add_child(nearby_charmed_enemy)
-    nearby_charmed_enemy.global_position = Vector3(1.5, 0.0, 0.0)
-    var nearby_charmed_health_before: float = nearby_charmed_enemy.health
-    var charmed_attacker = load("res://scripts/zombie.gd").new()
-    charmed_attacker.setup("Boomer", EnemyCatalog.get_enemy_config("Boomer"), 55.0, 9.0, 17.0, false)
-    charmed_attacker.is_charmed = true
-    root.add_child(charmed_attacker)
-    charmed_attacker.global_position = Vector3.ZERO
-    charmed_attacker._explode()
-    if not is_equal_approx(nearby_charmed_enemy.health, nearby_charmed_health_before):
+    var nearby_melee_charmed_target = load("res://scripts/zombie.gd").new()
+    nearby_melee_charmed_target.setup("Zombie", EnemyCatalog.get_enemy_config("Zombie"), 55.0, 9.0, 12.0, false)
+    nearby_melee_charmed_target.is_charmed = true
+    nearby_melee_charmed_target.add_to_group("zombies")
+    root.add_child(nearby_melee_charmed_target)
+    nearby_melee_charmed_target.global_position = Vector3(1.5, 0.0, 0.0)
+    var nearby_charmed_health_before: float = nearby_melee_charmed_target.health
+    var melee_charmed_attacker = load("res://scripts/zombie.gd").new()
+    melee_charmed_attacker.setup("Boomer", EnemyCatalog.get_enemy_config("Boomer"), 55.0, 9.0, 17.0, false)
+    melee_charmed_attacker.is_charmed = true
+    root.add_child(melee_charmed_attacker)
+    melee_charmed_attacker.global_position = Vector3.ZERO
+    melee_charmed_attacker._explode()
+    if not is_equal_approx(nearby_melee_charmed_target.health, nearby_charmed_health_before):
         failures.append("A charmed Boomer must not damage enchanted zombies because the source targets Enemy_Set only.")
-    nearby_charmed_enemy.queue_free()
+    nearby_melee_charmed_target.queue_free()
     nearby_enemy.queue_free()
     distant_enemy.queue_free()
 
