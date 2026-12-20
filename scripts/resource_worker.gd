@@ -4,7 +4,6 @@ class_name ResourceWorker
 signal resource_delivered(total_delivered: int)
 
 const ARRIVAL_DISTANCE_SQUARED := 2.0
-const RESOURCE_ACTION_DURATION := 0.95
 const SWAT_VISUAL_SCENE: PackedScene = preload(
     "res://assets/unity_import/meshes/skinned/NPCSwat_H01_Combined.tscn"
 )
@@ -97,9 +96,10 @@ func _physics_process(delta: float) -> void:
         return
     if global_position.distance_squared_to(_follow_target.global_position) < ARRIVAL_DISTANCE_SQUARED:
         worker_state = "putting_down" if carrying_resource else "taking_up"
-        _interaction_timer = RESOURCE_ACTION_DURATION
         velocity = Vector3.ZERO
         _update_visual_animation()
+        var action_clip: StringName = &"PutDown01" if carrying_resource else &"TakeUp01"
+        _interaction_timer = _visual_animation_length(action_clip) * 0.95
 
 
 func _finish_resource_action() -> void:
@@ -160,6 +160,16 @@ func _update_visual_animation() -> void:
         return
     if bool(_visual.call("play_animation", desired, 0.12)):
         _visual_animation = desired
+
+
+func _visual_animation_length(animation_name: StringName) -> float:
+    if _visual == null:
+        return 1.0
+    var player := _visual.find_child("AnimationPlayer", true, false) as AnimationPlayer
+    if player == null or not player.has_animation(animation_name):
+        return 1.0
+    var animation := player.get_animation(animation_name)
+    return animation.length if animation != null and animation.length > 0.0 else 1.0
 
 
 func _should_react_to_damage() -> bool:
