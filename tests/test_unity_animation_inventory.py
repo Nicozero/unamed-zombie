@@ -38,7 +38,7 @@ AnimationClip:
       m_Curve:
       - time: 0
         value: 0
-      - time: 1
+      - time: 1.2
         value: 1
     attribute: m_Enabled
     path: Effects/Hitbox
@@ -55,25 +55,37 @@ AnimationClip:
   m_Events:
   - time: 0.4
     functionName: ApplyHit
-  - time: 0.8
+  - time: 1.5
     functionName: EndAttack
+    data: SFX_Attack
+    objectReferenceParameter: {fileID: 0}
+    floatParameter: 0
+    intParameter: 0
+    messageOptions: 0
 """, encoding="utf-8")
             Path(str(clip) + ".meta").write_text(
-                "fileFormatVersion: 2\nguid: 0123456789abcdef0123456789abcdef\n",
+                "fileFormatVersion: 2
+guid: 0123456789abcdef0123456789abcdef
+",
                 encoding="utf-8",
             )
             result = INVENTORY.parse_animation_clip(clip, root)
             self.assertEqual(result["name"], "Attack")
             self.assertEqual(result["guid"], "0123456789abcdef0123456789abcdef")
             self.assertEqual(result["sample_rate"], 30.0)
-            self.assertEqual(result["duration"], 1.5)\n            self.assertEqual(result["settings_duration"], 1.0)\n            self.assertEqual(result["last_event_time"], 1.5)\n            self.assertTrue(result["settings_duration_exceeded_by_data"])
+            self.assertEqual(result["duration"], 1.5)
+            self.assertEqual(result["settings_duration"], 1.0)
+            self.assertEqual(result["last_event_time"], 1.5)
+            self.assertTrue(result["settings_duration_exceeded_by_data"])
             self.assertFalse(result["loop_time"])
             self.assertEqual(result["curve_counts"]["m_RotationCurves"], 1)
             self.assertEqual(result["key_counts"]["m_RotationCurves"], 2)
             self.assertEqual(result["curves"]["m_RotationCurves"][0]["path"], "Bip01/Bip01 Spine")
             self.assertEqual(result["curves"]["m_FloatCurves"][0]["attribute"], "m_Enabled")
             self.assertEqual(result["event_count"], 2)
-            self.assertEqual(result["events"][0]["function_name"], "ApplyHit")\n            self.assertEqual(result["events"][1]["data"], "SFX_Attack")\n            self.assertEqual(result["events"][1]["int_parameter"], 0)
+            self.assertEqual(result["events"][0]["function_name"], "ApplyHit")
+            self.assertEqual(result["events"][1]["data"], "SFX_Attack")
+            self.assertEqual(result["events"][1]["int_parameter"], 0)
 
     def test_build_inventory_recurses_and_reports_duplicate_names(self):
         with tempfile.TemporaryDirectory() as temp:
