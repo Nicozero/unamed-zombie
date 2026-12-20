@@ -48,7 +48,7 @@ func _run() -> void:
 		push_error("Halloween WindSword must wait for its Unity OnAttack animation event.")
 		quit(1)
 		return
-	boss.call("_update_halloween_special", 0.01, 10.0)
+	boss.call("_update_halloween_special", 0.02, 10.0)
 	if projectile_events.size() != 1:
 		push_error("Halloween WindSword did not emit its three projectiles at the source animation event.")
 		quit(1)
