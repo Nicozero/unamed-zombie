@@ -1315,6 +1315,9 @@ func take_damage(amount: float, caused_by_player: bool = true, attacker: Node3D 
 		# Unity OnHit only enters INJURED_STATE when not already injured; another hit
 		# updates damage/hate but does not restart the active Damage01 animation.
 		if _injured_timer <= 0.0:
+			_melee_attack_state_timer = 0.0
+			_melee_hit_pending = false
+			_melee_voice_pending = false
 			_injured_timer = 0.9
 		velocity = Vector3.ZERO
 
