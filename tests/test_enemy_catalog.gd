@@ -111,8 +111,8 @@ func _run_checks() -> void:
     var daily_wave_one: Array = EnemyCatalog.get_daily_wave(1)
     if daily_wave_one.size() != 5 or daily_wave_one[0].get("type", "") != "Zombie_Commis":
         failures.append("Daily challenge wave 1 composition differs from source config.")
-    if EnemyCatalog.campaign_boss_waves.size() != 28:
-        failures.append("Expected 28 source campaign boss wave compositions; got %d." % EnemyCatalog.campaign_boss_waves.size())
+    if EnemyCatalog.campaign_boss_waves.size() != 27:
+        failures.append("Expected 26 numbered source campaign boss waves plus the shared 9999 fallback; got %d." % EnemyCatalog.campaign_boss_waves.size())
     var campaign_boss_one: Array = EnemyCatalog.get_campaign_boss_wave(1)
     if campaign_boss_one.size() != 6 or campaign_boss_one[0].get("type", "") != "Zombie_Commis":
         failures.append("Campaign boss wave 1 composition differs from source config.")
