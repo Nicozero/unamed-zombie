@@ -3,6 +3,8 @@ extends SceneTree
 const PlayerScript = preload("res://scripts/player.gd")
 const AvatarCatalogScript = preload("res://scripts/avatar_catalog.gd")
 const BaseballProjectileScript = preload("res://scripts/baseball_projectile.gd")
+const ZombieScript = preload("res://scripts/zombie.gd")
+const EnemyCatalog = preload("res://scripts/enemy_catalog.gd")
 
 class DummyEnemy:
 	extends CharacterBody3D
@@ -30,32 +32,35 @@ func _run() -> void:
 		return
 	player.free()
 
-	var enemy = DummyEnemy.new()
-	var collision := CollisionShape3D.new()
-	var capsule := CapsuleShape3D.new()
-	capsule.radius = 0.45
-	capsule.height = 1.6
-	collision.shape = capsule
-	collision.position.y = 0.8
-	enemy.add_child(collision)
+	EnemyCatalog.load_all()
+	var enemy = ZombieScript.new()
+	enemy.setup("Zombie", EnemyCatalog.get_enemy_config("Zombie"), 100.0, 10.0, 1.0, false)
 	enemy.add_to_group("zombies")
 	root.add_child(enemy)
 	enemy.global_position = Vector3.ZERO
+	var attacker := Node3D.new()
+	root.add_child(attacker)
 
 	var projectile = BaseballProjectileScript.new()
 	root.add_child(projectile)
-	projectile.setup(Vector3(-3.0, 0.8, 0.0), Vector3.RIGHT, 35.0, 5.0, expected_damage, null)
+	projectile.setup(Vector3(-3.0, 0.8, 0.0), Vector3.RIGHT, 35.0, 5.0, expected_damage, null, attacker)
 	for frame in range(30):
 		await physics_frame
 		if enemy.health < 10.0:
 			break
-	if not is_equal_approx(enemy.health, 10.0 - expected_damage):
+	if not is_equal_approx(enemy.health, 100.0 - expected_damage):
 		push_error("Baseball projectile did not apply its source per-shot damage on enemy collision.")
+		quit(1)
+		return
+	if not is_equal_approx(float(enemy._hatred_set.get(attacker, 0.0)), expected_damage + 1.0):
+		push_error("Baseball Robot hits must attribute damage and hate to the owning player, not the turret.")
 		quit(1)
 		return
 	if is_instance_valid(projectile) and not projectile.is_queued_for_deletion():
 		push_error("Baseball projectile did not despawn after collision.")
 		quit(1)
 		return
-	print("Baseball projectile checks passed: source per-shot damage and enemy ray collision.")
+	attacker.queue_free()
+	enemy.queue_free()
+	print("Baseball projectile checks passed: source per-shot damage, player attribution, and enemy ray collision.")
 	quit(0)
