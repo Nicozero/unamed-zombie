@@ -39,7 +39,9 @@ func _run() -> void:
 	root.add_child(decoy)
 	decoy.global_position = Vector3.ZERO
 	decoy.setup(100.0, 10.0, 5.0, 30.0, 5.0)
+	await physics_frame
 	decoy.activate()
+	await physics_frame
 	if not enemy.permanent_taunt_active or enemy.target != decoy:
 		push_error("Scarecrow birth must establish a persistent taunt target.")
 		quit(1)
