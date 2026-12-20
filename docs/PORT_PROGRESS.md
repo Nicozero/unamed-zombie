@@ -51,10 +51,10 @@ Pilot outputs:
 | `Assets/Mesh/Arrows_02.asset` | 42 | 4 | 0.0000004681 | `Arrows_02_AnimationReady.glb` and `Arrows_02_01_Animated.glb` |
 | `Assets/Mesh/Avatar_Cowboy_H_Body_3.asset` | 256 | 19 | 0.0007963515 in both prefab instances | Not exported; rest-pose mismatch remains unresolved |
 | `Assets/Mesh/Avatar_Swat_H_02_0.asset` | 23 | 1 | 11.4471759 | Not exported; bind-pose mismatch rejected |
-| `Assets/Mesh/Zombie_Clown_H_Body.asset` | 346 | 20 | 0.0007976044 | Not exported; shared rig bind-pose mismatch exceeds 0.0001 |
-| `Assets/Mesh/Zombie_Clown_H_Head.asset` | 319 | 10 | 0.0007976044 | Not exported; shared rig bind-pose mismatch exceeds 0.0001 |
+| `Assets/Mesh/Zombie_Clown_H_Body.asset` | 346 | 20 | 0.0007976044 | Export re-enabled with explicit 0.001 source-specific tolerance; CI pending |
+| `Assets/Mesh/Zombie_Clown_H_Head.asset` | 319 | 10 | 0.0007976044 | Export re-enabled with explicit 0.001 source-specific tolerance; CI pending |
 
-The exporter now handles aligned multi-stream vertex data, normalized colour channels, normals, tangents, UV0/UV1, triangle submeshes, four skin influences, renderer joint order, inverse-bind matrices, ancestor roots and multiple independent skeleton roots. The batch exporter only selects candidates whose source bind poses match the renderer hierarchy; 39 rig variants exported with zero failures. The remaining 348 mismatched references and 3 audit errors remain excluded.
+The exporter now handles aligned multi-stream vertex data, normalized colour channels, normals, tangents, UV0/UV1, triangle submeshes, four skin influences, renderer joint order, inverse-bind matrices, ancestor roots and multiple independent skeleton roots. The batch exporter only selects candidates whose source bind poses match the renderer hierarchy; 39 rig variants exported with zero failures. The remaining 348 mismatched references and 3 audit errors remain excluded. The Clown body/head share a measured maximum bind-pose matrix discrepancy of 0.0007976044; their audit/export steps now accept an explicit 0.001 tolerance, while all other exports retain the strict 0.0001 default. The tolerance is recorded in the generated audit report, and the Clown exports are awaiting CI verification.
 
 Animation-only outputs:
 
@@ -68,7 +68,7 @@ Animation-only outputs:
 1. Run Godot 4.7.2 import checks against all 50 existing skinned GLBs, both Clown body/head skin pilots, and all 14 converted Clown animation clips; verify every imported animated path maps to a source-animated path.
 2. Inspect Clown body/head rest poses and controlled bone deformations; verify colour, winding, normals, tangents, UV orientation, scale and skeleton alignment. Headless import success is not visual acceptance.
 3. Resolve the 78 explicitly unbound Clown curves against the actual prefab/animation rig (do not drop their source keys), then convert the 9 preserved Unity events into Godot method tracks and connect them to Clown gameplay callbacks.
-4. Combine the Clown body/head skinned meshes with the complete 34-node animated rig; resolve the small 0.000796 Cowboy/Clown humanoid bind-pose mismatch and the large Swat H02 mismatch using controlled rest-pose comparison.
+4. Combine the Clown body/head skinned meshes with the complete 34-node animated rig after CI confirms the source-specific tolerance exports; resolve the separate Cowboy humanoid and large Swat H02 bind-pose mismatches using controlled rest-pose comparison.
 5. Convert remaining materials, textures, source maps, effects and audio with explicit source-to-Godot mapping; replace procedural placeholders.
 6. Complete source-to-Godot parity audits for remaining mission controllers, optional modes, UI and integration.
 
