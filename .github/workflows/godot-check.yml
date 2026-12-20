@@ -44,6 +44,9 @@ jobs:
       - name: Test Miantuan projectile collision
         run: Godot_v4.7.2-stable_linux.x86_64 --headless --path . --script res://tests/test_miantuan_projectile.gd
 
+      - name: Test Haoke rock projectile collision and blast
+        run: timeout 30s Godot_v4.7.2-stable_linux.x86_64 --headless --path . --script res://tests/test_haoke_projectile.gd
+
       - name: Test Baseball Robot projectile damage and collision
         run: Godot_v4.7.2-stable_linux.x86_64 --headless --path . --script res://tests/test_baseball_projectile.gd
 
