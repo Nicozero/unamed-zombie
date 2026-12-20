@@ -3540,6 +3540,15 @@
     "acceptance_tolerance": 0.0001,
     "matrix_convention": "Unity row-major fields; column-vector TRS; bindPose = inverse(jointGlobal) * rendererGlobal"
   },
+  "rest_pose_deformation_audit": {
+    "vertex_count": 81,
+    "max_displacement_units": 1.0524929260850108e-06,
+    "max_displacement_vertex": 45,
+    "p95_displacement_units": 1.0171121089824662e-06,
+    "rms_displacement_units": 9.455608373431499e-07,
+    "weight_sum_min": 1.0,
+    "weight_sum_max": 1.0
+  },
   "validation": {
     "vertex_streams_contiguous": true,
     "skin_records_match_vertices": true,
@@ -3549,6 +3558,8 @@
     "bind_pose_matrices_match_transform_hierarchy": true,
     "coordinate_conversion_applied": true,
     "gltf_exported": true,
+    "rest_pose_deformation_within_export_tolerance": true,
+    "max_rest_pose_displacement_tolerance_units": 0.0001,
     "animation_compatible_root_frame": false
   },
   "glb_validation": {
