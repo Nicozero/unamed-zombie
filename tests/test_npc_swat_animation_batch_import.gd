@@ -89,8 +89,8 @@ func _run() -> void:
                 "AnimationPlayer is missing clip " + clip_name):
             instance.free()
             return
-        if not _require(animation.length >= float(report["duration"]) - 0.001,
-                clip_name + " imported animation is shorter than the observed Unity data"):
+        if not _require(absf(animation.length - float(report["duration"])) <= 0.001,
+                clip_name + " imported animation duration differs from its original Unity clip"):
             instance.free()
             return
 
