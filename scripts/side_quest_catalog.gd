@@ -66,6 +66,14 @@ static func _read_difficulty(node_name: String) -> Array[Dictionary]:
 	result.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a["levelRange"] < b["levelRange"])
 	return result
 
+static func get_time_mission_parameters(level: int) -> Dictionary:
+	var day := maxi(1, level)
+	return {
+		"duration": 60.0 + float(int(day / 15)) * 10.0,
+		"target_kills": 20 + int(day / 2),
+		"spawn_delay": maxf(0.3, 1.0 - float(day) / 50.0)
+	}
+
 static func get_order(level: int, use_spare: bool = false) -> Dictionary:
 	var source: Dictionary = spare_orders if use_spare else orders
 	return source.get(level, {}).duplicate(true)
