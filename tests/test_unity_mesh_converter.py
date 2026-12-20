@@ -18,7 +18,7 @@ def make_fixture(skinned: bool = False, include_index_format: bool = True, inclu
     index_bytes = struct.pack("<3H", 0, 1, 2)
     skin = "\n  - {weight: 1}" if skinned else " []"
     bind_pose = "\n  - {matrix: 1}" if skinned else " []"
-    base_vertex = "    baseVertex: 0\\n" if include_base_vertex else ""
+    base_vertex = "    baseVertex: 0\n" if include_base_vertex else ""
     return f"""%YAML 1.1
 Mesh:
   m_Name: TestTriangle
@@ -27,7 +27,7 @@ Mesh:
     firstByte: 0
     indexCount: 3
     topology: 0
-    {base_vertex}    firstVertex: 0
+{base_vertex}    firstVertex: 0
     vertexCount: 3
   m_Shapes: {{}}
   {"m_IndexFormat: 0" if include_index_format else ""}
