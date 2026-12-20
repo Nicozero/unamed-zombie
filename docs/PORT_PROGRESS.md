@@ -131,3 +131,12 @@ Animation-only outputs:
 - Compared the original Unity `Assets/PrefabInstance/NPCSwat.prefab` against the Godot combined visual. The source root has an additional enabled `Arrows02` child at local position `(0, 2, 0)`, with its own legacy Animation component (clip `01`) and enabled skinned `Arrows_02` renderer. The converted animated mesh exists as `Arrows_02_01_Animated.glb`; its source animation report validates 42 vertices, four joints, 12 channels, and no unbound curves. The renderer uses source material GUID `4dec44a5a3e41f84387180e1a48e2b12` (`Arrows_0.mat`) and texture GUID `c318b79f0f32eb645910bfda0b38686d` (`Arrows_0.png`).
 - The source `Box01` child has a disabled MeshRenderer, so its omission from the runtime visual is intentional. The enabled Arrows02 child is not yet assembled into `NPCSwat_H01_Combined.tscn`; this is a newly confirmed visual parity gap, not an assumed unused asset.
 - Next asset batch: convert the original Arrows_0 material faithfully, assemble the animated arrow child at its source transform, and add a regression for its mesh, four-joint skin, material, and clip playback.
+
+
+## NPCSwat Arrows02 assembly batch (2026-12-20)
+
+- Added `Arrows_0.tres` from the original Unity `Arrows_0.mat` defaults and the already-imported `Arrows_0.png` texture (white tint, opaque Standard material, default 0.5 roughness).
+- Added the source `Arrows_02_01_Animated.glb` as a separate child of the NPCSwat visual, assigned the original material, and started its source `01` animation in a loop. The original source prefab places the Arrows02 root at local Y=2 and has its own enabled four-joint skinned renderer and autoplay Animation component.
+- Expanded the visual assembly regression from five to six meshes and added checks for the Arrows02 four-joint skeleton, material texture, and autoplay clip.
+- Commits: `95cc7e0ba23ac6773ec7a1fb1375bc4d75125589` (material), `3980502e021aa618d6c543304812e554eaa83ab2` (assembly), `e33bdba497ff068be462e37aeca169035c1646ed` (regression).
+- **Verification:** source prefab, source material and texture GUIDs, and converted animation report were inspected. Godot import/runtime tests remain unexecuted; in particular, imported GLB root transform placement and arrow animation playback still need runtime confirmation.
