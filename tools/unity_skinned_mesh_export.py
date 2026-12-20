@@ -252,11 +252,11 @@ def export_mesh(source_root: Path, mesh_relative: str, renderer_relative: str, g
         raise ValueError("renderer joint list contains duplicate Transform IDs")
     joint_globals = {joint_id: globals_by_id[joint_id] for joint_id in joint_ids}
     root_joints = [item for item in hierarchy if item["parent_transform_file_id"] not in joint_set]
-    parent_map = _transform_parent_map(prefab_text)
-    if len(root_joints) != 1 or not _is_ancestor_or_self(
-        root_joints[0]["parent_transform_file_id"], renderer_transform_id, parent_map
-    ):
-        raise ValueError("pilot requires one skeleton root whose parent is an ancestor of the renderer Transform")
+    if len(root_joints) != 1:
+        raise ValueError("pilot requires exactly one root joint in the renderer bone hierarchy")
+    # glTF's skin root is represented relative to the mesh renderer space.
+    # The Unity skeleton root may be parented above, below, or beside the renderer;
+    # its renderer-relative matrix is derived from the two resolved global transforms.
 
     root_node = 0
     mesh_node = 1
