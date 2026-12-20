@@ -788,11 +788,41 @@ func _melee_attack() -> void:
 	if enemy_type.begins_with("Boomer"):
 		_explode()
 		return
-	if target.has_method("take_damage"):
+	if enemy_type.begins_with("Zombie"):
+		_damage_zombie_melee_targets()
+	elif is_instance_valid(target) and target.has_method("take_damage"):
 		_damage_target(attack_damage)
 	if enemy_type.begins_with("Clown"):
 		_clown_special_mode = true
 	attack_timer = attack_interval
+
+func _damage_zombie_melee_targets() -> void:
+	var victims: Array = []
+	if is_charmed:
+		# ZombieController.CheckHit routes enchanted attacks to Enemy_Set only.
+		for enemy in get_tree().get_nodes_in_group("zombies"):
+			if enemy != self and is_instance_valid(enemy) and not enemy.is_dead and not enemy.is_charmed:
+				victims.append(enemy)
+	else:
+		# Normal ZombieController checks every overlapping player, NPC and GuardianForce collider.
+		victims = get_tree().get_nodes_in_group("player") + get_tree().get_nodes_in_group("npcs") + get_tree().get_nodes_in_group("guardian_forces")
+	var hit_origin := global_position + Vector3.UP * 1.6 - global_transform.basis.z * 0.15
+	var hit_radius := maxf(0.85, attack_range + 0.1)
+	for victim in victims:
+		if not is_instance_valid(victim) or not victim is Node3D or not victim.has_method("take_damage"):
+			continue
+		if victim == self:
+			continue
+		var dead_state: Variant = victim.get("is_dead")
+		if dead_state != null and bool(dead_state):
+			continue
+		var victim_point: Vector3 = victim.global_position + Vector3.UP * 0.8
+		if hit_origin.distance_to(victim_point) > hit_radius or not _has_clear_line_to(victim):
+			continue
+		if victim is ZombieEnemy:
+			victim.take_damage(attack_damage, false)
+		else:
+			victim.take_damage(attack_damage)
 
 func _start_nurse_skill() -> void:
 	_nurse_skill_stage = 1
