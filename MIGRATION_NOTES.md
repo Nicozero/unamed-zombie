@@ -391,3 +391,10 @@ A Python unit test now validates GUID extraction, unresolved-reference reporting
 The import workflow successfully copied 685 source assets into `assets/unity_import/Assets/`: 445 PNG textures and 240 audio files, totaling 220,761,125 bytes. The generated manifest maps imported sidecar GUIDs and records 25 unresolved GUID references for later material/prefab/animation investigation. The import commit is `2dc174bcf4e307066712cd562e86ed40b5849580`.
 
 The Unity media is now present in the destination repository, but is not yet wired into gameplay scenes/materials/audio buses. Unity prefabs, materials, animation clips/controllers, and serialized mesh data still require conversion.
+
+
+## Imported title screen integrated (2026-12-20)
+
+The default project entry scene is now `scenes/title.tscn`. It uses the imported `GameCoverUI_1024.png` as the cover background and loops the original `Menu.mp3` soundtrack. Start opens the existing gameplay scene; Options displays the converted keyboard/mouse controls; Back and Quit are wired. The original gameplay scene remains `scenes/main.tscn`.
+
+A new headless title-screen test verifies the imported texture/music resources and button navigation. The complete 30-step Godot 4.7.2 pipeline passes on commit `f67e0a6cd88d815efbd26f8fd29106d004287851`: https://github.com/Nicozero/unamed-zombie/actions/runs/50592411188.
