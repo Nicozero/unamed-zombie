@@ -2,6 +2,8 @@ extends SceneTree
 
 const PickupDropManagerScript = preload("res://scripts/pickup_drop_manager.gd")
 const WorldPickupScript = preload("res://scripts/world_pickup.gd")
+const GameScript = preload("res://scripts/game.gd")
+const PlayerScript = preload("res://scripts/player.gd")
 
 func _initialize() -> void:
 	call_deferred("_run")
@@ -28,6 +30,30 @@ func _run() -> void:
 		push_error("A forced-success roll must create HP/bullet drops normally and all four item types in Endless.")
 		quit(1)
 		return
+	var game = GameScript.new()
+	var reward_player = PlayerScript.new()
+	reward_player.max_health = 100.0
+	reward_player.health = 25.0
+	reward_player.reserve_ammo = 20
+	game.player = reward_player
+	game._apply_pickup_reward("hp", 0)
+	if not is_equal_approx(reward_player.health, 100.0):
+		push_error("HP pickup must recover the source two-times-max-HP amount, clamped to max health.")
+		quit(1)
+		return
+	game._apply_pickup_reward("bullet", 30)
+	if reward_player.reserve_ammo != 50:
+		push_error("Bullet pickup must add its configured package amount to reserve ammunition.")
+		quit(1)
+		return
+	game._apply_pickup_reward("gold", 2500)
+	game._apply_pickup_reward("crystal", 1)
+	if game.cash != 2500 or game.crystals != 1:
+		push_error("Gold and crystal pickups must update the saved cash and crystal balances.")
+		quit(1)
+		return
+	reward_player.free()
+	game.free()
 	var player_dummy := Node3D.new()
 	player_dummy.add_to_group("player")
 	root.add_child(player_dummy)
