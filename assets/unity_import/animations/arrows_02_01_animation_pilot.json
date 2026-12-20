@@ -1,0 +1,113 @@
+{
+  "source_clip": "Assets/AnimationClip/7/01.anim",
+  "clip_guid": "def846e05887f144c84c07557a7dbf34",
+  "clip_name": "01",
+  "duration": 1.0,
+  "sample_rate": 30.0,
+  "clip_wrap_mode": 2,
+  "loop_time": false,
+  "event_count": 0,
+  "events": [],
+  "track_count": 12,
+  "source_key_count": 348,
+  "key_count": 360,
+  "interpolation_counts": {
+    "CUBICSPLINE": 12,
+    "LINEAR": 0
+  },
+  "node_path_bindings": [
+    {
+      "unity_path": "Dummy_Root",
+      "gltf_node": 4,
+      "target_path": "translation",
+      "key_count": 30,
+      "interpolation": "CUBICSPLINE"
+    },
+    {
+      "unity_path": "Dummy_Root/Bone_Move01",
+      "gltf_node": 2,
+      "target_path": "translation",
+      "key_count": 30,
+      "interpolation": "CUBICSPLINE"
+    },
+    {
+      "unity_path": "Dummy_Root/Bone_Move01/Dummy_Rotate",
+      "gltf_node": 5,
+      "target_path": "translation",
+      "key_count": 30,
+      "interpolation": "CUBICSPLINE"
+    },
+    {
+      "unity_path": "Dummy_Root/Bone_Move01/Dummy_Rotate/Dummy_Move02",
+      "gltf_node": 3,
+      "target_path": "translation",
+      "key_count": 30,
+      "interpolation": "CUBICSPLINE"
+    },
+    {
+      "unity_path": "Dummy_Root",
+      "gltf_node": 4,
+      "target_path": "rotation",
+      "key_count": 30,
+      "interpolation": "CUBICSPLINE"
+    },
+    {
+      "unity_path": "Dummy_Root/Bone_Move01",
+      "gltf_node": 2,
+      "target_path": "rotation",
+      "key_count": 30,
+      "interpolation": "CUBICSPLINE"
+    },
+    {
+      "unity_path": "Dummy_Root/Bone_Move01/Dummy_Rotate",
+      "gltf_node": 5,
+      "target_path": "rotation",
+      "key_count": 30,
+      "interpolation": "CUBICSPLINE"
+    },
+    {
+      "unity_path": "Dummy_Root/Bone_Move01/Dummy_Rotate/Dummy_Move02",
+      "gltf_node": 3,
+      "target_path": "rotation",
+      "key_count": 30,
+      "interpolation": "CUBICSPLINE"
+    },
+    {
+      "unity_path": "Dummy_Root",
+      "gltf_node": 4,
+      "target_path": "scale",
+      "key_count": 30,
+      "interpolation": "CUBICSPLINE"
+    },
+    {
+      "unity_path": "Dummy_Root/Bone_Move01",
+      "gltf_node": 2,
+      "target_path": "scale",
+      "key_count": 30,
+      "interpolation": "CUBICSPLINE"
+    },
+    {
+      "unity_path": "Dummy_Root/Bone_Move01/Dummy_Rotate",
+      "gltf_node": 5,
+      "target_path": "scale",
+      "key_count": 30,
+      "interpolation": "CUBICSPLINE"
+    },
+    {
+      "unity_path": "Dummy_Root/Bone_Move01/Dummy_Rotate/Dummy_Move02",
+      "gltf_node": 3,
+      "target_path": "scale",
+      "key_count": 30,
+      "interpolation": "CUBICSPLINE"
+    }
+  ],
+  "glb_validation": {
+    "glb_bytes": 24880,
+    "vertex_count": 42,
+    "joint_count": 4,
+    "primitive_count": 1,
+    "skin_attribute_counts_valid": true,
+    "inverse_bind_matrix_count_valid": true
+  },
+  "output": "assets/unity_import/meshes/skinned/Arrows_02_01_Animated.glb"
+}
