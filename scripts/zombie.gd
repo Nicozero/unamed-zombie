@@ -13,6 +13,7 @@ signal enemy_ballistic_projectile_requested(origin: Vector3, initial_velocity: V
 
 const BASE_HP := 55.0
 const BASE_DAMAGE := 9.0
+const ClownVisualScript = preload("res://scripts/clown_visual.gd")
 
 @export var enemy_type := "Zombie"
 @export var max_health := BASE_HP
@@ -107,6 +108,9 @@ var _crow_rush_duration := 0.0
 var _crow_rush_hit_targets: Dictionary = {}
 var _clown_special_range := 10.0
 var _clown_special_mode := false
+var _clown_visual
+var _clown_attack_animation_locked := false
+var _clown_is_firing := false
 var _nurse_skill_stage := 0
 var _nurse_skill_elapsed := 0.0
 var _fatcook_combo_cooldown := 0.0
@@ -223,6 +227,11 @@ func _build_body() -> void:
 	collider.position.y = 0.88
 	add_child(collider)
 
+	if enemy_type == "Clown":
+		_build_clown_visual()
+		_build_freeze_visuals()
+		return
+
 	var visual := MeshInstance3D.new()
 	var mesh := CapsuleMesh.new()
 	mesh.radius = 0.4
@@ -254,6 +263,8 @@ func _body_color() -> Color:
 		return Color(0.72, 0.78, 0.68)
 	if enemy_type.begins_with("Boomer"):
 		return Color(0.65, 0.34, 0.18)
+	if enemy_type == "Clown":
+		return Color.WHITE
 	if enemy_type.begins_with("Clown"):
 		return Color(0.62, 0.25, 0.32)
 	if enemy_type.ends_with("_E"):
@@ -261,6 +272,16 @@ func _body_color() -> Color:
 	if enemy_type in ["FatCook", "Haoke_A", "Haoke_B", "Wrestler", "Shark"]:
 		return Color(0.38, 0.28, 0.22)
 	return Color(0.35, 0.48, 0.28)
+
+func _build_clown_visual() -> void:
+	var visual = ClownVisualScript.new()
+	visual.name = "ClownVisual"
+	add_child(visual)
+	_clown_visual = visual
+	_body_material = visual.get_body_material()
+	visual.animation_event.connect(_on_clown_animation_event)
+	visual.animation_finished.connect(_on_clown_animation_finished)
+
 
 func _build_freeze_visuals() -> void:
 	_freeze_shell = MeshInstance3D.new()
@@ -531,6 +552,9 @@ func _physics_process(delta: float) -> void:
 	var offset := target.global_position - global_position
 	offset.y = 0.0
 	var distance := offset.length()
+	if enemy_type == "Clown" and not _clown_attack_animation_locked:
+		var special_stance := _clown_special_mode and distance > attack_range and distance <= _clown_special_range
+		_set_clown_locomotion_animation(distance > attack_range and distance <= view_range and not special_stance)
 	# Unity clears Clown's alternating special-attack flag whenever its target
 	# leaves special_attack_range, including targets beyond the general view range.
 	if enemy_type.begins_with("Clown") and distance > _clown_special_range:
@@ -543,7 +567,10 @@ func _physics_process(delta: float) -> void:
 		velocity.z = move_toward(velocity.z, 0.0, move_speed * 5.0 * delta)
 		_face_target()
 		if attack_timer <= 0.0:
-			_ranged_attack()
+			if enemy_type == "Clown":
+				_start_clown_attack("Attack01")
+			else:
+				_ranged_attack()
 	elif enemy_type.begins_with("Nurse") and distance <= attack_range:
 		velocity.x = move_toward(velocity.x, 0.0, move_speed * 5.0 * delta)
 		velocity.z = move_toward(velocity.z, 0.0, move_speed * 5.0 * delta)
@@ -571,7 +598,9 @@ func _physics_process(delta: float) -> void:
 			velocity.x = move_toward(velocity.x, 0.0, move_speed * 5.0 * delta)
 			velocity.z = move_toward(velocity.z, 0.0, move_speed * 5.0 * delta)
 			if attack_timer <= 0.0:
-				if _uses_timed_zombie_melee():
+				if enemy_type == "Clown":
+					_start_clown_attack("Attack02")
+				elif _uses_timed_zombie_melee():
 					_start_zombie_melee_attack()
 				else:
 					_melee_attack()
@@ -1014,6 +1043,53 @@ func _update_zombie_melee_attack_state(delta: float) -> void:
 	velocity.x = 0.0
 	velocity.z = 0.0
 
+func _start_clown_attack(animation_name: StringName) -> void:
+	if not is_instance_valid(_clown_visual) or _clown_attack_animation_locked:
+		return
+	_clown_attack_animation_locked = true
+	_clown_is_firing = animation_name == "Attack01"
+	attack_timer = attack_interval
+	_face_target()
+	_clown_visual.play_animation(animation_name, 0.08)
+
+
+func _set_clown_locomotion_animation(moving: bool) -> void:
+	if not is_instance_valid(_clown_visual) or _clown_attack_animation_locked or is_dead:
+		return
+	var animation_name: StringName = "Forward01" if moving else "Walk01"
+	if _clown_visual.get_current_animation() == animation_name:
+		return
+	_clown_visual.play_animation(animation_name, 0.12)
+
+
+func _on_clown_animation_event(function_name: String, data: String) -> void:
+	match function_name:
+		"PlayAudio":
+			if data == "VoClownAttack01":
+				_play_enemy_voice("attack")
+			elif data == "VoClownDeath01":
+				_play_enemy_voice("death", true, ["VoClownDeath01_a.wav", "VOClownDeath01_b.wav"])
+			elif data == "VoClownDeath02":
+				_play_enemy_voice("death", true, ["VoClownDeath02_a.wav", "VoClownDeath02_b.wav"])
+			elif data == "JumpClown01":
+				_play_status_sound("JumpClown01.wav")
+		"OnAttack":
+			var current_animation := _clown_visual.get_current_animation()
+			if current_animation == "Attack02":
+				_melee_attack(false, false)
+			elif current_animation == "Attack01":
+				_ranged_attack()
+		"OnAttackAfter":
+			_clown_is_firing = false
+
+
+func _on_clown_animation_finished(animation_name: StringName) -> void:
+	if animation_name in ["Attack01", "Attack02", "damage01", "damage02", "damage03", "damage_OT01"]:
+		_clown_attack_animation_locked = false
+		if not is_dead:
+			_set_clown_locomotion_animation(false)
+
+
 func _melee_attack(reset_cooldown: bool = true, play_voice: bool = true) -> void:
 	if play_voice:
 		_play_enemy_voice("attack")
@@ -1083,6 +1159,10 @@ func _update_nurse_skill(delta: float) -> bool:
 func _ranged_attack() -> void:
 	if is_instance_valid(target) and target.has_method("take_damage"):
 		var projectile_origin := global_position + Vector3.UP * 1.4
+		if enemy_type == "Clown" and is_instance_valid(_clown_visual):
+			var mouth_node: Node3D = _clown_visual.get_rig_bone("Bip01 R Forearm")
+			if mouth_node != null:
+				projectile_origin = mouth_node.global_position
 		var target_point := target.global_position + Vector3.UP * 1.6
 		var displacement := target_point - projectile_origin
 		var distance := displacement.length()
@@ -1197,10 +1277,11 @@ func _damage_target(amount: float) -> void:
 	else:
 		target.take_damage(amount)
 
-func _play_enemy_voice(event_name: String) -> void:
-	if not is_instance_valid(_enemy_voice_player) or _enemy_voice_cooldown > 0.0:
+func _play_enemy_voice(event_name: String, ignore_cooldown: bool = false,
+		override_clips: Array[String] = []) -> void:
+	if not is_instance_valid(_enemy_voice_player) or (_enemy_voice_cooldown > 0.0 and not ignore_cooldown):
 		return
-	var clips: Array[String] = []
+	var clips: Array[String] = override_clips.duplicate()
 	if event_name == "bellow":
 		if enemy_type.begins_with("Wrestler"):
 			clips = ["VOWrestlerGrowl01_a.wav", "VOWrestlerGrowl01_b.wav"]
