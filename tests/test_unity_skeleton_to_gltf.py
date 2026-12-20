@@ -167,7 +167,7 @@ AnimationClip:
             clip.parent.mkdir(parents=True)
             clip.write_text(clip_text, encoding="utf-8")
             clip.with_suffix(".anim.meta").write_text(
-                "fileFormatVersion: 2\\nguid: 0123456789abcdef0123456789abcdef\\n",
+                "fileFormatVersion: 2\nguid: 0123456789abcdef0123456789abcdef\n",
                 encoding="utf-8",
             )
 
