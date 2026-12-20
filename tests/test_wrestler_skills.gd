@@ -115,7 +115,14 @@ func _run() -> void:
 		push_error("Wrestler must enter its jump preparation phase inside the 6-8 unit jump window.")
 		quit(1)
 		return
-	boss.call("_update_wrestler_special", 1.0)
+	target.global_position = Vector3(1.5, 0.0, 0.0)
+	boss.call("_update_wrestler_special", 0.1)
+	if not is_equal_approx(target.health, health_before_jump - 25.0):
+		push_error("Wrestler Rush trigger must hit a player entering its source two-unit sphere.")
+		quit(1)
+		return
+	target.global_position = Vector3(7.0, 0.0, 0.0)
+	boss.call("_update_wrestler_special", 0.9)
 	if int(boss.get("_wrestler_rush_stage")) != 4:
 		push_error("Wrestler must finish the one-second Rush_03 clip before launching.")
 		quit(1)
@@ -134,7 +141,7 @@ func _run() -> void:
 		push_error("Wrestler jump must transition to its Rush_05 landing animation at the calculated duration.")
 		quit(1)
 		return
-	if not is_equal_approx(target.health, health_before_jump):
+	if not is_equal_approx(target.health, health_before_jump - 25.0):
 		push_error("Wrestler jump must not add a separate landing hit beyond the Unity rush trigger.")
 		quit(1)
 		return
