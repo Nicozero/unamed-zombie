@@ -2,6 +2,7 @@ extends CharacterBody3D
 class_name SurvivorPlayer
 
 const ProjectileScript = preload("res://scripts/explosive_projectile.gd")
+const BaseballProjectileScript = preload("res://scripts/baseball_projectile.gd")
 const AvatarCatalogScript = preload("res://scripts/avatar_catalog.gd")
 const ComboProgressionScript = preload("res://scripts/combo_progression.gd")
 const WeaponCatalogScript = preload("res://scripts/weapon_catalog.gd")
@@ -706,7 +707,7 @@ func _throw_skill_grenade(stats: Dictionary) -> void:
 func _deploy_pitcher(stats: Dictionary) -> void:
 	var duration := _skill_stat(stats.get("lifetime", {}), "base", 12.0)
 	var frequency := maxf(0.1, _skill_stat(stats.get("frequency", {}), "base", 0.2))
-	var damage := _skill_stat(stats.get("damage", {}), "base", 60.0)
+	var damage := _get_pitcher_projectile_damage(stats)
 	var radius := _skill_stat(stats.get("range", {}), "base", 30.0)
 	var turret := Node3D.new()
 	turret.name = "RoboPitcher"
@@ -733,31 +734,61 @@ func _deploy_pitcher(stats: Dictionary) -> void:
 	turret.add_child(head)
 	_run_pitcher(turret, duration, frequency, damage, radius)
 
+func _get_pitcher_projectile_damage(stats: Dictionary) -> float:
+	var duration := maxf(0.01, _skill_stat(stats.get("lifetime", {}), "base", 12.0))
+	var frequency := maxf(0.1, _skill_stat(stats.get("frequency", {}), "base", 0.2))
+	var total_damage := _skill_stat(stats.get("damage", {}), "base", 60.0)
+	return total_damage / duration * frequency
+
 func _run_pitcher(turret: Node3D, duration: float, frequency: float, damage: float, radius: float) -> void:
 	var elapsed := 0.0
+	var fire_timer := 0.0
+	var target_refresh_timer := 0.0
+	var target_enemy: Node3D
 	while elapsed < duration and is_instance_valid(turret) and is_inside_tree():
-		var target_enemy: Node3D
-		var best_distance := radius
-		for enemy in get_tree().get_nodes_in_group("zombies"):
-			if not is_instance_valid(enemy) or enemy.is_dead or enemy.is_charmed:
-				continue
-			var distance := turret.global_position.distance_to(enemy.global_position)
-			if distance < best_distance:
-				best_distance = distance
-				target_enemy = enemy
+		var step := minf(0.05, duration - elapsed)
+		target_refresh_timer += step
+		if target_refresh_timer >= 0.1:
+			target_refresh_timer = 0.0
+			if not is_instance_valid(target_enemy) or target_enemy.is_dead or target_enemy.is_charmed:
+				target_enemy = _find_pitcher_target(turret)
 		if is_instance_valid(target_enemy):
-			var from := turret.global_position + Vector3.UP * 1.0
-			var to := target_enemy.global_position + Vector3.UP * 0.8
-			var query := PhysicsRayQueryParameters3D.create(from, to)
-			query.exclude = [get_rid()]
-			var hit := get_world_3d().direct_space_state.intersect_ray(query)
-			if hit.is_empty() or hit.get("collider") == target_enemy:
-				target_enemy.call("take_damage", damage)
-		var pulse := minf(frequency, duration - elapsed)
-		await get_tree().create_timer(pulse).timeout
-		elapsed += pulse
+			var distance := turret.global_position.distance_to(target_enemy.global_position)
+			if distance <= radius and not _pitcher_target_is_blocked(turret, target_enemy) and fire_timer <= 0.0:
+				var origin := turret.global_position + Vector3.UP * 1.2
+				var destination := target_enemy.global_position + Vector3.UP * 0.85
+				var projectile = BaseballProjectileScript.new()
+				get_tree().current_scene.add_child(projectile)
+				projectile.call("setup", origin, (destination - origin).normalized(), 35.0, 5.0, damage, turret)
+				fire_timer = frequency
+		fire_timer = maxf(0.0, fire_timer - step)
+		await get_tree().create_timer(step).timeout
+		elapsed += step
 	if is_instance_valid(turret):
 		turret.queue_free()
+
+func _find_pitcher_target(turret: Node3D) -> Node3D:
+	var nearest: Node3D
+	var best_distance := INF
+	for enemy in get_tree().get_nodes_in_group("zombies"):
+		if not is_instance_valid(enemy) or enemy.is_dead or enemy.is_charmed:
+			continue
+		var distance := turret.global_position.distance_to(enemy.global_position)
+		if distance < best_distance and not _pitcher_target_is_blocked(turret, enemy):
+			best_distance = distance
+			nearest = enemy
+	return nearest
+
+func _pitcher_target_is_blocked(turret: Node3D, enemy: Node3D) -> bool:
+	var from := turret.global_position + Vector3.UP * 1.0
+	var to := enemy.global_position + Vector3.UP * 0.8
+	var query := PhysicsRayQueryParameters3D.create(from, to, 1)
+	var excluded: Array[RID] = []
+	if turret is CollisionObject3D:
+		excluded.append((turret as CollisionObject3D).get_rid())
+	query.exclude = excluded
+	var hit := get_world_3d().direct_space_state.intersect_ray(query)
+	return not hit.is_empty() and hit.get("collider") != enemy
 
 func _deploy_scarecrow(stats: Dictionary) -> void:
 	var health_value := _skill_stat(stats.get("hp", {}), "base", 300.0)
