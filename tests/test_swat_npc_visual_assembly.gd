@@ -39,6 +39,7 @@ func _initialize() -> void:
 
     var h01_count := 0
     var h02_count := 0
+    var h02_mesh: MeshInstance3D
     for mesh in meshes:
         if mesh.mesh == null or mesh.mesh.get_surface_count() == 0 or mesh.skin == null:
             push_error("Every NPCSwat mesh must have geometry and a Skin resource")
@@ -53,6 +54,7 @@ func _initialize() -> void:
                 return
         elif mesh.material_override == H02_MATERIAL:
             h02_count += 1
+            h02_mesh = mesh
         else:
             push_error("NPCSwat mesh is missing its original Unity material")
             quit(1)
@@ -69,6 +71,11 @@ func _initialize() -> void:
         quit(1)
         return
 
+    if h02_mesh == null or not attachment.is_ancestor_of(h02_mesh):
+        push_error("H02 skinned mesh must remain beneath the animated head attachment")
+        quit(1)
+        return
+
     var accessory_skeleton := _find_skeleton(attachment)
     if accessory_skeleton == null or accessory_skeleton.get_bone_count() != 1:
         push_error("H02 accessory must retain its separate one-bone skeleton")
@@ -79,7 +86,25 @@ func _initialize() -> void:
         quit(1)
         return
 
-    print("PASS: NPCSwat combines four H01 meshes on one shared Skeleton3D, preserves both original materials, and attaches the H02 accessory to Bip01 Head.")
+    var head_bone := main_skeleton.find_bone("Bip01 Head")
+    var original_head_position := main_skeleton.get_bone_pose_position(head_bone)
+    var accessory_before := h02_mesh.global_position
+    main_skeleton.set_bone_pose_position(
+        head_bone, original_head_position + Vector3(0.15, 0.0, 0.0)
+    )
+    main_skeleton.force_update_all_bone_transforms()
+    await process_frame
+    var accessory_after := h02_mesh.global_position
+    if accessory_before.distance_to(accessory_after) < 0.05:
+        push_error("H02 accessory must follow runtime movement of the Bip01 Head bone")
+        quit(1)
+        return
+
+    main_skeleton.set_bone_pose_position(head_bone, original_head_position)
+    main_skeleton.force_update_all_bone_transforms()
+    await process_frame
+
+    print("PASS: NPCSwat combines four H01 meshes on one shared Skeleton3D, preserves both original materials, and the H02 accessory follows Bip01 Head deformation.")
     instance.free()
     quit(0)
 
