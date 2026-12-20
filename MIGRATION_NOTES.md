@@ -364,7 +364,7 @@ Haoke's tank completion now also applies the source `OnTankSkillOver` backwards/
 
 ## Wrestler Wind and Bellow source-hit parity (2026-12-20)
 
-A further comparison of `WrestlerWindState` and `WrestlerController.CheckHit` found that the active Wind phase is hard-coded to two seconds in the Unity state; the imported XML `windTime` field is not used by that state. Godot now uses the source two-second active window.
+A full execution-path check of `WrestlerWindState.OnEnterState` and `WrestlerController` confirms that the state field's two-second initializer is overwritten by `max_wind_time = wrestler.wind_time`, and the controller loads `wind_time` from `Ex_conf["windTime"]`. Both normal and elite Wrestler configs set `windTime="3"`, so the active Wind phase is three seconds. Godot uses that configured value; the 0.9-second startup and one-second exit animation are timed separately.
 
 The target damage routing is also aligned:
 - Both Wind and Bellow affect players, NPCs, GuardianForce entities, and enchanted enemies.
