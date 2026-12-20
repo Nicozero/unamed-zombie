@@ -16,11 +16,6 @@ const ASSET_CASES := [
         "bones": ["Dummy_Broken_01"],
         "label": "Cowboy_Trap_Broken_01",
     },
-    {
-        "path": "res://assets/unity_import/meshes/skinned/Miantuan_Projectile.glb",
-        "bones": ["Dummy_A001", "Dummy_A002", "Dummy_A"],
-        "label": "Miantuan_Projectile",
-    },
 ]
 
 
@@ -32,8 +27,24 @@ func _initialize() -> void:
             continue
         _test_skinned_scene(asset_case)
         tested += 1
+    var manifest_path := "res://assets/unity_import/meshes/skinned_batch_export_manifest.json"
+    if FileAccess.file_exists(manifest_path):
+        var parsed_manifest = JSON.parse_string(FileAccess.get_file_as_string(manifest_path))
+        assert(parsed_manifest is Dictionary, "Skinned batch export manifest must be valid JSON")
+        var exports: Array = parsed_manifest.get("exports", [])
+        for item in exports:
+            var batch_path := "res://" + str(item["output"])
+            assert(FileAccess.file_exists(batch_path),
+                "Batch manifest output is missing: " + batch_path)
+            _test_skinned_scene({
+                "path": batch_path,
+                "bones": item["joint_order"],
+                "label": str(item["source_mesh"]),
+            })
+            tested += 1
+        print("PASS: Imported " + str(exports.size()) + " bind-pose-validated batch skinned mesh(es).")
     assert(tested > 0, "No skinned GLB pilot assets were available to import.")
-    print("PASS: Imported and checked " + str(tested) + " skinned GLB pilot asset(s).")
+    print("PASS: Imported and checked " + str(tested) + " skinned GLB asset(s).")
     quit(0)
 
 
