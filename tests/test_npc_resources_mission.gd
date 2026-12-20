@@ -94,8 +94,9 @@ func _run() -> void:
 		return
 	worker.global_position = home_node.global_position
 	worker._physics_process(0.01)
-	if worker.worker_state != "putting_down" or mission.current_resources != 0:
-		push_error("Worker must enter PutDown at home without delivering resources early.")
+	var put_down_duration := _worker_animation_length(worker, "PutDown01") * 0.95
+	if worker.worker_state != "putting_down" or mission.current_resources != 0 or not is_equal_approx(worker._interaction_timer, put_down_duration):
+		push_error("Worker PutDown timer must equal 95% of the imported PutDown01 clip length.")
 		quit(1)
 		return
 	if _worker_animation(worker) != "PutDown01":
@@ -107,7 +108,7 @@ func _run() -> void:
 		push_error("Damage during PutDown must not replace the source resource interaction state with Injured.")
 		quit(1)
 		return
-	worker._physics_process(0.96)
+	worker._physics_process(put_down_duration + 0.01)
 	var staggered_worker := ResourceWorker.new()
 	root.add_child(staggered_worker)
 	staggered_worker.configure_routes(resource_node, home_node, mission, 400.0, float(worker_config.move_speed), 2)
@@ -156,7 +157,7 @@ func _run() -> void:
 		return
 	worker.global_position = home_node.global_position
 	worker._physics_process(0.01)
-	worker._physics_process(0.96)
+	worker._physics_process(put_down_duration + 0.01)
 	if mission.current_resources != 2 or not mission.is_finished or worker.worker_state != "finished":
 		push_error("Worker second PutDown animation did not finish the resource mission.")
 		quit(1)
