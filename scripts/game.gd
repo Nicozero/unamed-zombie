@@ -4,6 +4,8 @@ const PlayerScript = preload("res://scripts/player.gd")
 const ZombieScript = preload("res://scripts/zombie.gd")
 const HudScript = preload("res://scripts/hud.gd")
 const EnemyCatalog = preload("res://scripts/enemy_catalog.gd")
+const NpcCatalog = preload("res://scripts/npc_catalog.gd")
+const RescueFollowerScript = preload("res://scripts/rescue_follower.gd")
 const WeaponCatalog = preload("res://scripts/weapon_catalog.gd")
 const SideQuestCatalogScript = preload("res://scripts/side_quest_catalog.gd")
 const AvatarCatalogScript = preload("res://scripts/avatar_catalog.gd")
@@ -77,6 +79,7 @@ var standalone_map_name := ""
 
 func _ready() -> void:
 	EnemyCatalog.load_all()
+	NpcCatalog.load_all()
 	WeaponCatalog.load_all()
 	QuestCatalog.load_all()
 	SideQuestCatalogScript.load_all()
@@ -227,9 +230,8 @@ func _process(delta: float) -> void:
 		if intermission <= 0.0:
 			intermission = 4.0
 			_start_next_wave()
-	if is_instance_valid(rescue_npc) and campaign != null and campaign.rescue_person_found and is_instance_valid(player):
-		var follow_point: Vector3 = player.global_position - player.global_transform.basis.z * 1.8
-		rescue_npc.global_position = rescue_npc.global_position.move_toward(follow_point, delta * 4.0)
+	if is_instance_valid(rescue_npc) and campaign != null and campaign.rescue_person_found and is_instance_valid(player) and not bool(rescue_npc.get("is_dead")):
+		rescue_npc.call("follow_target", player, delta)
 	if is_instance_valid(hud) and is_instance_valid(player):
 		hud.update_status(wave, kills, alive_zombies, player.health, player.ammo, player.reserve_ammo, player.weapon_name, cash, owned_weapons.size(), str(player.skill_config.get("showName", player.avatar_skill_name)), player.skill_level, int(player.skill_config.get("maxLevel", 20)), player.skill_cooldown, player.avatar_hp_level, player.avatar_damage_level, player.avatar_armor_level, player.avatar_level, player.combo_tier, player.combo_value, player.get_combo_limit(), vouchers, crystals)
 		hud.update_boss_status(_get_active_boss())
@@ -937,8 +939,15 @@ func _create_extraction_marker() -> void:
 func _create_rescue_npc(avatar_name: String) -> void:
 	if is_instance_valid(rescue_npc):
 		rescue_npc.queue_free()
-	rescue_npc = Node3D.new()
+	rescue_npc = RescueFollowerScript.new()
 	rescue_npc.name = "RescueSurvivor"
+	rescue_npc.add_to_group("npcs")
+	var follower_config: Dictionary = NpcCatalog.get_npc_config("follower")
+	rescue_npc.call("setup", player.max_health * float(follower_config.get("hp_ratio", 2.0)), float(follower_config.get("move_speed", 1.8)))
+	rescue_npc.connect("died", func():
+		if is_instance_valid(hud):
+			hud.show_message("SURVIVOR DOWN")
+	)
 	rescue_npc.position = _vector3_from_data(map_spawns.get("rescue_spawn", [-1.87, 0.16, -20.91]))
 	var body := MeshInstance3D.new()
 	var capsule := CapsuleMesh.new()
