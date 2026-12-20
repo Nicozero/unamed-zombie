@@ -181,7 +181,14 @@ def _matrix_inverse(matrix: list[list[float]]) -> list[list[float]]:
 
 
 def _trs_matrix(position: list[float], rotation: list[float], scale: list[float]) -> list[list[float]]:
-    x, y, z, w = rotation
+    # Unity serializes quaternion components as decimal floats. Normalize the
+    # rounded values before constructing a rotation matrix; otherwise tiny
+    # quaternion length errors accumulate down a deep prefab hierarchy and
+    # create false bind-pose mismatches.
+    quaternion_length = math.sqrt(sum(component * component for component in rotation))
+    if quaternion_length < 1e-12:
+        raise ValueError("Unity Transform has a zero-length local rotation quaternion")
+    x, y, z, w = (component / quaternion_length for component in rotation)
     xx, yy, zz = x*x, y*y, z*z
     xy, xz, yz = x*y, x*z, y*z
     wx, wy, wz = w*x, w*y, w*z
