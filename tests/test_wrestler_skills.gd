@@ -56,5 +56,18 @@ func _run() -> void:
 		push_error("Wrestler Bellow must apply configured area damage to a nearby player.")
 		quit(1)
 		return
-	print("Wrestler skill checks passed: Bellow priority/cooldown, Wind speed, and area damage.")
+	boss.set("_wrestler_rush_stage", 1)
+	boss.set("_wrestler_rush_elapsed", 0.0)
+	boss.call("_update_wrestler_special", 1.0)
+	if int(boss.get("_wrestler_rush_stage")) != 2:
+		push_error("Wrestler Rush wind-up must transition into its charge phase.")
+		quit(1)
+		return
+	target.global_position = Vector3(16.0, 0.0, 0.0)
+	boss.call("_update_wrestler_special", 0.1)
+	if not is_equal_approx(Vector2(boss.velocity.x, boss.velocity.z).length(), boss.move_speed * 2.0):
+		push_error("Wrestler Rush charge must use the configured rush speed ratio.")
+		quit(1)
+		return
+	print("Wrestler skill checks passed: Bellow priority/cooldown, Wind speed/damage, and Rush charge.")
 	quit(0)
