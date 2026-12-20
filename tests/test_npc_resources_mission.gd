@@ -80,6 +80,21 @@ func _run() -> void:
 		push_error("ResourceWorker must attach the source Cube prefab equivalent to Bip01 Prop1 at pickup start.")
 		quit(1)
 		return
+	var resource_box_attachment := worker.find_child("Resource_Box_Attachment", true, false) as BoneAttachment3D
+	var resource_box_mesh := worker.find_child("Cube", true, false) as MeshInstance3D
+	if resource_box_attachment == null or resource_box_attachment.bone_name != "Bip01 Prop1":
+		push_error("The carried Unity Cube must attach to the source Bip01 Prop1 hand bone.")
+		quit(1)
+		return
+	if resource_box_mesh == null or not resource_box_mesh.mesh is BoxMesh:
+		push_error("The carried resource prop must use the source Unity primitive Cube mesh.")
+		quit(1)
+		return
+	var cube_mesh := resource_box_mesh.mesh as BoxMesh
+	if not cube_mesh.size.is_equal_approx(Vector3.ONE) or not resource_box_mesh.transform.is_equal_approx(Transform3D.IDENTITY):
+		push_error("The carried resource Cube must preserve the source unit size and identity local transform.")
+		quit(1)
+		return
 	worker.take_damage(10.0)
 	if worker._injured_timer > 0.0 or worker.worker_state != "taking_up":
 		push_error("Damage during TakeUp must not replace the source resource interaction state with Injured.")
