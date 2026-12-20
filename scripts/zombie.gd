@@ -685,7 +685,8 @@ func _update_halloween_special(delta: float, target_distance: float) -> bool:
 
 func _update_boss_animation_events(delta: float, target_distance: float) -> bool:
 	if enemy_type in ["FatCook", "FatCook_E"]:
-		_boss_summon_cooldown = maxf(0.0, _boss_summon_cooldown - delta)
+		# FatCook's source enable_miantuanAttack cooldown gates both summon and
+		# Miantuan states; _update_fatcook_combo ticks this timer every frame.
 		if _boss_miantuan_throw_pending:
 			_boss_miantuan_throw_timer -= delta
 			if _boss_miantuan_throw_timer <= 0.0:
@@ -696,10 +697,13 @@ func _update_boss_animation_events(delta: float, target_distance: float) -> bool
 			return false
 		var combo_range := float(_boss_config_extra.get("comboViewRange", 10.0))
 		var miantuan_range := float(_boss_config_extra.get("miantuanViewRange", 12.0))
-		if not _boss_summon_animation_active and _boss_summon_cooldown <= 0.0 and target_distance > combo_range and target_distance <= miantuan_range:
+		if not _boss_summon_animation_active and _fatcook_miantuan_cooldown <= 0.0 and target_distance > combo_range and target_distance <= miantuan_range:
 			_boss_summon_animation_active = true
 			_boss_summon_animation_elapsed = 0.0
 			_boss_summon_event_fired = false
+			# Unity disables enable_miantuanAttack when entering either summon
+			# or Miantuan state, then Dologic restores it after CDMiantuan.
+			_fatcook_miantuan_cooldown = float(_boss_config_extra.get("CDMiantuan", 12.0))
 		if not _boss_summon_animation_active:
 			return false
 		_boss_summon_animation_elapsed += delta
@@ -708,7 +712,6 @@ func _update_boss_animation_events(delta: float, target_distance: float) -> bool
 			trigger_boss_summon()
 		if _boss_summon_animation_elapsed >= 1.0:
 			_boss_summon_animation_active = false
-			_boss_summon_cooldown = 1.5
 			_boss_miantuan_throw_pending = true
 			_boss_miantuan_throw_timer = 1.4
 		return true
@@ -1066,7 +1069,6 @@ func _trigger_boss_phase() -> void:
 		_fatcook_half_hp_completed = false
 		_fatcook_combo_cooldown = float(_boss_config_extra.get("CDComboAttack", 8.0))
 		_fatcook_miantuan_cooldown = float(_boss_config_extra.get("CDMiantuan", 12.0))
-		_boss_summon_cooldown = float(_boss_config_extra.get("CDMiantuan", 12.0))
 		attack_interval = float(_boss_config_extra.get("CDNormalAttack", 5.0))
 		attack_timer = attack_interval
 
