@@ -1226,9 +1226,9 @@ func take_damage(amount: float, caused_by_player: bool = true, attacker: Node3D 
 		_trigger_boss_phase()
 	if health <= 0.0:
 		_complete_death(reward_value, caused_by_player)
-	elif is_instance_valid(attacker):
-		# A non-Ice-Gun hit interrupts FROZEN_STATE; an Ice Gun hit refreshes it in place.
-		if _freeze_timer > 0.0 and not preserve_frozen_state:
+	elif is_instance_valid(attacker) and not preserve_frozen_state:
+		# A non-Ice-Gun hit interrupts FROZEN_STATE and enters injury; an Ice Gun hit in the same state does neither.
+		if _freeze_timer > 0.0:
 			_exit_frozen_state()
 		# Unity EnemyController.OnHit enters EnemyInjuredState for any valid attacker, not just player firearms.
 		_injured_timer = 0.9
