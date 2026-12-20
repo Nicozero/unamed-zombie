@@ -121,6 +121,77 @@ class UnitySkeletonToGltfTests(unittest.TestCase):
             self.assertIn("Bip01/Bip01 Footsteps", paths)
             self.assertIn("Bip01/Bip01 Head", paths)
 
+    def test_converts_animation_clip_onto_skeleton_only_glb(self):
+        clip_text = """%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!74 &7400000
+AnimationClip:
+  m_Name: SimpleAttack
+  m_SampleRate: 30
+  m_AnimationClipSettings:
+    serializedVersion: 2
+    m_StartTime: 0
+    m_StopTime: 1
+    m_LoopTime: 0
+  m_RotationCurves: []
+  m_CompressedRotationCurves: []
+  m_EulerCurves: []
+  m_PositionCurves:
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - time: 0
+        value: {x: 0, y: 0, z: 0}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: 1, y: 0, z: 0}
+        tangentMode: 0
+        weightedMode: 0
+      - time: 1
+        value: {x: 1, y: 0, z: 0}
+        inSlope: {x: 1, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
+        tangentMode: 0
+        weightedMode: 0
+    path: Bip01/Bip01 Head
+  m_ScaleCurves: []
+  m_FloatCurves: []
+  m_PPtrCurves: []
+  m_Events: []
+"""
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            renderer = root / "Assets" / "PrefabInstance" / "Clown.prefab"
+            renderer.parent.mkdir(parents=True)
+            renderer.write_text(PREFAB, encoding="utf-8")
+            clip = root / "Assets" / "AnimationClip" / "0" / "SimpleAttack.anim"
+            clip.parent.mkdir(parents=True)
+            clip.write_text(clip_text, encoding="utf-8")
+            clip.with_suffix(".anim.meta").write_text(
+                "fileFormatVersion: 2\\nguid: 0123456789abcdef0123456789abcdef\\n",
+                encoding="utf-8",
+            )
+
+            skeleton_glb = root / "Zombie_Clown_Rig.glb"
+            SKELETON.export_skeleton(
+                root,
+                "Assets/PrefabInstance/Clown.prefab",
+                "900",
+                skeleton_glb,
+                root / "rig.json",
+            )
+            animated_glb = root / "Zombie_Clown_Attack.glb"
+            report = ANIMATION.convert_animation(
+                skeleton_glb,
+                clip,
+                root,
+                animated_glb,
+                root / "animation.json",
+            )
+            self.assertEqual(report["track_count"], 1)
+            self.assertEqual(report["key_count"], 2)
+            self.assertEqual(report["glb_validation"]["has_skin"], False)
+            self.assertTrue(animated_glb.is_file())
+
     def test_rejects_unknown_renderer_component(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
