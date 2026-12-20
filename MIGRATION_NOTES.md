@@ -309,3 +309,8 @@ Source `TimeAliveMissionController` sets mission time to 60 seconds plus 10 seco
 ## Endless enemy wave tiers (2026-12-20)
 
 The source `EndlessMissionController` uses a separate `EnemyWaveEndlessCfg`, not the normal-wave 9999 fallback. The Godot data set now imports all 15 configured Endless tiers (day 30 through 100), their grave spawn types, and the 6-second wave / 1-second line intervals. `EnemyCatalog.get_endless_wave(day)` selects the nearest configured tier at or above the requested day, falling back to the highest lower tier beyond the final entry. Tests cover the day-30 composition and day-31 next-tier selection.
+
+
+## Endless survival mode loop (2026-12-20)
+
+An optional `--mode=endless` entry point now uses the imported Endless wave tiers. It starts at day 30, advances five day-levels every 45 seconds, scales the non-boss live-enemy cap from 12 by four per tier, and scales the normal spawn interval by `max(0.02, 0.75 * 0.9^tierIndex)`. Each spawn randomly selects one configured enemy entry from the selected day tier. Exact boss-day entries spawn each unique boss type once, three seconds apart, and Endless bosses receive the source 2.5x HP multiplier while remaining outside the normal-enemy cap. Tests cover day-30/day-35 cap and spawn-rate values. Loot/drop parity and exact Endless UI presentation remain outstanding.
