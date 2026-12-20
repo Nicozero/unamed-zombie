@@ -114,7 +114,7 @@ AnimationClip:
             )
             output = root / "animated.glb"
             report_path = root / "report.json"
-            report = CONVERTER.convert_animation(mesh_glb, Path(os.path.relpath(clip, Path.cwd())), root, output, report_path)
+            report = CONVERTER.convert_animation(mesh_glb, Path("Assets/AnimationClip/7/01.anim"), root, output, report_path)
             self.assertEqual(report["track_count"], 2)
             self.assertEqual(report["source_key_count"], 4)
             self.assertEqual(report["key_count"], 6)
