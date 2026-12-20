@@ -64,7 +64,7 @@ func _run() -> void:
 		push_error("Halloween WindSword center projectile direction is invalid.")
 		quit(1)
 		return
-	boss.call("_update_halloween_special", 1.19, 10.0)
+	boss.call("_update_halloween_special", 1.2, 10.0)
 	if bool(boss.get("_halloween_windsword_active")):
 		push_error("Halloween WindSword must finish its source animation after the projectile event.")
 		quit(1)
