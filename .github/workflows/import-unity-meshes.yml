@@ -93,6 +93,9 @@ jobs:
       - name: Convert Clown Attack02 animation to glTF
         run: python3 tools/unity_animation_to_gltf.py --source-root unity-source --mesh-glb assets/unity_import/animations/Zombie_Clown_Rig.glb --clip Assets/AnimationClip/Attack02.anim --output assets/unity_import/animations/Zombie_Clown_Attack02.glb --report assets/unity_import/animations/zombie_clown_attack02_pilot.json
 
+      - name: Convert Clown Attack01 animation to glTF
+        run: python3 tools/unity_animation_to_gltf.py --source-root unity-source --mesh-glb assets/unity_import/animations/Zombie_Clown_Rig.glb --clip Assets/AnimationClip/0/Attack01.anim --output assets/unity_import/animations/Zombie_Clown_Attack01.glb --report assets/unity_import/animations/zombie_clown_attack01_pilot.json --allow-unbound-curves
+
       - name: Audit Cowboy avatar skinned mesh pilot
         run: python3 tools/unity_skinned_mesh_pilot.py --source-root unity-source --mesh Assets/Mesh/Avatar_Cowboy_H_01.asset --renderer Assets/PrefabInstance/Cowboy_2.prefab --output assets/unity_import/meshes/cowboy_h01_skinned_pilot.json
 
