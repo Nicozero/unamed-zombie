@@ -1513,7 +1513,15 @@ func _try_extract() -> void:
 	if campaign == null or not campaign.is_rescue_mission():
 		return
 	if not campaign.rescue_person_found:
-		if not is_instance_valid(rescue_npc) or player.global_position.distance_to(rescue_npc.global_position) > 3.0:
+		if not is_instance_valid(rescue_npc):
+			if is_instance_valid(hud):
+				hud.show_message("FIND THE SURVIVOR")
+			return
+		if bool(rescue_npc.get("is_dead")):
+			if is_instance_valid(hud):
+				hud.show_message("SURVIVOR DOWN")
+			return
+		if player.global_position.distance_to(rescue_npc.global_position) > 3.0:
 			if is_instance_valid(hud):
 				hud.show_message("FIND THE SURVIVOR")
 			return
