@@ -1249,24 +1249,26 @@ func _update_wrestler_rush(delta: float) -> bool:
 
 func _damage_wrestler_rush_targets() -> void:
 	# Unity's Dummy01 is a radius-2 trigger centered one unit above the boss.
-	# It remains enabled for the complete Rush state and hits players/NPCs on entry.
+	# OnTriggerEnter fires again if a target exits and later re-enters during Rush.
 	var trigger_center := global_position + Vector3.UP
+	var overlapping_targets: Dictionary = {}
 	var damage := attack_damage * float(_boss_config_extra.get("rushDmgRatio", 2.5))
 	for group_name in ["player", "npcs"]:
 		for candidate in get_tree().get_nodes_in_group(group_name):
 			if not (candidate is Node3D) or not candidate.has_method("take_damage"):
 				continue
 			var instance_id := candidate.get_instance_id()
-			if _wrestler_rush_hit_targets.has(instance_id):
-				continue
 			var candidate_center: Vector3 = candidate.global_position + Vector3.UP
 			if trigger_center.distance_to(candidate_center) > 2.0:
 				continue
-			_wrestler_rush_hit_targets[instance_id] = true
+			overlapping_targets[instance_id] = true
+			if _wrestler_rush_hit_targets.has(instance_id):
+				continue
 			if candidate is ZombieEnemy:
 				candidate.take_damage(damage, false)
 			else:
 				candidate.take_damage(damage)
+	_wrestler_rush_hit_targets = overlapping_targets
 
 func _damage_wrestler_skill_targets(radius: float, damage: float) -> void:
 	var victims: Array[Node] = []
