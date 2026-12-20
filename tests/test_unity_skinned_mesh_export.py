@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
 from unity_skinned_mesh_export import (
-    _basis_convert, _column_major, _glb_document, _is_ancestor_or_self, _matrix_to_trs, _normalize_color_channel, _transform_parent_map, _validate_export_pose, _validate_glb,
+    _basis_convert, _build_animation_transform_nodes, _column_major, _glb_document, _is_ancestor_or_self, _matrix_to_trs, _normalize_color_channel, _transform_parent_map, _validate_export_pose, _validate_glb,
 )
 
 
@@ -20,6 +20,55 @@ class SkinnedMeshExportTests(unittest.TestCase):
             "rest_pose_deformation_audit": {"max_displacement_units": 1.795},
             "validation": {},
         }
+
+    def test_full_animation_hierarchy_keeps_intermediate_transform_nodes(self):
+        def translated(x, y, z):
+            return [
+                [1.0, 0.0, 0.0, x],
+                [0.0, 1.0, 0.0, y],
+                [0.0, 0.0, 1.0, z],
+                [0.0, 0.0, 0.0, 1.0],
+            ]
+
+        parents = {
+            "NPCSwat": None,
+            "Bip01": "NPCSwat",
+            "Spine_00": "Bip01",
+            "Bip01 Spine": "Spine_00",
+        }
+        globals_by_id = {
+            "NPCSwat": translated(0, 0, 0),
+            "Bip01": translated(1, 0, 0),
+            "Spine_00": translated(3, 0, 0),
+            "Bip01 Spine": translated(6, 0, 0),
+        }
+        names = {
+            "Bip01": "Bip01",
+            "Spine_00": "Spine_00",
+            "Bip01 Spine": "Bip01 Spine",
+        }
+        nodes, node_by_id, top_level = _build_animation_transform_nodes(
+            "NPCSwat", ["Bip01 Spine"], parents, globals_by_id, names
+        )
+        self.assertEqual(top_level, [2])
+        self.assertEqual(node_by_id, {"Bip01": 2, "Spine_00": 3, "Bip01 Spine": 4})
+        self.assertEqual(nodes[0]["children"], [3])
+        self.assertEqual(nodes[1]["children"], [4])
+        self.assertAlmostEqual(nodes[0]["translation"][0], 1.0)
+        self.assertAlmostEqual(nodes[1]["translation"][0], 2.0)
+        self.assertAlmostEqual(nodes[2]["translation"][0], 3.0)
+
+    def test_full_animation_hierarchy_rejects_joint_outside_selected_root(self):
+        with self.assertRaisesRegex(ValueError, "not an ancestor"):
+            _build_animation_transform_nodes(
+                "NPCSwat",
+                ["Bip01 Head"],
+                {"NPCSwat": None, "Bip01 Head": "OtherRoot", "OtherRoot": None},
+                {"NPCSwat": [[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]],
+                 "Bip01 Head": [[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]],
+                 "OtherRoot": [[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]]},
+                {"Bip01 Head": "Bip01 Head"},
+            )
 
     def test_rejects_prefab_pose_mismatch_by_default(self):
         report = self._pose_report()
