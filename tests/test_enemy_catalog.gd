@@ -333,6 +333,49 @@ func _run_checks() -> void:
     if EnemyCatalog.get_daily_finish_reward(1, true) != int(2.0 * side_total):
         failures.append("Crazy daily completion cash does not match the source results-panel ratioDailyA selector.")
 
+    var freeze_probe = ZombieScript.new()
+    freeze_probe.setup("Zombie", EnemyCatalog.get_enemy_config("Zombie"), 55.0, 9.0, 10.0, false)
+    root.add_child(freeze_probe)
+    var freeze_probe_speed := freeze_probe.move_speed
+    freeze_probe.apply_freeze(1.0)
+    freeze_probe.target = null
+    freeze_probe._target_refresh_timer = 3.0
+    freeze_probe._physics_process(0.4)
+    if not is_equal_approx(freeze_probe._freeze_timer, 0.6) or not is_zero_approx(freeze_probe.move_speed):
+        failures.append("Frozen state must continue ticking and suppress movement when the enemy has no target.")
+    freeze_probe._physics_process(0.7)
+    if not is_zero_approx(freeze_probe._freeze_timer) or not is_equal_approx(freeze_probe.move_speed, freeze_probe_speed):
+        failures.append("Frozen state must exit on its timer and restore the pre-freeze movement speed.")
+    if is_instance_valid(freeze_probe._freeze_shell) and freeze_probe._freeze_shell.visible:
+        failures.append("The ice shell must be hidden after the frozen state exits.")
+
+    var icegun_probe = ZombieScript.new()
+    icegun_probe.setup("Zombie", EnemyCatalog.get_enemy_config("Zombie"), 55.0, 9.0, 10.0, false)
+    root.add_child(icegun_probe)
+    var icegun_health_before: float = icegun_probe.health
+    icegun_probe.take_weapon_damage(5.0, "icegun", 2.5)
+    if not is_equal_approx(icegun_probe.health, icegun_health_before - 5.0) or not is_equal_approx(icegun_probe._freeze_timer, 2.5):
+        failures.append("A non-lethal Ice Gun hit must apply damage and enter the configured frozen state.")
+    if not is_instance_valid(icegun_probe._status_audio_player) or icegun_probe._status_audio_player.stream == null or not str(icegun_probe._status_audio_player.stream.resource_path).ends_with("Weap_freeze_hit01.wav"):
+        failures.append("Entering the frozen state must play the imported Unity freeze-hit sound.")
+    var health_before_invalid_damage: float = icegun_probe.health
+    icegun_probe.take_damage(-10.0)
+    if not is_equal_approx(icegun_probe.health, health_before_invalid_damage):
+        failures.append("Non-positive damage must not heal or otherwise change enemy health.")
+
+    var lethal_icegun_probe = ZombieScript.new()
+    lethal_icegun_probe.setup("Zombie", EnemyCatalog.get_enemy_config("Zombie"), 55.0, 9.0, 10.0, false)
+    root.add_child(lethal_icegun_probe)
+    lethal_icegun_probe.take_weapon_damage(lethal_icegun_probe.max_health + 1.0, "icegun", 2.5)
+    if not lethal_icegun_probe.is_dead or lethal_icegun_probe._freeze_timer > 0.0:
+        failures.append("A lethal Ice Gun hit must kill without entering the frozen state.")
+    if not is_instance_valid(lethal_icegun_probe._status_audio_player) or lethal_icegun_probe._status_audio_player.stream == null or not str(lethal_icegun_probe._status_audio_player.stream.resource_path).ends_with("Weap_freeze_burst01.wav"):
+        failures.append("A lethal Ice Gun hit must play the imported Unity freeze-burst sound.")
+
+    freeze_probe.queue_free()
+    icegun_probe.queue_free()
+    lethal_icegun_probe.queue_free()
+
     if failures.is_empty():
         print("EnemyCatalog checks passed: %d enemy configs, %d normal waves, %d endless patterns, %d boss milestones, %d campaign boss waves and %d daily waves and %d crazy daily waves." % [
             EnemyCatalog.enemy_configs.size(),
