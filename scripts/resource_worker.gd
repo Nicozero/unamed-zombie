@@ -98,6 +98,9 @@ func _physics_process(delta: float) -> void:
         worker_state = "putting_down" if carrying_resource else "taking_up"
         velocity = Vector3.ZERO
         _update_visual_animation()
+        if worker_state == "taking_up" and _visual != null and _visual.has_method("attach_resource_box"):
+            if not bool(_visual.call("attach_resource_box")):
+                push_error("ResourceWorker failed to attach the source resource cube to Bip01 Prop1.")
         var action_clip: StringName = &"PutDown01" if carrying_resource else &"TakeUp01"
         _interaction_timer = _visual_animation_length(action_clip) * 0.95
 
@@ -116,6 +119,8 @@ func _finish_resource_action() -> void:
 
 
 func _deliver_resource() -> void:
+    if _visual != null and _visual.has_method("remove_resource_box"):
+        _visual.call("remove_resource_box")
     carrying_resource = false
     delivered_count += 1
     resource_delivered.emit(delivered_count)
