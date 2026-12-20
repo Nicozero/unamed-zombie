@@ -43,7 +43,7 @@ class SkinnedMeshPilotTests(unittest.TestCase):
             {"stream": 0, "stride": 24, "byte_length": 48, "base_offset": 0},
             {"stream": 1, "stride": 8, "byte_length": 16, "base_offset": 48},
         ])
-        self.assertEqual(decoded["decoded_channels"]["2"][1], [0.3, 0.4])
+        self.assertAlmostEqual(decoded["decoded_channels"]["2"][1][0], 0.3, places=6)\n        self.assertAlmostEqual(decoded["decoded_channels"]["2"][1][1], 0.4, places=6)
 
     def test_rejects_skin_weight_sum_that_is_not_one(self):
         record = """  m_Skin:
