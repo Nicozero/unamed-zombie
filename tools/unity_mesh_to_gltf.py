@@ -153,7 +153,8 @@ def convert_mesh_text(text: str) -> tuple[bytes | None, dict[str, Any]]:
         if index_format not in (0, 1):
             raise ValueError(f"unsupported index format {index_format}")
         index_size = 2 if index_format == 0 else 4
-        index_component_type = 5123 if index_size == 2 else 5125
+        output_index_size = 2 if vertex_count <= 65535 else 4
+        output_index_component_type = 5123 if output_index_size == 2 else 5125
         channels = _parse_channels(text)
         vertex_data_match = re.search(r"_typelessdata:\s*([0-9a-fA-F]+)", text)
         index_data_match = re.search(r"m_IndexBuffer:\s*([0-9a-fA-F]+)", text)
@@ -161,13 +162,12 @@ def convert_mesh_text(text: str) -> tuple[bytes | None, dict[str, Any]]:
             raise ValueError("missing serialized vertex or index bytes")
         vertex_data = bytes.fromhex(vertex_data_match.group(1))
         index_data = bytes.fromhex(index_data_match.group(1))
-        stream_channels = [channel for channel in channels if channel["stream"] == 0]
-        if len(stream_channels) != len(channels):
+        if any(channel["stream"] != 0 and channel["dimension"] > 0 for channel in channels):
             raise ValueError("multiple vertex streams are not supported yet")
-        if any(channel["format"] not in FORMAT_SIZE for channel in channels):
+        if any(channel["dimension"] > 0 and channel["format"] not in FORMAT_SIZE for channel in channels):
             raise ValueError("unsupported vertex component format")
         stride = max(
-            channel["offset"] + channel["dimension"] * FORMAT_SIZE[channel["format"]]
+            channel["offset"] + channel["dimension"] * FORMAT_SIZE.get(channel["format"], 0)
             for channel in channels
         )
         if stride <= 0 or len(vertex_data) < vertex_count * stride:
@@ -243,11 +243,11 @@ def convert_mesh_text(text: str) -> tuple[bytes | None, dict[str, Any]]:
             for index in range(0, len(indices), 3):
                 indices[index + 1], indices[index + 2] = indices[index + 2], indices[index + 1]
             index_payload = struct.pack(
-                "<" + ("H" if index_size == 2 else "I") * len(indices), *indices
+                "<" + ("H" if output_index_size == 2 else "I") * len(indices), *indices
             )
             index_accessor = _accessor(
                 views, accessors, _append_binary(binary, index_payload, 34963),
-                index_component_type, len(indices), "SCALAR",
+                output_index_component_type, len(indices), "SCALAR",
                 [min(indices)] if indices else [0],
                 [max(indices)] if indices else [0],
             )
@@ -285,7 +285,7 @@ def convert_mesh_text(text: str) -> tuple[bytes | None, dict[str, Any]]:
             "primitives": len(primitives),
             "bytes": len(glb),
         }
-    except (ValueError, struct.error) as error:
+    except (ValueError, struct.error, IndexError, OverflowError, KeyError) as error:
         return None, {"skipped": str(error)}
 
 
