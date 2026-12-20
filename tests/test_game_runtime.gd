@@ -208,6 +208,18 @@ func _run_runtime_check() -> void:
     hostage_priority_probe._ray_distance(hostage_priority_probe.global_position + Vector3.UP, Vector3.FORWARD, 1.0)
     hostage_priority_probe.queue_free()
 
+    var player_priority_probe = ZombieScript.new()
+    player_priority_probe.setup("Zombie", EnemyCatalog.get_enemy_config("Zombie"), 55.0, 9.0, 10.0, false)
+    player_priority_probe.attack_priority = "Player"
+    root.add_child(player_priority_probe)
+    player_priority_probe.global_position = Vector3(100.0, 0.0, 100.0)
+    player_priority_probe._select_target()
+    if player_priority_probe.target != game.player:
+        push_error("Source Player attack priority must select a living player before nearby NPC hostages.")
+        quit(1)
+        return
+    player_priority_probe.queue_free()
+
     var enchanted_target = ZombieScript.new()
     enchanted_target.setup("Zombie", EnemyCatalog.get_enemy_config("Zombie"), 55.0, 9.0, 10.0, false)
     enchanted_target.is_charmed = true
