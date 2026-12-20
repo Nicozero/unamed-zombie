@@ -296,7 +296,7 @@ def _audit_bind_pose_matrices(
         "matrix_convention": "Unity row-major fields; column-vector TRS; bindPose = inverse(jointGlobal) * rendererGlobal",
     }
 
-def build_pilot_report(source_root: Path, mesh_relative: str, renderer_relative: str) -> dict[str, Any]:
+def build_pilot_report(source_root: Path, mesh_relative: str, renderer_relative: str, renderer_component_file_id: str | None = None) -> dict[str, Any]:
     mesh_path = source_root / mesh_relative
     renderer_path = source_root / renderer_relative
     mesh_text = mesh_path.read_text(encoding="utf-8")
@@ -307,8 +307,11 @@ def build_pilot_report(source_root: Path, mesh_relative: str, renderer_relative:
         raise ValueError(f"mesh GUID missing: {mesh_path}.meta")
     guid = guid_match.group(1)
     matches = [r for r in renderers if r["mesh_guid"] == guid]
+    if renderer_component_file_id is not None:
+        matches = [r for r in matches if r["component_file_id"] == str(renderer_component_file_id)]
     if len(matches) != 1:
-        raise ValueError(f"expected one matching renderer in {renderer_relative}, found {len(matches)}")
+        selector = f" for component {renderer_component_file_id}" if renderer_component_file_id is not None else ""
+        raise ValueError(f"expected one matching renderer in {renderer_relative}{selector}, found {len(matches)}")
     renderer = matches[0]
     vertex = _decode_streams(mesh_text)
     skin = _parse_skin(mesh_text, vertex["vertex_count"], renderer["bone_reference_count"])
@@ -355,10 +358,11 @@ def main() -> int:
     parser.add_argument("--source-root", type=Path, required=True)
     parser.add_argument("--mesh", default="Assets/Mesh/Arrows.asset")
     parser.add_argument("--renderer", default="Assets/Resources/prefabs/npc/Res_Home.prefab")
+    parser.add_argument("--renderer-component-id", help="Select an exact SkinnedMeshRenderer component when a prefab contains duplicate mesh references")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     try:
-        report = build_pilot_report(args.source_root, args.mesh, args.renderer)
+        report = build_pilot_report(args.source_root, args.mesh, args.renderer, args.renderer_component_id)
     except (OSError, ValueError, struct.error) as error:
         print(f"skinned mesh pilot validation failed: {error}", file=sys.stderr)
         return 1
