@@ -235,14 +235,14 @@ func _run() -> void:
 	boss.set("_wrestler_rush_stage", 2)
 	boss.set("_wrestler_rush_elapsed", 0.0)
 	target.global_position = Vector3(16.0, 0.0, 0.0)
-	boss.call("_update_wrestler_special", 0.99)
+	boss.call("_update_wrestler_special", 5.99)
 	if int(boss.get("_wrestler_rush_stage")) != 2:
 		push_error("Wrestler Rush charge must remain active until its source one-second timeout.")
 		quit(1)
 		return
 	boss.call("_update_wrestler_special", 0.02)
 	if int(boss.get("_wrestler_rush_stage")) != 0:
-		push_error("Wrestler Rush charge must exit after the source one-second timeout, ignoring unused rushTime config.")
+		push_error("Wrestler Rush charge must exit after its configured six-second timeout.")
 		quit(1)
 		return
 	var elite_boss = ZombieScript.new()
