@@ -122,7 +122,11 @@ def _validate_glb(data: bytes, expected_vertices: int, expected_joints: int) -> 
 def export_mesh(source_root: Path, mesh_relative: str, renderer_relative: str, glb_path: Path, report_path: Path) -> dict[str, Any]:
     report = build_pilot_report(source_root, mesh_relative, renderer_relative)
     if not report["bind_pose_matrix_audit"]["matches_inverse_joint_global_times_mesh_global"]:
-        raise ValueError("source bind poses do not match resolved prefab transform hierarchy")
+        maximum_error = report["bind_pose_matrix_audit"]["max_abs_error"]
+        raise ValueError(
+            "source bind poses do not match resolved prefab transform hierarchy "
+            f"(maximum absolute matrix error: {maximum_error:.9g}; acceptance threshold: 0.0001)"
+        )
 
     mesh_text = (source_root / mesh_relative).read_text(encoding="utf-8")
     prefab_text = (source_root / renderer_relative).read_text(encoding="utf-8")
