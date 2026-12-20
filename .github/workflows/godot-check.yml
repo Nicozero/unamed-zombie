@@ -34,6 +34,9 @@ jobs:
       - name: Test Unity skinned mesh pilot decoder
         run: python3 -m unittest discover -s tests -p 'test_unity_skinned_mesh_pilot.py'
 
+      - name: Test Unity skinned mesh batch audit
+        run: python3 -m unittest discover -s tests -p 'test_unity_skinned_mesh_batch_audit.py'
+
       - name: Test Unity skinned GLB exporter
         run: python3 -m unittest discover -s tests -p 'test_unity_skinned_mesh_export.py'
 
