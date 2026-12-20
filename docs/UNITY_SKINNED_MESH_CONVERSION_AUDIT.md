@@ -203,3 +203,8 @@ A key source-data finding is that 208 clips have keys or events extending beyond
 ## Verification status
 
 The earlier Godot 4.7.2 headless workflow passed for the initial Arrows, Cowboy H01 and Cowboy trap pilot imports, and the full gameplay regression suite passed. The latest 39-item batch and Arrows02 animated GLB were generated afterward; their complete Godot import and animation playback checks are pending in the next CI run. Visual rest-pose and deformation review is still outstanding.
+
+
+### Godot 4.7.2 import verification update
+
+The latest complete Godot 4.7.2 headless workflow passed after the 39-item batch export and Arrows02 animation conversion. It imported all 50 GLBs under `assets/unity_import/meshes/skinned/`, ran the batch-manifest scene checks, verified the Arrows02 animated scene exposes the expected 12 animation tracks, and passed the gameplay-scene smoke test. This establishes import/structure compatibility for the generated files. It does not establish visual rest-pose fidelity, skin deformation quality, or runtime Unity animation-event parity; those remain explicit follow-up checks.
