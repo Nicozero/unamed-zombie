@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://assets/unity_import/meshes/skinned/NPCSwat_H01_Combined.gd" id="1_swat_h01"]
+
+[node name="NPCSwat_H01_Combined" type="Node3D"]
+script = ExtResource("1_swat_h01")
