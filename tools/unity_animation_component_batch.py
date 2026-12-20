@@ -29,6 +29,56 @@ def _slug(value: str) -> str:
     return slug or "unnamed"
 
 
+def validate_batch_inputs(source_root: Path, inventory_path: Path) -> dict[str, Any]:
+    """Check every selected prefab and unique clip path before an expensive batch run."""
+    source_root = source_root.expanduser().resolve()
+    inventory = json.loads(inventory_path.read_text(encoding="utf-8"))
+    selected = [
+        component for component in inventory.get("components", [])
+        if any(
+            item.get("role") == "available_clip" and item.get("source")
+            for item in component.get("clip_references", [])
+        )
+    ]
+    errors: list[str] = []
+    checked_prefabs: set[str] = set()
+    checked_clips: set[str] = set()
+
+    def check_source_path(raw_path: str, kind: str) -> None:
+        candidate = (source_root / raw_path).resolve()
+        try:
+            candidate.relative_to(source_root)
+        except ValueError:
+            errors.append(f"{kind} path escapes source root: {raw_path}")
+            return
+        if not candidate.is_file():
+            errors.append(f"missing {kind}: {raw_path}")
+
+    for component in selected:
+        source_asset = str(component.get("source_asset") or "")
+        if not source_asset:
+            errors.append("selected component has no source_asset")
+        elif source_asset not in checked_prefabs:
+            checked_prefabs.add(source_asset)
+            check_source_path(source_asset, "prefab/scene")
+
+        for item in component.get("clip_references", []):
+            if item.get("role") != "available_clip" or not item.get("source"):
+                continue
+            clip_source = str(item["source"])
+            if clip_source not in checked_clips:
+                checked_clips.add(clip_source)
+                check_source_path(clip_source, "animation clip")
+
+    return {
+        "components_selected": len(selected),
+        "source_assets_checked": len(checked_prefabs),
+        "unique_clips_checked": len(checked_clips),
+        "errors": errors,
+        "valid": not errors and bool(selected),
+    }
+
+
 def _component_root_id(prefab_text: str, game_object_id: str) -> str:
     _, _, game_object_to_transform = _transform_matrices(prefab_text)
     transform_id = game_object_to_transform.get(str(game_object_id))
@@ -243,7 +293,21 @@ def main() -> int:
     parser.add_argument("--inventory", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--manifest", type=Path, required=True)
+    parser.add_argument(
+        "--preflight-only", action="store_true",
+        help="Validate all selected source prefabs and unique clip files without exporting",
+    )
     args = parser.parse_args()
+    if args.preflight_only:
+        report = validate_batch_inputs(args.source_root, args.inventory)
+        print(
+            f"Preflight: {report['components_selected']} components, "
+            f"{report['source_assets_checked']} source assets, "
+            f"{report['unique_clips_checked']} unique clips."
+        )
+        for error in report["errors"]:
+            print(f"PRECHECK FAILED: {error}")
+        return 0 if report["valid"] else 1
     result = convert_all_components(args.source_root, args.inventory, args.output_dir, args.manifest)
     return _batch_exit_code(result)
 
