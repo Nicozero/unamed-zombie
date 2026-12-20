@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
 from unity_skinned_mesh_export import (
-    _basis_convert, _column_major, _glb_document, _is_ancestor_or_self, _normalize_color_channel, _transform_parent_map, _validate_glb,
+    _basis_convert, _column_major, _glb_document, _is_ancestor_or_self, _matrix_to_trs, _normalize_color_channel, _transform_parent_map, _validate_glb,
 )
 
 
@@ -52,6 +52,31 @@ Transform:
         self.assertEqual(converted[1][3], 3.0)
         self.assertEqual(converted[2][3], -4.0)
         self.assertEqual(converted[2][2], 1.0)
+
+    def test_decomposes_animation_joint_matrix_into_trs(self):
+        matrix = [
+            [0.0, -3.0, 0.0, 2.0],
+            [2.0, 0.0, 0.0, 3.0],
+            [0.0, 0.0, 4.0, 4.0],
+            [0.0, 0.0, 0.0, 1.0],
+        ]
+        translation, rotation, scale = _matrix_to_trs(matrix)
+        self.assertEqual(translation, [2.0, 3.0, 4.0])
+        self.assertAlmostEqual(rotation[0], 0.0, places=6)
+        self.assertAlmostEqual(rotation[1], 0.0, places=6)
+        self.assertAlmostEqual(rotation[2], 2 ** -0.5, places=6)
+        self.assertAlmostEqual(rotation[3], 2 ** -0.5, places=6)
+        self.assertEqual(scale, [2.0, 3.0, 4.0])
+
+    def test_rejects_sheared_animation_joint_matrix(self):
+        matrix = [
+            [1.0, 0.5, 0.0, 0.0],
+            [0.0, 1.0, 0.0, 0.0],
+            [0.0, 0.0, 1.0, 0.0],
+            [0.0, 0.0, 0.0, 1.0],
+        ]
+        with self.assertRaisesRegex(ValueError, "contains shear"):
+            _matrix_to_trs(matrix)
 
     def test_serializes_matrix_in_glb_column_major_order(self):
         matrix = [[float(row * 4 + column) for column in range(4)] for row in range(4)]
