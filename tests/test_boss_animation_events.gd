@@ -59,6 +59,7 @@ func _run() -> void:
 	var fatcook := ZombieScript.new()
 	fatcook.setup("FatCook", EnemyCatalog.get_enemy_config("FatCook"), 100.0, 1.0, 1.0, true)
 	fatcook.set("_boss_phase_triggered", true)
+	fatcook.set("_fatcook_half_hp_completed", true)
 	fatcook.set("_boss_summon_cooldown", 0.0)
 	var fatcook_target := Node3D.new()
 	fatcook_target.position = Vector3(11.5, 0.0, 0.0)
@@ -105,14 +106,15 @@ func _run() -> void:
 		quit(1)
 		return
 	var fatcook_elite := ZombieScript.new()
-	fatcook_elite.setup("FatCook_E", {}, 100.0, 1.0, 1.0, true)
+	fatcook_elite.setup("FatCook_E", EnemyCatalog.get_enemy_config("FatCook_E"), 100.0, 1.0, 1.0, true)
 	fatcook_elite.set("_boss_phase_triggered", true)
+	fatcook_elite.set("_fatcook_half_hp_completed", true)
 	fatcook_elite.set("_boss_summon_cooldown", 0.0)
 	var fatcook_elite_events: Array = []
 	fatcook_elite.summon_minions_requested.connect(func(kind: String, count: int, origin: Vector3) -> void:
 		fatcook_elite_events.append({"kind": kind, "count": count})
 	)
-	fatcook_elite.call("_update_boss_animation_events", 0.7667, 6.0)
+	fatcook_elite.call("_update_boss_animation_events", 0.7667, 16.0)
 	if fatcook_elite_events.size() != 1 or fatcook_elite_events[0].kind != "BoomerTimer_E" or fatcook_elite_events[0].count != 12:
 		push_error("Elite FatCook did not spawn twelve elite Boomer minions at the summon event.")
 		quit(1)
