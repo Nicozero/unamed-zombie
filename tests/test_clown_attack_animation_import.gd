@@ -29,12 +29,12 @@ func _run() -> void:
             animation = player.get_animation(animation_name)
             break
     assert(animation != null, "Imported AnimationPlayer is missing Attack01")
-    assert(animation.track_get_count() == EXPECTED_TRACKS,
+    assert(animation.get_track_count() == EXPECTED_TRACKS,
         "Attack01 must import all 26 rotation, position and scale curves")
     assert(is_equal_approx(animation.length, EXPECTED_DURATION),
         "Attack01 must retain the observed 1.8-second source duration")
 
-    for track_index in animation.track_get_count():
+    for track_index in animation.get_track_count():
         assert(animation.track_get_key_count(track_index) == EXPECTED_KEYS_PER_TRACK,
             "Attack01 track " + str(track_index) + " lost source keyframes")
         assert(str(animation.track_get_path(track_index)).contains("Bip01"),
