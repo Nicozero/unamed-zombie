@@ -82,6 +82,7 @@ static func _load_enemy_configs() -> void:
 					"attack_range": _number(parser, "attackRange", 1.5),
 					"move_speed": _number(parser, "walkSpeed", 2.8),
 					"attack_frequency": _number(parser, "attackFrequency", 1.5),
+					"attack_priority": parser.get_named_attribute_value_safe("priority"),
 					"mission_weight": _number(parser, "missionWeight", 1.0),
 					"hp_ratio": _number(parser, "hpRatio", 1.0),
 					"damage_ratio": _number(parser, "damRatio", 1.0),
