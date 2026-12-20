@@ -59,10 +59,10 @@ func explode_at(position: Vector3) -> void:
 	for enemy in get_tree().get_nodes_in_group("zombies"):
 		if not is_instance_valid(enemy) or not enemy.has_method("take_damage"):
 			continue
-		var distance := enemy.global_position.distance_to(position)
+		var distance: float = enemy.global_position.distance_to(position)
 		if distance > blast_radius:
 			continue
-		var falloff := 1.0 - (distance / blast_radius) * 0.65
+		var falloff: float = 1.0 - (distance / blast_radius) * 0.65
 		enemy.take_damage(damage * maxf(0.35, falloff))
 		hit_any = true
 	if hit_any and is_instance_valid(source_player) and source_player.has_method("add_combo_value"):
