@@ -6,6 +6,8 @@ on:
     paths:
       - tools/unity_mesh_to_gltf.py
       - tests/test_unity_mesh_converter.py
+      - tools/unity_skinned_mesh_inventory.py
+      - tests/test_unity_skinned_mesh_inventory.py
       - .github/workflows/import-unity-meshes.yml
   workflow_dispatch:
 
@@ -30,7 +32,10 @@ jobs:
       - name: Convert supported static Unity meshes to GLB
         run: python3 tools/unity_mesh_to_gltf.py --source-root unity-source --output-dir assets/unity_import/meshes
 
-      - name: Commit converted GLB assets
+      - name: Inventory Unity skinned meshes and renderer links
+        run: python3 tools/unity_skinned_mesh_inventory.py --source-root unity-source --output assets/unity_import/meshes/skinned_mesh_inventory.json
+
+      - name: Commit converted GLB assets and skin inventory
         shell: bash
         run: |
           set -euo pipefail
@@ -38,7 +43,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets/unity_import/meshes
           if git diff --cached --quiet; then
-            echo "No new static Unity mesh assets to import."
+            echo "No new mesh conversion or inventory changes."
             exit 0
           fi
           git commit -m "Convert Unity static meshes to GLB"
