@@ -19,7 +19,7 @@ This tracker is the status record for the port. A feature is not marked **verifi
 | Static mesh conversion | 1,005 of 1,302 source mesh assets converted to GLB; 49 legacy index-format omissions were recovered; 30 remaining skipped records have empty geometry data | **Verified conversion batch** |
 | Skinned mesh inventory | 267 meshes inventoried; all 267 skin-record counts match vertex counts; 248 have renderer references in scanned prefabs/scenes, 19 have no discovered reference; 559 renderer references recorded | **Verified inventory** |
 | Skinned GLB pilot | Arrows (66 vertices/4 joints) and Cowboy H01 (144 vertices/2 joints) exported; bind-pose hierarchy errors below 0.000001 | **Exporter structural validation passed; Godot import test pending** |
-| Cowboy full-body skin | 256 vertices/19 joints; first prefab instance has maximum bind-pose mismatch 0.000796, above the 0.0001 acceptance threshold. A second prefab instance is being audited before classifying it as a source mismatch. | **In progress / blocked pending alternate-instance audit** |
+| Cowboy full-body skin | 256 vertices/19 joints; first prefab instance has maximum bind-pose mismatch 0.000796, above the 0.0001 acceptance threshold. A second prefab instance is being audited before classifying it as a source mismatch. | **Blocked pending bind-pose provenance/override investigation** |
 | Animations | Source contains 395 animation clips; original animation conversion/reconstruction is not complete | **Not complete** |
 | Visual assets | Original character models, source map meshes, materials/textures and effects are not yet comprehensively converted; procedural placeholders remain | **Not complete** |
 | Audio | Source includes 233 WAV and 7 MP3 files; target currently has imported audio files, but complete source-to-runtime audio mapping is not verified | **Partial** |
@@ -49,7 +49,7 @@ The exporter currently converts vertex streams, normals, tangents, UV channels, 
 
 ## Next work, in dependency order
 
-1. Complete the alternate `Cowboy_2_0.prefab` bind-pose audit and compare its transforms with `Cowboy_2.prefab`. Do not relax the tolerance to hide a mismatch.
+1. Investigate why both Cowboy prefab instances produce the same 0.000796 bind-pose discrepancy for a subset of the 19 joints. Inspect prefab overrides and source mesh bind-pose provenance; do not relax the tolerance to hide a mismatch.
 2. Run the Godot 4.7.2 import checks for both generated GLBs. Confirm imported Skeleton3D, joint names, MeshInstance3D, Skin and surfaces. Then add a controlled deformation/rest-pose check.
 3. Inspect the generated meshes in Godot for winding, normals, tangents, UV orientation, scale and skeleton alignment. Structural GLB validity alone is insufficient.
 4. Expand exporter tests and source-format coverage before enabling conversion of more skinned meshes. Preserve source renderer joint order and actual Transform hierarchy; reject unresolved or inconsistent bind poses.
