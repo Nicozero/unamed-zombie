@@ -10,7 +10,7 @@ var is_dead := false
 var _last_steering_direction := Vector3.ZERO
 var _follow_target: Node3D
 const STOP_DISTANCE_SQUARED := 2.0
-const OBSTACLE_PROBE_DISTANCE := 0.9
+const OBSTACLE_PROBE_DISTANCE := 2.1
 const STEERING_ANGLES := [0.0, 0.523599, -0.523599, 1.047198, -1.047198, 1.570796, -1.570796, 2.094395, -2.094395, 3.141593]
 
 func _ready() -> void:
