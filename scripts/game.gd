@@ -575,7 +575,8 @@ func _process_resource_wave_spawning(delta: float) -> void:
 	if resource_spawn_timer > 0.0:
 		return
 	if resource_spawn_phase == "initial_wait" or resource_spawn_phase == "wave_wait":
-		var wave_data := NpcResourceWaveCatalog.get_random_wave_for_day(side_quest_level)
+		var wave_data: Dictionary = resource_mission.get("selected_wave") if resource_spawn_phase == "initial_wait" else NpcResourceWaveCatalog.get_random_wave_for_day(side_quest_level)
+		resource_mission.set("selected_wave", wave_data)
 		resource_spawn_entries = wave_data.get("spawn_info_list", [])
 		resource_spawn_entry_index = 0
 		resource_spawn_remaining = 0
