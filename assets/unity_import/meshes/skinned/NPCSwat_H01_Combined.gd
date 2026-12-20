@@ -1,7 +1,12 @@
 extends Node3D
-## Assembles the original NPCSwat H01 skinned parts onto one shared Skeleton3D.
-## The H02 one-bone accessory remains a child of the animated Bip01 Head bone.
+## Combines the original NPCSwat H01 meshes and drives them from the source
+## 42-node Unity transform rig. The H02 accessory remains attached to Bip01 Head.
 
+signal animation_finished(animation_name: StringName)
+
+const RIG_SCENE: PackedScene = preload(
+    "res://assets/unity_import/animations/NPCSwat/NPCSwat_Carry01.glb"
+)
 const BODY_SCENE: PackedScene = preload(
     "res://assets/unity_import/meshes/skinned/Swat_H01_Body.glb"
 )
@@ -16,28 +21,195 @@ const H01_MATERIAL: StandardMaterial3D = preload(
 const H02_SCENE: PackedScene = preload(
     "res://assets/unity_import/meshes/skinned/Swat_H02_NPC_Accessory.tscn"
 )
+const ANIMATION_MANIFEST := "res://assets/unity_import/animations/npc_swat_animation_batch_manifest.json"
+
+var _rig_root: Node3D
+var _animation_player: AnimationPlayer
+var _main_skeleton: Skeleton3D
+var _bone_nodes: Array[Node3D] = []
+var _ready_success := false
 
 
 func _ready() -> void:
-    var body_root := BODY_SCENE.instantiate()
-    body_root.name = "NPCSwat_H01_Body"
-    add_child(body_root)
+    _ready_success = _build_visual()
+    if not _ready_success:
+        set_process(false)
 
-    var main_skeleton := _find_skeleton(body_root)
-    if main_skeleton == null:
-        push_error("NPCSwat H01 body GLB did not import a Skeleton3D")
-        return
+
+func _process(delta: float) -> void:
+    if _ready_success:
+        advance_animation(delta)
+
+
+func _build_visual() -> bool:
+    _rig_root = RIG_SCENE.instantiate() as Node3D
+    if _rig_root == null:
+        push_error("NPCSwat Carry01 animation scene must import as Node3D.")
+        return false
+    _rig_root.name = "NPCSwatAnimationRig"
+    add_child(_rig_root)
+
+    var animation_root := _rig_root.find_child("Bip01_AnimationRoot", true, false) as Node3D
+    if animation_root == null:
+        push_error("NPCSwat animation rig is missing Bip01_AnimationRoot.")
+        return false
+
+    var body_root := BODY_SCENE.instantiate() as Node3D
+    if body_root == null:
+        push_error("NPCSwat H01 body GLB must import as Node3D.")
+        return false
+    body_root.name = "NPCSwat_H01_Body"
+    animation_root.add_child(body_root)
+
+    _main_skeleton = _find_skeleton(body_root)
+    if _main_skeleton == null:
+        push_error("NPCSwat H01 body GLB did not import a Skeleton3D.")
+        return false
+    if _main_skeleton.find_bone("Bip01 Head") < 0:
+        push_error("NPCSwat H01 skeleton is missing Bip01 Head.")
+        return false
 
     _apply_material(body_root, H01_MATERIAL)
     for part_scene in H01_PART_SCENES:
-        if not _attach_skinned_part(part_scene, body_root, main_skeleton):
-            return
+        if not _attach_skinned_part(part_scene, body_root, _main_skeleton):
+            return false
 
     var head_attachment := BoneAttachment3D.new()
     head_attachment.name = "H02_Head_Attachment"
     head_attachment.bone_name = "Bip01 Head"
-    main_skeleton.add_child(head_attachment)
+    _main_skeleton.add_child(head_attachment)
     head_attachment.add_child(H02_SCENE.instantiate())
+
+    _bone_nodes = _build_bone_map(_main_skeleton, _rig_root)
+    var mapped_bones := 0
+    for bone_node in _bone_nodes:
+        if bone_node != null:
+            mapped_bones += 1
+    if mapped_bones < 38:
+        push_error("NPCSwat animation rig mapped only " + str(mapped_bones) +
+            " of the expected source skeleton transforms.")
+        return false
+
+    _animation_player = _rig_root.find_child("AnimationPlayer", true, false) as AnimationPlayer
+    if _animation_player == null:
+        push_error("NPCSwat Carry01 scene has no AnimationPlayer.")
+        return false
+    if not _build_animation_library():
+        return false
+
+    _animation_player.root_node = NodePath("..")
+    _animation_player.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
+    _animation_player.callback_mode_method = AnimationMixer.ANIMATION_CALLBACK_MODE_METHOD_IMMEDIATE
+    _animation_player.animation_finished.connect(_on_animation_player_finished)
+    _animation_player.clear_caches()
+    _sync_skeleton()
+    return true
+
+
+func _build_animation_library() -> bool:
+    var source_library := _animation_player.get_animation_library("")
+    if source_library == null or not source_library.has_animation("Carry01"):
+        push_error("NPCSwat Carry01 GLB must provide the default animation library.")
+        return false
+    var library := source_library.duplicate(true) as AnimationLibrary
+    if library == null:
+        push_error("Could not duplicate NPCSwat AnimationLibrary.")
+        return false
+    _animation_player.remove_animation_library("")
+    _animation_player.add_animation_library("", library)
+
+    if not FileAccess.file_exists(ANIMATION_MANIFEST):
+        push_error("Missing NPCSwat animation batch manifest.")
+        return false
+    var manifest_variant = JSON.parse_string(FileAccess.get_file_as_string(ANIMATION_MANIFEST))
+    if not manifest_variant is Dictionary:
+        push_error("NPCSwat animation batch manifest must be a JSON object.")
+        return false
+    var exports: Array = manifest_variant.get("exports", [])
+    if exports.size() != 11:
+        push_error("Expected 11 converted NPCSwat animation clips, found " + str(exports.size()))
+        return false
+
+    for entry in exports:
+        var clip_name := str(entry.get("name", ""))
+        if clip_name == "Carry01":
+            continue
+        var scene_path := "res://" + str(entry.get("output", ""))
+        var packed := load(scene_path) as PackedScene
+        if packed == null:
+            push_error("Could not load converted NPCSwat clip: " + scene_path)
+            return false
+        var clip_instance := packed.instantiate()
+        var clip_player := clip_instance.find_child("AnimationPlayer", true, false) as AnimationPlayer
+        if clip_player == null:
+            clip_instance.free()
+            push_error("Converted NPCSwat clip has no AnimationPlayer: " + clip_name)
+            return false
+        var source_animation := clip_player.get_animation(clip_name)
+        if source_animation == null:
+            clip_instance.free()
+            push_error("Converted NPCSwat clip is missing animation: " + clip_name)
+            return false
+        var animation := source_animation.duplicate(true) as Animation
+        clip_instance.free()
+        if animation == null:
+            push_error("Could not duplicate NPCSwat animation: " + clip_name)
+            return false
+        var add_error := library.add_animation(clip_name, animation)
+        if add_error != OK:
+            push_error("Could not register NPCSwat animation " + clip_name + ": " + str(add_error))
+            return false
+
+    _animation_player.clear_caches()
+    return true
+
+
+func _build_bone_map(skeleton: Skeleton3D, rig: Node3D) -> Array[Node3D]:
+    var name_counts: Dictionary = {}
+    for bone_index in skeleton.get_bone_count():
+        var bone_name := String(skeleton.get_bone_name(bone_index))
+        name_counts[bone_name] = int(name_counts.get(bone_name, 0)) + 1
+
+    var nodes: Array[Node3D] = []
+    for bone_index in skeleton.get_bone_count():
+        var bone_name := String(skeleton.get_bone_name(bone_index))
+        if int(name_counts.get(bone_name, 0)) != 1:
+            nodes.append(null)
+            continue
+        nodes.append(rig.find_child(bone_name, true, false) as Node3D)
+    return nodes
+
+
+func play_animation(animation_name: StringName, custom_blend: float = 0.12,
+        custom_speed: float = 1.0, from_end: bool = false) -> bool:
+    if _animation_player == null or not _animation_player.has_animation(animation_name):
+        return false
+    _animation_player.play(animation_name, custom_blend, custom_speed, from_end)
+    _animation_player.advance(0.0)
+    _sync_skeleton()
+    return true
+
+
+func advance_animation(delta: float) -> void:
+    if _animation_player == null:
+        return
+    _animation_player.advance(delta)
+    _sync_skeleton()
+
+
+func _sync_skeleton() -> void:
+    if _main_skeleton == null or _bone_nodes.size() != _main_skeleton.get_bone_count():
+        return
+    for bone_index in _main_skeleton.get_bone_count():
+        var rig_node := _bone_nodes[bone_index]
+        if rig_node == null:
+            continue
+        var rest := _main_skeleton.get_bone_rest(bone_index)
+        _main_skeleton.set_bone_pose(bone_index, rest.affine_inverse() * rig_node.transform)
+
+
+func _on_animation_player_finished(animation_name: StringName) -> void:
+    animation_finished.emit(animation_name)
 
 
 func _attach_skinned_part(
@@ -51,13 +223,13 @@ func _attach_skinned_part(
     _collect_meshes(part_root, meshes)
 
     if source_skeleton == null or meshes.size() != 1:
-        push_error("NPCSwat skinned part must contain one source Skeleton3D and one MeshInstance3D")
+        push_error("NPCSwat skinned part must contain one source Skeleton3D and one MeshInstance3D.")
         part_root.free()
         return false
 
     var mesh := meshes[0]
     if mesh.skin == null:
-        push_error("NPCSwat skinned part has no Skin resource")
+        push_error("NPCSwat skinned part has no Skin resource.")
         part_root.free()
         return false
 
