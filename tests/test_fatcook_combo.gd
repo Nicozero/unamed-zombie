@@ -22,6 +22,7 @@ func _run() -> void:
 	root.add_child(target)
 	target.global_position = Vector3(8.0, 0.0, 0.0)
 	boss.target = target
+	boss.set("_fatcook_combo_cooldown", 0.0)
 
 	if not boss.call("_update_fatcook_combo", 0.01, 8.0) or int(boss.get("_fatcook_combo_stage")) != 1:
 		push_error("FatCook must enter combo focus inside comboViewRange and outside melee range.")
@@ -83,6 +84,7 @@ func _run() -> void:
 		push_error("FatCook half-health phase did not complete after its one-second animation.")
 		quit(1)
 		return
+	phase_boss.set("_boss_summon_cooldown", 0.0)
 	if not phase_boss.call("_update_boss_animation_events", 0.01, 11.0) or not bool(phase_boss.get("_boss_summon_animation_active")):
 		push_error("FatCook must begin its summon state in the source miantuan range after half-health.")
 		quit(1)
