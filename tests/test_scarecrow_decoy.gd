@@ -19,6 +19,15 @@ class DummyEnemy:
 		health = maxf(0.0, health - amount)
 		is_dead = health <= 0.0
 
+class DamageTrigger:
+	extends Node
+	signal finished
+	var target_decoy: Node
+	func _physics_process(_delta: float) -> void:
+		set_physics_process(false)
+		target_decoy.call("take_damage", 100.0)
+		finished.emit()
+
 func _initialize() -> void:
 	call_deferred("_run")
 
@@ -50,8 +59,11 @@ func _run() -> void:
 		push_error("Scarecrow birth must establish a persistent taunt target.")
 		quit(1)
 		return
-	print("Scarecrow test: applying lethal damage")
-	decoy.take_damage(100.0)
+	print("Scarecrow test: applying lethal damage in physics callback")
+	var trigger := DamageTrigger.new()
+	trigger.target_decoy = decoy
+	root.add_child(trigger)
+	await trigger.finished
 	print("Scarecrow test: checking death burst")
 	if not is_equal_approx(enemy.health, 70.0):
 		push_error("Scarecrow destruction must apply its configured 5-unit death burst.")
