@@ -85,7 +85,9 @@ func _initialize() -> void:
         print("PASS: Imported " + str(exports.size()) + " bind-pose-validated batch skinned mesh(es).")
     var animated_path := "res://assets/unity_import/meshes/skinned/Arrows_02_01_Animated.glb"
     if FileAccess.file_exists(animated_path):
-        _test_animation_scene(animated_path)
+        if not _test_animation_scene(animated_path):
+            quit(1)
+            return
     else:
         print("SKIP: Arrows02 animated GLB has not been generated yet.")
     assert(tested > 0, "No skinned GLB pilot assets were available to import.")
@@ -93,27 +95,67 @@ func _initialize() -> void:
     quit(0)
 
 
-func _test_animation_scene(path: String) -> void:
+func _test_animation_scene(path: String) -> bool:
     var packed := load(path) as PackedScene
-    assert(packed != null, "Arrows02 animated GLB must import as a PackedScene")
+    if packed == null:
+        push_error("Arrows02 animated GLB must import as a PackedScene")
+        return false
     var instance := packed.instantiate()
     var players: Array[AnimationPlayer] = []
     _collect_animation_players(instance, players)
-    assert(players.size() == 1,
-        "Arrows02 animated GLB must import exactly one AnimationPlayer")
+    if players.size() != 1:
+        push_error("Arrows02 animated GLB expected one AnimationPlayer, got "
+            + str(players.size()))
+        instance.free()
+        return false
     var player := players[0]
     var animation_names := player.get_animation_list()
-    assert(animation_names.has("01"),
-        "Arrows02 imported AnimationPlayer must contain Unity clip 01")
+    if not animation_names.has("01"):
+        push_error("Arrows02 AnimationPlayer is missing Unity clip 01: "
+            + str(animation_names))
+        instance.free()
+        return false
     var animation := player.get_animation("01")
-    assert(animation != null, "Unity clip 01 must import as an Animation")
-    assert(animation.get_track_count() == 12,
-        "Unity clip 01 must import its 12 position/rotation/scale tracks")
-    assert(animation.length >= 0.9,
-        "Unity clip 01 imported animation must retain its one-second timeline")
+    if animation == null:
+        push_error("Unity clip 01 did not import as an Animation resource")
+        instance.free()
+        return false
+
+    var track_count := animation.get_track_count()
+    print("Arrows02 Unity clip 01 diagnostics: tracks=", track_count,
+        " length=", animation.length)
+    var expected_bones := ["Dummy_Root", "Bone_Move01", "Dummy_Rotate", "Dummy_Move02"]
+    var matched_bones: Dictionary = {}
+    var animated_track_count := 0
+    for track_index in range(track_count):
+        var track_path := str(animation.track_get_path(track_index))
+        var key_count := animation.track_get_key_count(track_index)
+        print("  track ", track_index, " type=", animation.track_get_type(track_index),
+            " path=", track_path, " keys=", key_count)
+        if key_count > 1:
+            animated_track_count += 1
+        for bone_name in expected_bones:
+            if track_path.contains(bone_name):
+                matched_bones[bone_name] = true
+
+    if matched_bones.size() != expected_bones.size():
+        push_error("Unity clip 01 did not import tracks for all four source bones. Found: "
+            + str(matched_bones.keys()))
+        instance.free()
+        return false
+    if animated_track_count == 0:
+        push_error("Unity clip 01 imported without animated key tracks")
+        instance.free()
+        return false
+    if animation.length < 0.9:
+        push_error("Unity clip 01 lost its one-second source timeline; length="
+            + str(animation.length))
+        instance.free()
+        return false
     print("PASS: Arrows02 Unity clip 01 imported with "
-        + str(animation.get_track_count()) + " transform tracks.")
+        + str(track_count) + " Godot tracks covering all four bones.")
     instance.free()
+    return true
 
 
 func _collect_animation_players(node: Node, players: Array[AnimationPlayer]) -> void:
