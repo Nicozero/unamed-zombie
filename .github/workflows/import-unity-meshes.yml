@@ -109,6 +109,9 @@ jobs:
       - name: Audit Cowboy avatar skinned mesh pilot
         run: python3 tools/unity_skinned_mesh_pilot.py --source-root unity-source --mesh Assets/Mesh/Avatar_Cowboy_H_01.asset --renderer Assets/PrefabInstance/Cowboy_2.prefab --output assets/unity_import/meshes/cowboy_h01_skinned_pilot.json
 
+      - name: Export Swat H02 with the original Unity pose and bind matrices
+        run: python3 tools/unity_skinned_mesh_export.py --source-root unity-source --mesh Assets/Mesh/Avatar_Swat_H_02_0.asset --renderer Assets/PrefabInstance/NPCSwat.prefab --renderer-component-id 137766349308368116 --animation-compatible-root --preserve-source-pose --output assets/unity_import/meshes/skinned/Swat_H02_NPC.glb --report assets/unity_import/meshes/swat_h02_npc_skinned_pilot.json
+
       - name: Export Cowboy two-joint skinned mesh pilot
         run: python3 tools/unity_skinned_mesh_export.py --source-root unity-source --mesh Assets/Mesh/Avatar_Cowboy_H_01.asset --renderer Assets/PrefabInstance/Cowboy_2.prefab --output assets/unity_import/meshes/skinned/Cowboy_H01.glb --report assets/unity_import/meshes/cowboy_h01_skinned_pilot.json
 
