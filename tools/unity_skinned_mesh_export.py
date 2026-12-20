@@ -120,6 +120,64 @@ def _is_ancestor_or_self(candidate: str, transform_id: str, parents: dict[str, s
     return False
 
 
+def _build_animation_transform_nodes(
+    root_transform_id: str,
+    joint_ids: list[str],
+    parents: dict[str, str | None],
+    globals_by_id: dict[str, list[list[float]]],
+    names_by_id: dict[str, str],
+    node_start: int = 2,
+) -> tuple[list[dict[str, Any]], dict[str, int], list[int]]:
+    """Build the complete source Transform ancestry needed by a skinned renderer."""
+    required: set[str] = set()
+    for joint_id in joint_ids:
+        current: str | None = joint_id
+        visited: set[str] = set()
+        while current != root_transform_id:
+            if current is None or current not in parents:
+                raise ValueError(
+                    f"animation root {root_transform_id} is not an ancestor of joint {joint_id}"
+                )
+            if current in visited:
+                raise ValueError(f"Transform parent cycle at {current}")
+            visited.add(current)
+            required.add(current)
+            current = parents[current]
+
+    ordered = [transform_id for transform_id in parents if transform_id in required]
+    node_index = {
+        transform_id: node_start + index
+        for index, transform_id in enumerate(ordered)
+    }
+    nodes: list[dict[str, Any]] = []
+    for transform_id in ordered:
+        parent_id = parents[transform_id]
+        if parent_id is None:
+            raise ValueError(f"Transform {transform_id} unexpectedly has no parent")
+        parent_global = globals_by_id[parent_id]
+        local = _matrix_multiply(_matrix_inverse(parent_global), globals_by_id[transform_id])
+        translation, rotation, scale = _matrix_to_trs(_basis_convert(local))
+        node: dict[str, Any] = {
+            "name": names_by_id.get(transform_id) or f"Transform_{transform_id}",
+            "translation": translation,
+            "rotation": rotation,
+            "scale": scale,
+            "extras": {"unityTransformFileID": transform_id},
+        }
+        children = [
+            child_id for child_id in ordered if parents[child_id] == transform_id
+        ]
+        if children:
+            node["children"] = [node_index[child_id] for child_id in children]
+        nodes.append(node)
+
+    top_level = [
+        node_index[transform_id] for transform_id in ordered
+        if parents[transform_id] == root_transform_id
+    ]
+    return nodes, node_index, top_level
+
+
 def _normalize_color_channel(values: list[list[float]], format_code: int) -> list[tuple[float, ...]]:
     """Convert Unity vertex color data to glTF floating-point COLOR_0 values."""
     if format_code not in (0, 1, 2, 3, 4, 5):
@@ -268,6 +326,7 @@ def export_mesh(
     bind_pose_tolerance: float = 1e-4,
     max_rest_pose_displacement: float = 1e-4,
     preserve_source_pose: bool = False,
+    animation_root_transform_id: str | None = None,
 ) -> dict[str, Any]:
     report = build_pilot_report(
         source_root, mesh_relative, renderer_relative, renderer_component_file_id,
@@ -395,7 +454,8 @@ def export_mesh(
     renderer_game_object = re.search(r"m_GameObject:\s*\{fileID:\s*(-?\d+)", renderer_block)
     if not renderer_game_object:
         raise ValueError("renderer component has no GameObject")
-    globals_by_id, _names_by_id, game_object_to_transform = _transform_matrices(prefab_text)
+    globals_by_id, names_by_id, game_object_to_transform = _transform_matrices(prefab_text)
+    parents_by_id = _transform_parent_map(prefab_text)
     renderer_transform_id = game_object_to_transform.get(renderer_game_object.group(1))
     if renderer_transform_id not in globals_by_id:
         raise ValueError("renderer Transform cannot be resolved")
@@ -410,8 +470,22 @@ def export_mesh(
     root_joints = [item for item in hierarchy if item["parent_transform_file_id"] not in joint_set]
     if not root_joints:
         raise ValueError("renderer bone hierarchy has no root joints")
+    if animation_root_transform_id and not animation_compatible_root:
+        raise ValueError("--animation-root-transform-id requires --animation-compatible-root")
+
     identity = [[1.0 if row == column else 0.0 for column in range(4)] for row in range(4)]
-    root_parent_id = root_joints[0]["parent_transform_file_id"]
+    full_animation_hierarchy = animation_root_transform_id is not None
+    root_parent_id = animation_root_transform_id or root_joints[0]["parent_transform_file_id"]
+    if full_animation_hierarchy:
+        if root_parent_id not in globals_by_id:
+            raise ValueError(f"animation root Transform {root_parent_id} cannot be resolved")
+        if not _is_ancestor_or_self(root_parent_id, renderer_transform_id, parents_by_id):
+            raise ValueError("animation root Transform is not an ancestor of the renderer")
+        for joint_id in joint_ids:
+            if not _is_ancestor_or_self(root_parent_id, joint_id, parents_by_id):
+                raise ValueError(
+                    f"animation root Transform is not an ancestor of joint {joint_id}"
+                )
     root_parent_global = (
         globals_by_id[root_parent_id]
         if animation_compatible_root and root_parent_id in globals_by_id
@@ -424,43 +498,70 @@ def export_mesh(
 
     root_node = 0
     mesh_node = 1
-    joint_node_by_id = {joint_id: 2 + index for index, joint_id in enumerate(joint_ids)}
-    root_node_record: dict[str, Any] = {
-        "name": f"{Path(mesh_relative).stem}_AnimationRoot" if animation_compatible_root
-                else f"{Path(mesh_relative).stem}_RendererRoot",
-        "children": [mesh_node] + [
+    if full_animation_hierarchy:
+        animation_nodes, transform_node_by_id, top_level_nodes = _build_animation_transform_nodes(
+            root_parent_id, joint_ids, parents_by_id, globals_by_id, names_by_id,
+        )
+        joint_node_by_id = transform_node_by_id
+        root_name = names_by_id.get(root_parent_id) or Path(mesh_relative).stem
+        root_children = top_level_nodes
+        nodes: list[dict[str, Any]] = []
+    else:
+        joint_node_by_id = {joint_id: 2 + index for index, joint_id in enumerate(joint_ids)}
+        root_name = Path(mesh_relative).stem
+        root_children = [
             joint_node_by_id[item["transform_file_id"]] for item in root_joints
-        ],
+        ]
+        animation_nodes = []
+        nodes = []
+
+    root_node_record: dict[str, Any] = {
+        "name": f"{root_name}_AnimationRoot" if animation_compatible_root
+                else f"{Path(mesh_relative).stem}_RendererRoot",
+        "children": [mesh_node] + root_children,
     }
     mesh_node_record: dict[str, Any] = {
         "name": f"{Path(mesh_relative).stem}_Mesh", "mesh": 0, "skin": 0,
     }
     if animation_compatible_root:
         mesh_node_record["matrix"] = _column_major(_basis_convert(mesh_local))
-    nodes: list[dict[str, Any]] = [root_node_record, mesh_node_record]
-    for item in hierarchy:
-        joint_id = item["transform_file_id"]
-        parent_id = item["parent_transform_file_id"]
-        parent_global = joint_globals[parent_id] if parent_id in joint_set else (
-            root_parent_global if animation_compatible_root else renderer_global
-        )
-        local = _matrix_multiply(_matrix_inverse(parent_global), joint_globals[joint_id])
-        converted = _basis_convert(local)
-        node: dict[str, Any] = {"name": item["name"] or f"Joint_{joint_id}"}
-        if animation_compatible_root:
-            translation, rotation, scale = _matrix_to_trs(converted)
-            node.update({
-                "translation": translation,
-                "rotation": rotation,
-                "scale": scale,
-            })
-        else:
-            node["matrix"] = _column_major(converted)
-        children = [child["transform_file_id"] for child in hierarchy
-                    if child["parent_transform_file_id"] == joint_id]
-        if children:
-            node["children"] = [joint_node_by_id[child] for child in children]
-        nodes.append(node)
+    nodes = [root_node_record, mesh_node_record] + animation_nodes
+
+    if not full_animation_hierarchy:
+        for item in hierarchy:
+            joint_id = item["transform_file_id"]
+            parent_id = item["parent_transform_file_id"]
+            parent_global = joint_globals[parent_id] if parent_id in joint_set else (
+                root_parent_global if animation_compatible_root else renderer_global
+            )
+            local = _matrix_multiply(_matrix_inverse(parent_global), joint_globals[joint_id])
+            converted = _basis_convert(local)
+            node: dict[str, Any] = {"name": item["name"] or f"Joint_{joint_id}"}
+            if animation_compatible_root:
+                translation, rotation, scale = _matrix_to_trs(converted)
+                node.update({
+                    "translation": translation,
+                    "rotation": rotation,
+                    "scale": scale,
+                })
+            else:
+                node["matrix"] = _column_major(converted)
+            children = [child["transform_file_id"] for child in hierarchy
+                        if child["parent_transform_file_id"] == joint_id]
+            if children:
+                node["children"] = [joint_node_by_id[child] for child in children]
+            nodes.append(node)
+
+    if full_animation_hierarchy:
+        report["animation_hierarchy"] = {
+            "root_transform_file_id": root_parent_id,
+            "root_transform_name": names_by_id.get(root_parent_id, ""),
+            "included_transform_count": len(animation_nodes),
+            "complete_joint_ancestry": True,
+        }
+        report["validation"]["animation_root_hierarchy_preserved"] = True
+    else:
+        report["validation"]["animation_root_hierarchy_preserved"] = False
 
     bind_matrices = [
         [report["bind_poses_row_major"][index][row * 4:(row + 1) * 4] for row in range(4)]
@@ -484,7 +585,8 @@ def export_mesh(
         "skins": [{
             "inverseBindMatrices": ibm_accessor,
             "joints": [joint_node_by_id[joint_id] for joint_id in joint_ids],
-            **({"skeleton": joint_node_by_id[root_joints[0]["transform_file_id"]]}
+            **({"skeleton": root_node} if full_animation_hierarchy else
+               {"skeleton": joint_node_by_id[root_joints[0]["transform_file_id"]]}
                if len(root_joints) == 1 else {}),
         }],
         "bufferViews": views,
@@ -518,6 +620,8 @@ def main() -> int:
                         help="Maximum accepted weighted rest-pose vertex displacement in Unity units")
     parser.add_argument("--preserve-source-pose", action="store_true",
                         help="Keep Unity's serialized inverse-bind matrices when the prefab's current pose differs from bind pose; mismatch remains explicit in the report")
+    parser.add_argument("--animation-root-transform-id",
+                        help="Use this common ancestor Transform as the GLB root and preserve every intermediate source Transform up to each skin joint")
     parser.add_argument("--output", type=Path, required=True, help="Output GLB file")
     parser.add_argument("--report", type=Path, required=True, help="Output pilot audit JSON")
     args = parser.parse_args()
@@ -525,7 +629,7 @@ def main() -> int:
         args.source_root, args.mesh, args.renderer, args.output, args.report,
         args.renderer_component_id, args.animation_compatible_root,
         args.bind_pose_tolerance, args.max_rest_pose_displacement,
-        args.preserve_source_pose,
+        args.preserve_source_pose, args.animation_root_transform_id,
     )
     print(
         f"Exported skinned GLB: {result['vertex_count']} vertices, "
