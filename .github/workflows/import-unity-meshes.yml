@@ -13,6 +13,10 @@ on:
       - .github/workflows/import-unity-meshes.yml
   workflow_dispatch:
 
+concurrency:
+  group: unity-mesh-import-${{ github.ref }}
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -55,6 +59,13 @@ jobs:
           # Another workflow or a user commit may advance the branch while this
           # conversion job is running. Rebase the generated-asset commit before
           # pushing so a harmless concurrent commit does not discard the output.
-          git fetch origin "${GITHUB_REF_NAME}"
-          git rebase "origin/${GITHUB_REF_NAME}"
-          git push origin "HEAD:${GITHUB_REF_NAME}"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin "${GITHUB_REF_NAME}"
+            git rebase "origin/${GITHUB_REF_NAME}"
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              exit 0
+            fi
+            echo "Push raced with another commit (attempt ${attempt}); retrying."
+          done
+          echo "Could not push generated assets after five attempts." >&2
+          exit 1
