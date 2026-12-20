@@ -375,3 +375,12 @@ New regressions cover the Wind duration, Bellow GuardianForce damage, and Wind's
 
 
 Wrestler Rush's active charge now also requests movement through the NavigationAgent path toward its target, matching the source `OnWrestlerRushReady` navigation-speed/path behavior instead of relying only on a straight-line vector. The regression verifies the rush destination as well as the configured two-times speed. The complete 28-step Godot 4.7.2 workflow passes on commit `89cc8e1b00439b75a5f2ccdbe4bc8d4e1aff9612`: https://github.com/Nicozero/unamed-zombie/actions/runs/50591419651.
+
+
+## Unity asset migration tooling (2026-12-20)
+
+Added `tools/import_unity_assets.py` and `ASSET_IMPORT.md`. The script copies supported texture, audio, font, and model formats from a local Unity source checkout into `assets/unity_import/Assets/`, preserves relative paths, maps Unity sidecar GUIDs, and audits GUID references in materials, prefabs, animation clips, controllers, scenes, and serialized assets. It supports `--dry-run` and writes a JSON manifest with unresolved GUID references.
+
+This is an import aid, not a Unity scene converter: prefabs/scenes, materials, animation state machines, and serialized mesh assets still require reconstruction as Godot scenes/resources. The Unity source checkout is read-only.
+
+A Python unit test now validates GUID extraction, unresolved-reference reporting, file copying, and manifest output in CI. The complete pipeline now has 29 steps and passes on commit `9c895a8902edcd8f8c7542eaca86616ee1fbf54e`: https://github.com/Nicozero/unamed-zombie/actions/runs/50591778717.
