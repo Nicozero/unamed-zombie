@@ -16,6 +16,14 @@ def _slug(value: str) -> str:
     return slug or "unnamed"
 
 
+def _manifest_path(path: Path) -> str:
+    resolved = path.expanduser().resolve()
+    try:
+        return resolved.relative_to(Path.cwd().resolve()).as_posix()
+    except ValueError:
+        return resolved.as_posix()
+
+
 def _output_filenames(game_object: str, clip_name: str) -> tuple[str, str]:
     game_slug = _slug(game_object)
     clip_slug = _slug(clip_name)
@@ -136,7 +144,7 @@ def convert_component_animations(
         "source_asset": source_asset,
         "game_object": game_object,
         "component_file_id": component.get("component_file_id", ""),
-        "skeleton_glb": skeleton_glb.as_posix(),
+        "skeleton_glb": _manifest_path(skeleton_glb),
         "allow_unbound_curves": allow_unbound_curves,
         "clip_count": len(clips),
         "converted_count": len(exports),
