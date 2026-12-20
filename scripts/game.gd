@@ -6,6 +6,8 @@ const HudScript = preload("res://scripts/hud.gd")
 const EnemyCatalog = preload("res://scripts/enemy_catalog.gd")
 const NpcCatalog = preload("res://scripts/npc_catalog.gd")
 const NpcResourceWaveCatalog = preload("res://scripts/npc_resource_wave_catalog.gd")
+const ResourceWorkerScript = preload("res://scripts/resource_worker.gd")
+const NpcResourcesMissionScript = preload("res://scripts/npc_resources_mission.gd")
 const RescueFollowerScript = preload("res://scripts/rescue_follower.gd")
 const WeaponCatalog = preload("res://scripts/weapon_catalog.gd")
 const SideQuestCatalogScript = preload("res://scripts/side_quest_catalog.gd")
@@ -76,6 +78,10 @@ var side_quest_use_spare := false
 var active_side_quest: Dictionary = {}
 var side_quest_timer := 90.0
 var supply_cache: MeshInstance3D
+var resource_worker: Node3D
+var resource_mission: Node
+var resource_pickup_marker: Node3D
+var resource_home_marker: Node3D
 var standalone_map_name := ""
 
 func _ready() -> void:
@@ -471,8 +477,23 @@ func _start_next_wave() -> void:
 			campaign.rescue_person_found = false
 			_on_campaign_started(active_side_quest)
 		elif side_mode == 3:
-			_create_supply_cache()
-		spawn_plan = EnemyCatalog.get_campaign_wave(side_quest_level, side_mode == 5)
+			if not is_instance_valid(resource_mission):
+				resource_mission = NpcResourcesMissionScript.new()
+				resource_mission.name = "NPCResourceMission"
+				add_child(resource_mission)
+				resource_mission.mission_completed.connect(_complete_side_quest)
+				resource_mission.progress_changed.connect(_on_resource_mission_progress)
+				if not resource_mission.call("start_mission", side_quest_level):
+					game_over = true
+					if is_instance_valid(hud):
+						hud.show_message("RESOURCE MISSION DATA UNAVAILABLE")
+					return
+				_create_resource_worker()
+			else:
+				resource_mission.set("selected_wave", NpcResourceWaveCatalog.get_random_wave_for_day(side_quest_level))
+			spawn_plan = _get_resource_mission_spawn_plan()
+		else:
+			spawn_plan = EnemyCatalog.get_campaign_wave(side_quest_level, side_mode == 5)
 		if side_mode == 5:
 			var side_boss := str(active_side_quest.get("boss", ""))
 			if not side_boss.is_empty() and side_boss != "0":
@@ -504,7 +525,10 @@ func _start_next_wave() -> void:
 	_advance_spawn_plan()
 	if is_instance_valid(hud):
 		if side_quest_mode:
-			hud.update_objective("SIDE QUEST %02d — %s" % [side_quest_level, str(active_side_quest.get("description", "OBJECTIVE")).to_upper()])
+			if int(active_side_quest.get("mode", 0)) == 3 and is_instance_valid(resource_mission):
+				hud.update_objective("RECOVER SUPPLIES: " + str(resource_mission.call("get_progress_text")))
+			else:
+				hud.update_objective("SIDE QUEST %02d — %s" % [side_quest_level, str(active_side_quest.get("description", "OBJECTIVE")).to_upper()])
 			hud.show_message("SIDE QUEST %02d" % side_quest_level)
 		else:
 			hud.show_message("BOSS WAVE %02d" % wave if bosses_remaining > 0 else "WAVE %02d" % wave)
@@ -586,7 +610,7 @@ func _on_zombie_died(reward: int, counts_as_player_kill: bool) -> void:
 	if alive_zombies == 0 and spawn_group_index >= spawn_plan.size() and spawn_group_remaining <= 0:
 		if side_quest_mode and int(active_side_quest.get("mode", 0)) in [1, 8]:
 			_complete_side_quest()
-		elif side_quest_mode and int(active_side_quest.get("mode", 0)) in [2, 3]:
+		elif side_quest_mode and int(active_side_quest.get("mode", 0)) == 2:
 			intermission = 999999.0
 		elif daily_challenge_mode:
 			game_over = true
@@ -979,6 +1003,94 @@ func _create_rescue_npc(avatar_name: String) -> void:
 	rescue_npc.add_child(label)
 	add_child(rescue_npc)
 
+
+func _get_resource_mission_spawn_plan() -> Array:
+	var plan: Array = []
+	if not is_instance_valid(resource_mission):
+		return plan
+	var selected: Dictionary = resource_mission.get("selected_wave")
+	for entry in selected.get("spawn_info_list", []):
+		plan.append({
+			"type": str(entry.get("type", "Zombie")),
+			"count": int(entry.get("count", 1)),
+			"spawn": str(entry.get("spawn", "grave"))
+		})
+	return plan
+
+func _create_resource_worker() -> void:
+	if is_instance_valid(resource_worker):
+		resource_worker.queue_free()
+	if is_instance_valid(resource_pickup_marker):
+		resource_pickup_marker.queue_free()
+	if is_instance_valid(resource_home_marker):
+		resource_home_marker.queue_free()
+	var worker_config: Dictionary = NpcCatalog.get_npc_config("worker")
+	var spawn_position := _vector3_from_data(map_spawns.get("resource_worker_spawn", [0.0, 0.0, 0.0]))
+	var pickup_position := _vector3_from_data(map_spawns.get("resource_pickup", [0.0, 0.0, 0.0]))
+	var home_position := _vector3_from_data(map_spawns.get("resource_home", [0.0, 0.0, 0.0]))
+	resource_pickup_marker = _create_resource_marker("ResourcePickup", pickup_position, Color(0.82, 0.62, 0.18), "SUPPLIES")
+	resource_home_marker = _create_resource_marker("ResourceDropOff", home_position, Color(0.2, 0.72, 0.36), "DROP-OFF")
+	resource_worker = ResourceWorkerScript.new()
+	resource_worker.name = "ResourceWorker"
+	add_child(resource_worker)
+	resource_worker.global_position = spawn_position
+	resource_worker.call("configure_routes", resource_pickup_marker, resource_home_marker, resource_mission, player.max_health * float(worker_config.get("hp_ratio", 2.0)), float(worker_config.get("move_speed", 3.2)), 2)
+	resource_worker.connect("died", _on_resource_worker_died)
+	var body := MeshInstance3D.new()
+	var capsule := CapsuleMesh.new()
+	capsule.radius = 0.34
+	capsule.height = 1.65
+	body.mesh = capsule
+	body.position.y = 0.85
+	var material := StandardMaterial3D.new()
+	material.albedo_color = Color(0.72, 0.48, 0.2)
+	body.material_override = material
+	resource_worker.add_child(body)
+	var label := Label3D.new()
+	label.text = "SUPPLY WORKER"
+	label.position.y = 1.9
+	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	label.font_size = 28
+	resource_worker.add_child(label)
+
+func _create_resource_marker(marker_name: String, marker_position: Vector3, marker_color: Color, marker_label: String) -> Node3D:
+	var marker := Node3D.new()
+	marker.name = marker_name
+	var mesh_instance := MeshInstance3D.new()
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = 0.55
+	mesh.bottom_radius = 0.55
+	mesh.height = 0.8
+	mesh_instance.mesh = mesh
+	var material := StandardMaterial3D.new()
+	material.albedo_color = marker_color
+	material.emission_enabled = true
+	material.emission = marker_color * 0.35
+	mesh_instance.material_override = material
+	marker.add_child(mesh_instance)
+	var label := Label3D.new()
+	label.text = marker_label
+	label.position.y = 1.1
+	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	label.font_size = 26
+	marker.add_child(label)
+	add_child(marker)
+	marker.global_position = marker_position
+	return marker
+
+func _on_resource_mission_progress(current: int, target: int) -> void:
+	if is_instance_valid(hud):
+		hud.update_objective("RECOVER SUPPLIES: %d / %d" % [current, target])
+
+func _on_resource_worker_died() -> void:
+	if game_over:
+		return
+	game_over = true
+	_save_progress()
+	if is_instance_valid(hud):
+		hud.update_objective("SUPPLY WORKER LOST")
+		hud.show_message("MISSION FAILED — WORKER DOWN")
+
 func _create_supply_cache() -> void:
 	if is_instance_valid(supply_cache):
 		supply_cache.queue_free()
@@ -1002,14 +1114,8 @@ func _create_supply_cache() -> void:
 
 func _try_extract() -> void:
 	if side_quest_mode and int(active_side_quest.get("mode", 0)) == 3:
-		if not is_instance_valid(supply_cache) or player.global_position.distance_to(supply_cache.global_position) > 3.0:
-			if is_instance_valid(hud):
-				hud.show_message("FIND THE SUPPLY CACHE")
-			return
-		_complete_side_quest()
-		if is_instance_valid(supply_cache):
-			supply_cache.queue_free()
-			supply_cache = null
+		if is_instance_valid(hud):
+			hud.show_message("KEEP THE WORKER ALIVE — RECOVER 2 SUPPLIES")
 		return
 	if campaign == null or not campaign.is_rescue_mission():
 		return
