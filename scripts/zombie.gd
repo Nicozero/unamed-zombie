@@ -401,6 +401,10 @@ func _physics_process(delta: float) -> void:
 	var offset := target.global_position - global_position
 	offset.y = 0.0
 	var distance := offset.length()
+	# Unity clears Clown's alternating special-attack flag whenever its target
+	# leaves special_attack_range, including targets beyond the general view range.
+	if enemy_type.begins_with("Clown") and distance > _clown_special_range:
+		_clown_special_mode = false
 	if distance > view_range:
 		velocity.x = move_toward(velocity.x, 0.0, move_speed * 4.0 * delta)
 		velocity.z = move_toward(velocity.z, 0.0, move_speed * 4.0 * delta)
@@ -426,8 +430,6 @@ func _physics_process(delta: float) -> void:
 		if attack_timer <= 0.0:
 			_ranged_attack()
 	else:
-		if enemy_type.begins_with("Clown") and distance > _clown_special_range:
-			_clown_special_mode = false
 		if distance > attack_range:
 			var navigation_direction := _get_navigation_direction(delta)
 			var direction := navigation_direction if navigation_direction.length_squared() > 0.01 else _avoid_obstacles(offset.normalized())
