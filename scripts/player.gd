@@ -3,6 +3,7 @@ class_name SurvivorPlayer
 
 const ProjectileScript = preload("res://scripts/explosive_projectile.gd")
 const BaseballProjectileScript = preload("res://scripts/baseball_projectile.gd")
+const SkillGrenadeProjectileScript = preload("res://scripts/skill_grenade_projectile.gd")
 const AvatarCatalogScript = preload("res://scripts/avatar_catalog.gd")
 const ComboProgressionScript = preload("res://scripts/combo_progression.gd")
 const WeaponCatalogScript = preload("res://scripts/weapon_catalog.gd")
@@ -684,25 +685,15 @@ func _run_whirlwind(duration: float, frequency: float, damage: float, radius: fl
 func _throw_skill_grenade(stats: Dictionary) -> void:
 	var damage := _skill_stat(stats.get("damage", {}), "base", 21.0)
 	var radius := _skill_stat(stats.get("range", {}), "base", 3.0)
-	var origin := camera.global_position + (-camera.global_transform.basis.z) * 1.0
-	var marker := MeshInstance3D.new()
-	var mesh := SphereMesh.new()
-	mesh.radius = 0.18
-	mesh.height = 0.36
-	marker.mesh = mesh
-	var material := StandardMaterial3D.new()
-	material.albedo_color = Color(0.18, 0.32, 0.12)
-	marker.material_override = material
-	get_tree().current_scene.add_child(marker)
-	marker.global_position = origin
-	var direction := -camera.global_transform.basis.z
-	var destination := global_position + direction * minf(7.0, radius + 3.0) + Vector3.UP * 0.2
-	var tween := create_tween()
-	tween.tween_property(marker, "global_position", destination, 0.55)
-	await tween.finished
-	if is_instance_valid(marker):
-		marker.queue_free()
-	_damage_enemies_in_radius(destination, radius, damage)
+	var forward := -camera.global_transform.basis.z.normalized()
+	var origin := camera.global_position + forward
+	var horizontal_speed := 12.0
+	var flight_time := 10.0 / horizontal_speed
+	var vertical_speed := 0.5 * 9.81 * flight_time
+	var initial_velocity := forward * horizontal_speed + Vector3.UP * vertical_speed
+	var grenade = SkillGrenadeProjectileScript.new()
+	get_tree().current_scene.add_child(grenade)
+	grenade.call("setup", origin, initial_velocity, damage, radius, self)
 
 func _deploy_pitcher(stats: Dictionary) -> void:
 	var duration := _skill_stat(stats.get("lifetime", {}), "base", 12.0)
