@@ -157,3 +157,6 @@ A first CI run correctly rejected the initial root-parent assumption. The source
 - Import the GLB in Godot 4.7.2 and inspect the rest pose and a controlled bone deformation.
 - Verify normals/tangents and both UV channels after import.
 - Only then generalize the exporter to meshes with blended weights, additional skeleton ancestors, and multiple renderers.
+
+
+A Godot-side smoke test was added at `tests/test_skinned_arrows_import.gd`. When the generated GLB exists, it loads the scene in Godot 4.7.2 and checks for exactly one Skeleton3D and one MeshInstance3D, four expected joint names, at least one mesh surface, and an attached Skin resource. It skips explicitly on earlier commits where the asset-generation workflow has not yet committed the GLB. The test is wired into `.github/workflows/godot-check.yml` so it will run against the generated asset on the subsequent CI pass.
