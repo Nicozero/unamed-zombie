@@ -76,6 +76,8 @@ var _wrestler_rush_hit := false
 var _wrestler_rush_jump_target := Vector3.ZERO
 var _wrestler_rush_jump_velocity := Vector3.ZERO
 var _wrestler_rush_jump_duration := 0.0
+var _wrestler_half_hp_elapsed := 0.0
+var _wrestler_half_hp_completed := false
 var _boss_config_extra: Dictionary = {}
 var _freeze_timer := 0.0
 var _pre_freeze_speed := 0.0
@@ -602,6 +604,14 @@ func _update_wrestler_special(delta: float) -> bool:
 	_wrestler_rush_cooldown = maxf(0.0, _wrestler_rush_cooldown - delta)
 	if _wrestler_rush_stage > 0:
 		return _update_wrestler_rush(delta)
+	if _wrestler_skill == "" and _boss_phase_triggered and not _wrestler_half_hp_completed:
+		# Unity enters BossHalfHpState before choosing another Wrestler skill.
+		# The source Zombie_Wrestler_Bellow01 clip has a one-second stop time.
+		_wrestler_half_hp_elapsed += delta
+		velocity = Vector3.ZERO
+		if _wrestler_half_hp_elapsed >= 1.0:
+			_wrestler_half_hp_completed = true
+		return true
 	if _wrestler_skill == "":
 		var distance := global_position.distance_to(target.global_position)
 		# Unity prioritizes Bellow, then Rush, then Wind.
