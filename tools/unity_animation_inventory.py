@@ -146,6 +146,7 @@ def parse_animation_clip(path: Path, source_root: Path) -> dict[str, Any]:
         "legacy": bool(re.search(r"(?m)^  m_Legacy:\s*1\s*$", text)),
         "compressed": bool(re.search(r"(?m)^  m_Compressed:\s*1\s*$", text)),
         "sample_rate": float(sample_match.group(1)) if sample_match else None,
+        "clip_wrap_mode": int(wrap_match.group(1)) if wrap_match else None,
         **settings,
         "duration": duration,
         "settings_duration": settings_duration,
