@@ -704,7 +704,7 @@ func _on_zombie_died(reward: int, counts_as_player_kill: bool) -> void:
 				spawn_group_remaining = 0
 				spawn_group_waiting = false
 				_advance_spawn_plan()
-				spawn_timer = 3.0
+				spawn_timer = EnemyCatalog.crazy_daily_wave_interval
 				if is_instance_valid(hud):
 					hud.update_objective("CRAZY DAILY — ROUND 2/2")
 					hud.show_message("CRAZY DAILY SECOND ASSAULT")
