@@ -83,6 +83,12 @@ var side_quest_level := 1
 var side_quest_use_spare := false
 var active_side_quest: Dictionary = {}
 var side_quest_timer := 90.0
+var side_quest_start_delay := 0.0
+var side_quest_started := false
+var side_quest_target_kills := 0
+var side_quest_kills := 0
+var side_quest_spawn_delay := 1.0
+var side_quest_wave_loop_timer := 0.0
 var supply_cache: MeshInstance3D
 var resource_worker: Node3D
 var resource_mission: Node
@@ -226,11 +232,22 @@ func _process(delta: float) -> void:
 		return
 	save_timer += delta
 	if side_quest_mode and not active_side_quest.is_empty() and int(active_side_quest.get("mode", 0)) == 2:
+		if not side_quest_started:
+			side_quest_start_delay = maxf(0.0, side_quest_start_delay - delta)
+			if side_quest_start_delay <= 0.0:
+				side_quest_started = true
+			if is_instance_valid(hud):
+				hud.update_objective("SURVIVE: %02d SECONDS — KILLS %d/%d" % [ceili(side_quest_timer), side_quest_kills, side_quest_target_kills])
+			return
 		side_quest_timer = maxf(0.0, side_quest_timer - delta)
 		if is_instance_valid(hud):
-			hud.update_objective("SURVIVE: %02d SECONDS" % ceili(side_quest_timer))
+			hud.update_objective("SURVIVE: %02d SECONDS — KILLS %d/%d" % [ceili(side_quest_timer), side_quest_kills, side_quest_target_kills])
 		if side_quest_timer <= 0.0:
-			_complete_side_quest()
+			if side_quest_kills >= side_quest_target_kills:
+				_complete_side_quest()
+			else:
+				_fail_side_quest()
+			return
 	if save_timer >= 10.0:
 		save_timer = 0.0
 		_save_progress()
@@ -245,6 +262,9 @@ func _process(delta: float) -> void:
 			if side_quest_mode and int(active_side_quest.get("mode", 0)) == 1 and alive_zombies >= 8:
 				spawn_timer = 0.3
 				return
+			if side_quest_mode and int(active_side_quest.get("mode", 0)) == 2 and alive_zombies >= 16:
+				spawn_timer = 0.3
+				return
 			if _is_boss_mission_active() and alive_zombies >= 8:
 				spawn_timer = 1.0
 				return
@@ -252,12 +272,21 @@ func _process(delta: float) -> void:
 			var is_boss := bool(group.get("boss", false))
 			_spawn_zombie(str(group.get("type", "Zombie")), str(group.get("spawn", "grave")), is_boss)
 			spawn_group_remaining -= 1
-			spawn_timer = 1.0 if daily_challenge_mode else (0.2 if side_quest_mode and int(active_side_quest.get("mode", 0)) == 1 else (0.3 if _is_boss_mission_active() else 0.55))
+			spawn_timer = 1.0 if daily_challenge_mode else (side_quest_spawn_delay if side_quest_mode and int(active_side_quest.get("mode", 0)) == 2 else (0.2 if side_quest_mode and int(active_side_quest.get("mode", 0)) == 1 else (0.3 if _is_boss_mission_active() else 0.55)))
 			if spawn_group_remaining <= 0:
 				spawn_group_index += 1
 				_advance_spawn_plan()
 	elif spawn_group_index < spawn_plan.size():
 		_advance_spawn_plan()
+	elif side_quest_mode and int(active_side_quest.get("mode", 0)) == 2 and side_quest_started and side_quest_timer > 0.0:
+		side_quest_wave_loop_timer -= delta
+		if side_quest_wave_loop_timer <= 0.0:
+			spawn_plan = EnemyCatalog.get_campaign_wave(side_quest_level, false)
+			spawn_group_index = 0
+			spawn_group_remaining = 0
+			spawn_group_waiting = false
+			_advance_spawn_plan()
+			spawn_timer = 0.0
 	elif _is_boss_mission_active() and not boss_minion_spawn_plan.is_empty():
 		boss_wave_loop_timer -= delta
 		if boss_wave_loop_timer <= 0.0:
@@ -507,6 +536,12 @@ func _start_next_wave() -> void:
 				hud.show_message("SIDE QUEST DATA UNAVAILABLE")
 			return
 		side_quest_timer = 90.0
+		side_quest_start_delay = 0.0
+		side_quest_started = false
+		side_quest_target_kills = 0
+		side_quest_kills = 0
+		side_quest_spawn_delay = 1.0
+		side_quest_wave_loop_timer = 0.0
 		_ensure_map_for_quest(active_side_quest)
 		var side_mode := int(active_side_quest.get("mode", 0))
 		if side_mode == 4:
@@ -530,7 +565,15 @@ func _start_next_wave() -> void:
 				_start_resource_enemy_loop()
 			spawn_plan = []
 		else:
-			if side_mode == 5:
+			if side_mode == 2:
+				var time_parameters := SideQuestCatalogScript.get_time_mission_parameters(side_quest_level)
+				side_quest_timer = float(time_parameters.get("duration", 60.0))
+				side_quest_target_kills = int(time_parameters.get("target_kills", 20))
+				side_quest_spawn_delay = float(time_parameters.get("spawn_delay", 1.0))
+				side_quest_start_delay = 4.5
+				side_quest_wave_loop_timer = EnemyCatalog.normal_wave_interval
+				spawn_plan = EnemyCatalog.get_campaign_wave(side_quest_level, false)
+			elif side_mode == 5:
 				var side_boss := str(active_side_quest.get("boss", ""))
 				boss_minion_spawn_plan = EnemyCatalog.get_campaign_boss_wave(side_quest_level)
 				spawn_plan = []
@@ -570,6 +613,8 @@ func _start_next_wave() -> void:
 	intermission = 4.0
 	if not (side_quest_mode and int(active_side_quest.get("mode", 0)) == 3):
 		_advance_spawn_plan()
+	if side_quest_mode and int(active_side_quest.get("mode", 0)) == 2:
+		spawn_timer = 0.0
 	if is_instance_valid(hud):
 		if side_quest_mode:
 			if int(active_side_quest.get("mode", 0)) == 3 and is_instance_valid(resource_mission):
@@ -585,7 +630,9 @@ func _advance_spawn_plan() -> void:
 		var group: Dictionary = spawn_plan[spawn_group_index]
 		spawn_group_remaining = int(group.get("count", 1))
 		if spawn_group_remaining > 0:
-			if _is_boss_mission_active():
+			if side_quest_mode and int(active_side_quest.get("mode", 0)) == 2:
+				spawn_timer = side_quest_spawn_delay if spawn_group_index == 0 else EnemyCatalog.normal_line_interval
+			elif _is_boss_mission_active():
 				if spawn_group_index == 0:
 					spawn_timer = 0.0
 				elif spawn_group_index == 1:
@@ -600,7 +647,9 @@ func _advance_spawn_plan() -> void:
 				spawn_timer = 0.3 if side_quest_mode and int(active_side_quest.get("mode", 0)) == 3 else 0.35
 			return
 		spawn_group_index += 1
-	if spawn_group_index >= spawn_plan.size() and _is_boss_mission_active() and not boss_minion_spawn_plan.is_empty():
+	if spawn_group_index >= spawn_plan.size() and side_quest_mode and int(active_side_quest.get("mode", 0)) == 2 and side_quest_started:
+		side_quest_wave_loop_timer = EnemyCatalog.normal_wave_interval
+	elif spawn_group_index >= spawn_plan.size() and _is_boss_mission_active() and not boss_minion_spawn_plan.is_empty():
 		boss_wave_loop_timer = EnemyCatalog.boss_wave_interval
 	elif spawn_group_index >= spawn_plan.size() and alive_zombies == 0:
 		intermission = NpcResourceWaveCatalog.wave_interval if side_quest_mode and int(active_side_quest.get("mode", 0)) == 3 else 3.0
@@ -737,12 +786,14 @@ func _on_zombie_died(reward: int, counts_as_player_kill: bool) -> void:
 	if counts_as_player_kill:
 		kills += 1
 		cash += reward
+		if side_quest_mode and int(active_side_quest.get("mode", 0)) == 2 and side_quest_started:
+			side_quest_kills += 1
 	alive_zombies = maxi(0, alive_zombies - 1)
 	if not (side_quest_mode and int(active_side_quest.get("mode", 0)) == 3) and alive_zombies == 0 and spawn_group_index >= spawn_plan.size() and spawn_group_remaining <= 0:
 		if side_quest_mode and int(active_side_quest.get("mode", 0)) in [1, 8]:
 			_complete_side_quest()
 		elif side_quest_mode and int(active_side_quest.get("mode", 0)) == 2:
-			intermission = 999999.0
+			pass
 		elif daily_challenge_mode:
 			if daily_challenge_loops_remaining > 1:
 				daily_challenge_loops_remaining -= 1
@@ -1285,6 +1336,15 @@ func _try_extract() -> void:
 		_complete_side_quest()
 	else:
 		campaign.extract()
+
+func _fail_side_quest() -> void:
+	if game_over:
+		return
+	game_over = true
+	_save_progress()
+	if is_instance_valid(hud):
+		hud.update_objective("MISSION FAILED — KILLS %d/%d" % [side_quest_kills, side_quest_target_kills])
+		hud.show_message("SURVIVAL FAILED")
 
 func _complete_side_quest() -> void:
 	if game_over or active_side_quest.is_empty():
