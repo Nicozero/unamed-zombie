@@ -2,6 +2,8 @@ extends CharacterBody3D
 class_name ZombieEnemy
 
 signal died(reward: int, counts_as_player_kill: bool)
+signal boss_death_half
+signal boss_death_finished(enemy_type: String)
 signal summon_minions_requested(minion_type: String, count: int, origin: Vector3)
 signal miantuan_projectiles_requested(source_boss: Node3D, origin: Vector3, directions: Array, speed: float, lifetime: float, freeze_duration: float)
 signal haoke_projectile_requested(origin: Vector3, target_position: Vector3, damage: float, source_boss: Node3D)
@@ -29,6 +31,9 @@ var attack_timer := 0.0
 var gravity := 18.0
 var is_dead := false
 var _death_cleanup_timer := 0.0
+var _boss_death_elapsed := 0.0
+var _boss_death_half_reached := false
+var _boss_death_finished := false
 var is_boss := false
 var attack_priority := "Hostage"
 var _target_refresh_timer := 0.0
@@ -363,6 +368,16 @@ func _update_freeze(delta: float) -> bool:
 func _physics_process(delta: float) -> void:
 	_enemy_voice_cooldown = maxf(0.0, _enemy_voice_cooldown - delta)
 	if is_dead:
+		if is_boss and not _boss_death_finished:
+			# Unity EnemyDeadState raises OnBossDeadHalf at 30% and OnBossDeadEnd at 100%.
+			# The default Death01 clip is one second long.
+			_boss_death_elapsed += delta
+			if not _boss_death_half_reached and _boss_death_elapsed >= 0.3:
+				_boss_death_half_reached = true
+				boss_death_half.emit()
+			if _boss_death_elapsed >= 1.0:
+				_boss_death_finished = true
+				boss_death_finished.emit(enemy_type)
 		_death_cleanup_timer = maxf(0.0, _death_cleanup_timer - delta)
 		if _death_cleanup_timer <= 0.0:
 			queue_free()
@@ -1285,6 +1300,9 @@ func _complete_death(reward: int, counts_as_player_kill: bool) -> void:
 	_melee_voice_pending = false
 	is_dead = true
 	_death_cleanup_timer = 3.0
+	_boss_death_elapsed = 0.0
+	_boss_death_half_reached = false
+	_boss_death_finished = false
 	velocity = Vector3.ZERO
 	collision_layer = 0
 	collision_mask = 0
