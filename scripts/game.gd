@@ -1156,6 +1156,15 @@ func _complete_side_quest() -> void:
 	if game_over or active_side_quest.is_empty():
 		return
 	game_over = true
+	if is_instance_valid(resource_worker):
+		resource_worker.queue_free()
+		resource_worker = null
+	if is_instance_valid(resource_pickup_marker):
+		resource_pickup_marker.queue_free()
+		resource_pickup_marker = null
+	if is_instance_valid(resource_home_marker):
+		resource_home_marker.queue_free()
+		resource_home_marker = null
 	_save_progress()
 	if is_instance_valid(hud):
 		hud.update_objective("SIDE QUEST COMPLETE")
