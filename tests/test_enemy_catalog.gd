@@ -449,6 +449,9 @@ func _run_checks() -> void:
     injured_probe.target = null
     injured_probe._target_refresh_timer = 3.0
     injured_probe._physics_process(0.4)
+    injured_probe.take_weapon_damage(1.0, "rifle", 0.0, true, injury_attacker)
+    if not is_equal_approx(injured_probe._injured_timer, 0.5):
+        failures.append("A follow-up hit during INJURED_STATE must not restart Unity's active Damage01 animation.")
     if not is_equal_approx(injured_probe._injured_timer, 0.5):
         failures.append("The injured state must continue its source-timed recovery without a target.")
     injured_probe._physics_process(0.5)
