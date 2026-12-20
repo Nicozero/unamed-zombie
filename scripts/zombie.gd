@@ -356,7 +356,7 @@ func _physics_process(delta: float) -> void:
 			var shark_distance := global_position.distance_to(target.global_position)
 			var shark_rush_range := float(_boss_config_extra.get("rushRange", 10.0))
 			var shark_rush_min := float(_boss_config_extra.get("rushRangeMin", 0.0))
-			if shark_distance <= shark_rush_range and shark_distance >= shark_rush_min and shark_distance > attack_range and _has_clear_target_line():
+			if shark_distance <= shark_rush_range and shark_distance >= shark_rush_min and _has_clear_target_line():
 				_start_boss_rush(target.global_position - global_position, float(_boss_config_extra.get("rushSpeedRatio", 2.5)), 2.0, float(_boss_config_extra.get("rushCDTime", 8.0)), float(_boss_config_extra.get("rushDmgRatio", 1.0)), 3.0)
 				move_and_slide()
 				return
@@ -1178,13 +1178,13 @@ func _update_shark_special(delta: float) -> bool:
 		return true
 	var distance := global_position.distance_to(target.global_position)
 	var dive_range := float(_boss_config_extra.get("diveRange", 10.0))
-	if _shark_dive_cooldown <= 0.0 and distance <= dive_range and distance > attack_range and _has_clear_target_line():
+	if _shark_dive_cooldown <= 0.0 and distance <= dive_range and _has_clear_target_line():
 		_shark_dive_active = true
 		_shark_dive_elapsed = 0.0
 		_shark_dive_cooldown = float(_boss_config_extra.get("diveCDTime", 8.0))
 		return true
 	var missile_range := float(_boss_config_extra.get("missileRange", 15.0))
-	if _shark_missile_cooldown <= 0.0 and distance <= missile_range and distance > attack_range and _has_clear_target_line():
+	if _shark_missile_cooldown <= 0.0 and distance <= missile_range and _has_clear_target_line():
 		_shark_missile_active = true
 		_shark_missile_elapsed = 0.0
 		_shark_missile_event_fired = false
