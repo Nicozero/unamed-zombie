@@ -623,10 +623,10 @@ func _run_runtime_check() -> void:
         push_error("Church worker path query failed. polygons=%d map_iteration=%d waited_frames=%d start_error=%s target_error=%s start=%s target=%s" % [resource_navigation.navigation_mesh.get_polygon_count(), NavigationServer3D.map_get_iteration_id(church_nav_map), navigation_sync_wait, closest_worker_start.distance_to(game.resource_worker.global_position), closest_worker_target.distance_to(game.resource_pickup_marker.global_position), closest_worker_start, closest_worker_target])
         quit(1)
         return
-    var worker_distance_before := game.resource_worker.global_position.distance_to(game.resource_pickup_marker.global_position)
+    var worker_distance_before: float = game.resource_worker.global_position.distance_to(game.resource_pickup_marker.global_position)
     for movement_frame in range(60):
         await physics_frame
-    var worker_distance_after := game.resource_worker.global_position.distance_to(game.resource_pickup_marker.global_position)
+    var worker_distance_after: float = game.resource_worker.global_position.distance_to(game.resource_pickup_marker.global_position)
     if worker_distance_after >= worker_distance_before - 1.0:
         push_error("Resource worker did not advance along its baked NavigationAgent path. before=%s after=%s" % [worker_distance_before, worker_distance_after])
         quit(1)
