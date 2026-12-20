@@ -129,3 +129,31 @@ Added `tools/unity_skinned_mesh_pilot.py`. It is intentionally a strict extracti
 For the Arrows asset, the expected byte accounting is 2,640 bytes for stream 0 (66 × 40) plus 1,056 bytes for stream 1 (66 × 16), totaling the declared 3,696 bytes. The CI asset workflow now runs this decoder and writes `assets/unity_import/meshes/arrows_skinned_pilot.json`. Unit tests cover separate-stream decoding, normalized weight validation, and complete 4×4 bind-pose parsing. The Godot validation workflow runs those tests.
 
 This stage deliberately does not claim a converted asset. The next stage is to derive and test the Unity-to-glTF matrix convention, build the joint node hierarchy with the renderer's joint order, and emit a skinned GLB only after rest-pose equivalence can be asserted.
+
+
+## Verified Unity bind-pose convention and first GLB exporter
+
+The Arrows pilot extraction has now run against the actual Unity source in CI. Its four serialized bind poses were compared against the prefab Transform hierarchy using:
+
+`bindPose = inverse(jointGlobal) * rendererGlobal`
+
+The maximum absolute matrix error was `4.680812268897938e-7`, confirming the row-major YAML field interpretation and column-vector transform convention for this source asset. The source renderer's Transform is the `Arrows` GameObject, while the skeleton root `Dummy_Root` is parented to the ancestor `Res_Home`. This is not a direct-parent relationship; the exporter must therefore attach the extracted skeleton under the exported renderer-space root using `inverse(rendererGlobal) * jointGlobal`, not require the skeleton root to be a direct child.
+
+Added `tools/unity_skinned_mesh_export.py` as a first single-asset GLB exporter. It emits:
+- the decoded positions, normals, tangent, UV0 and UV1 from their independent source streams;
+- reflected-Z coordinates and reversed triangle winding for Unity-to-glTF handedness conversion;
+- JOINTS_0 and WEIGHTS_0 vertex attributes in the original renderer bone order;
+- a joint node hierarchy retaining the actual parent relationships;
+- converted inverse-bind matrices in glTF column-major MAT4 form;
+- a skinned mesh node linked to a glTF skin.
+
+The exporter structurally validates the GLB header, mesh skin assignment, vertex attribute counts and formats, joint count, and inverse-bind matrix accessor before writing output. It is intentionally restricted to the Arrows pilot; it is not yet a general batch exporter.
+
+A first CI run correctly rejected the initial root-parent assumption. The source hierarchy audit showed why: the skeleton root's parent is an ancestor of the renderer rather than the renderer itself. The exporter now resolves the complete Transform parent chain and accepts the root only when its parent is an ancestor of the renderer. A regression test covers that case. The latest exporter workflow run must pass before this asset is considered converted.
+
+## Remaining pilot acceptance criteria
+
+- Confirm the corrected Arrows GLB is generated and passes structural validation.
+- Import the GLB in Godot 4.7.2 and inspect the rest pose and a controlled bone deformation.
+- Verify normals/tangents and both UV channels after import.
+- Only then generalize the exporter to meshes with blended weights, additional skeleton ancestors, and multiple renderers.
