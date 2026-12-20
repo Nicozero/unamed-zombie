@@ -91,6 +91,7 @@ func _run() -> void:
 		push_error("Shark rush must preserve its source two-second stationary recovery phase.")
 		quit(1)
 		return
+	shark_area.set("_shark_rush_rest_timer", 0.0)
 	shark_area.target = nearby_player
 	shark_area.attack_range = 3.0
 	shark_area.set("_shark_dive_cooldown", 0.0)
