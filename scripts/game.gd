@@ -940,6 +940,12 @@ func _on_player_died() -> void:
 	if is_instance_valid(hud):
 		hud.show_message("YOU DIED — KILLS: %d" % kills)
 
+func _on_miantuan_projectiles_requested(source_boss: Node3D, origin: Vector3, directions: Array, speed: float, lifetime: float, freeze_duration: float) -> void:
+	for direction in directions:
+		var projectile = MiantuanProjectileScript.new()
+		add_child(projectile)
+		projectile.call("setup", origin, direction, speed, lifetime, freeze_duration, source_boss)
+
 func _on_boss_summon_requested(minion_type: String, count: int, boss_origin: Vector3) -> void:
 	if game_over:
 		return
