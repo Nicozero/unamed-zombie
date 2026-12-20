@@ -70,7 +70,7 @@ func _validate_pilot(pilot: Dictionary) -> void:
     for joint_name in report.get("joint_order", []):
         assert(imported_names.has(str(joint_name)),
             str(pilot["name"]) + " is missing renderer joint " + str(joint_name))
-    assert(imported_names.has(str(report.get("root_bone_name", ""))),
+    assert(imported_names.has(str(report.get("renderer_root_bone", ""))),
         str(pilot["name"]) + " is missing its source root bone")
 
     print("PASS: ", pilot["name"], " — ", skeleton.get_bone_count(),
