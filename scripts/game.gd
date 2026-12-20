@@ -1,6 +1,8 @@
 extends Node3D
 
 const PlayerScript = preload("res://scripts/player.gd")
+const PickupDropManagerScript = preload("res://scripts/pickup_drop_manager.gd")
+const WorldPickupScript = preload("res://scripts/world_pickup.gd")
 const ZombieScript = preload("res://scripts/zombie.gd")
 const MiantuanProjectileScript = preload("res://scripts/miantuan_projectile.gd")
 const HaokeProjectileScript = preload("res://scripts/haoke_projectile.gd")
@@ -47,6 +49,8 @@ const STANDARD_ENEMY_DPS := 9.0
 
 var player
 var hud: CanvasLayer
+var pickup_drop_manager = PickupDropManagerScript.new()
+var pickup_rng := RandomNumberGenerator.new()
 var wave := 0
 var kills := 0
 var cash := 0
@@ -117,6 +121,7 @@ var resource_spawn_kind := "grave"
 var standalone_map_name := ""
 
 func _ready() -> void:
+	pickup_rng.randomize()
 	EnemyCatalog.load_all()
 	NpcCatalog.load_all()
 	NpcResourceWaveCatalog.load_all()
@@ -851,7 +856,7 @@ func _spawn_zombie(type_name: String, spawn_kind: String, is_boss: bool = false)
 	zombie.add_to_group("zombies")
 	if is_boss:
 		zombie.add_to_group("bosses")
-	zombie.died.connect(_on_zombie_died)
+	zombie.died.connect(func(reward: int, counts_as_player_kill: bool): _on_zombie_died(reward, counts_as_player_kill, zombie.global_position))
 	zombie.summon_minions_requested.connect(_on_boss_summon_requested)
 	zombie.miantuan_projectiles_requested.connect(_on_miantuan_projectiles_requested)
 	zombie.haoke_projectile_requested.connect(_on_haoke_projectile_requested)
@@ -890,10 +895,50 @@ func _on_boss_died(_reward: int, enemy_type: String = "") -> void:
 	if is_instance_valid(hud):
 		hud.show_message("BOSS DEFEATED — %d LEFT" % bosses_remaining)
 
-func _on_zombie_died(reward: int, counts_as_player_kill: bool) -> void:
+func _spawn_enemy_pickups(death_position: Vector3) -> void:
+	if not is_instance_valid(player):
+		return
+	for drop in pickup_drop_manager.roll_drops(endless_mode, pickup_rng):
+		var item_type := str(drop.get("item_type", ""))
+		var item_value := int(drop.get("value", 0))
+		if item_type == "bullet":
+			item_value = maxi(1, int(float(player.weapon_config.get("buy_bullets", 90)) * pickup_drop_manager.bullet_package_ratio))
+		elif item_type == "gold":
+			item_value = pickup_drop_manager.cash_package_value
+		elif item_type == "crystal":
+			item_value = 1
+		var pickup = WorldPickupScript.new()
+		pickup.setup(item_type, item_value)
+		pickup.collected.connect(_on_world_pickup_collected)
+		add_child(pickup)
+		pickup.global_position = death_position + Vector3.UP * 0.5
+
+func _on_world_pickup_collected(item_type: String, item_value: int) -> void:
+	if not is_instance_valid(player) or player.is_dead:
+		return
+	match item_type:
+		"hp":
+			player.health = minf(player.max_health, player.health + player.max_health * pickup_drop_manager.hp_package_ratio)
+			if is_instance_valid(hud):
+				hud.show_message("HEALTH RESTORED")
+		"bullet":
+			if player.add_reserve_ammo(item_value) and is_instance_valid(hud):
+				hud.show_message("+%d AMMO" % item_value)
+		"gold":
+			cash += item_value
+			if is_instance_valid(hud):
+				hud.show_message("+%d CASH" % item_value)
+		"crystal":
+			crystals += item_value
+			if is_instance_valid(hud):
+				hud.show_message("+%d CRYSTAL" % item_value)
+	_save_progress()
+
+func _on_zombie_died(reward: int, counts_as_player_kill: bool, death_position: Vector3 = Vector3.ZERO) -> void:
 	if counts_as_player_kill:
 		kills += 1
 		cash += reward
+		_spawn_enemy_pickups(death_position)
 		if side_quest_mode and int(active_side_quest.get("mode", 0)) == 2 and side_quest_started:
 			side_quest_kills += 1
 	alive_zombies = maxi(0, alive_zombies - 1)
@@ -1229,7 +1274,7 @@ func _spawn_minion(type_name: String, origin: Vector3, index: int, source_hallow
 	_apply_halloween_minion_scaling(minion, config, source_halloween_boss)
 	minion.target = player
 	minion.add_to_group("zombies")
-	minion.died.connect(_on_zombie_died)
+	minion.died.connect(func(reward: int, counts_as_player_kill: bool): _on_zombie_died(reward, counts_as_player_kill, minion.global_position))
 	minion.summon_minions_requested.connect(_on_boss_summon_requested)
 	minion.halloween_projectiles_requested.connect(_on_halloween_projectiles_requested)
 	add_child(minion)
