@@ -69,6 +69,7 @@ func _run() -> void:
     assert(int(report_variant.get("source_key_count", 0)) == 4290)
     assert(int(report_variant.get("key_count", 0)) == 3630)
     assert(int(report_variant.get("unbound_curve_count", 0)) == 12)
+    assert(int(report_variant.get("animated_path_count", -1)) == unique_paths.size())
     assert(int(report_variant.get("unbound_key_count", 0)) == 660)
     var unbound_paths := {}
     for curve in report_variant.get("unbound_curves", []):
