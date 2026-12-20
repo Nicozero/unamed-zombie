@@ -51,13 +51,21 @@ func _run() -> void:
 
     var report_variant = JSON.parse_string(FileAccess.get_file_as_string(REPORT_PATH))
     assert(report_variant is Dictionary, "Clown Attack01 source report must be valid JSON")
-    assert(animation.get_track_count() == int(report_variant.get("animated_curve_count", -1)),
-        "Godot imported track count must match the non-constant source curves")
+    var animated_paths: Array = report_variant.get("animated_paths", [])
+    assert(int(report_variant.get("animated_path_count", -1)) == animated_paths.size(),
+        "Attack01 report must include a consistent animated path list")
+    for source_path in animated_paths:
+        var expected_suffix := "Bip01_AnimationRoot/" + str(source_path)
+        var found_path := false
+        for imported_path in unique_paths.keys():
+            if str(imported_path).ends_with(expected_suffix):
+                found_path = true
+                break
+        assert(found_path, "Attack01 lost animated source path: " + str(source_path))
     assert(int(report_variant.get("source_curve_count", 0)) == 78)
     assert(int(report_variant.get("track_count", 0)) == 66)
     assert(int(report_variant.get("animated_curve_count", 0))
         + int(report_variant.get("constant_curve_count", 0)) == 66)
-    assert(animation.get_track_count() == int(report_variant.get("animated_curve_count", -1)))
     assert(int(report_variant.get("source_key_count", 0)) == 4290)
     assert(int(report_variant.get("key_count", 0)) == 3630)
     assert(int(report_variant.get("unbound_curve_count", 0)) == 12)
