@@ -72,7 +72,7 @@ def export_batch(
         reference = group["representative"]
         mesh_name = _safe_name(Path(group["source_mesh"]).stem)
         renderer_name = _safe_name(Path(reference["renderer"]).stem)
-        variant_name = f"{mesh_name}__{renderer_name}"
+        variant_name = f"{mesh_name}__{renderer_name}__{_safe_name(str(reference["renderer_component_file_id"]))}"
         glb_path = output_dir / f"{variant_name}.glb"
         report_path = report_dir / f"{variant_name}.json"
         try:
