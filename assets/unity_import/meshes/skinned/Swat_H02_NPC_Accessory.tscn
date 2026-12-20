@@ -9,12 +9,18 @@
 ; -> Dummy_Swat02_Root -> exported one-bone skinned mesh.
 [node name="Avatar_Swat_02_H_A_Skin" type="Node3D"]
 script = ExtResource("2_swat_script")
-transform = Transform3D(Basis(Vector3(-0.0007960799, 0.000001559952, -0.9999996831), Vector3(-0.9999996831, -0.0000001206209, 0.0007960799), Vector3(-0.000000119379, 1.0, 0.000001560048)), Vector3(0.89126015, 0.0061035, -0.0002860589))
+position = Vector3(0.89126015, 0.0061035, -0.0002860589)
+quaternion = Quaternion(0.49980062, -0.5001986, -0.50019944, -0.49980134)
+scale = Vector3(1, 1, 1)
 
 [node name="Dummy_Swat02_All" type="Node3D" parent="."]
-transform = Transform3D(Basis(Vector3(0.7159862, 0, 0), Vector3(0, -0.000000000000000159, -0.7159862), Vector3(0, 0.7159862, -0.000000000000000159)), Vector3(0, 0, 0))
+position = Vector3(0, 0, 0)
+quaternion = Quaternion(-0.7071068, 0, 0, 0.7071068)
+scale = Vector3(0.7159862, 0.7159862, 0.7159862)
 
 [node name="Dummy_Swat02_Root" type="Node3D" parent="Dummy_Swat02_All"]
-transform = Transform3D(Basis(Vector3(1.396675, 0, 0), Vector3(0, 1.396675, 0), Vector3(0, 0, 1.396675)), Vector3(0, 0, 0))
+position = Vector3(0, 0, 0)
+quaternion = Quaternion(0, 0, 0, 1)
+scale = Vector3(1.396675, 1.396675, 1.396675)
 
 [node name="Swat_H02_NPC" parent="Dummy_Swat02_All/Dummy_Swat02_Root" instance=ExtResource("1_swat")]
