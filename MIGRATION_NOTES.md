@@ -360,3 +360,15 @@ The full Godot 4.7.2 workflow passes on commit `9b69c4c45d7b391ca561f9a104cf41c8
 
 
 Haoke's tank completion now also applies the source `OnTankSkillOver` backwards/upward velocity-change impulse (`-forward * 5 + up * 7`) when the target is reached or the two-second charge window expires. A headless regression verifies both NavigationAgent destination capture and the completion impulse. Full Godot 4.7.2 CI passes on commit `8c2a3a68d4c08a46bcde6310d4d2aa323c66b7df`: https://github.com/Nicozero/unamed-zombie/actions/runs/50591013054.
+
+
+## Wrestler Wind and Bellow source-hit parity (2026-12-20)
+
+A further comparison of `WrestlerWindState` and `WrestlerController.CheckHit` found that the active Wind phase is hard-coded to two seconds in the Unity state; the imported XML `windTime` field is not used by that state. Godot now uses the source two-second active window.
+
+The target damage routing is also aligned:
+- Both Wind and Bellow affect players, NPCs, GuardianForce entities, and enchanted enemies.
+- Bellow applies its configured damage ratio to all four groups.
+- Wind applies its ratio to players/NPCs, but uses the unscaled base damage for GuardianForce and enchanted enemies, matching the C# branches.
+
+New regressions cover the Wind duration, Bellow GuardianForce damage, and Wind's different damage scaling. The full Godot 4.7.2 workflow passes on commit `5c502e0e979f70d0bbcbbc5c4885808c1f5f5c16`: https://github.com/Nicozero/unamed-zombie/actions/runs/50591292730.
