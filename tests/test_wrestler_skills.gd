@@ -30,6 +30,17 @@ func _run() -> void:
 	target.global_position = Vector3(4.0, 0.0, 0.0)
 	boss.target = target
 
+	var guardian := DummyTarget.new()
+	guardian.add_to_group("guardian_forces")
+	root.add_child(guardian)
+	guardian.global_position = Vector3(0.0, 0.0, 3.0)
+	var enchanted_enemy := ZombieScript.new()
+	enchanted_enemy.setup("Zombie", EnemyCatalog.get_enemy_config("Zombie"), 100.0, 10.0, 1.0, false)
+	enchanted_enemy.is_charmed = true
+	enchanted_enemy.add_to_group("zombies")
+	root.add_child(enchanted_enemy)
+	enchanted_enemy.global_position = Vector3(0.0, 0.0, 2.0)
+
 	if not boss.call("_update_wrestler_special", 0.01) or boss.get("_wrestler_skill") != "bellow":
 		push_error("Wrestler must enter Bellow first, matching Unity's skill priority.")
 		quit(1)
@@ -79,9 +90,20 @@ func _run() -> void:
 	boss.set("_wrestler_skill_elapsed", 0.7)
 	boss.set("_wrestler_skill_tick", 0.3)
 	var health_before := target.health
+	var guardian_bellow_before := guardian.health
+	var enchanted_bellow_before := enchanted_enemy.health
 	boss.call("_damage_wrestler_skill_targets", 9.0, 3.0)
-	if not is_equal_approx(target.health, health_before - 3.0):
-		push_error("Wrestler Bellow must apply configured area damage to a nearby player.")
+	if not is_equal_approx(target.health, health_before - 3.0) or not is_equal_approx(guardian.health, guardian_bellow_before - 3.0) or not is_equal_approx(enchanted_enemy.health, enchanted_bellow_before - 3.0):
+		push_error("Wrestler Bellow must apply its configured ratio to players, GuardianForce, and enchanted enemies.")
+		quit(1)
+		return
+	boss.set("_wrestler_skill", "wind")
+	var guardian_wind_before := guardian.health
+	var enchanted_wind_before := enchanted_enemy.health
+	var player_wind_before := target.health
+	boss.call("_damage_wrestler_skill_targets", 5.0, 4.0)
+	if not is_equal_approx(target.health, player_wind_before - 4.0) or not is_equal_approx(guardian.health, guardian_wind_before - 10.0) or not is_equal_approx(enchanted_enemy.health, enchanted_wind_before - 10.0):
+		push_error("Wrestler Wind must ratio-scale players but apply unscaled base damage to GuardianForce and enchanted enemies.")
 		quit(1)
 		return
 	boss.set("_wrestler_rush_stage", 1)
@@ -211,5 +233,7 @@ func _run() -> void:
 		quit(1)
 		return
 	phase_boss.queue_free()
+	guardian.queue_free()
+	enchanted_enemy.queue_free()
 	print("Wrestler skill checks passed: half-health phase, Bellow, Wind, Rush charge, ballistic jump, and recovery.")
 	quit(0)
