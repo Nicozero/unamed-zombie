@@ -958,7 +958,7 @@ func _run_pitcher(turret: Node3D, duration: float, frequency: float, damage: flo
 				var destination := target_enemy.global_position + Vector3.UP * 0.85
 				var projectile = BaseballProjectileScript.new()
 				get_tree().current_scene.add_child(projectile)
-				projectile.call("setup", origin, (destination - origin).normalized(), 35.0, 5.0, damage, turret)
+				projectile.call("setup", origin, (destination - origin).normalized(), 35.0, 5.0, damage, turret, self)
 				fire_timer = frequency
 		fire_timer = maxf(0.0, fire_timer - step)
 		await get_tree().create_timer(step).timeout
