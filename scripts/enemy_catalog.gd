@@ -6,6 +6,7 @@ const NORMAL_WAVE_PATH := "res://data/EnemyWaveNormalCfg.xml"
 const ENDLESS_BOSS_WAVE_PATH := "res://data/EnemyWaveEndlessBossCfg.xml"
 const CAMPAIGN_BOSS_WAVE_PATH := "res://data/EnemyWaveBossCfg.xml"
 const DAILY_WAVE_PATH := "res://data/EnemyWaveDailyCfg.xml"
+const CRAZY_DAILY_WAVE_PATH := "res://data/EnemyWaveCrazyDailyCfg.xml"
 const MAIN_DIFFICULTY_PATH := "res://data/MainQuestDifficultyCfg.xml"
 
 static var enemy_configs: Dictionary = {}
@@ -14,6 +15,7 @@ static var endless_waves: Array = []
 static var endless_boss_waves: Dictionary = {}
 static var campaign_boss_waves: Dictionary = {}
 static var daily_waves: Dictionary = {}
+static var crazy_daily_waves: Dictionary = {}
 static var standard_reward_parameters: Dictionary = {"para_a": -13875.70021, "para_b": -48.37001713, "para_c": 50.0, "para_k": -1.5}
 static var mission_reward_ratios: Dictionary = {"main": 0.0, "side": 1.0, "daily_a": 0.7, "daily_b": 2.0}
 static var mission_finish_reward_ratios: Dictionary = {"side": 3.5, "daily_a": 2.0, "daily_b": 10.0}
@@ -27,6 +29,7 @@ static func load_all() -> void:
 	endless_boss_waves.clear()
 	campaign_boss_waves.clear()
 	daily_waves.clear()
+	crazy_daily_waves.clear()
 	standard_reward_parameters = {"para_a": -13875.70021, "para_b": -48.37001713, "para_c": 50.0, "para_k": -1.5}
 	mission_reward_ratios = {"main": 0.0, "side": 1.0, "daily_a": 0.7, "daily_b": 2.0}
 	mission_finish_reward_ratios = {"side": 3.5, "daily_a": 2.0, "daily_b": 10.0}
@@ -38,6 +41,7 @@ static func load_all() -> void:
 	_load_endless_boss_waves()
 	_load_campaign_boss_waves()
 	_load_daily_waves()
+	_load_crazy_daily_waves()
 
 static func _load_enemy_configs() -> void:
 	var parser := XMLParser.new()
@@ -203,8 +207,34 @@ static func _load_daily_waves() -> void:
 			current_level = 0
 			current_groups = []
 
-static func get_daily_wave(level: int) -> Array:
-	return daily_waves.get(level, []).duplicate(true)
+static func _load_crazy_daily_waves() -> void:
+	var parser := XMLParser.new()
+	if parser.open(CRAZY_DAILY_WAVE_PATH) != OK:
+		push_error("Unable to open source crazy daily wave config: " + CRAZY_DAILY_WAVE_PATH)
+		return
+	var current_level := 0
+	var current_groups: Array = []
+	while parser.read() == OK:
+		if parser.get_node_type() == XMLParser.NODE_ELEMENT:
+			var node_name := parser.get_node_name()
+			if node_name == "DailyWave":
+				current_level = int(parser.get_named_attribute_value_safe("level"))
+				current_groups = []
+			elif node_name == "enemy" and current_level > 0:
+				current_groups.append({
+					"type": parser.get_named_attribute_value_safe("type"),
+					"count": maxi(1, int(parser.get_named_attribute_value_safe("count"))),
+					"spawn": parser.get_named_attribute_value_safe("spawn")
+				})
+		elif parser.get_node_type() == XMLParser.NODE_ELEMENT_END and parser.get_node_name() == "DailyWave":
+			if current_level > 0:
+				crazy_daily_waves[current_level] = current_groups.duplicate(true)
+			current_level = 0
+			current_groups = []
+
+static func get_daily_wave(level: int, crazy_daily: bool = false) -> Array:
+	var source: Dictionary = crazy_daily_waves if crazy_daily else daily_waves
+	return source.get(level, []).duplicate(true)
 
 static func get_campaign_boss_wave(level: int) -> Array:
 	return campaign_boss_waves.get(level, []).duplicate(true)
