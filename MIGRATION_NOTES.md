@@ -314,3 +314,8 @@ The source `EndlessMissionController` uses a separate `EnemyWaveEndlessCfg`, not
 ## Endless survival mode loop (2026-12-20)
 
 An optional `--mode=endless` entry point now uses the imported Endless wave tiers. It starts at day 30, advances five day-levels every 45 seconds, scales the non-boss live-enemy cap from 12 by four per tier, and scales the normal spawn interval by `max(0.02, 0.75 * 0.9^tierIndex)`. Each spawn randomly selects one configured enemy entry from the selected day tier. Exact boss-day entries spawn each unique boss type once, three seconds apart, and Endless bosses receive the source 2.5x HP multiplier while remaining outside the normal-enemy cap. Tests cover day-30/day-35 cap and spawn-rate values. Loot/drop parity and exact Endless UI presentation remain outstanding.
+
+
+## Haoke rock projectile and summon skill (2026-12-20)
+
+The source `HaokeController.CheckHit` launches a ballistic rock at speed 12, using the target-centroid distance to calculate its upward velocity, with a 2-unit blast radius and damage scaled by `summonDmgRatio`. Haoke can enter the summon state within `summonRange` when outside normal attack range and with clear line of sight; it uses `summonCDTime`. The Godot boss now follows those range/cooldown gates and emits a rock projectile at the attack event. The projectile uses the source ballistic trajectory and applies its blast damage to the player and NPCs with line-of-sight checks. A headless test validates direct collision and splash damage. Haoke tank movement and exact animation event timing remain outstanding.
