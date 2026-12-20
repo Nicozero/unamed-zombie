@@ -22,4 +22,4 @@ position = Vector3(0, 0, 0)
 quaternion = Quaternion(0, 0, 0, 1)
 scale = Vector3(1.396675, 1.396675, 1.396675)
 
-[node name="Swat_H02_NPC" parent="Dummy_Swat02_All/Dummy_Swat02_Root" instance=ExtResource("1_swat")]
+
