@@ -7,11 +7,14 @@ from tools.unity_mesh_to_gltf import convert_mesh_text
 
 def make_fixture(skinned: bool = False) -> str:
     vertices = [
-        (0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0),
-        (1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 0.0, 1.0, 0.0, 0.0, 1.0),
-        (0.0, 1.0, 1.0, 0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 0.0, 0.0, 1.0),
+        (0.0, 0.0, 0.0, 0.0, 0.0, 1.0, (255, 255, 255, 255), 0.0, 0.0, 0.0, 0.0, 1.0),
+        (1.0, 0.0, 0.0, 0.0, 0.0, 1.0, (255, 0, 0, 255), 1.0, 0.0, 0.0, 0.0, 1.0),
+        (0.0, 1.0, 1.0, 0.0, 0.0, 1.0, (0, 255, 0, 255), 0.0, 1.0, 0.0, 0.0, 1.0),
     ]
-    vertex_bytes = b"".join(struct.pack("<12f", *vertex) for vertex in vertices)
+    vertex_bytes = b"".join(
+        struct.pack("<6f4B8f", *vertex[:6], *vertex[6], *vertex[7:])
+        for vertex in vertices
+    )
     index_bytes = struct.pack("<3H", 0, 1, 2)
     skin = "\n  - {weight: 1}" if skinned else " []"
     bind_pose = "\n  - {matrix: 1}" if skinned else " []"
@@ -43,11 +46,15 @@ Mesh:
       format: 0
       dimension: 3
     - stream: 0
-      offset: 0
-      format: 0
-      dimension: 0
-    - stream: 0
       offset: 24
+      format: 2
+      dimension: 4
+    - stream: 0
+      offset: 28
+      format: 0
+      dimension: 2
+    - stream: 0
+      offset: 36
       format: 0
       dimension: 2
     - stream: 0
@@ -59,11 +66,7 @@ Mesh:
       format: 0
       dimension: 0
     - stream: 0
-      offset: 0
-      format: 0
-      dimension: 0
-    - stream: 0
-      offset: 32
+      offset: 44
       format: 0
       dimension: 4
     m_DataSize: {len(vertex_bytes)}
