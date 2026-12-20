@@ -48,7 +48,7 @@ func _run() -> void:
 		push_error("Skill grenade blast did not apply full damage to a visible enemy inside its radius.")
 		quit(1)
 		return
-	if not grenade.is_queued_for_deletion():
+	if is_instance_valid(grenade) and not grenade.is_queued_for_deletion():
 		push_error("Skill grenade did not despawn after detonation.")
 		quit(1)
 		return
