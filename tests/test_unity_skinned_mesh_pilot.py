@@ -158,6 +158,21 @@ SkinnedMeshRenderer:
         with self.assertRaisesRegex(ValueError, "outside renderer bone order"):
             _parse_skin(record, 1, 1)
 
+    def test_normalizes_rounded_unity_transform_quaternion(self):
+        position = [1.0, 2.0, 3.0]
+        scale = [1.0, 1.0, 1.0]
+        rounded = [0.0, 0.707106, 0.0, 0.707106]
+        exact = [0.0, 2 ** -0.5, 0.0, 2 ** -0.5]
+        normalized_matrix = _trs_matrix(position, rounded, scale)
+        exact_matrix = _trs_matrix(position, exact, scale)
+        for row in range(4):
+            for column in range(4):
+                self.assertAlmostEqual(normalized_matrix[row][column], exact_matrix[row][column], places=12)
+
+    def test_rejects_zero_length_transform_quaternion(self):
+        with self.assertRaisesRegex(ValueError, "zero-length local rotation"):
+            _trs_matrix([0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0], [1.0, 1.0, 1.0])
+
     def test_transform_trs_and_matrix_inverse_round_trip(self):
         matrix = _trs_matrix([3.0, -2.0, 5.0], [0.0, 0.0, 0.0, 1.0], [2.0, 3.0, 4.0])
         identity = _matrix_multiply(matrix, _matrix_inverse(matrix))
