@@ -278,10 +278,6 @@ func _physics_process(delta: float) -> void:
 				_start_boss_rush(target.global_position - global_position, float(_boss_config_extra.get("rushSpeedRatio", 2.5)), 2.0, float(_boss_config_extra.get("rushCDTime", 8.0)), float(_boss_config_extra.get("rushDmgRatio", 1.0)), 3.0)
 				move_and_slide()
 				return
-		if _boss_skill_timer <= 0.0 and enemy_type in ["Wrestler", "Wrestler_E"] and global_position.distance_to(target.global_position) > 4.0 and global_position.distance_to(target.global_position) < 15.0:
-			_start_boss_rush(target.global_position - global_position)
-			move_and_slide()
-			return
 	if not is_on_floor():
 		velocity.y -= gravity * delta
 	var offset := target.global_position - global_position
