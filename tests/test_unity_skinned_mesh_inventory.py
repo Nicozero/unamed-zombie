@@ -84,7 +84,21 @@ class UnitySkinnedMeshInventoryTests(unittest.TestCase):
             prefab_dir = root / "Assets" / "PrefabInstance"
             prefab_dir.mkdir(parents=True)
             (prefab_dir / "Avatar.prefab").write_text(
-                """--- !u!137 &123
+                """--- !u!1 &1
+GameObject:
+  m_Name: RootBone
+--- !u!1 &2
+GameObject:
+  m_Name: ChildBone
+--- !u!4 &10
+Transform:
+  m_GameObject: {fileID: 1}
+  m_Father: {fileID: 0}
+--- !u!4 &11
+Transform:
+  m_GameObject: {fileID: 2}
+  m_Father: {fileID: 10}
+--- !u!137 &123
 SkinnedMeshRenderer:
   m_Mesh: {fileID: 4300000, guid: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, type: 2}
   m_Bones:
@@ -100,6 +114,9 @@ SkinnedMeshRenderer:
             link = report["meshes"][0]["renderer_references"][0]
             self.assertEqual(link["bone_reference_count"], 2)
             self.assertEqual(link["root_bone_file_id"], "10")
+            self.assertEqual(link["root_bone_name"], "RootBone")
+            self.assertEqual(link["bone_names"], ["RootBone", "ChildBone"])
+            self.assertEqual(link["bone_hierarchy"][1]["parent_name"], "RootBone")
 
 
 if __name__ == "__main__":
