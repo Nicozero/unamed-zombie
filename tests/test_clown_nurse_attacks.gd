@@ -58,5 +58,30 @@ func _run() -> void:
 		push_error("Nurse spit attack must fire a direct ballistic projectile using its configured damage.")
 		quit(1)
 		return
-	print("Clown/Nurse checks passed: separate Clown melee/special ranges and ballistic projectile damage.")
+	nurse.call("_start_nurse_skill")
+	if int(nurse.get("_nurse_skill_stage")) != 1:
+		push_error("Nurse special attack must enter its startup animation state.")
+		quit(1)
+		return
+	nurse.call("_update_nurse_skill", 1.51)
+	if int(nurse.get("_nurse_skill_stage")) != 1:
+		push_error("Nurse skill must wait for the 95-percent Attack02_01 threshold.")
+		quit(1)
+		return
+	nurse.call("_update_nurse_skill", 0.02)
+	if int(nurse.get("_nurse_skill_stage")) != 2:
+		push_error("Nurse skill must enter its 1.5-second vomit loop after startup.")
+		quit(1)
+		return
+	nurse.call("_update_nurse_skill", 1.5)
+	if int(nurse.get("_nurse_skill_stage")) != 3:
+		push_error("Nurse skill did not transition into its recovery animation.")
+		quit(1)
+		return
+	nurse.call("_update_nurse_skill", 0.95)
+	if int(nurse.get("_nurse_skill_stage")) != 0 or not is_equal_approx(nurse.attack_timer, nurse.attack_interval):
+		push_error("Nurse skill did not finish its recovery and restore its attack interval.")
+		quit(1)
+		return
+	print("Clown/Nurse checks passed: Clown melee/special ranges, ballistic spit, and Nurse vomit sequence.")
 	quit(0)
