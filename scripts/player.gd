@@ -792,15 +792,15 @@ func _pitcher_target_is_blocked(turret: Node3D, enemy: Node3D) -> bool:
 
 func _deploy_scarecrow(stats: Dictionary) -> void:
 	var health_value := _skill_stat(stats.get("hp", {}), "base", 300.0)
-	var duration := _skill_stat(stats.get("frequency", {}), "base", 5.0)
+	var taunt_interval := _skill_stat(stats.get("frequency", {}), "base", 5.0)
+	var taunt_radius := _skill_stat(stats.get("range", {}), "base", 10.0)
+	var explosion_damage := _skill_stat(stats.get("damage", {}), "base", 30.0)
 	var decoy_script = load("res://scripts/skill_decoy.gd")
 	var decoy = decoy_script.new()
 	get_tree().current_scene.add_child(decoy)
 	decoy.global_position = global_position + (-global_transform.basis.z) * 4.0
-	decoy.setup(health_value, duration)
-	for enemy in get_tree().get_nodes_in_group("zombies"):
-		if is_instance_valid(enemy) and enemy.global_position.distance_to(decoy.global_position) <= _skill_stat(stats.get("range", {}), "base", 10.0):
-			enemy.apply_taunt(decoy, duration)
+	decoy.setup(health_value, taunt_radius, taunt_interval, explosion_damage, 5.0)
+	decoy.activate()
 
 func _charm_aimed_zombies() -> void:
 	if camera == null or get_world_3d() == null:
