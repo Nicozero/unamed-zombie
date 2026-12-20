@@ -328,7 +328,9 @@ func _physics_process(delta: float) -> void:
 			if _boss_rush_timer <= 0.0:
 				_boss_rushing = false
 				attack_timer = attack_interval
-				if is_instance_valid(target) and global_position.distance_to(target.global_position) <= _boss_rush_hit_radius and target.has_method("take_damage"):
+				if enemy_type in ["Shark", "Shark_E"]:
+					_damage_shark_targets(_boss_rush_hit_radius, attack_damage * _boss_rush_damage_ratio)
+				elif is_instance_valid(target) and global_position.distance_to(target.global_position) <= _boss_rush_hit_radius and target.has_method("take_damage"):
 					_damage_target(attack_damage * _boss_rush_damage_ratio)
 			move_and_slide()
 			return
@@ -1189,13 +1191,25 @@ func _update_shark_special(delta: float) -> bool:
 func _damage_shark_dive_targets() -> void:
 	var radius := float(_boss_config_extra.get("diveDmgRange", 3.0))
 	var damage := attack_damage * float(_boss_config_extra.get("diveDmgRatio", 1.0))
-	for target_node in get_tree().get_nodes_in_group("player") + get_tree().get_nodes_in_group("npcs"):
-		if is_instance_valid(target_node) and target_node.has_method("take_damage"):
-			var target_point: Vector3 = target_node.global_position + Vector3.UP * 0.8
-			var offset: Vector3 = target_node.global_position - global_position
-			offset.y = 0.0
-			if offset.length() <= radius:
-				target_node.call("take_damage", damage)
+	_damage_shark_targets(radius, damage)
+
+func _damage_shark_targets(radius: float, damage: float) -> void:
+	var victims: Array = get_tree().get_nodes_in_group("player") + get_tree().get_nodes_in_group("npcs")
+	# Unity SharkController.CheckHit also damages enchanted enemies in Enemy_Enchant_Set.
+	for enemy in get_tree().get_nodes_in_group("zombies"):
+		if enemy != self and is_instance_valid(enemy) and bool(enemy.get("is_charmed")):
+			victims.append(enemy)
+	for victim in victims:
+		if not is_instance_valid(victim) or not victim is Node3D or not victim.has_method("take_damage"):
+			continue
+		var offset: Vector3 = victim.global_position - global_position
+		offset.y = 0.0
+		if offset.length() > radius or not _has_clear_line_to(victim):
+			continue
+		if victim is ZombieEnemy:
+			victim.take_damage(damage, false)
+		else:
+			victim.take_damage(damage)
 
 func _has_clear_target_line() -> bool:
 	if not is_instance_valid(target) or get_world_3d() == null:
