@@ -19,7 +19,6 @@ from unity_skinned_mesh_export import (
     _matrix_inverse,
     _matrix_multiply,
     _matrix_to_trs,
-    _matrix_to_trs,
     _transform_parent_map,
 )
 from unity_skinned_mesh_pilot import _transform_matrices
@@ -134,6 +133,7 @@ def convert_all_components(
     skeleton_dir.mkdir(parents=True, exist_ok=True)
     component_results: list[dict[str, Any]] = []
     totals = {"components_attempted": 0, "components_converted": 0,
+              "components_partial": 0, "components_failed": 0,
               "clips_attempted": 0, "clips_converted": 0, "clips_failed": 0}
     for component in inventory.get("components", []):
         clips = {
@@ -166,18 +166,27 @@ def convert_all_components(
                 skeleton_path, component_dir, component_manifest,
                 allow_unbound_curves=True,
             )
-            totals["components_converted"] += 1
+            converted_count = int(result["converted_count"])
+            failure_count = int(result["failure_count"])
             totals["clips_attempted"] += int(result["clip_count"])
-            totals["clips_converted"] += int(result["converted_count"])
-            totals["clips_failed"] += int(result["failure_count"])
+            totals["clips_converted"] += converted_count
+            totals["clips_failed"] += failure_count
+            status = (
+                "converted" if failure_count == 0
+                else "partial" if converted_count > 0
+                else "failed"
+            )
+            totals[f"components_{status}"] += 1
             component_results.append({
                 "source_asset": source_asset, "game_object": game_object,
-                "component_file_id": component_id, "status": "converted",
+                "component_file_id": component_id, "status": status,
                 "skeleton": skeleton_path.as_posix(), "manifest": component_manifest.as_posix(),
                 "clip_count": result["clip_count"], "converted_count": result["converted_count"],
-                "failure_count": result["failure_count"],
+                "failure_count": failure_count,
+                "failures": result.get("failures", []),
             })
         except Exception as error:
+            totals["components_failed"] += 1
             totals["clips_attempted"] += len(clips)
             totals["clips_failed"] += len(clips)
             component_results.append({
