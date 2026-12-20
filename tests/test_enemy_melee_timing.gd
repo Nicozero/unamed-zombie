@@ -53,5 +53,10 @@ func _run() -> void:
 		push_error("Zombie Attack01 must use its one-second OnAttack event.")
 		quit(1)
 		return
+	zombie.take_damage(1.0, true, target)
+	if zombie._melee_attack_state_timer > 0.0 or zombie._melee_hit_pending or zombie._melee_voice_pending or not is_equal_approx(zombie._injured_timer, 0.9):
+		push_error("A player hit must interrupt a pending Zombie attack and enter the source injured state.")
+		quit(1)
+		return
 	print("Enemy melee timing checks passed: all three Unity attack event offsets and one-second attack-state lock.")
 	quit(0)
