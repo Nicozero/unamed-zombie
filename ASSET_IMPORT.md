@@ -26,3 +26,7 @@ The script copies supported textures, audio, fonts, and model files, then writes
 - `.blend` import requires Blender to be installed and configured for Godot. FBX/OBJ/DAE/glTF support depends on the installed Godot importers.
 
 Run the Godot editor after copying so it can import supported source files and generate its `.godot/imported` cache. Keep the Unity source checkout unchanged; the helper only reads it.
+
+## Current branch import status
+
+The first automated import has already been committed to this branch: 445 PNG textures and 240 audio files (685 files, 220,761,125 bytes) are present under `assets/unity_import/Assets/`. The generated manifest reports 25 unresolved Unity GUIDs. The media is copied but still needs to be assigned to Godot materials, scenes, animation systems, and audio buses.
