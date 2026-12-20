@@ -1199,6 +1199,9 @@ func _play_enemy_hit_sound(weapon_kind: String) -> void:
 	if stream == null:
 		return
 	_enemy_hit_audio_player.stream = stream
+	_enemy_hit_audio_player.volume_db = -1.94
+	_enemy_hit_audio_player.unit_size = 8.0 if kind == "baseball" else 3.0
+	_enemy_hit_audio_player.max_distance = 30.0 if kind == "baseball" else 15.0
 	_enemy_hit_audio_player.play()
 
 func take_weapon_damage(amount: float, weapon_kind: String, freeze_duration: float = 0.0, caused_by_player: bool = true, attacker: Node3D = null) -> void:
