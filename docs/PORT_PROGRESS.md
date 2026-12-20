@@ -2,7 +2,7 @@
 
 **Destination:** `Nicozero/unamed-zombie`, branch `godot-4.7.2-port`  
 **Source:** `ShadowOsmium/COM-Zombies-2-Overhauled`  
-**Last updated:** 2026-12-20
+**Last updated:** 2026-12-21
 
 This tracker is the status record for the port. A feature is not marked **verified** merely because code exists: verification means the source behavior or asset relationship has been checked and an appropriate automated or runtime test has passed. Godot headless tests do not replace visual gameplay review.
 
@@ -86,6 +86,13 @@ Animation-only outputs:
 
 **No overall completion percentage is published.** A single percentage would conceal the very different states of gameplay parity, assets, animation, visuals and optional modes.
 
+
+## Legacy Animation playback metadata update (2026-12-21)
+
+- Per-clip export manifests now preserve the serialized Unity clip wrap mode, owning Animation component wrap mode, which value takes precedence, the corresponding Godot loop mode when the Unity value is explicit and supported, and the source `loop_time` flag.
+- Explicit Unity `Once` and `ClampForever` map to Godot `none`; `Loop` maps to `linear`; `PingPong` maps to `pingpong`. A clip-level non-default mode takes precedence over the component mode.
+- Unity `Default` (or absent mode) is deliberately left unresolved when both clip and component are Default. Unknown enum values are preserved and marked unsupported rather than silently coerced. This is metadata only; the generated Godot Animation resources/scenes do not yet apply autoplay or wrap settings.
+- Regression tests cover all explicit wrap modes, component fallback, unresolved Default and unknown enum values. Tests have been added but have **not been executed**; no batch export or Godot import has run.
 
 ## NPCSwat conversion update (2026-12-20)
 
