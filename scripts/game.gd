@@ -1190,6 +1190,15 @@ func _on_miantuan_projectiles_requested(source_boss: Node3D, origin: Vector3, di
 func _on_boss_summon_requested(minion_type: String, count: int, boss_origin: Vector3) -> void:
 	if game_over:
 		return
+	var source_halloween_boss: ZombieEnemy
+	if minion_type in ["HalloweenSub", "HalloweenSub_E"]:
+		var nearest_boss_distance := INF
+		for candidate in get_tree().get_nodes_in_group("zombies"):
+			if candidate is ZombieEnemy and candidate.is_boss and candidate.enemy_type in ["Halloween", "Halloween_E"]:
+				var candidate_distance: float = candidate.global_position.distance_to(boss_origin)
+				if candidate_distance < nearest_boss_distance:
+					nearest_boss_distance = candidate_distance
+					source_halloween_boss = candidate
 	var graves: Array = map_spawns.get("grave_spawns", [])
 	var spawn_position := Vector3(8.0, 0.0, 8.0)
 	var nearest_distance := INF
@@ -1201,19 +1210,24 @@ func _on_boss_summon_requested(minion_type: String, count: int, boss_origin: Vec
 			spawn_position = candidate
 	for index in range(count):
 		var minion_name := minion_type
-		_spawn_minion(minion_name, spawn_position, index)
+		_spawn_minion(minion_name, spawn_position, index, source_halloween_boss)
 	if is_instance_valid(hud):
 		hud.show_message("BOSS SUMMONED %d MINIONS" % count)
 
-func _spawn_minion(type_name: String, origin: Vector3, index: int) -> void:
+func _spawn_minion(type_name: String, origin: Vector3, index: int, source_halloween_boss: ZombieEnemy = null) -> void:
 	var minion = ZombieScript.new()
 	minion.name = "%s_Summoned_%d" % [type_name, index]
 	var config := EnemyCatalog.get_enemy_config(type_name)
 	minion.setup(type_name, config, STANDARD_ENEMY_HP, STANDARD_ENEMY_DPS, _get_standard_enemy_reward(), false)
+	if type_name in ["HalloweenSub", "HalloweenSub_E"] and is_instance_valid(source_halloween_boss):
+		var replication_ratio := float(config.get("extra", {}).get("replicationHpRatio", 0.1))
+		minion.max_health = maxf(1.0, source_halloween_boss.max_health * replication_ratio)
+		minion.health = minion.max_health
 	minion.target = player
 	minion.add_to_group("zombies")
 	minion.died.connect(_on_zombie_died)
 	minion.summon_minions_requested.connect(_on_boss_summon_requested)
+	minion.halloween_projectiles_requested.connect(_on_halloween_projectiles_requested)
 	add_child(minion)
 	var angle := TAU * float(index) / 8.0
 	minion.global_position = origin + Vector3(cos(angle) * 2.0, 0.0, sin(angle) * 2.0)
