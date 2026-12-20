@@ -109,6 +109,22 @@ func _validate_clip(
         push_error(clip_name + " source report contains no animated transform curves")
         instance.free()
         return false
+    var animated_paths: Array = report.get("animated_paths", [])
+    if int(report.get("animated_path_count", -1)) != animated_paths.size():
+        push_error(clip_name + " report has an inconsistent animated path list")
+        instance.free()
+        return false
+    for source_path in animated_paths:
+        var expected_suffix := "Bip01_AnimationRoot/" + str(source_path)
+        var found_path := false
+        for imported_path in unique_track_paths.keys():
+            if str(imported_path).ends_with(expected_suffix):
+                found_path = true
+                break
+        if not found_path:
+            push_error(clip_name + " lost animated source path: " + str(source_path))
+            instance.free()
+            return false
     if int(report.get("source_key_count", 0)) != source_key_count:
         push_error(clip_name + " report has unexpected source key count")
         instance.free()
