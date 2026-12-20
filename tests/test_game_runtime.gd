@@ -652,9 +652,9 @@ func _run_runtime_check() -> void:
         while NavigationServer3D.map_get_iteration_id(route_map) < previous_iteration + 2 and sync_frames < 120:
             await process_frame
             sync_frames += 1
-        var route_start := game._vector3_from_data(game.map_spawns.get("resource_worker_spawn", [0.0, 0.0, 0.0]))
-        var route_pickup := game._vector3_from_data(game.map_spawns.get("resource_pickup", [0.0, 0.0, 0.0]))
-        var route_home := game._vector3_from_data(game.map_spawns.get("resource_home", [0.0, 0.0, 0.0]))
+        var route_start: Vector3 = game._vector3_from_data(game.map_spawns.get("resource_worker_spawn", [0.0, 0.0, 0.0]))
+        var route_pickup: Vector3 = game._vector3_from_data(game.map_spawns.get("resource_pickup", [0.0, 0.0, 0.0]))
+        var route_home: Vector3 = game._vector3_from_data(game.map_spawns.get("resource_home", [0.0, 0.0, 0.0]))
         var pickup_start := NavigationServer3D.map_get_closest_point(route_map, route_start)
         var pickup_end := NavigationServer3D.map_get_closest_point(route_map, route_pickup)
         var home_end := NavigationServer3D.map_get_closest_point(route_map, route_home)
