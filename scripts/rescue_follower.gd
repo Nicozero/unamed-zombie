@@ -8,6 +8,8 @@ var max_health := 200.0
 var move_speed := 1.8
 var is_dead := false
 var _injured_timer := 0.0
+var _fear_timer := 0.0
+var fear_on_hit := true
 var _last_steering_direction := Vector3.ZERO
 var _follow_target: Node3D
 var _navigation_agent: NavigationAgent3D
@@ -53,8 +55,8 @@ func _physics_process(delta: float) -> void:
 		velocity.y = 0.0
 		move_and_slide()
 		return
-	if _injured_timer > 0.0:
-		_update_injury(delta)
+	if _injured_timer > 0.0 or _fear_timer > 0.0:
+		_update_hit_reaction(delta)
 		return
 	if not is_instance_valid(_follow_target):
 		velocity.x = 0.0
@@ -131,11 +133,20 @@ func _choose_walk_direction(desired_direction: Vector3) -> Vector3:
 		return alternate
 	return tangent
 
-func _update_injury(delta: float) -> void:
-	_injured_timer = maxf(0.0, _injured_timer - delta)
-	velocity.x = 0.0
-	velocity.z = 0.0
-	velocity.y = 0.0
+func _start_hit_reaction(use_fear: bool) -> void:
+	if use_fear:
+		_fear_timer = 5.0
+		_injured_timer = 0.0
+	else:
+		_injured_timer = 0.95
+		_fear_timer = 0.0
+
+func _update_hit_reaction(delta: float) -> void:
+	if _fear_timer > 0.0:
+		_fear_timer = maxf(0.0, _fear_timer - delta)
+	else:
+		_injured_timer = maxf(0.0, _injured_timer - delta)
+	velocity = Vector3.ZERO
 	move_and_slide()
 
 func take_damage(amount: float) -> void:
@@ -145,8 +156,9 @@ func take_damage(amount: float) -> void:
 	if health <= 0.0:
 		is_dead = true
 		_injured_timer = 0.0
+		_fear_timer = 0.0
 		velocity = Vector3.ZERO
 		died.emit()
-	else:
-		# Unity NPCInjuredState exits at 95% of the one-second Damage01 clip.
-		_injured_timer = 0.95
+	elif _injured_timer <= 0.0 and _fear_timer <= 0.0:
+		# Unity FollowerController randomly chooses its five-second Fear state or 95% hit reaction.
+		_start_hit_reaction(fear_on_hit and randi_range(0, 99) % 2 == 0)
