@@ -17,6 +17,11 @@ const ASSET_CASES := [
         "label": "Arrows_02_01_Animated",
     },
     {
+        "path": "res://assets/unity_import/meshes/skinned/Swat_H02_NPC.glb",
+        "bones": ["Bone_Swat02_C"],
+        "label": "Swat_H02_NPC",
+    },
+    {
         "path": "res://assets/unity_import/meshes/skinned/Cowboy_H01.glb",
         "bones": ["Cowboy_01_C01", "Cowboy_01_C00"],
         "label": "Cowboy_H01",
