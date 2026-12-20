@@ -9,6 +9,10 @@ func _initialize() -> void:
 	call_deferred("_run")
 
 func _run() -> void:
+	if not _check_source_resource_anchors():
+		push_error("One or more resource mission anchors differ from the Unity scene transforms.")
+		quit(1)
+		return
 	NpcResourceWaveCatalog.load_all()
 	if NpcResourceWaveCatalog.wave_sets.size() != 28:
 		push_error("NPC resource wave import should contain all 28 source wave entries.")
@@ -71,3 +75,29 @@ func _run() -> void:
 		return
 	print("NPC resource mission checks passed: imported wave thresholds, worker delivery, objective completion, and damage.")
 	quit(0)
+
+func _check_source_resource_anchors() -> bool:
+	var expected := {
+		"church_spawns.json": [[-20.570702, 0.15625, -19.949703], [-26.68949, 0.15625, -6.6668034], [29.786257, 0.10644531, 14.589769]],
+		"depot_spawns.json": [[20.145046, 0.15625, -17.103249], [21.427063, 0.15625, -25.549553], [0.46266174, 4.0439453, 12.270442]],
+		"junkyard_spawns.json": [[18.694565, 0.15625, -13.4657], [22.638363, 0.15625, -4.773753], [-30.85895, 0.15625, 17.581362]],
+		"com2_kill_3_spawns.json": [[-19.886433, 0.15625, -20.90277], [-13.342807, 0.15625, -17.626995], [39.069244, 0.10546875, 19.112125]]
+	}
+	for filename in expected:
+		var file := FileAccess.open("res://data/maps/" + filename, FileAccess.READ)
+		if file == null:
+			return false
+		var data = JSON.parse_string(file.get_as_text())
+		if not data is Dictionary:
+			return false
+		var keys := ["resource_worker_spawn", "resource_pickup", "resource_home"]
+		for index in range(keys.size()):
+			var actual: Array = data.get(keys[index], [])
+			if actual.size() != 3:
+				return false
+			var expected_position: Array = expected[filename][index]
+			var actual_position := Vector3(float(actual[0]), float(actual[1]), float(actual[2]))
+			var wanted_position := Vector3(float(expected_position[0]), float(expected_position[1]), float(expected_position[2]))
+			if actual_position.distance_to(wanted_position) > 0.001:
+				return false
+	return true
