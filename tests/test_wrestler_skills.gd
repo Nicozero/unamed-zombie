@@ -231,7 +231,7 @@ func _run() -> void:
 		push_error("Wrestler Rush must exit after its one-second landing recovery.")
 		quit(1)
 		return
-	# Unity uses WrestlerController.rush_time = 1 second; the XML rushTime key is not read.
+	# Unity loads WrestlerController.rush_time from enemy config (rushTime = 6 seconds).
 	boss.set("_wrestler_rush_stage", 2)
 	boss.set("_wrestler_rush_elapsed", 0.0)
 	target.global_position = Vector3(16.0, 0.0, 0.0)
