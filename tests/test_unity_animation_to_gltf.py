@@ -46,6 +46,17 @@ class UnityAnimationToGltfTests(unittest.TestCase):
         }
         path.write_bytes(_glb_document(gltf, b""))
 
+    def test_scalar_accessor_bounds_match_serialized_float32_values(self):
+        gltf = {"bufferViews": [], "accessors": []}
+        binary = bytearray()
+        value = 1.5666667
+        accessor_index = CONVERTER._append_accessor(
+            gltf, binary, [value], 1, "SCALAR"
+        )
+        serialized_value = struct.unpack("<f", struct.pack("<f", value))[0]
+        self.assertEqual(gltf["accessors"][accessor_index]["min"], [serialized_value])
+        self.assertEqual(gltf["accessors"][accessor_index]["max"], [serialized_value])
+
     def test_converts_unity_transform_curves_to_gltf_cubic_tracks(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
