@@ -16,6 +16,7 @@ func setup(starting_health: float, radius: float, interval: float, damage: float
 	explosion_radius = maxf(0.0, damage_radius)
 
 func _ready() -> void:
+	add_to_group("guardian_forces")
 	collision_layer = 1
 	collision_mask = 0
 	var shape := CollisionShape3D.new()
