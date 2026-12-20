@@ -823,6 +823,15 @@ func _spawn_zombie(type_name: String, spawn_kind: String, is_boss: bool = false)
 	var points: Array = map_spawns.get("nest_spawns", [])
 	if is_boss and not endless_mode and map_spawns.has("boss_spawn"):
 		spawn_position = _vector3_from_data(map_spawns.get("boss_spawn", [0.0, 0.0, 0.0]))
+	elif is_boss and endless_mode:
+		var boss_graves: Array = map_spawns.get("grave_spawns", [])
+		var nearest_distance := INF
+		for grave in boss_graves:
+			var grave_position := _vector3_from_data(grave)
+			var distance := player.global_position.distance_squared_to(grave_position)
+			if distance < nearest_distance:
+				nearest_distance = distance
+				spawn_position = grave_position
 	elif spawn_kind == "grave":
 		var graves: Array = map_spawns.get("grave_spawns", [])
 		if not graves.is_empty():
