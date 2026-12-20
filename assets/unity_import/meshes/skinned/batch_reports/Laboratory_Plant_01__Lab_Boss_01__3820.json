@@ -7383,7 +7383,17 @@
     "gltf_exported": true,
     "rest_pose_deformation_within_export_tolerance": true,
     "max_rest_pose_displacement_tolerance_units": 0.0001,
+    "source_pose_mismatch_preserved": false,
     "animation_compatible_root_frame": false
+  },
+  "export_pose_policy": {
+    "mode": "strict_rest_pose",
+    "bind_pose_matches_current_prefab_hierarchy": true,
+    "bind_pose_max_abs_error": 1.2257458763542672e-06,
+    "rest_pose_max_displacement_units": 6.61365694126587e-07,
+    "rest_pose_within_export_tolerance": true,
+    "serialized_inverse_bind_matrices_preserved": true,
+    "warning": null
   },
   "glb_validation": {
     "glb_bytes": 21460,
