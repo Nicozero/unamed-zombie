@@ -914,6 +914,9 @@ func _damage_target(amount: float) -> void:
 func take_damage(amount: float, caused_by_player: bool = true) -> void:
 	if is_dead:
 		return
+	# Unity Haoke ignores hits during its tank state; Shark hides its body and disables its collider while diving.
+	if (enemy_type in ["Haoke_A", "Haoke_B"] and _haoke_tank_active) or (enemy_type in ["Shark", "Shark_E"] and _shark_dive_active):
+		return
 	var previous_health := health
 	health -= amount
 	if is_boss and not _boss_phase_triggered and previous_health > max_health * 0.5 and health <= max_health * 0.5:
