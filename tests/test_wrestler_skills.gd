@@ -219,6 +219,9 @@ func _run() -> void:
 		push_error("Wrestler jump must launch toward the captured target with an upward ballistic component.")
 		quit(1)
 		return
+	# Keep the player outside Dummy01 while moving the boss to the jump landing check.
+	# The captured jump target remains the original position at x=7.
+	target.global_position = Vector3(12.0, 0.0, 0.0)
 	boss.global_position = Vector3(6.5, 0.0, 0.0)
 	boss.call("_update_wrestler_special", 0.1)
 	if int(boss.get("_wrestler_rush_stage")) != 6:
