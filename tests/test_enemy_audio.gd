@@ -33,6 +33,21 @@ func _run() -> void:
             quit(1)
             return
 
+    var impact_enemy = ZombieScript.new()
+    impact_enemy.setup("Zombie", EnemyCatalog.get_enemy_config("Zombie"), 100.0, 10.0, 1.0, false)
+    root.add_child(impact_enemy)
+    impact_enemy.take_weapon_damage(1.0, "rifle", 0.0, true, null)
+    var hit_player := impact_enemy.get_node_or_null("EnemyHitAudio") as AudioStreamPlayer3D
+    if hit_player == null or hit_player.stream == null or not str(hit_player.stream.resource_path).contains("BulletHitBody01_"):
+        push_error("Unity rifle hits must play the imported body-impact sound from the enemy position.")
+        quit(1)
+        return
+    impact_enemy.take_weapon_damage(1.0, "baseball", 0.0, true, null)
+    if hit_player.stream == null or not str(hit_player.stream.resource_path).contains("BluntHitBody01_"):
+        push_error("Unity Baseball hits must play the imported blunt body-impact sound.")
+        quit(1)
+        return
+    impact_enemy.queue_free()
     for enemy in created:
         enemy.queue_free()
     print("Enemy audio checks passed: imported zombie and boss voice clips.")
