@@ -100,3 +100,10 @@ Animation-only outputs:
 - Godot now captures the exact attack clip name when starting a Clown attack and dispatches the `OnAttack` event by that captured identity. It no longer relies on AnimationPlayer's reported current clip during a cross-fade to distinguish melee from ranged attacks. The completion callback clears the captured attack state and firing flag.
 - Commit: `1b8236b76697cbc6cbd905fc331ec96db26684c2`.
 - **Verification:** implementation committed; the combined Clown/Nurse headless regression has not yet been run after this change. The full CI workflow remains manual-only, as configured in commit `125e8030841987f197ffb52d855ac1e91ec5e7c9`.
+
+## NPCSwat animation regression coverage update (2026-12-20)
+
+- Strengthened `tests/test_npc_swat_animation_batch_import.gd` to validate animation path coverage in both directions. It now checks every source-reported animated Unity hierarchy path has a resolved binding and an imported Godot track, in addition to rejecting imported tracks that do not map back to source bindings. This closes a false-pass gap where missing limb tracks could go undetected.
+- Strengthened `tests/test_swat_npc_visual_assembly.gd` to snapshot all shared-skeleton bone poses before playback and require Carry01 to change a pose. The previous check only counted non-identity poses, which could pass even if animation playback changed nothing.
+- Commits: `70cf3789f1b985cc56495208f7dcce8e9515274a`, `a27c02e5047db555cb5c9af9dfb4899aa25c248c`.
+- **Verification:** test assertions committed; not executed locally in this session. Full CI remains deferred to the milestone checkpoint.
