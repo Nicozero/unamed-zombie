@@ -251,3 +251,6 @@ A dedicated Godot 4.7.2 test verifies the normal and elite summon types/counts, 
 
 
 The gameplay smoke test validates the imported Church, Depot, Junkyard, and COM2_KILL_3 worker routes, and the boss animation test covers the Miantuan follow-up projectile event and player movement lock. Full Godot 4.7.2 CI passes on commit 79bf2e3b37af0851a38a06e7c69eefda998bea0c. Workflow: https://github.com/Nicozero/unamed-zombie/actions/runs/50570852894.
+
+
+The Miantuan projectile now has a dedicated headless collision test: it travels toward a player body, ray-detects the hit, applies the 180-second movement lock, and despawns. The full Godot 4.7.2 CI suite passes on commit 19d867cf9957690d541eea5931f539a8e147cdea. Workflow: https://github.com/Nicozero/unamed-zombie/actions/runs/50570948500.
