@@ -61,7 +61,7 @@ func _run() -> void:
 	fatcook.setup("FatCook", EnemyCatalog.get_enemy_config("FatCook"), 100.0, 1.0, 1.0, true)
 	fatcook.set("_boss_phase_triggered", true)
 	fatcook.set("_fatcook_half_hp_completed", true)
-	fatcook.set("_boss_summon_cooldown", 0.0)
+	fatcook.set("_fatcook_miantuan_cooldown", 0.0)
 	var fatcook_target := Node3D.new()
 	fatcook_target.position = Vector3(11.5, 0.0, 0.0)
 	fatcook.target = fatcook_target
@@ -73,31 +73,47 @@ func _run() -> void:
 	fatcook.miantuan_projectiles_requested.connect(func(source_boss: Node3D, origin: Vector3, directions: Array, speed: float, lifetime: float, freeze_duration: float) -> void:
 		projectile_events.append({"directions": directions, "speed": speed, "lifetime": lifetime, "freeze": freeze_duration})
 	)
+	fatcook.call("_update_fatcook_combo", 0.7666, 11.5)
 	fatcook.call("_update_boss_animation_events", 0.7666, 11.5)
 	if not fatcook_events.is_empty():
 		push_error("FatCook summon fired before the source 0.7667-second animation event.")
 		quit(1)
 		return
+	fatcook.call("_update_fatcook_combo", 0.0001, 11.5)
 	fatcook.call("_update_boss_animation_events", 0.0001, 11.5)
 	if fatcook_events.size() != 1 or fatcook_events[0].kind != "BoomerTimer" or fatcook_events[0].count != 8:
 		push_error("FatCook did not spawn eight BoomerTimer minions at the source Skill02 animation event.")
 		quit(1)
 		return
+	fatcook.call("_update_fatcook_combo", 0.2333, 11.5)
 	fatcook.call("_update_boss_animation_events", 0.2333, 11.5)
+	fatcook.call("_update_fatcook_combo", 1.3999, 11.5)
 	fatcook.call("_update_boss_animation_events", 1.3999, 11.5)
 	if not projectile_events.is_empty():
 		push_error("FatCook Miantuan projectiles fired before the source Skill03 1.4-second event.")
 		quit(1)
 		return
+	fatcook.call("_update_fatcook_combo", 0.0001, 11.5)
 	fatcook.call("_update_boss_animation_events", 0.0001, 11.5)
 	if projectile_events.size() != 1 or projectile_events[0].directions.size() != 3 or projectile_events[0].speed != 35.0 or projectile_events[0].lifetime != 4.0 or projectile_events[0].freeze != 3.0:
 		push_error("FatCook Skill03 event did not emit three source-speed freeze projectiles.")
 		quit(1)
 		return
-	fatcook.set("_boss_summon_cooldown", 0.0)
+	if float(fatcook.get("_fatcook_miantuan_cooldown")) < 9.5:
+		push_error("FatCook must start its configured 12-second Miantuan cooldown on summon-state entry.")
+		quit(1)
+		return
+	fatcook.call("_update_fatcook_combo", 1.0, 11.5)
+	fatcook.call("_update_boss_animation_events", 1.0, 11.5)
+	if fatcook_events.size() != 1:
+		push_error("FatCook must not repeat its summon before the configured Miantuan cooldown expires.")
+		quit(1)
+		return
+	fatcook.set("_fatcook_miantuan_cooldown", 0.0)
+	fatcook.call("_update_fatcook_combo", 0.1, 8.0)
 	fatcook.call("_update_boss_animation_events", 0.1, 8.0)
 	if fatcook_events.size() != 1:
-		push_error("FatCook summoned minions outside the source 5-to-7-unit range.")
+		push_error("FatCook must respect the source 10-to-12-unit Miantuan range.")
 		quit(1)
 		return
 	var frozen_player = PlayerScript.new()
@@ -111,11 +127,12 @@ func _run() -> void:
 	fatcook_elite.set("_boss_phase_triggered", true)
 	fatcook_elite.set("_fatcook_half_hp_completed", true)
 	fatcook_elite.set("_boss_config_extra", EnemyCatalog.get_enemy_config("FatCook_E").get("extra", {}))
-	fatcook_elite.set("_boss_summon_cooldown", 0.0)
+	fatcook_elite.set("_fatcook_miantuan_cooldown", 0.0)
 	var fatcook_elite_events: Array = []
 	fatcook_elite.summon_minions_requested.connect(func(kind: String, count: int, origin: Vector3) -> void:
 		fatcook_elite_events.append({"kind": kind, "count": count})
 	)
+	fatcook_elite.call("_update_fatcook_combo", 0.7667, 16.0)
 	fatcook_elite.call("_update_boss_animation_events", 0.7667, 16.0)
 	if fatcook_elite_events.size() != 1 or fatcook_elite_events[0].kind != "BoomerTimer_E" or fatcook_elite_events[0].count != 12:
 		push_error("Elite FatCook did not spawn twelve elite Boomer minions at the summon event.")
