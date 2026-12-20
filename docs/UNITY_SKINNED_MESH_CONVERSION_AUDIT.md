@@ -149,7 +149,7 @@ Added `tools/unity_skinned_mesh_export.py` as a first single-asset GLB exporter.
 
 The exporter structurally validates the GLB header, mesh skin assignment, vertex attribute counts and formats, joint count, and inverse-bind matrix accessor before writing output. It is intentionally restricted to the Arrows pilot; it is not yet a general batch exporter.
 
-A first CI run correctly rejected the initial root-parent assumption. The source hierarchy audit showed why: the skeleton root's parent is an ancestor of the renderer rather than the renderer itself. The exporter now resolves the complete Transform parent chain and accepts the root only when its parent is an ancestor of the renderer. A regression test covers that case. The latest exporter workflow run must pass before this asset is considered converted.
+A first CI run correctly rejected the initial root-parent assumption. The source hierarchy audit showed why: the skeleton root's parent is an ancestor of the renderer rather than the renderer itself. The exporter now resolves the complete Transform parent chain and accepts the root only when its parent is an ancestor of the renderer. A regression test covers that case. The corrected exporter workflow completed successfully and committed the pilot asset at `assets/unity_import/meshes/skinned/Arrows.glb` (8,800 bytes). Its generated report records 66 vertices, four joints, one primitive, valid JOINTS_0/WEIGHTS_0 counts, and four inverse-bind matrices. The source bind-pose hierarchy check remains within a maximum absolute error of `4.680812268897938e-7`. This is a successful structural GLB conversion; Godot runtime import and deformation verification are still pending.
 
 ## Remaining pilot acceptance criteria
 
