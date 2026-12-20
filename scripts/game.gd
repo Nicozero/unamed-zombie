@@ -69,6 +69,7 @@ var map_spawns: Dictionary = {}
 var map_root: Node3D
 var active_map_scene := ""
 var bosses_remaining := 0
+var pending_boss_death_completions: Dictionary = {}
 var campaign: CampaignDirector
 var extraction_marker: MeshInstance3D
 var rescue_npc: Node3D
@@ -865,6 +866,7 @@ func _spawn_zombie(type_name: String, spawn_kind: String, is_boss: bool = false)
 	zombie.enemy_ballistic_projectile_requested.connect(_on_enemy_ballistic_projectile_requested)
 	if is_boss:
 		zombie.died.connect(func(_reward: int, _counts_as_player_kill: bool): _on_boss_died(0, type_name))
+		zombie.boss_death_finished.connect(_on_boss_death_finished)
 	add_child(zombie)
 	zombie.global_position = Vector3(spawn_position.x + cos(angle) * jitter, spawn_position.y, spawn_position.z + sin(angle) * jitter)
 	alive_zombies += 1
@@ -889,11 +891,19 @@ func _on_boss_died(_reward: int, enemy_type: String = "") -> void:
 		spawn_group_index = 0
 		spawn_group_remaining = 0
 	if side_quest_mode and int(active_side_quest.get("mode", 0)) == 5 and str(active_side_quest.get("boss", "")) == enemy_type:
-		_complete_side_quest()
-	elif not enemy_type.is_empty():
-		campaign.on_boss_defeated(enemy_type)
+		pending_boss_death_completions[enemy_type] = "side_quest"
+	elif campaign != null and campaign.is_boss_mission() and campaign.get_boss_to_spawn() == enemy_type:
+		pending_boss_death_completions[enemy_type] = "campaign"
 	if is_instance_valid(hud):
 		hud.show_message("BOSS DEFEATED — %d LEFT" % bosses_remaining)
+
+func _on_boss_death_finished(enemy_type: String) -> void:
+	var completion_kind := str(pending_boss_death_completions.get(enemy_type, ""))
+	pending_boss_death_completions.erase(enemy_type)
+	if completion_kind == "side_quest":
+		_complete_side_quest()
+	elif completion_kind == "campaign" and campaign != null:
+		campaign.on_boss_defeated(enemy_type)
 
 func _spawn_enemy_pickups(death_position: Vector3) -> void:
 	if not is_instance_valid(player):
