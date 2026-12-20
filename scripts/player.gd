@@ -148,6 +148,11 @@ func _play_weapon_sound(file_name: String) -> void:
 	audio_player.stream = stream
 	audio_player.play()
 
+func _stop_weapon_audio() -> void:
+	for audio_player in _weapon_audio_players:
+		if is_instance_valid(audio_player):
+			audio_player.stop()
+
 func setup_weapon(config: Dictionary) -> void:
 	var next_weapon_id := str(config.get("name", "MP5"))
 	if not current_weapon_id.is_empty() and weapon_inventory.has(current_weapon_id):
@@ -768,7 +773,12 @@ func take_damage(amount: float) -> void:
 	var armor_reduction := clampf(avatar_armor / 100.0, 0.0, 0.95)
 	health = maxf(0.0, health - amount * (1.0 - armor_reduction))
 	if health <= 0.0:
+		health = 0.0
 		is_dead = true
+		_stop_weapon_audio()
+		is_reloading = false
+		active_whirlwind = false
+		active_skill_state = false
 		died.emit()
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
