@@ -13,8 +13,14 @@ import struct
 from pathlib import Path
 from typing import Any
 
-FORMAT_SIZE = {0: 4, 1: 2}
-FORMAT_STRUCT = {0: "f", 1: "e"}
+FORMAT_SIZE = {
+    0: 4, 1: 2, 2: 1, 3: 1, 4: 2, 5: 2,
+    6: 1, 7: 1, 8: 2, 9: 2, 10: 4, 11: 4,
+}
+FORMAT_STRUCT = {
+    0: "f", 1: "e", 2: "B", 3: "b", 4: "H", 5: "h",
+    6: "B", 7: "b", 8: "H", 9: "h", 10: "I", 11: "i",
+}
 
 
 def _required_int(pattern: str, text: str, label: str) -> int:
@@ -101,7 +107,19 @@ def _read_channel(
         if end > len(data):
             raise ValueError("vertex channel reads beyond vertex data")
         unpacked = struct.unpack_from("<" + component_format * dimension, data, start)
-        values.append(tuple(float(value) for value in unpacked[:expected_dimension]))
+        converted = []
+        for value in unpacked[:expected_dimension]:
+            if fmt == 2:
+                converted.append(float(value) / 255.0)
+            elif fmt == 3:
+                converted.append(max(-1.0, float(value) / 127.0))
+            elif fmt == 4:
+                converted.append(float(value) / 65535.0)
+            elif fmt == 5:
+                converted.append(max(-1.0, float(value) / 32767.0))
+            else:
+                converted.append(float(value))
+        values.append(tuple(converted))
     return values
 
 
