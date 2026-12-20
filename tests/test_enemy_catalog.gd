@@ -113,6 +113,16 @@ func _run_checks() -> void:
     var daily_wave_one: Array = EnemyCatalog.get_daily_wave(1)
     if daily_wave_one.size() != 5 or daily_wave_one[0].get("type", "") != "Zombie_Commis":
         failures.append("Daily challenge wave 1 composition differs from source config.")
+    if EnemyCatalog.crazy_daily_waves.size() != 26:
+        failures.append("Expected 26 source Crazy Daily challenge waves; got %d." % EnemyCatalog.crazy_daily_waves.size())
+    var crazy_daily_wave_one: Array = EnemyCatalog.get_daily_wave(1, true)
+    if crazy_daily_wave_one.size() != 5 or crazy_daily_wave_one[0].get("type", "") != "Zombie_Commis_E":
+        failures.append("Crazy Daily wave 1 composition differs from its separate source config.")
+    var crazy_daily_total := 0
+    for spawn_group in crazy_daily_wave_one:
+        crazy_daily_total += int(spawn_group.get("count", 0))
+    if crazy_daily_total != 18:
+        failures.append("Crazy Daily wave 1 expected 18 source enemies, got %d." % crazy_daily_total)
     if EnemyCatalog.campaign_boss_waves.size() != 27:
         failures.append("Expected 26 numbered source campaign boss waves plus the shared 9999 fallback; got %d." % EnemyCatalog.campaign_boss_waves.size())
     var campaign_boss_one: Array = EnemyCatalog.get_campaign_boss_wave(1)
@@ -151,13 +161,14 @@ func _run_checks() -> void:
         failures.append("Crazy daily completion cash does not match the source results-panel ratioDailyA selector.")
 
     if failures.is_empty():
-        print("EnemyCatalog checks passed: %d enemy configs, %d normal waves, %d endless patterns, %d boss milestones, %d campaign boss waves and %d daily waves." % [
+        print("EnemyCatalog checks passed: %d enemy configs, %d normal waves, %d endless patterns, %d boss milestones, %d campaign boss waves and %d daily waves and %d crazy daily waves." % [
             EnemyCatalog.enemy_configs.size(),
             EnemyCatalog.normal_waves.size(),
             EnemyCatalog.endless_waves.size(),
             EnemyCatalog.endless_boss_waves.size(),
             EnemyCatalog.campaign_boss_waves.size(),
-            EnemyCatalog.daily_waves.size()
+            EnemyCatalog.daily_waves.size(),
+            EnemyCatalog.crazy_daily_waves.size()
         ])
         quit(0)
     else:
