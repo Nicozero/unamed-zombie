@@ -19,6 +19,7 @@ from unity_skinned_mesh_export import (
     _matrix_inverse,
     _matrix_multiply,
     _matrix_to_trs,
+    _matrix_to_trs,
     _transform_parent_map,
 )
 from unity_skinned_mesh_pilot import _transform_matrices
