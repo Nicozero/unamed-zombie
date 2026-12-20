@@ -13,6 +13,10 @@ var target_resource_count := 2
 var worker_state := "idle"
 var _base_move_speed := 3.2
 
+func _ready() -> void:
+	super._ready()
+	add_to_group("npcs")
+
 func configure_routes(resource_node: Node3D, home_node: Node3D, mission: Node, starting_health: float, speed: float, target_count: int = 2) -> void:
 	resource_target = resource_node
 	home_target = home_node
