@@ -180,6 +180,14 @@ def convert_all_components(
             component_results.append({
                 "source_asset": source_asset, "game_object": game_object,
                 "component_file_id": component_id, "status": status,
+                "component_settings": {
+                    "enabled": component.get("enabled"),
+                    "play_automatically": component.get("play_automatically"),
+                    "wrap_mode_unity": component.get("wrap_mode"),
+                    "animate_physics": component.get("animate_physics"),
+                    "culling_type_unity": component.get("culling_type"),
+                    "default_clip": component.get("default_clip"),
+                },
                 "skeleton": skeleton_path.as_posix(), "manifest": component_manifest.as_posix(),
                 "clip_count": result["clip_count"], "converted_count": result["converted_count"],
                 "failure_count": failure_count,
@@ -192,6 +200,14 @@ def convert_all_components(
             component_results.append({
                 "source_asset": source_asset, "game_object": game_object,
                 "component_file_id": component_id, "status": "failed",
+                "component_settings": {
+                    "enabled": component.get("enabled"),
+                    "play_automatically": component.get("play_automatically"),
+                    "wrap_mode_unity": component.get("wrap_mode"),
+                    "animate_physics": component.get("animate_physics"),
+                    "culling_type_unity": component.get("culling_type"),
+                    "default_clip": component.get("default_clip"),
+                },
                 "clip_count": len(clips), "error": str(error),
             })
             print(f"FAILED COMPONENT {source_asset} / {game_object} ({component_id}): {error}")
