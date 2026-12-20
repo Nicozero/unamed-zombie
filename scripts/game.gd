@@ -639,7 +639,7 @@ func _on_zombie_died(reward: int, counts_as_player_kill: bool) -> void:
 		elif campaign != null and campaign.on_wave_cleared():
 			intermission = 999999.0
 		else:
-			intermission = 3.0
+			intermission = NpcResourceWaveCatalog.wave_interval if side_quest_mode and int(active_side_quest.get("mode", 0)) == 3 else 3.0
 	if counts_as_player_kill and is_instance_valid(hud) and not ((daily_challenge_mode or side_quest_mode) and game_over):
 		hud.show_message("+%d CASH" % reward)
 
