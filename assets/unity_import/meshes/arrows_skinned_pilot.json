@@ -2596,6 +2596,7 @@
     "skin_weights_finite_nonnegative_normalized": true,
     "active_joint_indices_in_renderer_order": true,
     "bind_pose_count_matches_renderer_joints": true,
+    "bind_pose_matrices_match_transform_hierarchy": true,
     "coordinate_conversion_applied": false,
     "gltf_exported": false
   }
