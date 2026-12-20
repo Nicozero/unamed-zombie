@@ -14,6 +14,44 @@ SPEC.loader.exec_module(BATCH)
 
 
 class UnityAnimationBatchTests(unittest.TestCase):
+    def test_resolves_explicit_unity_wrap_modes_without_guessing_default(self):
+        component = {"wrap_mode": 2}
+        cases = [
+            (1, "clip", "none"),
+            (2, "clip", "linear"),
+            (4, "clip", "pingpong"),
+            (8, "clip", "none"),
+            (0, "component", "linear"),
+        ]
+        for clip_mode, resolution, godot_mode in cases:
+            with self.subTest(clip_mode=clip_mode):
+                result = BATCH.build_clip_playback_metadata(
+                    {"clip_wrap_mode": clip_mode, "loop_time": False},
+                    component,
+                )
+                self.assertEqual(result["wrap_mode_resolution"], resolution)
+                self.assertEqual(result["godot_loop_mode"], godot_mode)
+                self.assertTrue(result["wrap_mode_supported"])
+
+        unresolved = BATCH.build_clip_playback_metadata(
+            {"clip_wrap_mode": 0, "loop_time": False},
+            {"wrap_mode": 0},
+        )
+        self.assertIsNone(unresolved["effective_wrap_mode_unity"])
+        self.assertIsNone(unresolved["godot_loop_mode"])
+        self.assertFalse(unresolved["wrap_mode_supported"])
+        self.assertEqual(unresolved["wrap_mode_resolution"], "unity_default_unresolved")
+
+    def test_unknown_unity_wrap_mode_is_preserved_but_not_mapped(self):
+        result = BATCH.build_clip_playback_metadata(
+            {"clip_wrap_mode": 16, "loop_time": True},
+            {"wrap_mode": 2},
+        )
+        self.assertEqual(result["effective_wrap_mode_unity"], 16)
+        self.assertIsNone(result["godot_loop_mode"])
+        self.assertFalse(result["wrap_mode_supported"])
+        self.assertTrue(result["unity_loop_time"])
+
     def test_selects_only_available_clips_from_exact_component(self):
         inventory = {
             "components": [
