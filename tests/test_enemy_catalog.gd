@@ -115,6 +115,11 @@ func _run_checks() -> void:
         failures.append("Daily challenge wave 1 composition differs from source config.")
     if EnemyCatalog.crazy_daily_waves.size() != 26:
         failures.append("Expected 26 source Crazy Daily challenge waves; got %d." % EnemyCatalog.crazy_daily_waves.size())
+    if not is_equal_approx(EnemyCatalog.normal_wave_interval, 6.0) or not is_equal_approx(EnemyCatalog.normal_line_interval, 1.0):
+        failures.append("Normal mission IntervalCfg differs from the source.")
+    var cleaner_wave_one: Array = EnemyCatalog.get_cleaner_wave(1)
+    if cleaner_wave_one.size() != EnemyCatalog.get_wave(1).size() or int(cleaner_wave_one[1].get("count", 0)) != 1:
+        failures.append("Cleaner mode must apply the source per-entry ceil(0.3x) spawn scaling at level 1.")
     if not is_equal_approx(EnemyCatalog.daily_wave_interval, 6.0) or not is_equal_approx(EnemyCatalog.daily_line_interval, 1.0):
         failures.append("Normal Daily spawn intervals differ from the source IntervalCfg.")
     if not is_equal_approx(EnemyCatalog.crazy_daily_wave_interval, 1.0) or not is_equal_approx(EnemyCatalog.crazy_daily_line_interval, 3.0):
