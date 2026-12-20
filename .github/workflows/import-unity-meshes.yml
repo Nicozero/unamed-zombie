@@ -47,4 +47,9 @@ jobs:
             exit 0
           fi
           git commit -m "Convert Unity static meshes to GLB"
+          # Another workflow or a user commit may advance the branch while this
+          # conversion job is running. Rebase the generated-asset commit before
+          # pushing so a harmless concurrent commit does not discard the output.
+          git fetch origin "${GITHUB_REF_NAME}"
+          git rebase "origin/${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
