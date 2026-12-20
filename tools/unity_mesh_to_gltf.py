@@ -167,7 +167,10 @@ def convert_mesh_text(text: str) -> tuple[bytes | None, dict[str, Any]]:
         ):
             raise ValueError("skinned mesh requires a skeleton/skin conversion")
         vertex_count = _required_int(r"m_VertexCount:\s*(\d+)", text, "vertex count")
-        index_format = _required_int(r"m_IndexFormat:\s*(\d+)", text, "index format")
+        # Older Unity Mesh YAML versions omit m_IndexFormat; Unity's serialized
+        # default is UInt16 (0). Treat absence as that legacy default.
+        index_format_match = re.search(r"m_IndexFormat:\s*(\d+)", text)
+        index_format = int(index_format_match.group(1)) if index_format_match else 0
         if index_format not in (0, 1):
             raise ValueError(f"unsupported index format {index_format}")
         index_size = 2 if index_format == 0 else 4
