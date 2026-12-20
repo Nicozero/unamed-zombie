@@ -41,6 +41,16 @@ func _run_checks() -> void:
 	var whirlwind_player := PlayerScript.new()
 	root.add_child(whirlwind_player)
 	var pulse_times := whirlwind_player._get_whirlwind_pulse_times(4.0, 0.5)
+	var grenade_state := whirlwind_player._get_avatar_skill_state_profile("Grenade")
+	var enchant_state := whirlwind_player._get_avatar_skill_state_profile("Enchant")
+	var scarecrow_state := whirlwind_player._get_avatar_skill_state_profile("Scarecrow")
+	var baseball_state := whirlwind_player._get_avatar_skill_state_profile("BaseballRobot")
+	if not is_equal_approx(float(grenade_state.get("event_delay", 0.0)), 0.533333) or not is_equal_approx(float(grenade_state.get("duration", 0.0)), 0.85):
+		failures.append("Swat grenade spawn timing/state exit must match the Unity animation event and 85% exit.")
+	if not is_equal_approx(float(enchant_state.get("event_delay", 0.0)), 0.033333) or not is_equal_approx(float(enchant_state.get("duration", 0.0)), 0.95):
+		failures.append("Doctor enchant event/state exit must match the Unity animation event and 95% exit.")
+	if not bool(scarecrow_state.get("limit_move", false)) or not bool(baseball_state.get("limit_move", false)) or not is_equal_approx(float(scarecrow_state.get("duration", 0.0)), 0.85) or not is_equal_approx(float(baseball_state.get("duration", 0.0)), 0.85):
+		failures.append("Cowboy/Mike skill states must hold movement until the source 85% animation exit.")
 	if pulse_times.size() != 8 or not is_equal_approx(pulse_times[0], 0.5) or not is_equal_approx(pulse_times[7], 4.0):
 		failures.append("Whirlwind must tick every configured interval starting after the first interval and include the final tick at its lifetime boundary.")
 	whirlwind_player.setup_weapon(WeaponCatalogScript.get_weapon("MP5"))
@@ -55,6 +65,13 @@ func _run_checks() -> void:
 	if whirlwind_player.ammo != whirlwind_ammo_before or whirlwind_player.can_start_reload() or whirlwind_player.current_weapon_id != whirlwind_weapon_before or not is_zero_approx(whirlwind_player.skill_cooldown):
 		failures.append("Whirlwind state must block firing, reloading, skill activation, and weapon switching until its non-interruptible state ends.")
 	whirlwind_player.active_whirlwind = false
+	whirlwind_player.active_skill_state = true
+	whirlwind_player.active_skill_limit_move = true
+	var locked_movement := whirlwind_player._get_directional_movement_velocity(Vector2(0.0, -1.0))
+	if locked_movement != Vector3.ZERO:
+		failures.append("Scarecrow and Baseball Robot skill states must stop player movement until their animation exit.")
+	whirlwind_player.active_skill_state = false
+	whirlwind_player.active_skill_limit_move = false
 	EnemyCatalogScript.load_all()
 	var charmed_whirlwind_target := ZombieScript.new()
 	charmed_whirlwind_target.setup("Zombie", EnemyCatalogScript.get_enemy_config("Zombie"), 55.0, 9.0, 10.0, false)

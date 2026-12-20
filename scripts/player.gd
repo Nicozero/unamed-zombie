@@ -62,6 +62,8 @@ var skill_config: Dictionary = {}
 var skill_cooldown := 0.0
 var skill_level := 1
 var active_whirlwind := false
+var active_skill_state := false
+var active_skill_limit_move := false
 var weapon_inventory: Dictionary = {}
 var camera: Camera3D
 var pivot: Node3D
@@ -377,7 +379,7 @@ func add_battle_reserve_ammo(amount: int) -> bool:
 	return true
 
 func equip_weapon(config: Dictionary) -> void:
-	if active_whirlwind:
+	if active_whirlwind or active_skill_state:
 		return
 	setup_weapon(config)
 	is_reloading = false
@@ -501,6 +503,8 @@ func _physics_process(delta: float) -> void:
 		reload()
 
 func _get_directional_movement_velocity(input_2d: Vector2) -> Vector3:
+	if active_skill_limit_move:
+		return Vector3.ZERO
 	return Vector3(
 		input_2d.x * move_speed * 0.8,
 		0.0,
@@ -511,7 +515,7 @@ func apply_movement_lock(duration: float) -> void:
 	movement_lock_remaining = maxf(movement_lock_remaining, maxf(0.0, duration))
 
 func fire() -> void:
-	if is_dead or active_whirlwind or is_reloading or fire_cooldown > 0.0:
+	if is_dead or active_whirlwind or active_skill_state or is_reloading or fire_cooldown > 0.0:
 		return
 	var infinite_ammo := bool(weapon_config.get("infinite_ammo", false))
 	if ammo <= 0 and not infinite_ammo:
@@ -739,7 +743,7 @@ func _transfer_reload_ammo() -> int:
 	return loaded
 
 func can_start_reload() -> bool:
-	if is_dead or active_whirlwind or is_reloading or bool(weapon_config.get("infinite_ammo", false)) or ammo >= magazine_size or reserve_ammo <= 0:
+	if is_dead or active_whirlwind or active_skill_state or is_reloading or bool(weapon_config.get("infinite_ammo", false)) or ammo >= magazine_size or reserve_ammo <= 0:
 		return false
 	if (weapon_type.to_lower() == "rocketlauncher" or current_weapon_id.to_lower() == "rpg") and rpg_shoot_lock_remaining > 0.0:
 		return false
@@ -770,7 +774,7 @@ func take_damage(amount: float) -> void:
 
 
 func use_skill() -> void:
-	if is_dead or active_whirlwind or skill_config.is_empty() or skill_cooldown > 0.0:
+	if is_dead or active_whirlwind or active_skill_state or skill_config.is_empty() or skill_cooldown > 0.0:
 		return
 	var skill_name := str(skill_config.get("name", avatar_skill_name))
 	var stats: Dictionary = skill_config.get("stats", {})
@@ -781,13 +785,13 @@ func use_skill() -> void:
 		"Whirlwind":
 			_start_whirlwind(stats)
 		"Grenade":
-			_throw_skill_grenade(stats)
+			_run_avatar_skill_state("Grenade", Callable(self, "_throw_skill_grenade").bind(stats))
 		"BaseballRobot":
 			_deploy_pitcher(stats)
 		"Scarecrow":
-			_deploy_scarecrow(stats)
+			_run_avatar_skill_state("Scarecrow", Callable(self, "_deploy_scarecrow").bind(stats))
 		"Enchant":
-			_charm_aimed_zombies()
+			_run_avatar_skill_state("Enchant", Callable(self, "_charm_aimed_zombies"))
 		_:
 			skill_cooldown = 0.0
 
@@ -801,6 +805,45 @@ func _get_whirlwind_tick_damage(stats: Dictionary) -> float:
 	var frequency := maxf(0.1, _skill_stat(stats.get("frequency", {}), "base", 0.5))
 	var total_damage := _skill_stat(stats.get("damage", {}), "base", 90.0)
 	return total_damage / duration * frequency
+
+func _get_avatar_skill_state_profile(skill_name: String) -> Dictionary:
+	match skill_name:
+		"Grenade":
+			return {"duration": 0.85, "event_delay": 0.533333, "limit_move": false}
+		"Enchant":
+			return {"duration": 0.95, "event_delay": 0.033333, "limit_move": false}
+		"BaseballRobot", "Scarecrow":
+			return {"duration": 0.85, "event_delay": 0.0, "limit_move": true}
+	return {"duration": 0.0, "event_delay": 0.0, "limit_move": false}
+
+func _run_avatar_skill_state(skill_name: String, event_action: Callable, exit_action: Callable = Callable()) -> void:
+	var profile := _get_avatar_skill_state_profile(skill_name)
+	_run_timed_skill_state(float(profile.get("duration", 0.0)), float(profile.get("event_delay", 0.0)), event_action, bool(profile.get("limit_move", false)), exit_action)
+
+func _run_timed_skill_state(duration: float, event_delay: float, event_action: Callable, limit_move: bool, exit_action: Callable) -> void:
+	active_skill_state = true
+	active_skill_limit_move = limit_move
+	if is_instance_valid(weapon_root):
+		weapon_root.visible = false
+	var safe_duration := maxf(0.0, duration)
+	var safe_event_delay := clampf(event_delay, 0.0, safe_duration)
+	if safe_event_delay > 0.0:
+		await get_tree().create_timer(safe_event_delay).timeout
+		if not is_inside_tree():
+			return
+	if not is_dead and event_action.is_valid():
+		event_action.call()
+	var remaining := safe_duration - safe_event_delay
+	if remaining > 0.0:
+		await get_tree().create_timer(remaining).timeout
+	if not is_inside_tree():
+		return
+	if exit_action.is_valid():
+		exit_action.call()
+	active_skill_state = false
+	active_skill_limit_move = false
+	if is_instance_valid(weapon_root):
+		weapon_root.visible = not is_dead
 
 func _start_whirlwind(stats: Dictionary) -> void:
 	if active_whirlwind:
@@ -876,7 +919,7 @@ func _deploy_pitcher(stats: Dictionary) -> void:
 	head.position.y = 0.95
 	head.material_override = base_mat
 	turret.add_child(head)
-	_run_pitcher(turret, duration, frequency, damage, radius)
+	_run_avatar_skill_state("BaseballRobot", Callable(), Callable(self, "_run_pitcher").bind(turret, duration, frequency, damage, radius))
 
 func _get_pitcher_projectile_damage(stats: Dictionary) -> float:
 	var duration := maxf(0.01, _skill_stat(stats.get("lifetime", {}), "base", 12.0))

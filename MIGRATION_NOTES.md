@@ -486,7 +486,13 @@ Direct hitscan, Ice Gun, laser, player explosive weapons, Swat skill grenades, a
 
 Audited Unity `SkillWhirlwinController.OnSkilllogic` and `PlayerWhirlwindState`. The source accumulates time and applies a damage pulse only after each configured `frequency`; it does not apply an immediate hit on state entry. Godot now schedules pulses at `frequency, 2*frequency, ...` through the skill lifetime, including the final boundary tick when it aligns. Damage still uses `total_damage / life_time * frequency`, matching the source formula, and the radius check uses player/enemy centroids with a strict less-than comparison.
 
-The Unity Whirlwind state is non-interruptible. Godot now blocks firing, reloading, skill activation, and weapon switching until the Whirlwind duration ends, and hides/restores the equipped weapon during the skill. The source hits charmed enemies too; Godot no longer filters them out. Regression checks verify pulse timestamps, action locks, and charmed-target damage. The source also damages wood boxes with a separate wall-blocking check; the current Godot port has no wood-box gameplay entity yet.
+The Unity Whirlwind state is non-interruptible. Godot now blocks firing, reloading, skill activation, and weapon switching until the Whirlwind duration ends, and hides/restores the equipped weapon during the skill. The source hits charmed enemies too; Godot no longer filters them out. Regression checks verify pulse timestamps, action locks, and charmed-target damage.
+
+## Timed avatar skill states (2026-12-20)
+
+Audited `PlayerGrenadeState`, `PlayerEnchantState`, `PlayerScarecrowState`, `PlayerBaseballRobotState`, their animation clips, and `PlayerAnimationEvent`. Godot now reproduces the source state locks and event timing: Swat grenade spawns at 0.533333 seconds and exits at 85%; Doctor enchant fires at 0.033333 seconds and exits at 95%; Cowboy Scarecrow and Mike Baseball Robot deploy immediately, hold movement through 85%, and then restore movement. Baseball Robot firing begins at the state exit, matching `ActiveRobot()`. These states hide the equipped weapon and block firing, reloading, weapon switching, and other skills until exit. Whirlwind remains its own duration-based state. Regression checks verify the source event/exit timing and movement lock.
+
+ The source also damages wood boxes with a separate wall-blocking check; the current Godot port has no wood-box gameplay entity yet.
 
 This brings the single-player attacker/target bookkeeping closer to Unity. Full network co-op PlayerID accounting, remote-hit replication, and all non-weapon skill/guardian `AddHateTarget` call paths remain separate work.
 
