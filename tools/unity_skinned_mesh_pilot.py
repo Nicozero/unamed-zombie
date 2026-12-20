@@ -340,6 +340,7 @@ def build_pilot_report(source_root: Path, mesh_relative: str, renderer_relative:
             "skin_weights_finite_nonnegative_normalized": True,
             "active_joint_indices_in_renderer_order": True,
             "bind_pose_count_matches_renderer_joints": True,
+            "bind_pose_matrices_match_transform_hierarchy": matrix_audit["matches_inverse_joint_global_times_mesh_global"],
             "coordinate_conversion_applied": False,
             "gltf_exported": False,
         },
