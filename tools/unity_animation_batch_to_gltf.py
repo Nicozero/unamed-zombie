@@ -33,6 +33,44 @@ def _output_filenames(game_object: str, clip_name: str) -> tuple[str, str]:
     )
 
 
+def build_clip_playback_metadata(report: dict[str, Any], component: dict[str, Any]) -> dict[str, Any]:
+    """Resolve explicit Unity clip/component wrap modes without guessing Default."""
+    clip_mode = report.get("clip_wrap_mode")
+    component_mode = component.get("wrap_mode")
+    clip_mode = int(clip_mode) if clip_mode is not None else 0
+    component_mode = int(component_mode) if component_mode is not None else 0
+    if clip_mode != 0:
+        effective_mode = clip_mode
+        resolution = "clip"
+    elif component_mode != 0:
+        effective_mode = component_mode
+        resolution = "component"
+    else:
+        effective_mode = None
+        resolution = "unity_default_unresolved"
+
+    godot_modes = {1: "none", 2: "linear", 4: "pingpong", 8: "none"}
+    if effective_mode is None:
+        godot_mode = None
+        supported = False
+    elif effective_mode in godot_modes:
+        godot_mode = godot_modes[effective_mode]
+        supported = True
+    else:
+        godot_mode = None
+        supported = False
+
+    return {
+        "clip_wrap_mode_unity": clip_mode,
+        "component_wrap_mode_unity": component_mode,
+        "effective_wrap_mode_unity": effective_mode,
+        "wrap_mode_resolution": resolution,
+        "godot_loop_mode": godot_mode,
+        "wrap_mode_supported": supported,
+        "unity_loop_time": report.get("loop_time"),
+    }
+
+
 def select_component_clips(
     inventory: dict[str, Any],
     source_asset: str,
@@ -126,6 +164,7 @@ def convert_component_animations(
                 "unbound_curve_count": report["unbound_curve_count"],
                 "event_count": report["event_count"],
                 "duration": report["duration"],
+                "playback": build_clip_playback_metadata(report, component),
             })
             print(
                 f"Converted {name}: {report['track_count']} channels, "
