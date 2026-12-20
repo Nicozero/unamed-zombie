@@ -29,6 +29,58 @@ class UnityAnimationComponentBatchTests(unittest.TestCase):
         failed = {**base, "clips_converted": 0, "clips_failed": 3}
         self.assertEqual(BATCH._batch_exit_code(failed), 1)
 
+    def test_preflight_counts_components_and_deduplicates_clip_files(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            prefab = root / "Assets" / "Enemy.prefab"
+            clip = root / "Assets" / "Run.anim"
+            prefab.parent.mkdir(parents=True)
+            prefab.write_text("prefab", encoding="utf-8")
+            clip.write_text("clip", encoding="utf-8")
+            inventory = root / "inventory.json"
+            inventory.write_text(json.dumps({"components": [
+                {
+                    "source_asset": "Assets/Enemy.prefab",
+                    "clip_references": [
+                        {"role": "available_clip", "source": "Assets/Run.anim"},
+                        {"role": "available_clip", "source": "Assets/Run.anim"},
+                    ],
+                },
+                {
+                    "source_asset": "Assets/Enemy.prefab",
+                    "clip_references": [
+                        {"role": "available_clip", "source": "Assets/Run.anim"},
+                    ],
+                },
+                {
+                    "source_asset": "Assets/Empty.prefab",
+                    "clip_references": [],
+                },
+            ]}), encoding="utf-8")
+            report = BATCH.validate_batch_inputs(root, inventory)
+            self.assertTrue(report["valid"])
+            self.assertEqual(report["components_selected"], 2)
+            self.assertEqual(report["source_assets_checked"], 1)
+            self.assertEqual(report["unique_clips_checked"], 1)
+            self.assertEqual(report["errors"], [])
+
+    def test_preflight_reports_missing_and_escaping_source_paths(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            inventory = root / "inventory.json"
+            inventory.write_text(json.dumps({"components": [{
+                "source_asset": "../outside.prefab",
+                "clip_references": [
+                    {"role": "available_clip", "source": "Assets/Missing.anim"},
+                ],
+            }]}), encoding="utf-8")
+            report = BATCH.validate_batch_inputs(root, inventory)
+            self.assertFalse(report["valid"])
+            self.assertEqual(report["components_selected"], 1)
+            self.assertEqual(len(report["errors"]), 2)
+            self.assertTrue(any("escapes source root" in item for item in report["errors"]))
+            self.assertTrue(any("missing animation clip" in item for item in report["errors"]))
+
     def test_builds_rooted_hierarchy_from_animation_gameobject(self):
         identity = [[1.0 if row == col else 0.0 for col in range(4)] for row in range(4)]
         child = [[1.0 if row == col else 0.0 for col in range(4)] for row in range(4)]
