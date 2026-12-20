@@ -67,8 +67,8 @@ func _trigger_explosion() -> void:
 			continue
 		if enemy.global_position.distance_to(global_position) > explosion_radius:
 			continue
-		var from := global_position + Vector3.UP * 0.8
-		var to := enemy.global_position + Vector3.UP * 0.8
+		var from: Vector3 = global_position + Vector3.UP * 0.8
+		var to: Vector3 = enemy.global_position + Vector3.UP * 0.8
 		var query := PhysicsRayQueryParameters3D.create(from, to, 1)
 		query.exclude = [get_rid()]
 		var hit := get_world_3d().direct_space_state.intersect_ray(query)
