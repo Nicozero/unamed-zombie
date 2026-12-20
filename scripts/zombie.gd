@@ -1235,7 +1235,7 @@ func _damage_shark_dive_targets() -> void:
 	_damage_shark_targets(radius, damage)
 
 func _damage_shark_targets(radius: float, damage: float) -> void:
-	var victims: Array = get_tree().get_nodes_in_group("player") + get_tree().get_nodes_in_group("npcs")
+	var victims: Array = get_tree().get_nodes_in_group("player") + get_tree().get_nodes_in_group("npcs") + get_tree().get_nodes_in_group("guardian_forces")
 	# Unity SharkController.CheckHit also damages enchanted enemies in Enemy_Enchant_Set.
 	for enemy in get_tree().get_nodes_in_group("zombies"):
 		if enemy != self and is_instance_valid(enemy) and bool(enemy.get("is_charmed")):
