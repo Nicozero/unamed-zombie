@@ -48,7 +48,7 @@ jobs:
         run: Godot_v4.7.2-stable_linux.x86_64 --headless --path . --script res://tests/test_baseball_projectile.gd
 
       - name: Test Scarecrow taunt and destruction behavior
-        run: Godot_v4.7.2-stable_linux.x86_64 --headless --path . --script res://tests/test_scarecrow_decoy.gd
+        run: timeout 30s Godot_v4.7.2-stable_linux.x86_64 --headless --path . --script res://tests/test_scarecrow_decoy.gd
 
       - name: Test imported NPC configuration
         run: Godot_v4.7.2-stable_linux.x86_64 --headless --path . --script res://tests/test_npc_catalog.gd
