@@ -49,6 +49,8 @@ var _body_material: StandardMaterial3D
 var is_charmed := false
 var charm_timer := 0.0
 var taunt_timer := 0.0
+var permanent_taunt_active := false
+var permanent_taunt_target: Node3D
 var _original_target: Node3D
 
 func setup(type_name: String, config: Dictionary, standard_hp: float, standard_dps: float, standard_reward: float = 10.0, boss: bool = false) -> void:
@@ -172,12 +174,20 @@ func _physics_process(delta: float) -> void:
 			_original_target = null
 			if is_instance_valid(_body_material):
 				_body_material.albedo_color = Color(0.72, 0.24, 0.12) if is_boss else _body_color()
-	if taunt_timer > 0.0:
-		taunt_timer = maxf(0.0, taunt_timer - delta)
-		if taunt_timer <= 0.0:
+	if permanent_taunt_active:
+		if is_instance_valid(permanent_taunt_target):
+			target = permanent_taunt_target
+		else:
+			permanent_taunt_active = false
+			permanent_taunt_target = null
 			target = _original_target if is_instance_valid(_original_target) else get_tree().get_first_node_in_group("player")
 			_original_target = null
-	if not is_charmed and taunt_timer <= 0.0:
+	if taunt_timer > 0.0:
+		taunt_timer = maxf(0.0, taunt_timer - delta)
+		if taunt_timer <= 0.0 and not permanent_taunt_active:
+			target = _original_target if is_instance_valid(_original_target) else get_tree().get_first_node_in_group("player")
+			_original_target = null
+	if not is_charmed and taunt_timer <= 0.0 and not permanent_taunt_active:
 		_target_refresh_timer = maxf(0.0, _target_refresh_timer - delta)
 		if _target_refresh_timer <= 0.0:
 			_select_target()
@@ -455,6 +465,15 @@ func charm_for_duration(duration: float) -> void:
 		return
 	charm_permanently()
 	charm_timer = duration
+
+func apply_permanent_taunt(decoy: Node3D) -> void:
+	if is_dead or is_charmed or not is_instance_valid(decoy):
+		return
+	if not permanent_taunt_active and not is_instance_valid(_original_target):
+		_original_target = target
+	permanent_taunt_active = true
+	permanent_taunt_target = decoy
+	target = decoy
 
 func apply_taunt(decoy: Node3D, duration: float) -> void:
 	if is_dead or not is_instance_valid(decoy):
