@@ -68,6 +68,25 @@ func _run() -> void:
                 "Invalid animation report: " + report_path):
             return
         var report: Dictionary = report_variant
+        var unbound_curves: Array = report.get("unbound_curves", [])
+        if not _require(unbound_curves.size() == int(report.get("unbound_curve_count", -1)),
+                clip_name + " unbound curve count does not match its explicit source report"):
+            return
+        if not _require(unbound_curves.is_empty() or bool(report.get("allow_unbound_curves", false)),
+                clip_name + " contains unbound curves without explicit opt-in"):
+            return
+        for unbound in unbound_curves:
+            var unbound_path := str(unbound.get("unity_path", ""))
+            var known_missing_helper := unbound_path.ends_with("/Bip01 L Clavicle/Bip01") or \
+                unbound_path.ends_with("/Bip01 R Clavicle/Bip01") or \
+                unbound_path.ends_with("/Head_0/Bip01")
+            if not _require(known_missing_helper,
+                    clip_name + " has an unreviewed unbound source hierarchy path: " + unbound_path):
+                return
+            if not _require(["translation", "rotation", "scale"].has(str(unbound.get("target_path", ""))) and
+                    int(unbound.get("source_key_count", 0)) > 0,
+                    clip_name + " unbound curve is missing its property or source key audit"):
+                return
 
         var packed := load(scene_path) as PackedScene
         if not _require(packed != null,
