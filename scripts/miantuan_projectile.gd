@@ -35,8 +35,8 @@ func _physics_process(delta: float) -> void:
 	var next_position := global_position + launch_direction * fly_speed * delta
 	var query := PhysicsRayQueryParameters3D.create(global_position, next_position, 1)
 	var excluded: Array[RID] = []
-	if is_instance_valid(source_boss) and source_boss.is_inside_tree():
-		excluded.append(source_boss.get_rid())
+	if is_instance_valid(source_boss) and source_boss is CollisionObject3D and source_boss.is_inside_tree():
+		excluded.append((source_boss as CollisionObject3D).get_rid())
 	for group_name in ["enemies", "npcs", "projectiles"]:
 		for node in get_tree().get_nodes_in_group(group_name):
 			if node is CollisionObject3D:
