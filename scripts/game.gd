@@ -70,6 +70,7 @@ var save_timer := 0.0
 var daily_challenge_mode := false
 var daily_challenge_level := 1
 var daily_challenge_crazy := false
+var daily_challenge_loops_remaining := 1
 var selected_avatar_name := "Human"
 var selected_skill_level := 1
 var skill_level_was_overridden := false
@@ -473,7 +474,9 @@ func _start_next_wave() -> void:
 	wave_cleared = false
 	bosses_remaining = 0
 	if daily_challenge_mode:
-		spawn_plan = EnemyCatalog.get_daily_wave(daily_challenge_level)
+		if wave == 1:
+			daily_challenge_loops_remaining = 2 if daily_challenge_crazy else 1
+		spawn_plan = EnemyCatalog.get_daily_wave(daily_challenge_level, daily_challenge_crazy)
 	elif side_quest_mode:
 		active_side_quest = SideQuestCatalogScript.get_order(side_quest_level, side_quest_use_spare)
 		if active_side_quest.is_empty():
@@ -688,11 +691,23 @@ func _on_zombie_died(reward: int, counts_as_player_kill: bool) -> void:
 		elif side_quest_mode and int(active_side_quest.get("mode", 0)) == 2:
 			intermission = 999999.0
 		elif daily_challenge_mode:
-			game_over = true
-			_save_progress()
-			if is_instance_valid(hud):
-				hud.update_objective("DAILY CHALLENGE COMPLETE")
-				hud.show_message("DAILY CHALLENGE CLEARED")
+			if daily_challenge_loops_remaining > 1:
+				daily_challenge_loops_remaining -= 1
+				spawn_plan = EnemyCatalog.get_daily_wave(daily_challenge_level, true)
+				spawn_group_index = 0
+				spawn_group_remaining = 0
+				spawn_group_waiting = false
+				_advance_spawn_plan()
+				spawn_timer = 3.0
+				if is_instance_valid(hud):
+					hud.update_objective("CRAZY DAILY — ROUND 2/2")
+					hud.show_message("CRAZY DAILY SECOND ASSAULT")
+			else:
+				game_over = true
+				_save_progress()
+				if is_instance_valid(hud):
+					hud.update_objective("DAILY CHALLENGE COMPLETE")
+					hud.show_message("DAILY CHALLENGE CLEARED")
 		elif campaign != null and campaign.is_rescue_mission():
 			wave_cleared = true
 			if campaign.rescue_person_found:
