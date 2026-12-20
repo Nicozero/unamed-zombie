@@ -20,6 +20,7 @@ var is_reloading := false
 var is_dead := false
 var avatar_reload_ratio := 1.0
 var rpg_shoot_lock_remaining := 0.0
+var movement_lock_remaining := 0.0
 var gravity := 18.0
 var pitch := -0.12
 var fire_cooldown := 0.0
@@ -388,12 +389,15 @@ func _physics_process(delta: float) -> void:
 		return
 	fire_cooldown = maxf(0.0, fire_cooldown - delta)
 	rpg_shoot_lock_remaining = maxf(0.0, rpg_shoot_lock_remaining - delta)
+	movement_lock_remaining = maxf(0.0, movement_lock_remaining - delta)
 	_recover_weapon_sight(delta)
 	skill_cooldown = maxf(0.0, skill_cooldown - delta)
 	_update_combo(delta)
 	if Input.is_action_just_pressed("skill"):
 		use_skill()
 	var input_2d := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
+	if movement_lock_remaining > 0.0:
+		input_2d = Vector2.ZERO
 	_update_weapon_sight_origin(false, not input_2d.is_zero_approx())
 	var direction := (transform.basis * Vector3(input_2d.x, 0, input_2d.y)).normalized()
 	velocity.x = direction.x * move_speed
@@ -409,6 +413,9 @@ func _physics_process(delta: float) -> void:
 		fire()
 	if Input.is_action_just_pressed("reload"):
 		reload()
+
+func apply_movement_lock(duration: float) -> void:
+	movement_lock_remaining = maxf(movement_lock_remaining, maxf(0.0, duration))
 
 func fire() -> void:
 	if is_dead or is_reloading or fire_cooldown > 0.0:
