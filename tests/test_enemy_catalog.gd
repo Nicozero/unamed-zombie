@@ -336,7 +336,7 @@ func _run_checks() -> void:
     var freeze_probe = ZombieScript.new()
     freeze_probe.setup("Zombie", EnemyCatalog.get_enemy_config("Zombie"), 55.0, 9.0, 10.0, false)
     root.add_child(freeze_probe)
-    var freeze_probe_speed := freeze_probe.move_speed
+    var freeze_probe_speed: float = freeze_probe.move_speed
     freeze_probe.apply_freeze(1.0)
     freeze_probe.target = null
     freeze_probe._target_refresh_timer = 3.0
