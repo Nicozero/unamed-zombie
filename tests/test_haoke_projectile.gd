@@ -44,5 +44,28 @@ func _run() -> void:
 		push_error("Haoke rock projectile blast did not damage a nearby NPC.")
 		quit(1)
 		return
+	const ZombieScript = preload("res://scripts/zombie.gd")
+	const EnemyCatalog = preload("res://scripts/enemy_catalog.gd")
+	EnemyCatalog.load_all()
+	var haoke_boss := ZombieScript.new()
+	haoke_boss.setup("Haoke_A", EnemyCatalog.get_enemy_config("Haoke_A"), 100.0, 10.0, 1.0, true)
+	haoke_boss.set("_haoke_tank_active", true)
+	var haoke_health := haoke_boss.health
+	haoke_boss.take_damage(25.0)
+	if not is_equal_approx(haoke_boss.health, haoke_health):
+		push_error("Haoke must ignore incoming damage during its source tank skill state.")
+		quit(1)
+		return
+	var shark_boss := ZombieScript.new()
+	shark_boss.setup("Shark", EnemyCatalog.get_enemy_config("Shark"), 100.0, 10.0, 1.0, true)
+	shark_boss.set("_shark_dive_active", true)
+	var shark_health := shark_boss.health
+	shark_boss.take_damage(25.0)
+	if not is_equal_approx(shark_boss.health, shark_health):
+		push_error("Shark must be unhittable while its dive state hides the body and disables its collider.")
+		quit(1)
+		return
+	haoke_boss.free()
+	shark_boss.free()
 	print("Haoke projectile checks passed: ballistic collision and player/NPC blast damage.")
 	quit(0)
