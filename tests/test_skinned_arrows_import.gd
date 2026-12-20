@@ -17,9 +17,9 @@ const ASSET_CASES := [
         "label": "Cowboy_Trap_Broken_01",
     },
     {
-        "path": "res://assets/unity_import/meshes/skinned/Mike_H01_5.glb",
-        "bones": ["Bip01 Head", "Bip01 Prop1", "Bip01 Prop2", "Bip01 Spine1"],
-        "label": "Mike_H01_5",
+        "path": "res://assets/unity_import/meshes/skinned/Miantuan_Projectile.glb",
+        "bones": ["Dummy_A001", "Dummy_A002", "Dummy_A"],
+        "label": "Miantuan_Projectile",
     },
 ]
 
