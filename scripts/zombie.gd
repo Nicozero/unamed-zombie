@@ -752,7 +752,7 @@ func _refresh_target_if_needed(delta: float) -> void:
 	# player/NPC while its current target remains valid.
 	_target_refresh_timer = 2.0
 
-func _target_is_unavailable(candidate: Node3D) -> bool:
+func _target_is_unavailable(candidate: Variant) -> bool:
 	if not is_instance_valid(candidate):
 		return true
 	var dead_state: Variant = candidate.get("is_dead")
