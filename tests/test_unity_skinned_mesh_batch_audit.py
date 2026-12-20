@@ -1,11 +1,14 @@
 import importlib.util
 import json
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-MODULE_PATH = Path(__file__).resolve().parents[1] / "tools" / "unity_skinned_mesh_batch_audit.py"
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+MODULE_PATH = ROOT / "tools" / "unity_skinned_mesh_batch_audit.py"
 SPEC = importlib.util.spec_from_file_location("unity_skinned_mesh_batch_audit", MODULE_PATH)
 AUDIT = importlib.util.module_from_spec(SPEC)
 assert SPEC.loader is not None
