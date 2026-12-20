@@ -77,6 +77,7 @@ func _run() -> void:
 		else:
 			phase_boss.set("_shark_dive_cooldown", 5.0)
 			phase_boss.set("_shark_missile_cooldown", 6.0)
+		phase_boss.take_damage(phase_boss.max_health * 0.51)
 		phase_boss.call("_tick_boss_cooldowns", 0.5)
 		var first_cooldown := float(phase_boss.get("_haoke_summon_cooldown")) if boss_type == "Haoke_A" else float(phase_boss.get("_shark_dive_cooldown"))
 		var second_cooldown := float(phase_boss.get("_haoke_tank_cooldown")) if boss_type == "Haoke_A" else float(phase_boss.get("_shark_missile_cooldown"))
@@ -86,7 +87,6 @@ func _run() -> void:
 			push_error("%s skill cooldowns must tick during its source half-health animation." % boss_type)
 			quit(1)
 			return
-		phase_boss.take_damage(phase_boss.max_health * 0.51)
 		if not bool(phase_boss.get("_boss_phase_triggered")):
 			push_error("%s must enter its source half-health phase after crossing 50 percent HP." % boss_type)
 			quit(1)
