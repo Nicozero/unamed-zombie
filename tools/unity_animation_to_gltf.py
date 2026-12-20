@@ -328,6 +328,7 @@ def convert_animation(
     unbound_key_count = 0
     constant_curve_count = 0
     animated_curve_count = 0
+    animated_paths: set[str] = set()
     seen_targets: set[tuple[int, str]] = set()
     interpolation_counts: dict[str, int] = {"CUBICSPLINE": 0, "LINEAR": 0}
     total_keys = 0
@@ -349,6 +350,7 @@ def convert_animation(
             constant_curve_count += 1
         else:
             animated_curve_count += 1
+            animated_paths.add(path)
         target_key = (node_index, target_path)
         if target_key in seen_targets:
             raise ValueError(f"duplicate animation track for {path!r} {target_path}")
@@ -445,6 +447,8 @@ def convert_animation(
         "unbound_key_count": unbound_key_count,
         "constant_curve_count": constant_curve_count,
         "animated_curve_count": animated_curve_count,
+        "animated_path_count": len(animated_paths),
+        "animated_paths": sorted(animated_paths),
         "unbound_curves": unbound_curves,
         "allow_unbound_curves": allow_unbound_curves,
         "interpolation_counts": interpolation_counts,
