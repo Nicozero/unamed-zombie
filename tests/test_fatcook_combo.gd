@@ -50,7 +50,7 @@ func _run() -> void:
 		return
 	boss.call("_update_fatcook_combo", 0.6334, 2.0)
 	if not is_equal_approx(target.health, 76.0):
-		push_error("FatCook combo second animation hit did not apply damageRatioCombo.")
+		push_error("FatCook combo second animation hit did not apply damageRatioCombo; health=%s elapsed=%s." % [target.health, boss.get("_fatcook_combo_elapsed")])
 		quit(1)
 		return
 	target.global_position = Vector3(8.0, 0.0, 0.0)
