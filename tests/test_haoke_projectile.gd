@@ -77,6 +77,15 @@ func _run() -> void:
 		else:
 			phase_boss.set("_shark_dive_cooldown", 5.0)
 			phase_boss.set("_shark_missile_cooldown", 6.0)
+		root.add_child(phase_boss)
+		phase_boss.set("_freeze_timer", 5.0)
+		phase_boss.call("_physics_process", 0.5)
+		var live_cooldown := float(phase_boss.get("_haoke_summon_cooldown")) if boss_type == "Haoke_A" else float(phase_boss.get("_shark_dive_cooldown"))
+		if not is_equal_approx(live_cooldown, expected_first - 0.5):
+			push_error("%s cooldown must tick during the integrated frozen/no-target physics path." % boss_type)
+			quit(1)
+			return
+		phase_boss.set("_freeze_timer", 0.0)
 		phase_boss.take_damage(phase_boss.max_health * 0.51)
 		phase_boss.call("_tick_boss_cooldowns", 0.5)
 		var first_cooldown := float(phase_boss.get("_haoke_summon_cooldown")) if boss_type == "Haoke_A" else float(phase_boss.get("_shark_dive_cooldown"))
