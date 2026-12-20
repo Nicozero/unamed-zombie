@@ -505,3 +505,8 @@ Unity `ScarecrowController.TauntMonster` calls `EnemyController.AddHateTarget(th
 ## Charmed enemy attacker attribution (2026-12-20)
 
 A follow-up damage-call audit found that charmed enemies damaged other enemies without passing the attacking enemy as the hit source. Unity's enemy `OnHit` records the attacking `ObjectController` in `hatred_set` and enters the injured state. Godot's shared melee damage path now passes the attacking `ZombieEnemy` as the attacker, so the victim records its hate value and applies the same 0.9-second reaction. Regression coverage verifies damage, attacker attribution, and injury timing.
+
+
+## Player death stop-fire parity (2026-12-20)
+
+Unity `PlayerController.OnDead` calls `StopFire()` before entering the dead state. Godot now stops every channel in its four-player weapon audio pool when lethal damage occurs, clears reload and active skill flags, clamps health to zero, and then emits the death signal. This prevents automatic weapon audio from continuing after the player has died. The player audio regression test verifies that all pooled channels stop.
