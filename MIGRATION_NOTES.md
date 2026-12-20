@@ -209,3 +209,12 @@ The worker uses the imported NPCCfg values (speed 3.2 and HP ratio 2), picks up 
 Unity scene anchors were extracted from the source Npc_Res_Spawn, Npc_Res_Resource, and Npc_Res_Home tags and added to the Godot map data for all four maps used by resource side quests: Church, Depot, Junkyard, and COM2_KILL_3. Tests verify all twelve anchor positions, source wave selection, worker stats, resource delivery, objective completion, and the integrated Church resource side quest. The resource worker currently uses the same collision-aware steering approximation as the rescue follower; exact Unity NavMesh routing and off-mesh jump traversal remain outstanding, especially for elevated routes such as the Depot drop-off.
 
 The full Godot 4.7.2 CI suite passes on commit 9ea5f50788562b376bd2e13c767cbee2cc4b41df. Workflow: https://github.com/Nicozero/unamed-zombie/actions/runs/50567542051.
+
+
+## Runtime navigation bake and NavigationAgent path following (2026-12-20)
+
+The port now creates a Godot NavigationRegion3D on maps that spawn a rescue follower or resource worker. RuntimeNavigationBuilder parses the map's layer-1 static collision geometry into NavigationMeshSourceGeometryData3D and bakes a navigation mesh with an NPC-sized agent radius/height. RescueFollower owns a NavigationAgent3D and refreshes its target every 0.25 seconds, matching the Unity ControllerNavPath destination update cadence. When a usable path is present it follows the agent's next waypoint with CharacterBody3D movement and floor gravity; when a path is not yet available it falls back to collision-aware tangent steering. The runtime test confirms the Church map bake produces polygons and that the resource worker can query a route from its spawn to the supply pickup.
+
+This is a Godot-side navigation bake from the converted collision blockout, not a direct conversion of Unity's binary NavMesh.asset data. Exact Unity navmesh topology, custom off-mesh jump traversal (source jump height 2), and complete route parity on all map elevations remain outstanding. The Depot resource drop-off is elevated, so its route must be validated against the final navmesh/geometry rather than assumed complete.
+
+The full Godot 4.7.2 CI suite passes on commit 5030c6ee116ca3b41c0e71e7c6dbfc2286e50e97. Workflow: https://github.com/Nicozero/unamed-zombie/actions/runs/50567923696.
