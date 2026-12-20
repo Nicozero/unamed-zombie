@@ -74,8 +74,9 @@ func _run() -> void:
 	clown.attack_timer = 0.0
 	clown.call("_start_clown_attack", "Attack02")
 	clown_visual.advance_animation(1.05)
-	if not is_equal_approx(target.health, 90.0) or not bool(clown.get("_clown_special_mode")):
-		push_error("Clown Attack02 OnAttack event must apply its melee hit and enable special mode.")
+	var expected_melee_health := 100.0 - float(clown.get("attack_damage"))
+	if not is_equal_approx(target.health, expected_melee_health) or not bool(clown.get("_clown_special_mode")):
+		push_error("Clown Attack02 OnAttack event must apply its configured melee damage and enable special mode.")
 		quit(1)
 		return
 
