@@ -190,6 +190,23 @@ def _node_path_map(gltf: dict[str, Any]) -> dict[str, int]:
     return paths
 
 
+def _is_constant_curve(curve: dict[str, Any], tolerance: float = 1e-6) -> bool:
+    keys = curve.get("keys", [])
+    if len(keys) < 2:
+        return True
+    first_value = keys[0]["value"]
+    for key in keys[1:]:
+        if any(abs(float(value) - float(first)) > tolerance
+               for value, first in zip(key["value"], first_value)):
+            return False
+    for key in keys:
+        for slope_name in ("in_slope", "out_slope"):
+            for component in key.get(slope_name, []):
+                if abs(float(component)) > tolerance:
+                    return False
+    return True
+
+
 def _append_accessor(
     gltf: dict[str, Any],
     binary: bytearray,
@@ -309,6 +326,8 @@ def convert_animation(
     bound_paths = []
     unbound_curves = []
     unbound_key_count = 0
+    constant_curve_count = 0
+    animated_curve_count = 0
     seen_targets: set[tuple[int, str]] = set()
     interpolation_counts: dict[str, int] = {"CUBICSPLINE": 0, "LINEAR": 0}
     total_keys = 0
@@ -326,6 +345,10 @@ def convert_animation(
             continue
         node_index = node_paths[path]
         target_path = curve["target_path"]
+        if _is_constant_curve(curve):
+            constant_curve_count += 1
+        else:
+            animated_curve_count += 1
         target_key = (node_index, target_path)
         if target_key in seen_targets:
             raise ValueError(f"duplicate animation track for {path!r} {target_path}")
@@ -387,6 +410,8 @@ def convert_animation(
             "unity_stop_time": metadata["stop_time"],
             "unity_events": metadata["events"],
             "unity_unbound_curves": unbound_curves,
+            "unity_constant_curve_count": constant_curve_count,
+            "unity_animated_curve_count": animated_curve_count,
         },
     }
     gltf.setdefault("animations", []).append(animation)
@@ -418,6 +443,8 @@ def convert_animation(
         "key_count": total_keys,
         "unbound_curve_count": len(unbound_curves),
         "unbound_key_count": unbound_key_count,
+        "constant_curve_count": constant_curve_count,
+        "animated_curve_count": animated_curve_count,
         "unbound_curves": unbound_curves,
         "allow_unbound_curves": allow_unbound_curves,
         "interpolation_counts": interpolation_counts,
