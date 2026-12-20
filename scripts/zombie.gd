@@ -1232,14 +1232,18 @@ func _update_wrestler_rush(delta: float) -> bool:
 	if _wrestler_rush_stage == 6:
 		_wrestler_rush_elapsed += delta
 		velocity = Vector3.ZERO
+		# Unity's Dummy01 trigger stays enabled until WrestlerRushState exits.
+		_damage_wrestler_rush_targets()
 		if _wrestler_rush_elapsed >= _wrestler_rush_jump_duration:
 			_wrestler_rush_stage = 5
 			_wrestler_rush_elapsed = 0.0
 		return true
 	if _wrestler_rush_stage == 5:
-		# Rush_05 is the one-second landing/recovery animation.
+		# Rush_05 is the one-second landing/recovery animation. Unity keeps
+		# Dummy01 enabled until the state exits, including during this clip.
 		_wrestler_rush_elapsed += delta
 		velocity = Vector3.ZERO
+		_damage_wrestler_rush_targets()
 		if _wrestler_rush_elapsed >= 1.0:
 			_wrestler_rush_stage = 0
 			_wrestler_rush_elapsed = 0.0
