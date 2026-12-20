@@ -163,6 +163,31 @@ AnimationClip:
             )
             self.assertEqual(first_position, (1.0, 2.0, -3.0))
 
+    def test_empty_unity_path_targets_animation_root_node(self):
+        gltf = {
+            "asset": {"version": "2.0", "extras": {"unityAnimationRootNode": 0}},
+            "nodes": [{"name": "AnimatedRoot", "children": [1]}, {"name": "Child"}],
+        }
+        paths = CONVERTER._node_path_map(gltf)
+        self.assertEqual(paths["AnimatedRoot"], 0)
+        self.assertEqual(paths[""], 0)
+        clip_text = """--- !u!74 &7400000
+AnimationClip:
+  m_Name: RootCurve
+  m_PositionCurves:
+  - curve:
+      m_Curve:
+      - serializedVersion: 2
+        time: 0
+        value: {x: 0, y: 0, z: 0}
+    path:
+"""
+        curves = CONVERTER._parse_curve_records(
+            clip_text, "m_PositionCurves", "translation"
+        )
+        self.assertEqual(len(curves), 1)
+        self.assertEqual(curves[0]["path"], "")
+
     def test_skips_explicitly_empty_transform_curves(self):
         clip_text = """--- !u!74 &7400000
 AnimationClip:
