@@ -6,6 +6,7 @@ var fly_speed := 35.0
 var life_remaining := 5.0
 var damage := 1.0
 var source_turret: Node3D
+var attacker: Node3D
 
 func _ready() -> void:
 	add_to_group("projectiles")
@@ -19,13 +20,14 @@ func _ready() -> void:
 	visual.material_override = material
 	add_child(visual)
 
-func setup(start_position: Vector3, direction: Vector3, speed: float, lifetime: float, hit_damage: float, turret: Node3D) -> void:
+func setup(start_position: Vector3, direction: Vector3, speed: float, lifetime: float, hit_damage: float, turret: Node3D, attacker_node: Node3D = null) -> void:
 	global_position = start_position
 	launch_direction = direction.normalized()
 	fly_speed = maxf(0.0, speed)
 	life_remaining = maxf(0.0, lifetime)
 	damage = maxf(0.0, hit_damage)
 	source_turret = turret
+	attacker = attacker_node
 
 func _physics_process(delta: float) -> void:
 	if delta <= 0.0:
@@ -41,7 +43,8 @@ func _physics_process(delta: float) -> void:
 		var collider = hit.get("collider")
 		if is_instance_valid(collider) and collider.is_in_group("zombies") and collider.has_method("take_damage"):
 			if collider is ZombieEnemy:
-				collider.take_damage(damage, false, source_turret)
+				var hit_owner := attacker if is_instance_valid(attacker) else source_turret
+				collider.take_damage(damage, is_instance_valid(attacker), hit_owner)
 			else:
 				collider.take_damage(damage, false)
 		queue_free()
