@@ -34,7 +34,7 @@ func _run() -> void:
             "NPCSwat animation conversion reported source clip failures: " + str(failures)):
         return
 
-    var rig_path := "res://" + str(manifest.get("skeleton_glb", ""))
+    const rig_path := "res://assets/unity_import/animations/NPCSwat_Rig.glb"
     if not _require(FileAccess.file_exists(rig_path),
             "Missing full NPCSwat animation rig: " + rig_path):
         return
