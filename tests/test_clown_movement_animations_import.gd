@@ -68,22 +68,29 @@ func _validate_clip(
         push_error("Imported AnimationPlayer is missing " + clip_name)
         instance.free()
         return false
-    if animation.get_track_count() < minimum_tracks:
-        push_error(clip_name + " imported too few animated tracks: "
-            + str(animation.get_track_count()))
+    print("Clown " + clip_name + " diagnostics: tracks="
+        + str(animation.get_track_count()) + " length=" + str(animation.length))
+    var unique_track_paths: Dictionary = {}
+    for track_index in range(animation.get_track_count()):
+        var track_path := str(animation.track_get_path(track_index))
+        var track_type := animation.track_get_type(track_index)
+        var key_count := animation.track_get_key_count(track_index)
+        print("  track ", track_index, " type=", track_type,
+            " path=", track_path, " keys=", key_count)
+        if not track_path.contains("Bip01"):
+            push_error(clip_name + " has a track outside the Bip01 hierarchy: " + track_path)
+            instance.free()
+            return false
+        unique_track_paths[track_path] = true
+    if unique_track_paths.size() < minimum_tracks:
+        push_error(clip_name + " imported too few distinct animated paths: "
+            + str(unique_track_paths.size()))
         instance.free()
         return false
     if animation.length < minimum_duration:
         push_error(clip_name + " lost source duration: " + str(animation.length))
         instance.free()
         return false
-
-    for track_index in range(animation.get_track_count()):
-        var track_path := str(animation.track_get_path(track_index))
-        if not track_path.contains("Bip01"):
-            push_error(clip_name + " has a track outside the Bip01 hierarchy: " + track_path)
-            instance.free()
-            return false
 
     var report = JSON.parse_string(FileAccess.get_file_as_string(report_path))
     if not report is Dictionary:
