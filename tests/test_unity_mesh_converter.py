@@ -92,7 +92,19 @@ class UnityMeshConverterTests(unittest.TestCase):
         self.assertEqual(document["asset"]["version"], "2.0")
         self.assertIn("POSITION", document["meshes"][0]["primitives"][0]["attributes"])
         self.assertIn("NORMAL", document["meshes"][0]["primitives"][0]["attributes"])
+        self.assertIn("COLOR_0", document["meshes"][0]["primitives"][0]["attributes"])
         self.assertIn("TEXCOORD_0", document["meshes"][0]["primitives"][0]["attributes"])
+        color_accessor = document["accessors"][
+            document["meshes"][0]["primitives"][0]["attributes"]["COLOR_0"]
+        ]
+        self.assertEqual(color_accessor["componentType"], 5126)
+        self.assertEqual(color_accessor["type"], "VEC4")
+        color_view = document["bufferViews"][color_accessor["bufferView"]]
+        binary_offset = 20 + json_length + 8
+        first_color = struct.unpack_from(
+            "<4f", glb, binary_offset + color_view["byteOffset"] + color_accessor.get("byteOffset", 0)
+        )
+        self.assertEqual(first_color, (1.0, 1.0, 1.0, 1.0))
 
     def test_merges_multiple_triangle_submeshes_into_one_godot_surface(self):
         source = make_fixture()
