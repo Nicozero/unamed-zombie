@@ -16,8 +16,7 @@ func _require(condition: bool, message: String) -> bool:
 
 
 func _run() -> void:
-    var visual := Node3D.new()
-    visual.set_script(ClownVisualScript)
+    var visual = ClownVisualScript.new()
     root.add_child(visual)
     await process_frame
 
