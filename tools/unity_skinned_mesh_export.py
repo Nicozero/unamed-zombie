@@ -262,8 +262,8 @@ def export_mesh(source_root: Path, mesh_relative: str, renderer_relative: str, g
     mesh_node = 1
     joint_node_by_id = {joint_id: 2 + index for index, joint_id in enumerate(joint_ids)}
     nodes: list[dict[str, Any]] = [
-        {"name": "Arrows_RendererRoot", "children": [mesh_node, joint_node_by_id[root_joints[0]["transform_file_id"]]]},
-        {"name": "Arrows_Mesh", "mesh": 0, "skin": 0},
+        {"name": f"{Path(mesh_relative).stem}_RendererRoot", "children": [mesh_node, joint_node_by_id[root_joints[0]["transform_file_id"]]]},
+        {"name": f"{Path(mesh_relative).stem}_Mesh", "mesh": 0, "skin": 0},
     ]
     for item in hierarchy:
         joint_id = item["transform_file_id"]
