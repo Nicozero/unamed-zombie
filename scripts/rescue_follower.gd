@@ -7,6 +7,7 @@ var health := 200.0
 var max_health := 200.0
 var move_speed := 1.8
 var is_dead := false
+var _injured_timer := 0.0
 var _last_steering_direction := Vector3.ZERO
 var _follow_target: Node3D
 var _navigation_agent: NavigationAgent3D
@@ -46,7 +47,16 @@ func follow_target(target_node: Node3D, _delta: float = 0.0) -> void:
 		_navigation_refresh_timer = 0.0
 
 func _physics_process(delta: float) -> void:
-	if is_dead or not is_instance_valid(_follow_target) or delta <= 0.0:
+	if is_dead or delta <= 0.0:
+		velocity.x = 0.0
+		velocity.z = 0.0
+		velocity.y = 0.0
+		move_and_slide()
+		return
+	if _injured_timer > 0.0:
+		_update_injury(delta)
+		return
+	if not is_instance_valid(_follow_target):
 		velocity.x = 0.0
 		velocity.z = 0.0
 		velocity.y = 0.0
@@ -121,11 +131,25 @@ func _choose_walk_direction(desired_direction: Vector3) -> Vector3:
 		return alternate
 	return tangent
 
+func _update_injury(delta: float) -> void:
+	_injured_timer = maxf(0.0, _injured_timer - delta)
+	velocity.x = 0.0
+	velocity.z = 0.0
+	if is_on_floor():
+		velocity.y = -0.1
+	else:
+		velocity.y -= 9.8 * delta
+	move_and_slide()
+
 func take_damage(amount: float) -> void:
 	if is_dead or amount <= 0.0:
 		return
 	health = maxf(0.0, health - amount)
 	if health <= 0.0:
 		is_dead = true
+		_injured_timer = 0.0
 		velocity = Vector3.ZERO
 		died.emit()
+	else:
+		# Unity NPCInjuredState exits at 95% of the one-second Damage01 clip.
+		_injured_timer = 0.95
