@@ -65,6 +65,10 @@ func _run() -> void:
 		push_error("Wrestler Rush wind-up must transition into its charge phase.")
 		quit(1)
 		return
+	if not is_equal_approx(float(boss.get("_wrestler_rush_cooldown")), 8.0):
+		push_error("Wrestler Rush cooldown must begin when the Unity Rush-ready phase starts.")
+		quit(1)
+		return
 	target.global_position = Vector3(16.0, 0.0, 0.0)
 	boss.call("_update_wrestler_special", 0.1)
 	if not is_equal_approx(Vector2(boss.velocity.x, boss.velocity.z).length(), boss.move_speed * 2.0):
