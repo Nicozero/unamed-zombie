@@ -58,6 +58,27 @@ func _run() -> void:
 	worker.global_position = Vector3(2.0, 0.0, 0.0)
 	worker.configure_routes(resource_node, home_node, mission, 200.0 * float(worker_config.hp_ratio), float(worker_config.move_speed), 2)
 	worker.global_position = resource_node.global_position
+	var staggered_worker := ResourceWorker.new()
+	root.add_child(staggered_worker)
+	staggered_worker.configure_routes(resource_node, home_node, mission, 400.0, float(worker_config.move_speed), 2)
+	staggered_worker.global_position = resource_node.global_position
+	staggered_worker.take_damage(10.0)
+	staggered_worker._physics_process(0.5)
+	if staggered_worker.carrying_resource:
+		push_error("A worker must not collect resources while the Unity NPC injured state is active.")
+		quit(1)
+		return
+	staggered_worker._physics_process(0.46)
+	if staggered_worker.carrying_resource:
+		push_error("A worker must not transition into carry state before the 95% injury clip completes.")
+		quit(1)
+		return
+	staggered_worker._physics_process(0.1)
+	if not staggered_worker.carrying_resource:
+		push_error("A worker must resume resource pickup after the injury state completes.")
+		quit(1)
+		return
+	staggered_worker.queue_free()
 	worker._deliver_resource()
 	if mission.current_resources != 1 or mission.is_finished:
 		push_error("Worker first resource delivery did not update mission progress.")
