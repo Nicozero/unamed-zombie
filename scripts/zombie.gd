@@ -1181,7 +1181,7 @@ func take_weapon_damage(amount: float, weapon_kind: String, freeze_duration: flo
 	if (enemy_type in ["Haoke_A", "Haoke_B"] and _haoke_tank_active) or (enemy_type in ["Shark", "Shark_E"] and _shark_dive_active):
 		return
 	if weapon_kind.to_lower() == "icegun":
-		take_damage(amount, caused_by_player, attacker)
+		take_damage(amount, caused_by_player, attacker, true)
 		if is_dead:
 			_play_status_sound("Weap_freeze_burst01.wav")
 			# Unity ZombieController.OnIceBodyCrash breaks the ice-covered body on lethal Ice Gun hits.
@@ -1209,7 +1209,7 @@ func _complete_death(reward: int, counts_as_player_kill: bool) -> void:
 	remove_from_group("enemies")
 	died.emit(reward, counts_as_player_kill)
 
-func take_damage(amount: float, caused_by_player: bool = true, attacker: Node3D = null) -> void:
+func take_damage(amount: float, caused_by_player: bool = true, attacker: Node3D = null, preserve_frozen_state: bool = false) -> void:
 	if is_dead or amount <= 0.0:
 		return
 	# Unity Haoke ignores hits during its tank state; Shark hides its body and disables its collider while diving.
@@ -1226,6 +1226,9 @@ func take_damage(amount: float, caused_by_player: bool = true, attacker: Node3D 
 	if health <= 0.0:
 		_complete_death(reward_value, caused_by_player)
 	elif is_instance_valid(attacker):
+		# A non-Ice-Gun hit interrupts FROZEN_STATE; an Ice Gun hit refreshes it in place.
+		if _freeze_timer > 0.0 and not preserve_frozen_state:
+			_exit_frozen_state()
 		# Unity EnemyController.OnHit enters EnemyInjuredState for any valid attacker, not just player firearms.
 		_injured_timer = 0.9
 		velocity = Vector3.ZERO

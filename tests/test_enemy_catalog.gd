@@ -394,16 +394,29 @@ func _run_checks() -> void:
     var icegun_probe = ZombieScript.new()
     icegun_probe.setup("Zombie", EnemyCatalog.get_enemy_config("Zombie"), 55.0, 9.0, 10.0, false)
     root.add_child(icegun_probe)
+    var icegun_attacker := TargetDummy.new()
+    root.add_child(icegun_attacker)
     var icegun_health_before: float = icegun_probe.health
-    icegun_probe.take_weapon_damage(5.0, "icegun", 2.5)
+    icegun_probe.take_weapon_damage(5.0, "icegun", 2.5, true, icegun_attacker)
     if not is_equal_approx(icegun_probe.health, icegun_health_before - 5.0) or not is_equal_approx(icegun_probe._freeze_timer, 2.5):
         failures.append("A non-lethal Ice Gun hit must apply damage and enter the configured frozen state.")
     if not is_instance_valid(icegun_probe._status_audio_player) or icegun_probe._status_audio_player.stream == null or not str(icegun_probe._status_audio_player.stream.resource_path).ends_with("Weap_freeze_hit01.wav"):
         failures.append("Entering the frozen state must play the imported Unity freeze-hit sound.")
+    icegun_probe.take_weapon_damage(1.0, "icegun", 3.0, true, icegun_attacker)
+    if not is_equal_approx(icegun_probe._freeze_timer, 3.0) or not icegun_probe._freeze_shell.visible or not is_zero_approx(icegun_probe._injured_timer):
+        failures.append("A follow-up Ice Gun hit must refresh the existing frozen state without exiting it.")
     var health_before_invalid_damage: float = icegun_probe.health
     icegun_probe.take_damage(-10.0)
     if not is_equal_approx(icegun_probe.health, health_before_invalid_damage):
         failures.append("Non-positive damage must not heal or otherwise change enemy health.")
+
+    var frozen_hit_probe = ZombieScript.new()
+    frozen_hit_probe.setup("Zombie", EnemyCatalog.get_enemy_config("Zombie"), 55.0, 9.0, 10.0, false)
+    root.add_child(frozen_hit_probe)
+    frozen_hit_probe.apply_freeze(3.0)
+    frozen_hit_probe.take_damage(2.0, true, icegun_attacker)
+    if not is_zero_approx(frozen_hit_probe._freeze_timer) or frozen_hit_probe._freeze_shell.visible or not is_equal_approx(frozen_hit_probe._injured_timer, 0.9) or not frozen_hit_probe._freeze_break_particles.emitting:
+        failures.append("A normal hit must interrupt the frozen state, break the ice shell, and enter the injured state.")
 
     var injured_probe = ZombieScript.new()
     injured_probe.setup("Zombie", EnemyCatalog.get_enemy_config("Zombie"), 55.0, 9.0, 10.0, false)
@@ -462,6 +475,8 @@ func _run_checks() -> void:
         failures.append("A lethal Ice Gun hit must trigger the Unity ice-body-break presentation.")
 
     freeze_probe.queue_free()
+    frozen_hit_probe.queue_free()
+    icegun_attacker.queue_free()
     frozen_death_probe.queue_free()
     injured_probe.queue_free()
     injury_attacker.queue_free()
