@@ -8,6 +8,10 @@ static var skill_configs: Dictionary = {}
 static var combo_configs: Array[Dictionary] = []
 static var exp_configs: Array[Dictionary] = []
 static var global_configs: Dictionary = {}
+static var enchantable_enemy_types: Array[String] = [
+	"Zombie_Commis", "BoomerTimer", "BoomerTimer_E", "Zombie", "Nurse", "Boomer",
+	"Clown", "Zombie_Commis_E", "Zombie_E", "Nurse_E", "Boomer_E", "Clown_E"
+]
 
 static func load_all() -> void:
 	avatar_configs.clear()
@@ -98,6 +102,13 @@ static func _number(parser: XMLParser, attribute: String, fallback: float) -> fl
 	var value := parser.get_named_attribute_value_safe(attribute)
 	return value.to_float() if not value.is_empty() else fallback
 
+
+static func get_enchantable_enemy_types(level: int) -> Array[String]:
+	var result: Array[String] = []
+	var unlocked_count := mini(maxi(1, level) + 1, enchantable_enemy_types.size())
+	for index in range(unlocked_count):
+		result.append(enchantable_enemy_types[index])
+	return result
 
 static func get_skill_stat_value(skill: Dictionary, stat: String, level: int, fallback: float = 0.0) -> float:
 	var stats: Dictionary = skill.get("stats", {})
