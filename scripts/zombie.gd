@@ -101,6 +101,10 @@ var _fatcook_combo_cooldown := 0.0
 var _fatcook_combo_stage := 0
 var _fatcook_combo_elapsed := 0.0
 var _fatcook_combo_total := 0.0
+var _fatcook_miantuan_cooldown := 0.0
+var _fatcook_miantuan_active := false
+var _fatcook_miantuan_elapsed := 0.0
+var _fatcook_miantuan_fired := false
 var _fatcook_half_hp_elapsed := 0.0
 var _fatcook_half_hp_completed := false
 var _boss_config_extra: Dictionary = {}
@@ -137,6 +141,7 @@ func setup(type_name: String, config: Dictionary, standard_hp: float, standard_d
 		attack_interval = float(extra.get("CDNormalAttack", attack_interval))
 		attack_timer = attack_interval
 		_fatcook_combo_cooldown = float(extra.get("CDComboAttack", 8.0))
+		_fatcook_miantuan_cooldown = float(extra.get("CDMiantuan", 12.0))
 		_boss_summon_cooldown = float(extra.get("CDMiantuan", 12.0))
 	if enemy_type.begins_with("Boomer") and randi_range(0, 99) % 2 == 1:
 		move_speed *= float(extra.get("speedUpRatio", 1.0))
@@ -429,6 +434,19 @@ func _start_crow_rush() -> void:
 
 func _update_fatcook_combo(delta: float, target_distance: float) -> bool:
 	_fatcook_combo_cooldown = maxf(0.0, _fatcook_combo_cooldown - delta)
+	_fatcook_miantuan_cooldown = maxf(0.0, _fatcook_miantuan_cooldown - delta)
+	if _fatcook_miantuan_active:
+		_fatcook_miantuan_elapsed += delta
+		velocity = Vector3.ZERO
+		_face_target()
+		if not _fatcook_miantuan_fired and _fatcook_miantuan_elapsed >= 1.4:
+			_fatcook_miantuan_fired = true
+			_emit_fatcook_miantuan_projectiles()
+		if _fatcook_miantuan_elapsed >= 3.1667:
+			_fatcook_miantuan_active = false
+			_fatcook_miantuan_elapsed = 0.0
+			attack_timer = 0.0
+		return true
 	if _fatcook_combo_stage > 0:
 		_face_target()
 		if _fatcook_combo_stage == 1:
@@ -485,6 +503,14 @@ func _update_fatcook_combo(delta: float, target_distance: float) -> bool:
 			_fatcook_half_hp_completed = true
 		return true
 	var combo_range := float(_boss_config_extra.get("comboViewRange", 10.0))
+	var miantuan_range := float(_boss_config_extra.get("miantuanViewRange", 12.0))
+	if not _boss_phase_triggered and _fatcook_miantuan_cooldown <= 0.0 and target_distance > combo_range and target_distance <= miantuan_range:
+		_fatcook_miantuan_active = true
+		_fatcook_miantuan_elapsed = 0.0
+		_fatcook_miantuan_fired = false
+		_fatcook_miantuan_cooldown = float(_boss_config_extra.get("CDMiantuan", 12.0))
+		velocity = Vector3.ZERO
+		return true
 	if _fatcook_combo_cooldown <= 0.0 and target_distance > attack_range and target_distance <= combo_range:
 		_fatcook_combo_stage = 1
 		_fatcook_combo_elapsed = 0.0
@@ -658,14 +684,18 @@ func _emit_fatcook_miantuan_projectiles() -> void:
 	var target_origin := target.global_position if target.is_inside_tree() else target.position
 	target_origin += Vector3.UP * 1.6
 	var center_direction := (target_origin - boss_origin).normalized()
-	var distance := boss_origin.distance_to(target_origin)
-	var spread_angle := atan2(1.5, maxf(0.01, distance))
-	var directions: Array = [
-		center_direction.rotated(Vector3.UP, spread_angle),
-		center_direction,
-		center_direction.rotated(Vector3.UP, -spread_angle)
-	]
-	miantuan_projectiles_requested.emit(self, boss_origin, directions, 10.0, 4.0, 180.0)
+	var directions: Array = [center_direction]
+	if _boss_phase_triggered:
+		var distance := boss_origin.distance_to(target_origin)
+		var spread_angle := atan2(1.5, maxf(0.01, distance))
+		directions = [
+			center_direction.rotated(Vector3.UP, spread_angle),
+			center_direction,
+			center_direction.rotated(Vector3.UP, -spread_angle)
+		]
+	var projectile_speed := float(_boss_config_extra.get("miantuanSpeed", 35.0))
+	var freeze_duration := float(_boss_config_extra.get("CDAvatarFreeze", 3.0))
+	miantuan_projectiles_requested.emit(self, boss_origin, directions, projectile_speed, 4.0, freeze_duration)
 
 func _select_target() -> void:
 	var preferred_group := "npcs" if attack_priority == "Hostage" else "player"
@@ -891,6 +921,7 @@ func _trigger_boss_phase() -> void:
 		_fatcook_half_hp_elapsed = 0.0
 		_fatcook_half_hp_completed = false
 		_fatcook_combo_cooldown = float(_boss_config_extra.get("CDComboAttack", 8.0))
+		_fatcook_miantuan_cooldown = float(_boss_config_extra.get("CDMiantuan", 12.0))
 		_boss_summon_cooldown = float(_boss_config_extra.get("CDMiantuan", 12.0))
 		attack_interval = float(_boss_config_extra.get("CDNormalAttack", 5.0))
 		attack_timer = attack_interval
