@@ -1009,12 +1009,6 @@ func _charm_aimed_zombies() -> void:
 		var lateral_distance := (offset - ray_direction * depth).length()
 		if lateral_distance > 0.7:
 			continue
-		var query := PhysicsRayQueryParameters3D.create(ray_origin, target_point)
-		query.exclude = [get_rid()]
-		query.collision_mask = 1
-		var hit := get_world_3d().direct_space_state.intersect_ray(query)
-		if not hit.is_empty() and hit.get("collider") != enemy:
-			continue
 		candidates.append({"enemy": enemy, "depth": depth})
 	candidates.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
 		return float(a.get("depth", INF)) < float(b.get("depth", INF))

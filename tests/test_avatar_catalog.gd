@@ -70,6 +70,14 @@ func _run_checks() -> void:
 	var locked_movement := whirlwind_player._get_directional_movement_velocity(Vector2(0.0, -1.0))
 	if locked_movement != Vector3.ZERO:
 		failures.append("Scarecrow and Baseball Robot skill states must stop player movement until their animation exit.")
+	var active_skill_ammo_before: int = whirlwind_player.ammo
+	var active_skill_weapon_before := whirlwind_player.current_weapon_id
+	whirlwind_player.fire()
+	whirlwind_player.reload()
+	whirlwind_player.equip_weapon(WeaponCatalogScript.get_weapon("Gatlin"))
+	whirlwind_player.use_skill()
+	if whirlwind_player.ammo != active_skill_ammo_before or whirlwind_player.current_weapon_id != active_skill_weapon_before or not is_zero_approx(whirlwind_player.skill_cooldown):
+		failures.append("Timed avatar skill states must block firing, reloading, weapon switching, and other skills until their animation exits.")
 	whirlwind_player.active_skill_state = false
 	whirlwind_player.active_skill_limit_move = false
 	EnemyCatalogScript.load_all()
@@ -83,6 +91,34 @@ func _run_checks() -> void:
 	whirlwind_player._damage_enemies_in_radius(Vector3.ZERO, 5.0, 10.0)
 	if not is_equal_approx(charmed_whirlwind_target.health, charmed_health_before - 10.0):
 		failures.append("Unity Whirlwind must hit charmed enemies as well as normal enemies in its radius.")
+	whirlwind_player.skill_level = 3
+	whirlwind_player.camera.global_position = Vector3(0.0, 0.85, 0.0)
+	whirlwind_player.camera.global_rotation = Vector3.ZERO
+	var enchant_near := ZombieScript.new()
+	enchant_near.setup("Zombie", EnemyCatalogScript.get_enemy_config("Zombie"), 55.0, 9.0, 10.0, false)
+	enchant_near.add_to_group("zombies")
+	root.add_child(enchant_near)
+	enchant_near.global_position = Vector3(0.0, 0.0, -3.0)
+	var enchant_far := ZombieScript.new()
+	enchant_far.setup("Zombie", EnemyCatalogScript.get_enemy_config("Zombie"), 55.0, 9.0, 10.0, false)
+	enchant_far.add_to_group("zombies")
+	root.add_child(enchant_far)
+	enchant_far.global_position = Vector3(0.0, 0.0, -5.0)
+	var enchant_wall := StaticBody3D.new()
+	enchant_wall.collision_layer = 1
+	var wall_shape := CollisionShape3D.new()
+	var wall_box := BoxShape3D.new()
+	wall_box.size = Vector3(2.0, 2.0, 0.2)
+	wall_shape.shape = wall_box
+	enchant_wall.add_child(wall_shape)
+	root.add_child(enchant_wall)
+	enchant_wall.global_position = Vector3(0.0, 0.85, -4.0)
+	whirlwind_player._charm_aimed_zombies()
+	if not enchant_near.is_charmed or not enchant_far.is_charmed:
+		failures.append("Doctor Enchant must process the first two eligible enemy hits from RaycastAll, including enemies behind world geometry.")
+	enchant_near.queue_free()
+	enchant_far.queue_free()
+	enchant_wall.queue_free()
 	charmed_whirlwind_target.queue_free()
 	whirlwind_player.queue_free()
 	if not is_equal_approx(AvatarCatalogScript.get_skill_stat_value(whirlwind, "damage", 1), 90.0):
