@@ -231,7 +231,11 @@ def convert_all_components(
 
 def _batch_exit_code(result: dict[str, Any]) -> int:
     """Return nonzero when the batch is empty, partial, or failed."""
-    return _batch_exit_code(result)
+    if not result["clips_converted"]:
+        return 1
+    if result["clips_failed"] or result["components_failed"] or result["components_partial"]:
+        return 2
+    return 0
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
@@ -241,11 +245,7 @@ def main() -> int:
     parser.add_argument("--manifest", type=Path, required=True)
     args = parser.parse_args()
     result = convert_all_components(args.source_root, args.inventory, args.output_dir, args.manifest)
-    if not result["clips_converted"]:
-        return 1
-    if result["clips_failed"] or result["components_failed"] or result["components_partial"]:
-        return 2
-    return 0
+    return _batch_exit_code(result)
 
 
 if __name__ == "__main__":
