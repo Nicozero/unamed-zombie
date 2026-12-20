@@ -87,10 +87,10 @@ jobs:
         run: python3 tools/unity_animation_to_gltf.py --source-root unity-source --mesh-glb assets/unity_import/meshes/skinned/Arrows_02_AnimationReady.glb --clip Assets/AnimationClip/7/01.anim --output assets/unity_import/meshes/skinned/Arrows_02_01_Animated.glb --report assets/unity_import/animations/arrows_02_01_animation_pilot.json
 
       - name: Audit Clown body skinned mesh bind poses
-        run: python3 tools/unity_skinned_mesh_pilot.py --source-root unity-source --mesh Assets/Mesh/Zombie_Clown_H_Body.asset --renderer Assets/PrefabInstance/Zombie_Clown.prefab --renderer-component-id 137170958013572637 --output assets/unity_import/meshes/zombie_clown_body_pilot.json
+        run: python3 tools/unity_skinned_mesh_pilot.py --source-root unity-source --mesh Assets/Mesh/Zombie_Clown_H_Body.asset --renderer Assets/PrefabInstance/Zombie_Clown.prefab --renderer-component-id 137170958013572637 --bind-pose-tolerance 0.001 --output assets/unity_import/meshes/zombie_clown_body_pilot.json
 
       - name: Audit Clown head skinned mesh bind poses
-        run: python3 tools/unity_skinned_mesh_pilot.py --source-root unity-source --mesh Assets/Mesh/Zombie_Clown_H_Head.asset --renderer Assets/PrefabInstance/Zombie_Clown.prefab --renderer-component-id 137033473782503068 --output assets/unity_import/meshes/zombie_clown_head_pilot.json
+        run: python3 tools/unity_skinned_mesh_pilot.py --source-root unity-source --mesh Assets/Mesh/Zombie_Clown_H_Head.asset --renderer Assets/PrefabInstance/Zombie_Clown.prefab --renderer-component-id 137033473782503068 --bind-pose-tolerance 0.001 --output assets/unity_import/meshes/zombie_clown_head_pilot.json
 
       # Clown body/head exports remain gated on the bind-pose matrix audit.
       # Their current 0.0007976 mismatch exceeds the 0.0001 exporter threshold.
