@@ -281,3 +281,23 @@ Generated pilots:
 - `assets/unity_import/meshes/skinned/Zombie_Clown_H_Head.glb` — 319 vertices, 10 renderer joints.
 
 The audit now reports both the bind-pose matrix error and the actual weighted rest-pose vertex displacement. The Godot 4.7.2 headless import test checks each Skeleton3D joint set, Skin bind count, mesh surfaces and the explicit tolerance fields. Visual inspection and controlled bone deformation remain required before these pilots can be considered character-integration complete.
+
+
+### NPCSwat full-hierarchy export findings (2026-12-20)
+
+The NPCSwat prefab contains four enabled H01 skinned renderers in addition to the separate H02 head accessory. The exporter now supports `--animation-root-transform-id` and preserves every source Transform between the common `NPCSwat` Transform (`4559906574062533`) and each skin joint. The skin's skeleton root is the actual top-level `Bip01` transform, while the renderer mesh is positioned in the same NPCSwat frame.
+
+| Source mesh | Vertices | Skin joints | Included ancestor transforms | GLB size | Maximum current-pose displacement |
+|---|---:|---:|---:|---:|---:|
+| `Avatar_Swat_H_01_5.asset` | 114 | 15 | 22 | 20,452 bytes | 1.124 mm |
+| `Avatar_Swat_H_01_Body_5.asset` | 256 | 19 | 23 | 30,336 bytes | 0.617 mm |
+| `Avatar_Swat_H_01_Head_5.asset` | 106 | 11 | 16 | 15,776 bytes | 1.007 mm |
+| `Avatar_Swat_H_01_Neck_5.asset` | 16 | 9 | 16 | 8,496 bytes | 0.493 mm |
+
+All four passed the configured 0.001 bind-pose matrix tolerance and 0.0015 Unity-unit rest-displacement tolerance. The original common material resolves to `Assets/Material/Avatar_Swat_A_1.mat`, using `Assets/Texture2D/Avatar_Swat_A.png` and Unity tint `(0.588, 0.588, 0.588, 1)`. A matching Godot `StandardMaterial3D` resource has been created; final visual assignment is pending.
+
+The full NPCSwat transform rig exports 42 nodes from the `Bip01` root. The NPCSwat legacy Animation component references 11 clips; 11/11 convert with zero failures. The conversion report records 27–33 unbound curves for Damage01, Death01, Forward01, Forward02, and Idle01. Their paths target transforms absent from the NPCSwat prefab; they remain explicit warnings. The other six clips have no unbound curves.
+
+The H02 mesh remains a distinct case: it has one joint and a large serialized bind-pose/current-prefab-pose difference (11.4471756 matrix error, 0.983525 Unity-unit maximum weighted displacement). Its exporter preserves the serialized inverse-bind matrix, and its accessory scene preserves the original head attachment chain and H02 source material. This is not treated as a strict bind-pose match.
+
+Godot headless import, shared Skeleton3D remapping, animation-track remapping, and visual deformation comparison are still pending. The current exports are source-faithful conversion artifacts, not a claim that the full Swat character is already assembled or animation-complete.
