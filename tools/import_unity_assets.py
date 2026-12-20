@@ -39,9 +39,9 @@ def detect_file_format(path: Path) -> tuple[str, str]:
         head = path.read_bytes()[:16]
     except OSError:
         return path.suffix.lower(), "unknown"
-    if head.startswith(b"\\x89PNG\\r\\n\\x1a\\n"):
+    if head.startswith(b"\x89PNG\r\n\x1a\n"):
         return ".png", "png"
-    if head.startswith(b"\\xff\\xd8\\xff"):
+    if head.startswith(b"\xff\xd8\xff"):
         return ".jpg", "jpeg"
     if head.startswith((b"GIF87a", b"GIF89a")):
         return ".gif", "gif"
@@ -51,7 +51,7 @@ def detect_file_format(path: Path) -> tuple[str, str]:
         return ".psd", "psd"
     if len(head) >= 12 and head[:4] == b"RIFF" and head[8:12] == b"WEBP":
         return ".webp", "webp"
-    if head.startswith(b"\\x76\\x2f\\x31\\x01"):
+    if head.startswith(b"\x76\x2f\x31\x01"):
         return ".exr", "exr"
     if head.startswith(b"RIFF") and head[8:12] == b"WAVE":
         return ".wav", "wav"
