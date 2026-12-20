@@ -101,6 +101,10 @@ func _validate_clip(
         push_error(clip_name + " report has unexpected source track count")
         instance.free()
         return false
+    if int(report.get("animated_curve_count", -1)) != animation.get_track_count():
+        push_error(clip_name + " imported animated track count does not match non-constant source curves")
+        instance.free()
+        return false
     if int(report.get("source_key_count", 0)) != source_key_count:
         push_error(clip_name + " report has unexpected source key count")
         instance.free()
