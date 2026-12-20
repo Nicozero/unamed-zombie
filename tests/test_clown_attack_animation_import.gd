@@ -2,7 +2,7 @@ extends SceneTree
 
 const ANIMATED_SCENE := "res://assets/unity_import/animations/Zombie_Clown_Attack01.glb"
 const REPORT_PATH := "res://assets/unity_import/animations/zombie_clown_attack01_pilot.json"
-const EXPECTED_TRACKS := 78
+const EXPECTED_TRACKS := 72
 const EXPECTED_KEYS_PER_TRACK := 55
 const EXPECTED_DURATION := 1.8
 
@@ -49,6 +49,16 @@ func _run() -> void:
 
     var report_variant = JSON.parse_string(FileAccess.get_file_as_string(REPORT_PATH))
     assert(report_variant is Dictionary, "Clown Attack01 source report must be valid JSON")
+    assert(int(report_variant.get("source_curve_count", 0)) == 78)
+    assert(int(report_variant.get("unbound_curve_count", 0)) == 6)
+    assert(int(report_variant.get("unbound_key_count", 0)) == 330)
+    var unbound_paths := {}
+    for curve in report_variant.get("unbound_curves", []):
+        unbound_paths[str(curve["unity_path"])] = true
+    assert(unbound_paths.size() == 2)
+    assert(unbound_paths.has("Bip01/Bip01 Spine/Bip01 Spine1/Bip01 Neck/Bip01 L Clavicle/Bip01 L UpperArm/Bip01"))
+    assert(unbound_paths.has("Bip01/Bip01 Spine/Bip01 Spine1/Bip01 Neck/Bip01 R Clavicle/Bip01 R UpperArm/Bip01"))
+
     var events: Array = report_variant.get("events", [])
     assert(events.size() == 3, "Clown Attack01 must retain all three Unity animation events")
     assert(events[0]["function_name"] == "PlayAudio")
@@ -58,5 +68,5 @@ func _run() -> void:
     assert(events[2]["function_name"] == "OnAttackAfter")
 
     instance.free()
-    print("PASS: Clown Attack01 imported with 78 tracks, 4,290 keys and all three source events.")
+    print("PASS: Clown Attack01 imported with 72 bound tracks; six absent-transform curves and all three events were reported.")
     quit(0)
