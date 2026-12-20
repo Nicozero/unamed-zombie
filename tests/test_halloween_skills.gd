@@ -93,5 +93,37 @@ func _run() -> void:
 		quit(1)
 		return
 
-	print("Halloween checks passed: WindSword priority, three-way projectile event, cooldown, and replication timing.")
+	var minion = ZombieScript.new()
+	minion.setup("HalloweenSub", {
+		"damage_ratio": 1.1,
+		"extra": {
+			"LifeTime": 20.0, "WindSwordRange": 12.0,
+			"WindSwordCDTime": 17.0, "WindSwordDmgRatio": 0.5,
+			"WindSwordSpeed": 8.0
+		}
+	}, 100.0, 10.0, 1.0, false)
+	root.add_child(minion)
+	minion.target = target
+	minion.global_position = Vector3.ZERO
+	minion.set("_halloween_windsword_cooldown", 0.0)
+	var minion_projectiles: Array = []
+	minion.halloween_projectiles_requested.connect(func(origin: Vector3, dirs: Array, speed: float, lifetime: float, damage: float, _source: Node3D):
+		minion_projectiles.append([dirs, speed, lifetime, damage]))
+	if not minion.call("_update_halloween_sub_windsword", 0.01, 10.0):
+		push_error("HalloweenSub must enter its own WindSword state when its cooldown is ready.")
+		quit(1)
+		return
+	minion.call("_update_halloween_sub_windsword", 3.11, 10.0)
+	if minion_projectiles.size() != 1 or not is_equal_approx(float(minion_projectiles[0][1]), 8.0) or not is_equal_approx(float(minion_projectiles[0][3]), 5.5):
+		push_error("HalloweenSub WindSword did not use its own source speed and damage ratio.")
+		quit(1)
+		return
+	var lifetime_event: Array = []
+	minion.died.connect(func(reward: int, player_kill: bool): lifetime_event.append([reward, player_kill]))
+	minion.call("_physics_process", 20.0)
+	if lifetime_event.size() != 1 or lifetime_event[0] != [0, false]:
+		push_error("HalloweenSub must expire at its source 20-second lifetime without awarding a player kill.")
+		quit(1)
+		return
+	print("Halloween checks passed: boss WindSword, replication, summoned minion WindSword, and minion lifetime.")
 	quit(0)
