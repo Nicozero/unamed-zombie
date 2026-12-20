@@ -165,3 +165,11 @@ Animation-only outputs:
 - Added a regression test that parses the generated scoped inventory through the component converter mock and verifies partial clip failures are not reported as complete success.
 - Commits: `6d5c3957146021b37510a5766870026c42d1c4a1` (status accounting), `5989c3ec7d34d7b24f5c89453fd1b8ba0da937a2` (partial-result regression), `dcd0c5b3e45b1045a9e0f29de92f3ca83eb71d03` (valid JSON newline), `8c4c3b0bcd655a6aa038bb679e30043798524e6b` (scoped JSON parsing regression).
 - **Verification:** source inventory and exporter logic inspected; Python regression tests have been added but not executed in this session. The 369-component bulk conversion has not yet been run, and no new animation GLBs are claimed from this audit.
+
+
+## Legacy Animation batch regression wiring (2026-12-21)
+
+- Corrected the new component-batch regression test's missing `json` and `tempfile` imports.
+- Added the component-batch test to the manual final-validation workflow so it will run alongside the existing exporter tests at the final milestone.
+- Commits: `f1c865337afcfa4f755d52c91453a23aa2a41067` (test imports), `72d9866c956689c49424c0ce36fa77910115869f` (CI test registration).
+- **Verification:** test source and workflow registration inspected; neither the targeted test nor full CI has been executed. Bulk conversion remains unrun.
