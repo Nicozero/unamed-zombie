@@ -6,11 +6,47 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
 from unity_skinned_mesh_export import (
-    _basis_convert, _column_major, _glb_document, _is_ancestor_or_self, _matrix_to_trs, _normalize_color_channel, _transform_parent_map, _validate_glb,
+    _basis_convert, _column_major, _glb_document, _is_ancestor_or_self, _matrix_to_trs, _normalize_color_channel, _transform_parent_map, _validate_export_pose, _validate_glb,
 )
 
 
 class SkinnedMeshExportTests(unittest.TestCase):
+    def _pose_report(self):
+        return {
+            "bind_pose_matrix_audit": {
+                "matches_inverse_joint_global_times_mesh_global": False,
+                "max_abs_error": 11.4471759,
+            },
+            "rest_pose_deformation_audit": {"max_displacement_units": 1.795},
+            "validation": {},
+        }
+
+    def test_rejects_prefab_pose_mismatch_by_default(self):
+        report = self._pose_report()
+        with self.assertRaisesRegex(ValueError, "do not match resolved prefab"):
+            _validate_export_pose(report, 1e-4)
+        self.assertNotIn("export_pose_policy", report)
+
+    def test_preserves_original_bind_pose_only_with_explicit_opt_in(self):
+        report = self._pose_report()
+        _validate_export_pose(report, 1e-4, preserve_source_pose=True)
+        self.assertEqual(report["export_pose_policy"]["mode"], "preserve_source_pose")
+        self.assertTrue(report["export_pose_policy"]["serialized_inverse_bind_matrices_preserved"])
+        self.assertFalse(report["validation"]["rest_pose_deformation_within_export_tolerance"])
+        self.assertTrue(report["validation"]["source_pose_mismatch_preserved"])
+
+    def test_strict_pose_passes_when_hierarchy_and_rest_pose_match(self):
+        report = self._pose_report()
+        report["bind_pose_matrix_audit"] = {
+            "matches_inverse_joint_global_times_mesh_global": True,
+            "max_abs_error": 1e-7,
+        }
+        report["rest_pose_deformation_audit"]["max_displacement_units"] = 1e-7
+        _validate_export_pose(report, 1e-4)
+        self.assertEqual(report["export_pose_policy"]["mode"], "strict_rest_pose")
+        self.assertTrue(report["validation"]["rest_pose_deformation_within_export_tolerance"])
+        self.assertFalse(report["validation"]["source_pose_mismatch_preserved"])
+
     def test_resolves_skeleton_root_parented_above_renderer(self):
         prefab = """--- !u!4 &10
 Transform:
