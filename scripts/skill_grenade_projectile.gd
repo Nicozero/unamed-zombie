@@ -5,6 +5,7 @@ var velocity := Vector3.ZERO
 var damage := 21.0
 var blast_radius := 3.0
 var owner_rid := RID()
+var owner_player: Node3D
 var life_remaining := 10.0
 
 func setup(start_position: Vector3, initial_velocity: Vector3, hit_damage: float, radius: float, owner: Node) -> void:
@@ -14,6 +15,8 @@ func setup(start_position: Vector3, initial_velocity: Vector3, hit_damage: float
 	blast_radius = maxf(0.0, radius)
 	if owner is CollisionObject3D:
 		owner_rid = (owner as CollisionObject3D).get_rid()
+	if owner is Node3D:
+		owner_player = owner as Node3D
 
 func _ready() -> void:
 	add_to_group("projectiles")
@@ -63,5 +66,5 @@ func explode_at(position: Vector3) -> void:
 		query.exclude = excluded
 		var hit := get_world_3d().direct_space_state.intersect_ray(query)
 		if hit.is_empty() or hit.get("collider") == enemy:
-			enemy.call("take_damage", damage)
+			enemy.call("take_damage", damage, true, owner_player)
 	queue_free()

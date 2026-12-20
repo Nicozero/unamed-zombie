@@ -982,7 +982,7 @@ func _damage_zombie_melee_targets() -> void:
 		if hit_origin.distance_to(victim_point) > hit_radius:
 			continue
 		if victim is ZombieEnemy:
-			victim.take_damage(attack_damage, false)
+			victim.take_damage(attack_damage, false, self)
 		else:
 			victim.take_damage(attack_damage)
 
@@ -1180,10 +1180,8 @@ func take_weapon_damage(amount: float, weapon_kind: String, freeze_duration: flo
 		return
 	if (enemy_type in ["Haoke_A", "Haoke_B"] and _haoke_tank_active) or (enemy_type in ["Shark", "Shark_E"] and _shark_dive_active):
 		return
-	if caused_by_player:
-		_record_hate_damage(attacker, amount)
 	if weapon_kind.to_lower() == "icegun":
-		take_damage(amount, caused_by_player)
+		take_damage(amount, caused_by_player, attacker)
 		if is_dead:
 			_play_status_sound("Weap_freeze_burst01.wav")
 			# Unity ZombieController.OnIceBodyCrash breaks the ice-covered body on lethal Ice Gun hits.
@@ -1192,7 +1190,7 @@ func take_weapon_damage(amount: float, weapon_kind: String, freeze_duration: flo
 		else:
 			apply_freeze(freeze_duration)
 		return
-	take_damage(amount, caused_by_player)
+	take_damage(amount, caused_by_player, attacker)
 	if not is_dead:
 		_injured_timer = 0.9
 		velocity = Vector3.ZERO
@@ -1214,12 +1212,13 @@ func _complete_death(reward: int, counts_as_player_kill: bool) -> void:
 	remove_from_group("enemies")
 	died.emit(reward, counts_as_player_kill)
 
-func take_damage(amount: float, caused_by_player: bool = true) -> void:
+func take_damage(amount: float, caused_by_player: bool = true, attacker: Node3D = null) -> void:
 	if is_dead or amount <= 0.0:
 		return
 	# Unity Haoke ignores hits during its tank state; Shark hides its body and disables its collider while diving.
 	if (enemy_type in ["Haoke_A", "Haoke_B"] and _haoke_tank_active) or (enemy_type in ["Shark", "Shark_E"] and _shark_dive_active):
 		return
+	_record_hate_damage(attacker, amount)
 	var previous_health := health
 	health -= amount
 	if is_boss and health > 0.0:

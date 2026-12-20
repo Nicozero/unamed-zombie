@@ -65,6 +65,6 @@ func _impact(position: Vector3, direct_collider: Object) -> void:
 
 func _apply_damage(candidate: Node) -> void:
 	if candidate is ZombieEnemy:
-		candidate.take_damage(damage, false)
+		candidate.take_damage(damage, false, source_enemy)
 	else:
 		candidate.take_damage(damage)

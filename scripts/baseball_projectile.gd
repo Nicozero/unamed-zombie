@@ -40,7 +40,7 @@ func _physics_process(delta: float) -> void:
 	if not hit.is_empty():
 		var collider = hit.get("collider")
 		if is_instance_valid(collider) and collider.is_in_group("zombies") and collider.has_method("take_damage"):
-			collider.call("take_damage", damage)
+			collider.call("take_damage", damage, false, source_turret)
 		queue_free()
 		return
 	global_position = next_position

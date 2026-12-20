@@ -46,7 +46,7 @@ func _physics_process(delta: float) -> void:
 		var collider = hit.get("collider")
 		if is_instance_valid(collider) and collider.has_method("take_damage") and (collider.is_in_group("player") or collider.is_in_group("npcs") or collider.is_in_group("zombies")):
 			if collider is ZombieEnemy:
-				collider.take_damage(damage, false)
+				collider.take_damage(damage, false, source_boss)
 			else:
 				collider.take_damage(damage)
 		queue_free()

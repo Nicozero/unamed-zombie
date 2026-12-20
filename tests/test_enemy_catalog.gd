@@ -108,6 +108,18 @@ func _run_checks() -> void:
     target_probe._refresh_target_if_needed(0.0)
     if target_probe.target != threat_player or not is_equal_approx(float(target_probe._hatred_set.get(threat_player, 0.0)), 6.0):
         failures.append("EnemyController must switch to the highest-hatred attacker at its two-second check, using initial hate 1 plus hit damage.")
+    var skill_attacker := TargetDummy.new()
+    root.add_child(skill_attacker)
+    target_probe.take_damage(3.0, true, skill_attacker)
+    if not is_equal_approx(float(target_probe._hatred_set.get(skill_attacker, 0.0)), 4.0):
+        failures.append("Player skill damage must contribute to the same hate table as direct weapon hits.")
+    var enemy_attacker := TargetDummy.new()
+    root.add_child(enemy_attacker)
+    target_probe.take_damage(2.0, false, enemy_attacker)
+    if not is_equal_approx(float(target_probe._hatred_set.get(enemy_attacker, 0.0)), 3.0):
+        failures.append("Non-player enemy hits must still register their attacker in the source hate table.")
+    skill_attacker.queue_free()
+    enemy_attacker.queue_free()
     threat_player.remove_from_group("player")
     target_probe.free()
     second_hostage.free()

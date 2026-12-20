@@ -924,4 +924,4 @@ func _damage_enemies_in_radius(center: Vector3, radius: float, damage: float) ->
 		if not is_instance_valid(enemy) or enemy.is_dead or enemy.is_charmed:
 			continue
 		if center.distance_to(enemy.global_position) <= radius:
-			enemy.take_damage(damage)
+			enemy.take_damage(damage, true, self)
