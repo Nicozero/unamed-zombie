@@ -1,6 +1,7 @@
 extends SceneTree
 
 const AvatarCatalogScript = preload("res://scripts/avatar_catalog.gd")
+const PlayerScript = preload("res://scripts/player.gd")
 
 func _initialize() -> void:
 	call_deferred("_run_checks")
@@ -27,6 +28,21 @@ func _run_checks() -> void:
 	if doctor.get("firstSkill", "") != "Enchant":
 		failures.append("Doctor starter skill mapping was not imported.")
 	var grenade := AvatarCatalogScript.get_skill("Grenade")
+	var whirlwind := AvatarCatalogScript.get_skill("Whirlwind")
+	if not is_equal_approx(AvatarCatalogScript.get_skill_stat_value(whirlwind, "damage", 1), 90.0):
+		failures.append("Whirlwind level-1 damage differs from source SkillData.")
+	var expected_whirlwind_level_20 := 90.0 * pow(float(whirlwind.get("damagePara", 1.0)), 19.0)
+	if not is_equal_approx(AvatarCatalogScript.get_skill_stat_value(whirlwind, "damage", 20), expected_whirlwind_level_20):
+		failures.append("Whirlwind damage must use the source exponential damagePara progression.")
+	var expected_grenade_level_20 := 21.0 * pow(float(grenade.get("damagePara", 1.0)), 19.0)
+	if not is_equal_approx(AvatarCatalogScript.get_skill_stat_value(grenade, "damage", 20), expected_grenade_level_20):
+		failures.append("Grenade damage must use the source exponential damagePara progression.")
+	var player = PlayerScript.new()
+	player.configure_skill(whirlwind, 1)
+	var expected_whirlwind_tick := 90.0 / 4.0 * 0.5
+	if not is_equal_approx(player.call("_get_whirlwind_tick_damage", whirlwind.get("stats", {})), expected_whirlwind_tick):
+		failures.append("Whirlwind pulse damage must be total skill damage / lifetime * frequency.")
+	player.free()
 	if grenade.get("owner", "") != "Swat" or grenade.get("showName", "") != "Grenade" or int(grenade.get("maxLevel", 0)) != 20:
 		failures.append("Grenade ownership or skill level cap differs from source.")
 	if not is_equal_approx(float(grenade.get("stats", {}).get("range", {}).get("max", 0.0)), 8.0):
