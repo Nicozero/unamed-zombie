@@ -7,6 +7,7 @@ signal miantuan_projectiles_requested(source_boss: Node3D, origin: Vector3, dire
 signal haoke_projectile_requested(origin: Vector3, target_position: Vector3, damage: float, source_boss: Node3D)
 signal shark_missile_requested(origin: Vector3, target: Node3D, damage: float, source_boss: Node3D)
 signal halloween_projectiles_requested(origin: Vector3, directions: Array, speed: float, lifetime: float, damage: float, source_boss: Node3D)
+signal enemy_ballistic_projectile_requested(origin: Vector3, initial_velocity: Vector3, damage: float, blast_radius: float, source_enemy: Node3D)
 
 const BASE_HP := 55.0
 const BASE_DAMAGE := 9.0
@@ -92,6 +93,8 @@ var _crow_rush_active := false
 var _crow_rush_elapsed := 0.0
 var _crow_rush_duration := 0.0
 var _crow_rush_hit_targets: Dictionary = {}
+var _clown_special_range := 10.0
+var _clown_special_mode := false
 var _boss_config_extra: Dictionary = {}
 var _freeze_timer := 0.0
 var _pre_freeze_speed := 0.0
@@ -126,7 +129,7 @@ func setup(type_name: String, config: Dictionary, standard_hp: float, standard_d
 		move_speed *= float(extra.get("speedUpRatio", 1.0))
 	explode_range = float(extra.get("explodeRange", 3.0))
 	if enemy_type.begins_with("Clown"):
-		attack_range = maxf(attack_range, float(extra.get("specailAttackRange", attack_range)))
+		_clown_special_range = float(extra.get("specailAttackRange", 10.0))
 	_configured = true
 
 func _ready() -> void:
@@ -339,6 +342,12 @@ func _physics_process(delta: float) -> void:
 	if distance > view_range:
 		velocity.x = move_toward(velocity.x, 0.0, move_speed * 4.0 * delta)
 		velocity.z = move_toward(velocity.z, 0.0, move_speed * 4.0 * delta)
+	elif enemy_type.begins_with("Clown") and _clown_special_mode and distance > attack_range and distance <= _clown_special_range:
+		velocity.x = move_toward(velocity.x, 0.0, move_speed * 5.0 * delta)
+		velocity.z = move_toward(velocity.z, 0.0, move_speed * 5.0 * delta)
+		_face_target()
+		if attack_timer <= 0.0:
+			_ranged_attack()
 	elif _is_ranged_type() and distance <= attack_range:
 		velocity.x = move_toward(velocity.x, 0.0, move_speed * 5.0 * delta)
 		velocity.z = move_toward(velocity.z, 0.0, move_speed * 5.0 * delta)
@@ -346,6 +355,8 @@ func _physics_process(delta: float) -> void:
 		if attack_timer <= 0.0:
 			_ranged_attack()
 	else:
+		if enemy_type.begins_with("Clown") and distance > _clown_special_range:
+			_clown_special_mode = false
 		if distance > attack_range:
 			var navigation_direction := _get_navigation_direction(delta)
 			var direction := navigation_direction if navigation_direction.length_squared() > 0.01 else _avoid_obstacles(offset.normalized())
@@ -624,19 +635,26 @@ func _melee_attack() -> void:
 		return
 	if target.has_method("take_damage"):
 		_damage_target(attack_damage)
+	if enemy_type.begins_with("Clown"):
+		_clown_special_mode = true
 	attack_timer = attack_interval
 
 func _ranged_attack() -> void:
-	if target.has_method("take_damage"):
-		var target_distance := global_position.distance_to(target.global_position)
-		if target_distance <= attack_range + 0.5:
-			var ray_start := global_position + Vector3.UP * 1.0
-			var ray_end := target.global_position + Vector3.UP * 1.0
-			var query := PhysicsRayQueryParameters3D.create(ray_start, ray_end)
-			query.exclude = [get_rid()]
-			var hit := get_world_3d().direct_space_state.intersect_ray(query)
-			if hit.is_empty() or hit.get("collider") == target:
-				_damage_target(attack_damage)
+	if is_instance_valid(target) and target.has_method("take_damage"):
+		var projectile_origin := global_position + Vector3.UP * 1.4
+		var target_point := target.global_position + Vector3.UP * 1.6
+		var displacement := target_point - projectile_origin
+		var distance := displacement.length()
+		var projectile_speed := 12.0
+		var flight_time := distance / projectile_speed
+		var vertical_speed := 4.905 * flight_time
+		var initial_velocity := displacement.normalized() * projectile_speed + Vector3.UP * vertical_speed
+		var projectile_damage := attack_damage
+		var blast_radius := 0.0
+		if enemy_type.begins_with("Clown"):
+			projectile_damage *= float(_boss_config_extra.get("damageRatio", 1.5))
+			blast_radius = 2.0
+		enemy_ballistic_projectile_requested.emit(projectile_origin, initial_velocity, projectile_damage, blast_radius, self)
 	attack_timer = attack_interval
 
 func _explode() -> void:
