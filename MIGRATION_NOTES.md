@@ -233,3 +233,6 @@ RuntimeNavigationBuilder is now invoked when each gameplay wave starts, not only
 The Depot resource-home anchor is elevated. The original map's six terrace meshes (terrace_01 through terrace_06) were therefore imported from the Unity Mesh assets, including vertex and triangle-index data, and added to the Godot Depot map builder. Their rendered mesh uses the imported triangles; a convex collision hull is used for stable static collision and navigation baking. The resource-route test now validates both path segments and anchor-to-navmesh snap distances (maximum 1 unit) on Church, Depot, Junkyard, and COM2_KILL_3. The Depot elevated drop-off is now connected in the baked navigation path test.
 
 The full Godot 4.7.2 suite passes on commit b12abe50aa1777bb3db0c666583e2b3ac73a8043. Workflow: https://github.com/Nicozero/unamed-zombie/actions/runs/50568770599.
+
+
+The gameplay smoke test now also advances the live Church resource worker for 60 physics frames and verifies that its distance to the supply pickup decreases while following the baked NavigationAgent path. The full Godot 4.7.2 CI suite passes on commit 0b6fe174b5ffa989abb18fd4a468c755753dbc92. Workflow: https://github.com/Nicozero/unamed-zombie/actions/runs/50568946061.
