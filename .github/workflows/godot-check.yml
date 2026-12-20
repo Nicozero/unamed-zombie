@@ -50,7 +50,7 @@ jobs:
       - name: Parse and import project
         run: Godot_v4.7.2-stable_linux.x86_64 --headless --path . --editor --quit
 
-      - name: Test imported Arrows skinned GLB
+      - name: Test imported skinned GLB pilots
         run: Godot_v4.7.2-stable_linux.x86_64 --headless --path . --script res://tests/test_skinned_arrows_import.gd
 
       - name: Test imported-art title screen
