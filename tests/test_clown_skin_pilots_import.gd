@@ -38,6 +38,12 @@ func _validate_pilot(pilot: Dictionary) -> void:
     var report: Dictionary = report_variant
     assert(report.get("validation", {}).get("bind_pose_matrices_match_transform_hierarchy", false),
         str(pilot["name"]) + " bind poses must match the Unity Transform hierarchy")
+    assert(report.get("validation", {}).get("rest_pose_deformation_within_export_tolerance", false),
+        str(pilot["name"]) + " rest-pose deformation must remain within the documented tolerance")
+    assert(float(report.get("bind_pose_matrix_audit", {}).get("max_abs_error", 1.0)) <= 0.001,
+        str(pilot["name"]) + " bind-pose matrix error exceeds 0.001")
+    assert(float(report.get("rest_pose_deformation_audit", {}).get("max_displacement_units", 1.0)) <= 0.0015,
+        str(pilot["name"]) + " rest-pose vertex displacement exceeds 1.5mm")
 
     var packed := load(scene_path) as PackedScene
     assert(packed != null, str(pilot["name"]) + " GLB must import as PackedScene")
