@@ -133,6 +133,11 @@ func setup(type_name: String, config: Dictionary, standard_hp: float, standard_d
 		_halloween_windsword_cooldown = randf_range(0.0, float(extra.get("WindSwordCDTime", 8.0)))
 	if enemy_type == "Crow":
 		_crow_rush_speed = float(extra.get("rushSpeed", 20.0))
+	if enemy_type in ["FatCook", "FatCook_E"]:
+		attack_interval = float(extra.get("CDNormalAttack", attack_interval))
+		attack_timer = attack_interval
+		_fatcook_combo_cooldown = float(extra.get("CDComboAttack", 8.0))
+		_boss_summon_cooldown = float(extra.get("CDMiantuan", 12.0))
 	if enemy_type.begins_with("Boomer") and randi_range(0, 99) % 2 == 1:
 		move_speed *= float(extra.get("speedUpRatio", 1.0))
 	explode_range = float(extra.get("explodeRange", 3.0))
@@ -882,6 +887,13 @@ func _trigger_boss_phase() -> void:
 	# Crossing half health enters the source phase/skill state. The summon
 	# itself is dispatched later by the boss animation event.
 	_boss_skill_timer = 5.0
+	if enemy_type in ["FatCook", "FatCook_E"]:
+		_fatcook_half_hp_elapsed = 0.0
+		_fatcook_half_hp_completed = false
+		_fatcook_combo_cooldown = float(_boss_config_extra.get("CDComboAttack", 8.0))
+		_boss_summon_cooldown = float(_boss_config_extra.get("CDMiantuan", 12.0))
+		attack_interval = float(_boss_config_extra.get("CDNormalAttack", 5.0))
+		attack_timer = attack_interval
 
 func trigger_boss_summon() -> void:
 	# Mirrors FatCook.SummonTimerBoomer and Halloween.OnReplicationCast,
