@@ -42,6 +42,8 @@
   "key_count": 3630,
   "unbound_curve_count": 12,
   "unbound_key_count": 660,
+  "constant_curve_count": 3,
+  "animated_curve_count": 63,
   "unbound_curves": [
     {
       "unity_path": "Bip01/Bip01 Spine/Bip01 Spine1/Bip01 Neck/Bip01 L Clavicle/Bip01 L UpperArm/Bip01",
@@ -574,7 +576,7 @@
     }
   ],
   "glb_validation": {
-    "glb_bytes": 172564,
+    "glb_bytes": 172628,
     "animation_count": 1,
     "track_count": 66,
     "node_count": 35,
