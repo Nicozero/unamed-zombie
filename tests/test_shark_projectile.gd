@@ -104,6 +104,18 @@ func _run() -> void:
 	shark_area.set("_shark_rush_rest_timer", 0.0)
 	shark_area.target = nearby_player
 	shark_area.attack_range = 3.0
+	shark_area.call("_start_boss_rush", nearby_player.global_position - shark_area.global_position, 2.5, 2.0, 8.0, 1.0, 3.0)
+	if shark_area.get("_boss_rush_target_position") != nearby_player.global_position:
+		push_error("Shark rush must lock its source rush_target position at skill entry.")
+		quit(1)
+		return
+	shark_area.call("_physics_process", 0.01)
+	if shark_area.velocity.x <= 0.0:
+		push_error("Shark rush must advance toward its captured target instead of continuing along a stale direction.")
+		quit(1)
+		return
+	shark_area.set("_boss_rushing", false)
+	shark_area.velocity = Vector3.ZERO
 	shark_area.set("_shark_dive_cooldown", 0.0)
 	shark_area.set("_shark_missile_cooldown", 0.0)
 	shark_area.call("_update_shark_special", 0.01)
