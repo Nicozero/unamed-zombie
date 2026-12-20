@@ -13,6 +13,11 @@ class UnitySkinnedMeshInventoryTests(unittest.TestCase):
             mesh.parent.mkdir(parents=True)
             mesh.write_text(
                 """Mesh:
+  m_BindPose:
+  - e00: 1
+    e01: 0
+    e02: 0
+    e03: 0
   m_Skin:
   - weight[0]: 1
     weight[1]: 0
@@ -22,11 +27,6 @@ class UnitySkinnedMeshInventoryTests(unittest.TestCase):
     boneIndex[1]: 0
     boneIndex[2]: 0
     boneIndex[3]: 0
-  m_BindPose:
-  - e00: 1
-    e01: 0
-    e02: 0
-    e03: 0
   m_VertexData:
     m_VertexCount: 1
     m_Channels:
