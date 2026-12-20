@@ -500,3 +500,8 @@ This brings the single-player attacker/target bookkeeping closer to Unity. Full 
 ## Scarecrow hate-taunt integration (2026-12-20)
 
 Unity `ScarecrowController.TauntMonster` calls `EnemyController.AddHateTarget(this, 1000f)` for every enemy in range, and `OnScarecrowTriger` removes that target from each enemy's hate set when the decoy is destroyed. Godot's permanent decoy taunt now adds the same 1000 hate value. When the decoy disappears, the existing invalid-target cleanup removes its stale hate entry and restores the previous valid target. Regression coverage checks the 1000-point threat and target restoration on decoy destruction.
+
+
+## Charmed enemy attacker attribution (2026-12-20)
+
+A follow-up damage-call audit found that charmed enemies damaged other enemies without passing the attacking enemy as the hit source. Unity's enemy `OnHit` records the attacking `ObjectController` in `hatred_set` and enters the injured state. Godot's shared melee damage path now passes the attacking `ZombieEnemy` as the attacker, so the victim records its hate value and applies the same 0.9-second reaction. Regression coverage verifies damage, attacker attribution, and injury timing.
