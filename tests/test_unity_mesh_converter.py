@@ -5,7 +5,7 @@ import unittest
 from tools.unity_mesh_to_gltf import convert_mesh_text
 
 
-def make_fixture(skinned: bool = False, include_index_format: bool = True) -> str:
+def make_fixture(skinned: bool = False, include_index_format: bool = True, include_base_vertex: bool = True) -> str:
     vertices = [
         (0.0, 0.0, 0.0, 0.0, 0.0, 1.0, (255, 255, 255, 255), 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0),
         (1.0, 0.0, 0.0, 0.0, 0.0, 1.0, (255, 0, 0, 255), 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0),
@@ -18,6 +18,7 @@ def make_fixture(skinned: bool = False, include_index_format: bool = True) -> st
     index_bytes = struct.pack("<3H", 0, 1, 2)
     skin = "\n  - {weight: 1}" if skinned else " []"
     bind_pose = "\n  - {matrix: 1}" if skinned else " []"
+    base_vertex = "    baseVertex: 0\\n" if include_base_vertex else ""
     return f"""%YAML 1.1
 Mesh:
   m_Name: TestTriangle
@@ -26,8 +27,7 @@ Mesh:
     firstByte: 0
     indexCount: 3
     topology: 0
-    baseVertex: 0
-    firstVertex: 0
+    {base_vertex}    firstVertex: 0
     vertexCount: 3
   m_Shapes: {{}}
   {"m_IndexFormat: 0" if include_index_format else ""}
@@ -96,6 +96,13 @@ class UnityMeshConverterTests(unittest.TestCase):
 
     def test_uses_legacy_uint16_default_when_index_format_is_omitted(self):
         glb, metadata = convert_mesh_text(make_fixture(include_index_format=False))
+        self.assertIsNotNone(glb, metadata)
+        self.assertEqual(metadata["triangles"], 1)
+
+    def test_uses_legacy_submesh_base_vertex_default_when_omitted(self):
+        glb, metadata = convert_mesh_text(
+            make_fixture(include_index_format=False, include_base_vertex=False)
+        )
         self.assertIsNotNone(glb, metadata)
         self.assertEqual(metadata["triangles"], 1)
 
