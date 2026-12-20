@@ -7,7 +7,7 @@ func _initialize() -> void:
 
 func _run() -> void:
 	var halloween := ZombieScript.new()
-	halloween.setup("Halloween", {}, 100.0, 1.0, 1.0, true)
+	halloween.setup("Halloween", {"extra": {"replicationCDTime": 25.0}}, 100.0, 1.0, 1.0, true)
 	var halloween_events: Array = []
 	halloween.summon_minions_requested.connect(func(kind: String, count: int, origin: Vector3) -> void:
 		halloween_events.append({"kind": kind, "count": count})
@@ -22,8 +22,24 @@ func _run() -> void:
 		quit(1)
 		return
 	halloween.call("_update_boss_animation_events", 0.5, 0.0)
-	if halloween.get("_boss_summon_animation_active"):
-		push_error("Halloween replication animation did not finish at the source one-second clip length.")
+	if halloween.get("_boss_summon_animation_active") or absf(float(halloween.get("_boss_summon_cooldown")) - 25.0) > 0.001:
+		push_error("Halloween replication animation or source 25-second cooldown was not preserved.")
+		quit(1)
+		return
+	var halloween_elite := ZombieScript.new()
+	halloween_elite.setup("Halloween_E", {"extra": {"replicationCDTime": 30.0}}, 100.0, 1.0, 1.0, true)
+	var halloween_elite_events: Array = []
+	halloween_elite.summon_minions_requested.connect(func(kind: String, count: int, origin: Vector3) -> void:
+		halloween_elite_events.append({"kind": kind, "count": count})
+	)
+	halloween_elite.call("_update_boss_animation_events", 0.5, 0.0)
+	if halloween_elite_events.size() != 1 or halloween_elite_events[0].kind != "HalloweenSub_E" or halloween_elite_events[0].count != 3:
+		push_error("Elite Halloween replication did not spawn three minions at 50 percent.")
+		quit(1)
+		return
+	halloween_elite.call("_update_boss_animation_events", 0.5, 0.0)
+	if absf(float(halloween_elite.get("_boss_summon_cooldown")) - 30.0) > 0.001:
+		push_error("Elite Halloween replication did not use the source 30-second cooldown.")
 		quit(1)
 		return
 
@@ -52,5 +68,18 @@ func _run() -> void:
 		push_error("FatCook summoned minions outside the source 5-to-7-unit range.")
 		quit(1)
 		return
-	print("Boss animation event checks passed: Halloween 50% replication and FatCook 0.7667-second summon.")
+	var fatcook_elite := ZombieScript.new()
+	fatcook_elite.setup("FatCook_E", {}, 100.0, 1.0, 1.0, true)
+	fatcook_elite.set("_boss_phase_triggered", true)
+	fatcook_elite.set("_boss_summon_cooldown", 0.0)
+	var fatcook_elite_events: Array = []
+	fatcook_elite.summon_minions_requested.connect(func(kind: String, count: int, origin: Vector3) -> void:
+		fatcook_elite_events.append({"kind": kind, "count": count})
+	)
+	fatcook_elite.call("_update_boss_animation_events", 0.7667, 6.0)
+	if fatcook_elite_events.size() != 1 or fatcook_elite_events[0].kind != "BoomerTimer_E" or fatcook_elite_events[0].count != 12:
+		push_error("Elite FatCook did not spawn twelve elite Boomer minions at the summon event.")
+		quit(1)
+		return
+	print("Boss animation event checks passed: normal/elite Halloween replication and FatCook summons.")
 	quit(0)
