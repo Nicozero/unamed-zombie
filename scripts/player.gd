@@ -646,7 +646,7 @@ func use_skill() -> void:
 		"Scarecrow":
 			_deploy_scarecrow(stats)
 		"Enchant":
-			_charm_nearest_zombie(stats)
+			_charm_aimed_zombies()
 		_:
 			skill_cooldown = 0.0
 
@@ -771,21 +771,44 @@ func _deploy_scarecrow(stats: Dictionary) -> void:
 		if is_instance_valid(enemy) and enemy.global_position.distance_to(decoy.global_position) <= _skill_stat(stats.get("range", {}), "base", 10.0):
 			enemy.apply_taunt(decoy, duration)
 
-func _charm_nearest_zombie(stats: Dictionary) -> void:
-	var radius := _skill_stat(stats.get("range", {}), "base", 0.0)
-	if radius <= 0.0:
-		radius = 20.0
-	var nearest: Node3D
-	var best_distance := radius
+func _charm_aimed_zombies() -> void:
+	if camera == null or get_world_3d() == null:
+		return
+	var allowed_types := AvatarCatalogScript.get_enchantable_enemy_types(skill_level)
+	var ray_origin := camera.global_position
+	var ray_direction := -camera.global_transform.basis.z.normalized()
+	var candidates: Array[Dictionary] = []
 	for enemy in get_tree().get_nodes_in_group("zombies"):
 		if not is_instance_valid(enemy) or enemy.is_dead or enemy.is_charmed:
 			continue
-		var distance := global_position.distance_to(enemy.global_position)
-		if distance < best_distance:
-			best_distance = distance
-			nearest = enemy
-	if is_instance_valid(nearest):
-		nearest.call("charm_for_duration", 10.0)
+		if str(enemy.get("enemy_type")) not in allowed_types:
+			continue
+		var target_point: Vector3 = enemy.global_position + Vector3.UP * 0.85
+		var offset := target_point - ray_origin
+		var depth := offset.dot(ray_direction)
+		if depth <= 0.0 or depth > 1000.0:
+			continue
+		var lateral_distance := (offset - ray_direction * depth).length()
+		if lateral_distance > 0.7:
+			continue
+		var query := PhysicsRayQueryParameters3D.create(ray_origin, target_point)
+		query.exclude = [get_rid()]
+		query.collision_mask = 1
+		var hit := get_world_3d().direct_space_state.intersect_ray(query)
+		if not hit.is_empty() and hit.get("collider") != enemy:
+			continue
+		candidates.append({"enemy": enemy, "depth": depth})
+	candidates.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		return float(a.get("depth", INF)) < float(b.get("depth", INF))
+	)
+	var charmed_count := 0
+	for candidate in candidates:
+		var enemy: Node3D = candidate.get("enemy")
+		if is_instance_valid(enemy):
+			enemy.call("charm_permanently")
+			charmed_count += 1
+			if charmed_count >= 2:
+				break
 
 func _damage_enemies_in_radius(center: Vector3, radius: float, damage: float) -> void:
 	for enemy in get_tree().get_nodes_in_group("zombies"):
