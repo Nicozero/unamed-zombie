@@ -611,10 +611,10 @@ func _process_resource_wave_spawning(delta: float) -> void:
 		resource_spawn_entry_index += 1
 		if resource_spawn_entry_index < resource_spawn_entries.size():
 			resource_spawn_phase = "line_wait"
-			resource_spawn_timer = NpcResourceWaveCatalog.line_interval
+			resource_spawn_timer = 0.3 + NpcResourceWaveCatalog.line_interval
 		else:
 			resource_spawn_phase = "wave_wait"
-			resource_spawn_timer = NpcResourceWaveCatalog.wave_interval
+			resource_spawn_timer = 0.3 + NpcResourceWaveCatalog.wave_interval
 
 func _get_standard_enemy_reward() -> int:
 	if daily_challenge_mode:
