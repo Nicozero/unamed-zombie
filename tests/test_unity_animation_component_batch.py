@@ -40,5 +40,48 @@ class UnityAnimationComponentBatchTests(unittest.TestCase):
                 BATCH.build_component_skeleton("ignored", "999")
 
 
+    def test_partial_clip_failure_is_not_reported_as_fully_converted(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            source = root / "Assets" / "PrefabInstance" / "Zombie.prefab"
+            source.parent.mkdir(parents=True)
+            source.write_text("source prefab", encoding="utf-8")
+            inventory = root / "inventory.json"
+            inventory.write_text(json.dumps({"components": [{
+                "source_asset": "Assets/PrefabInstance/Zombie.prefab",
+                "game_object_name": "ZombieRoot",
+                "game_object_file_id": "1",
+                "component_file_id": "111",
+                "clip_references": [
+                    {"role": "available_clip", "source": "Assets/Idle.anim"},
+                    {"role": "available_clip", "source": "Assets/Attack.anim"},
+                ],
+            }]}), encoding="utf-8")
+            output = root / "animations"
+            manifest_path = root / "manifest.json"
+            partial_result = {
+                "clip_count": 2,
+                "converted_count": 1,
+                "failure_count": 1,
+                "failures": [{"name": "Attack", "error": "unbound path"}],
+            }
+            with patch.object(BATCH, "build_component_skeleton", return_value={"nodes": []}), \
+                 patch.object(BATCH, "_json_only_glb", return_value=b"glb"), \
+                 patch.object(BATCH, "convert_component_animations", return_value=partial_result):
+                manifest = BATCH.convert_all_components(
+                    root, inventory, output, manifest_path
+                )
+
+            self.assertEqual(manifest["components_attempted"], 1)
+            self.assertEqual(manifest["components_converted"], 0)
+            self.assertEqual(manifest["components_partial"], 1)
+            self.assertEqual(manifest["components_failed"], 0)
+            self.assertEqual(manifest["clips_attempted"], 2)
+            self.assertEqual(manifest["clips_converted"], 1)
+            self.assertEqual(manifest["clips_failed"], 1)
+            self.assertEqual(manifest["components"][0]["status"], "partial")
+            self.assertEqual(len(manifest["components"][0]["failures"]), 1)
+
+
 if __name__ == "__main__":
     unittest.main()
