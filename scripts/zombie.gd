@@ -1074,7 +1074,7 @@ func _on_clown_animation_event(function_name: String, data: String) -> void:
 			elif data == "JumpClown01":
 				_play_status_sound("JumpClown01.wav")
 		"OnAttack":
-			var current_animation := _clown_visual.get_current_animation()
+			var current_animation: String = _clown_visual.get_current_animation()
 			if current_animation == "Attack02":
 				_melee_attack(false, false)
 			elif current_animation == "Attack01":
