@@ -54,6 +54,10 @@ func _run() -> void:
     assert(animation.get_track_count() == int(report_variant.get("animated_curve_count", -1)),
         "Godot imported track count must match the non-constant source curves")
     assert(int(report_variant.get("source_curve_count", 0)) == 78)
+    assert(int(report_variant.get("track_count", 0)) == 66)
+    assert(int(report_variant.get("animated_curve_count", 0))
+        + int(report_variant.get("constant_curve_count", 0)) == 66)
+    assert(animation.get_track_count() == int(report_variant.get("animated_curve_count", -1)))
     assert(int(report_variant.get("source_key_count", 0)) == 4290)
     assert(int(report_variant.get("key_count", 0)) == 3630)
     assert(int(report_variant.get("unbound_curve_count", 0)) == 12)
