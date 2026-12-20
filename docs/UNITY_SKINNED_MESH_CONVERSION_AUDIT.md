@@ -160,3 +160,46 @@ A first CI run correctly rejected the initial root-parent assumption. The source
 
 
 A Godot-side smoke test was added at `tests/test_skinned_arrows_import.gd`. When the generated GLB exists, it loads the scene in Godot 4.7.2 and checks for exactly one Skeleton3D and one MeshInstance3D, four expected joint names, at least one mesh surface, and an attached Skin resource. It skips explicitly on earlier commits where the asset-generation workflow has not yet committed the GLB. The test is wired into `.github/workflows/godot-check.yml` so it will run against the generated asset on the subsequent CI pass.
+
+
+## Full skinned-mesh bind-pose audit and validated batch export
+
+The read-only batch audit now evaluates each discovered skinned renderer reference against the source mesh's serialized inverse-bind matrices and the prefab/scene Transform hierarchy. It selects the exact renderer component by file ID, so prefabs containing repeated references to the same mesh are not conflated.
+
+Latest source-wide result:
+- 267 skinned mesh assets inspected.
+- 559 renderer references inspected.
+- 208 renderer references have bind-pose matrices matching the resolved hierarchy.
+- 348 references have bind-pose mismatches.
+- 3 references could not be fully audited due to parsing or rig-mapping errors.
+- 48 distinct mesh/rig combinations have at least one valid renderer reference.
+
+The batch exporter groups matching references by source mesh and renderer joint order, selects a representative prefab reference, and exports each validated rig variant once. It now supports multiple independent root joints by placing each root under the renderer-space wrapper and omitting the optional glTF `skin.skeleton` field when there is no single skeleton root. The first complete batch exported 39 additional rig variants with zero exporter failures. Together with the nine individually validated pilot meshes, this covers all 48 distinct matching mesh/rig combinations. The 50 files currently under `assets/unity_import/meshes/skinned/` also include two Arrows02 animation-ready/animated variants.
+
+The exporters now preserve normalized vertex-colour data in addition to positions, normals, tangents, UV0/UV1, skin joints and weights. Unity vertex streams are aligned to 16-byte boundaries; this was verified against multiple source assets, including the Swat H02 mesh whose second stream begins at byte 928 rather than byte 920. The static exporter also merges triangle submeshes into a single primitive because it does not yet emit per-submesh materials; this avoids Godot's 256-surface import limit while retaining triangle indices. Material-slot fidelity remains a separate unfinished task.
+
+### Rejected bind-pose examples
+
+- `Avatar_Cowboy_H_Body_3.asset`: maximum matrix error 0.0007963515 in both `Cowboy_2.prefab` and `Cowboy_2_0.prefab`. Keep excluded pending a controlled rest-pose comparison.
+- `Avatar_Swat_H_02_0.asset`: maximum matrix error 11.4471759. Keep excluded; this is not a rounding-level discrepancy.
+- `Avatar_Mike_H_01_5.asset`: the humanoid prefab reference also exhibits the small approximately 0.000796 discrepancy, so it was audited but not force-exported.
+- The batch audit's three parse/rig-mapping errors remain individually unresolved.
+
+## First serialized Unity animation conversion pilot
+
+The source animation inventory contains 395 clips, 19,999 curves, 982,532 keys and 293 animation events. The legacy Animation component inventory found 468 components, 369 with clip references, 3,885 clip references across 391 unique clips, and four clips not referenced by those legacy components.
+
+The first animation conversion uses `Assets/AnimationClip/7/01.anim` on the Arrows02 animation-compatible skeleton:
+- 12 transform tracks.
+- 360 keyframes.
+- 1.0-second observed duration.
+- Cubic spline interpolation from the serialized Unity tangents.
+- Output: `assets/unity_import/meshes/skinned/Arrows_02_01_Animated.glb`.
+
+The animation converter preserves position, rotation and scale curves, converts Unity coordinates/quaternions to glTF space, and stores serialized Unity event payloads in the animation metadata report. Godot-side runtime event/method-track reconstruction is not yet implemented.
+
+A key source-data finding is that 208 clips have keys or events extending beyond serialized `m_StopTime`; both settings duration and observed data duration are retained rather than silently truncating source data. For example, `Assets/AnimationClip/0/Attack01.anim` is referenced by `Zombie_Clown.prefab` and `Zombie_Clown_E.prefab`. It contains 26 rotation curves, 26 position curves and 26 scale curves (1,430 keys in each channel group), three events, a serialized stop time of 1.0s, and observed keys extending to 1.8000001s. Its events are `PlayAudio("VoClownAttack01")`, `OnAttack` and `OnAttackAfter`. This clip is the next event-aware humanoid animation target; the Clown humanoid mesh remains blocked by the same small bind-pose discrepancy as the Cowboy rig.
+
+## Verification status
+
+The earlier Godot 4.7.2 headless workflow passed for the initial Arrows, Cowboy H01 and Cowboy trap pilot imports, and the full gameplay regression suite passed. The latest 39-item batch and Arrows02 animated GLB were generated afterward; their complete Godot import and animation playback checks are pending in the next CI run. Visual rest-pose and deformation review is still outstanding.
