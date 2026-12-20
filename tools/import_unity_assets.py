@@ -115,6 +115,7 @@ def main() -> int:
         "unity_reference_file_counts": dict(sorted(reference_counts.items())),
         "unresolved_guid_count": len(unresolved_sorted),
         "unresolved_guids": unresolved_sorted,
+        "guid_to_source": dict(sorted(guid_to_source.items())),
         "assets": entries,
     }
     if not args.dry_run:
