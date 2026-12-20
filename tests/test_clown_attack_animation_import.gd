@@ -2,7 +2,6 @@ extends SceneTree
 
 const ANIMATED_SCENE := "res://assets/unity_import/animations/Zombie_Clown_Attack01.glb"
 const REPORT_PATH := "res://assets/unity_import/animations/zombie_clown_attack01_pilot.json"
-const EXPECTED_TRACKS := 66
 const EXPECTED_KEYS_PER_TRACK := 55
 const EXPECTED_DURATION := 1.8
 
@@ -29,16 +28,19 @@ func _run() -> void:
             animation = player.get_animation(animation_name)
             break
     assert(animation != null, "Imported AnimationPlayer is missing Attack01")
-    assert(animation.get_track_count() == EXPECTED_TRACKS,
-        "Attack01 must import all 26 rotation, position and scale curves")
     assert(is_equal_approx(animation.length, EXPECTED_DURATION),
         "Attack01 must retain the observed 1.8-second source duration")
 
+    var unique_paths := {}
     for track_index in animation.get_track_count():
         assert(animation.track_get_key_count(track_index) == EXPECTED_KEYS_PER_TRACK,
             "Attack01 track " + str(track_index) + " lost source keyframes")
-        assert(str(animation.track_get_path(track_index)).contains("Bip01"),
+        var track_path := str(animation.track_get_path(track_index))
+        assert(track_path.contains("Bip01"),
             "Attack01 contains a track outside the Bip01 hierarchy")
+        unique_paths[track_path] = true
+    assert(unique_paths.size() >= 20,
+        "Attack01 imported too few distinct animated transform paths")
 
     var root_bone := instance.find_child("Bip01", true, false)
     var head_bone := instance.find_child("Bip01 Head", true, false)
@@ -49,6 +51,8 @@ func _run() -> void:
 
     var report_variant = JSON.parse_string(FileAccess.get_file_as_string(REPORT_PATH))
     assert(report_variant is Dictionary, "Clown Attack01 source report must be valid JSON")
+    assert(animation.get_track_count() == int(report_variant.get("animated_curve_count", -1)),
+        "Godot imported track count must match the non-constant source curves")
     assert(int(report_variant.get("source_curve_count", 0)) == 78)
     assert(int(report_variant.get("source_key_count", 0)) == 4290)
     assert(int(report_variant.get("key_count", 0)) == 3630)
@@ -70,5 +74,5 @@ func _run() -> void:
     assert(events[2]["function_name"] == "OnAttackAfter")
 
     instance.free()
-    print("PASS: Clown Attack01 imported with 66 bound tracks; 12 absent-transform curves and all three events were reported.")
+    print("PASS: Clown Attack01 imported all non-constant tracks; 12 absent-transform curves and all three events were reported.")
     quit(0)
