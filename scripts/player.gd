@@ -988,7 +988,7 @@ func _charm_aimed_zombies() -> void:
 func _damage_enemies_in_radius(center: Vector3, radius: float, damage: float) -> void:
 	var center_centroid := center + Vector3.UP * 0.9
 	for enemy in get_tree().get_nodes_in_group("zombies"):
-		if not is_instance_valid(enemy) or enemy.is_dead or enemy.is_charmed:
+		if not is_instance_valid(enemy) or enemy.is_dead:
 			continue
 		var enemy_centroid: Vector3 = enemy.global_position + Vector3.UP * 0.9
 		if center_centroid.distance_to(enemy_centroid) < radius:
