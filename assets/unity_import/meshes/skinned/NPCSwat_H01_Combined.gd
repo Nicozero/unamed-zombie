@@ -117,6 +117,7 @@ func _build_animation_library() -> bool:
         return false
     _animation_player.remove_animation_library("")
     _animation_player.add_animation_library("", library)
+    _configure_animation_wrap("Carry01", library.get_animation("Carry01"))
 
     if not FileAccess.file_exists(ANIMATION_MANIFEST):
         push_error("Missing NPCSwat animation batch manifest.")
@@ -155,6 +156,7 @@ func _build_animation_library() -> bool:
         if animation == null:
             push_error("Could not duplicate NPCSwat animation: " + clip_name)
             return false
+        _configure_animation_wrap(clip_name, animation)
         var add_error := library.add_animation(clip_name, animation)
         if add_error != OK:
             push_error("Could not register NPCSwat animation " + clip_name + ": " + str(add_error))
