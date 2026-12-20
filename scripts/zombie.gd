@@ -294,11 +294,7 @@ func _physics_process(delta: float) -> void:
 	# Source boss Dologic ticks skill cooldowns even while the boss is idle, frozen, or in its half-HP animation.
 	if is_boss:
 		_tick_boss_cooldowns(delta)
-	if not is_charmed and taunt_timer <= 0.0 and not permanent_taunt_active:
-		_target_refresh_timer = maxf(0.0, _target_refresh_timer - delta)
-		if _target_refresh_timer <= 0.0:
-			_select_target()
-			_target_refresh_timer = 0.5
+	_refresh_target_if_needed(delta)
 	if not is_instance_valid(target):
 		return
 	if enemy_type in ["HalloweenSub", "HalloweenSub_E"]:
@@ -739,6 +735,28 @@ func _emit_fatcook_miantuan_projectiles() -> void:
 	var projectile_speed := float(_boss_config_extra.get("miantuanSpeed", 35.0))
 	var freeze_duration := float(_boss_config_extra.get("CDAvatarFreeze", 3.0))
 	miantuan_projectiles_requested.emit(self, boss_origin, directions, projectile_speed, 4.0, freeze_duration)
+
+func _refresh_target_if_needed(delta: float) -> void:
+	if taunt_timer > 0.0 or permanent_taunt_active:
+		return
+	_target_refresh_timer = maxf(0.0, _target_refresh_timer - delta)
+	if _target_refresh_timer > 0.0:
+		return
+	if is_charmed:
+		if _target_is_unavailable(target):
+			target = _find_nearest_other_zombie()
+	elif _target_is_unavailable(target):
+		_select_target()
+	# EnemyController.check_target_rate is two seconds. Keep a live target
+	# between checks; the source does not continually switch to the nearest
+	# player/NPC while its current target remains valid.
+	_target_refresh_timer = 2.0
+
+func _target_is_unavailable(candidate: Node3D) -> bool:
+	if not is_instance_valid(candidate):
+		return true
+	var dead_state: Variant = candidate.get("is_dead")
+	return dead_state != null and bool(dead_state)
 
 func _select_target() -> void:
 	var preferred_group := "npcs" if attack_priority == "Hostage" else "player"
