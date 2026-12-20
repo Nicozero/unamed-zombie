@@ -98,16 +98,16 @@ def parse_animation_clip(path: Path, source_root: Path) -> dict[str, Any]:
     }
     event_block = _top_level_section(text, "m_Events")
     events = []
-    event_records = re.split(r"(?m)^\\s+- time:\\s*", event_block)[1:]
+    event_records = re.split(r"(?m)^\s+- time:\s*", event_block)[1:]
     for record in event_records:
         time_match = re.match(r"([-+0-9.eE]+)", record)
 
         def event_scalar(field: str) -> str | None:
-            match = re.search(rf"(?m)^\\s+{field}:\\s*(.*)$", record)
+            match = re.search(rf"(?m)^\s+{field}:\s*(.*)$", record)
             return match.group(1).strip() if match else None
 
         object_reference = re.search(
-            r"(?m)^\\s+objectReferenceParameter:\\s*\\{fileID:\\s*(-?\\d+)",
+            r"(?m)^\s+objectReferenceParameter:\s*\{fileID:\s*(-?\d+)",
             record,
         )
         float_parameter = event_scalar("floatParameter")
