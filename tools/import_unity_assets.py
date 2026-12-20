@@ -121,7 +121,7 @@ def main() -> int:
     if not args.dry_run:
         destination.mkdir(parents=True, exist_ok=True)
         manifest_path = destination / "unity_asset_manifest.json"
-        manifest_path.write_text(json.dumps(manifest, indent=2) + "\\n", encoding="utf-8")
+        manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
 
     print(f"Unity source files: {len(all_files)}")
     print(f"Importable assets: {len(importable)} ({', '.join(f'{k}={v}' for k, v in sorted(category_counts.items()))})")
