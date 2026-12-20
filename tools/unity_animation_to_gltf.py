@@ -188,10 +188,13 @@ def _node_path_map(gltf: dict[str, Any]) -> dict[str, int]:
         visiting.remove(node_index)
 
     visit(root, "")
-    # Unity path "" targets the component GameObject, i.e. this animation root.
-    if "" in paths:
-        raise ValueError("animation hierarchy unexpectedly contains an empty node path")
-    paths[""] = root
+    # Skeleton-only batch rigs explicitly carry the component GameObject as
+    # unityAnimationRootNode. A skinned pilot instead roots at the skin skeleton,
+    # which is not proven to be the Animation component GameObject.
+    if not skins:
+        if "" in paths:
+            raise ValueError("animation hierarchy unexpectedly contains an empty node path")
+        paths[""] = root
     return paths
 
 
