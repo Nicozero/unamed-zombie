@@ -9,7 +9,9 @@ on:
       - tools/unity_skinned_mesh_inventory.py
       - tests/test_unity_skinned_mesh_inventory.py
       - tools/unity_skinned_mesh_pilot.py
+      - tools/unity_skinned_mesh_export.py
       - tests/test_unity_skinned_mesh_pilot.py
+      - tests/test_unity_skinned_mesh_export.py
       - .github/workflows/import-unity-meshes.yml
   workflow_dispatch:
 
@@ -41,8 +43,8 @@ jobs:
       - name: Inventory Unity skinned meshes and renderer links
         run: python3 tools/unity_skinned_mesh_inventory.py --source-root unity-source --output assets/unity_import/meshes/skinned_mesh_inventory.json
 
-      - name: Decode and validate Arrows skinned mesh pilot
-        run: python3 tools/unity_skinned_mesh_pilot.py --source-root unity-source --output assets/unity_import/meshes/arrows_skinned_pilot.json
+      - name: Export and validate Arrows skinned mesh pilot
+        run: python3 tools/unity_skinned_mesh_export.py --source-root unity-source --output assets/unity_import/meshes/skinned/Arrows.glb --report assets/unity_import/meshes/arrows_skinned_pilot.json
 
       - name: Commit converted GLB assets and skin inventory
         shell: bash
