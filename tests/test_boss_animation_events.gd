@@ -8,6 +8,7 @@ func _initialize() -> void:
 	call_deferred("_run")
 
 func _run() -> void:
+	EnemyCatalog.load_all()
 	var halloween := ZombieScript.new()
 	halloween.setup("Halloween", {"extra": {"replicationCDTime": 25.0}}, 100.0, 1.0, 1.0, true)
 	var halloween_events: Array = []
