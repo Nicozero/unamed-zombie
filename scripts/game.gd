@@ -2,6 +2,7 @@ extends Node3D
 
 const PlayerScript = preload("res://scripts/player.gd")
 const ZombieScript = preload("res://scripts/zombie.gd")
+const MiantuanProjectileScript = preload("res://scripts/miantuan_projectile.gd")
 const HudScript = preload("res://scripts/hud.gd")
 const EnemyCatalog = preload("res://scripts/enemy_catalog.gd")
 const NpcCatalog = preload("res://scripts/npc_catalog.gd")
@@ -653,6 +654,7 @@ func _spawn_zombie(type_name: String, spawn_kind: String, is_boss: bool = false)
 		zombie.add_to_group("bosses")
 	zombie.died.connect(_on_zombie_died)
 	zombie.summon_minions_requested.connect(_on_boss_summon_requested)
+	zombie.miantuan_projectiles_requested.connect(_on_miantuan_projectiles_requested)
 	if is_boss:
 		zombie.died.connect(func(_reward: int, _counts_as_player_kill: bool): _on_boss_died(0, type_name))
 	add_child(zombie)
