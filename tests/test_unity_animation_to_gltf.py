@@ -119,7 +119,7 @@ AnimationClip:
             self.assertEqual(report["key_count"], 6)
             self.assertEqual(report["interpolation_counts"]["CUBICSPLINE"], 2)
             self.assertEqual(report["clip_wrap_mode"], 2)
-            self.assertEqual(report["node_path_bindings"][0]["unity_path"], "Dummy_Root")
+            self.assertEqual(report["node_path_bindings"][0]["unity_path"], "Dummy_Root/Bone_Move01")
             self.assertTrue(output.is_file())
 
             gltf, binary = CONVERTER._read_glb(output)
