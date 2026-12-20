@@ -480,5 +480,5 @@
     "has_skin": false,
     "animation_channels_valid": true
   },
-  "output": "assets/unity_import/animations/NPCSwat/Zombie_Clown_Forward01.glb"
+  "output": "assets/unity_import/animations/NPCSwat/NPCSwat_Forward01.glb"
 }

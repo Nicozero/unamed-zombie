@@ -608,5 +608,5 @@
     "has_skin": false,
     "animation_channels_valid": true
   },
-  "output": "assets/unity_import/animations/NPCSwat/Zombie_Clown_PutDown01.glb"
+  "output": "assets/unity_import/animations/NPCSwat/NPCSwat_PutDown01.glb"
 }
