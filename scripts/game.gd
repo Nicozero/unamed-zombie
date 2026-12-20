@@ -3,6 +3,7 @@ extends Node3D
 const PlayerScript = preload("res://scripts/player.gd")
 const ZombieScript = preload("res://scripts/zombie.gd")
 const MiantuanProjectileScript = preload("res://scripts/miantuan_projectile.gd")
+const HaokeProjectileScript = preload("res://scripts/haoke_projectile.gd")
 const HudScript = preload("res://scripts/hud.gd")
 const EnemyCatalog = preload("res://scripts/enemy_catalog.gd")
 const NpcCatalog = preload("res://scripts/npc_catalog.gd")
