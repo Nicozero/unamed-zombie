@@ -38,6 +38,11 @@ jobs:
       - name: Checkout Godot destination
         uses: actions/checkout@v4
 
+      - name: Base generation on latest destination branch
+        run: |
+          git fetch origin "${GITHUB_REF_NAME}"
+          git reset --hard "origin/${GITHUB_REF_NAME}"
+
       - name: Checkout original Unity source
         uses: actions/checkout@v4
         with:
