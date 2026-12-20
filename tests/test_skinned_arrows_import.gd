@@ -95,6 +95,7 @@ func _initialize() -> void:
             return
     else:
         print("SKIP: Arrows02 animated GLB has not been generated yet.")
+    _test_swat_h02_attachment()
     assert(tested > 0, "No skinned GLB pilot assets were available to import.")
     print("PASS: Imported and checked " + str(tested) + " skinned GLB asset(s).")
     quit(0)
@@ -217,3 +218,37 @@ func _collect_nodes(node: Node, skeletons: Array[Skeleton3D],
         meshes.append(node as MeshInstance3D)
     for child in node.get_children():
         _collect_nodes(child, skeletons, meshes)
+
+
+func _test_swat_h02_attachment() -> void:
+    const path := "res://assets/unity_import/meshes/skinned/Swat_H02_NPC_Accessory.tscn"
+    var packed := load(path) as PackedScene
+    assert(packed != null, "Swat H02 accessory attachment scene must load")
+    var instance := packed.instantiate()
+
+    assert(instance.name == "Avatar_Swat_02_H_A_Skin")
+    assert(instance.position.is_equal_approx(Vector3(0.89126015, 0.0061035, -0.0002860589)),
+        "Swat H02 attachment offset must match the source NPCSwat prefab")
+
+    var all_node := instance.get_node("Dummy_Swat02_All") as Node3D
+    var root_node := instance.get_node("Dummy_Swat02_All/Dummy_Swat02_Root") as Node3D
+    var glb_node := instance.get_node(
+        "Dummy_Swat02_All/Dummy_Swat02_Root/Swat_H02_NPC")
+    assert(all_node != null and root_node != null and glb_node != null,
+        "Swat H02 source transform chain must be preserved")
+    assert(all_node.scale.is_equal_approx(Vector3(0.7159862, 0.7159862, 0.7159862)),
+        "Dummy_Swat02_All scale must match the Unity source")
+    assert(root_node.scale.is_equal_approx(Vector3(1.396675, 1.396675, 1.396675)),
+        "Dummy_Swat02_Root scale must match the Unity source")
+
+    var skeletons: Array[Skeleton3D] = []
+    var meshes: Array[MeshInstance3D] = []
+    _collect_nodes(glb_node, skeletons, meshes)
+    assert(skeletons.size() == 1, "Swat H02 attachment must contain one Skeleton3D")
+    assert(skeletons[0].get_bone_count() == 1)
+    assert(skeletons[0].get_bone_name(0) == "Bone_Swat02_C")
+    assert(meshes.size() == 1 and meshes[0].mesh != null)
+    assert(meshes[0].mesh.get_surface_count() > 0 and meshes[0].skin != null)
+
+    print("PASS: Swat H02 accessory preserves the Bip01 Head attachment transform chain and imports its one-bone skinned mesh.")
+    instance.free()
