@@ -110,6 +110,33 @@ Transform:
         self.assertTrue(result["skin_attribute_counts_valid"])
         self.assertTrue(result["inverse_bind_matrix_count_valid"])
 
+    def test_accepts_glb_skin_with_multiple_root_joint_nodes(self):
+        gltf = {
+            "asset": {"version": "2.0"},
+            "scene": 0,
+            "scenes": [{"nodes": [0]}],
+            "nodes": [
+                {"children": [1, 2, 3]},
+                {"mesh": 0, "skin": 0},
+                {"name": "RootA"},
+                {"name": "RootB"},
+            ],
+            "meshes": [{"primitives": [{"attributes": {
+                "POSITION": 0, "JOINTS_0": 1, "WEIGHTS_0": 2
+            }, "indices": 3, "mode": 4}]}],
+            "skins": [{"joints": [2, 3], "inverseBindMatrices": 4}],
+            "accessors": [
+                {"count": 3, "componentType": 5126, "type": "VEC3"},
+                {"count": 3, "componentType": 5123, "type": "VEC4"},
+                {"count": 3, "componentType": 5126, "type": "VEC4"},
+                {"count": 3, "componentType": 5123, "type": "SCALAR"},
+                {"count": 2, "componentType": 5126, "type": "MAT4"},
+            ],
+        }
+        glb = _glb_document(gltf, b"")
+        result = _validate_glb(glb, expected_vertices=3, expected_joints=2)
+        self.assertEqual(result["joint_count"], 2)
+
     def test_rejects_skin_with_wrong_joint_count(self):
         gltf = {
             "asset": {"version": "2.0"},
