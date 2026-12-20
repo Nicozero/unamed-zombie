@@ -20,14 +20,18 @@ def _int_field(pattern: str, text: str) -> int | None:
 
 def inspect_mesh(path: Path, source_root: Path) -> dict[str, Any]:
     text = path.read_text(encoding="utf-8")
-    skin_block = re.search(
-        r"m_Skin:\s*(.*?)(?=\n\s{2}m_BindPose:)", text, re.DOTALL
-    )
-    bind_block = re.search(
-        r"m_BindPose:\s*(.*?)(?=\n\s{2}m_VertexData:)", text, re.DOTALL
-    )
-    skin_text = skin_block.group(1) if skin_block else ""
-    bind_text = bind_block.group(1) if bind_block else ""
+    # Unity Mesh YAML commonly serializes m_BindPose before m_Skin.
+    # Bound each section by the next top-level Mesh field instead of assuming
+    # a fixed field order.
+    def section(name: str) -> str:
+        match = re.search(
+            rf"(?ms)^  {re.escape(name)}:\s*(.*?)(?=^  [A-Za-z0-9_]+:|\Z)",
+            text,
+        )
+        return match.group(1) if match else ""
+
+    skin_text = section("m_Skin")
+    bind_text = section("m_BindPose")
     skin_records = len(re.findall(r"(?m)^\s*- weight\[0\]:", skin_text))
     bind_pose_count = len(re.findall(r"(?m)^\s*- e00:", bind_text))
     bone_indices = [
