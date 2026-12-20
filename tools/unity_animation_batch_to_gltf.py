@@ -16,6 +16,15 @@ def _slug(value: str) -> str:
     return slug or "unnamed"
 
 
+def _output_filenames(game_object: str, clip_name: str) -> tuple[str, str]:
+    game_slug = _slug(game_object)
+    clip_slug = _slug(clip_name)
+    return (
+        f"{game_slug}_{clip_slug}.glb",
+        f"{game_slug.lower()}_{clip_slug.lower()}_pilot.json",
+    )
+
+
 def select_component_clips(
     inventory: dict[str, Any],
     source_asset: str,
@@ -61,6 +70,18 @@ def convert_component_animations(
     component, clips = select_component_clips(inventory, source_asset, game_object)
 
     output_dir.mkdir(parents=True, exist_ok=True)
+    # Remove only outputs recorded by this component's previous manifest.
+    if manifest_path.exists():
+        previous = json.loads(manifest_path.read_text(encoding="utf-8"))
+        for entry in previous.get("exports", []):
+            for key in ("output", "report"):
+                previous_path = Path(str(entry.get(key, "")))
+                if not str(previous_path):
+                    continue
+                if not previous_path.is_absolute():
+                    previous_path = Path.cwd() / previous_path
+                if previous_path.resolve().parent == output_dir.resolve():
+                    previous_path.unlink(missing_ok=True)
     exports: list[dict[str, Any]] = []
     failures: list[dict[str, str]] = []
     used_names: set[str] = set()
@@ -71,8 +92,9 @@ def convert_component_animations(
         if slug.lower() in used_names:
             slug = f"{slug}_{str(clip.get('guid', ''))[:8]}"
         used_names.add(slug.lower())
-        output_path = output_dir / f"Zombie_Clown_{slug}.glb"
-        report_path = output_dir / f"zombie_clown_{slug.lower()}_pilot.json"
+        output_filename, report_filename = _output_filenames(game_object, slug)
+        output_path = output_dir / output_filename
+        report_path = output_dir / report_filename
         clip_path = source_root / clip["source"]
         try:
             report = convert_animation(
@@ -125,11 +147,11 @@ def convert_component_animations(
     manifest_path.parent.mkdir(parents=True, exist_ok=True)
     manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     print(
-        f"Clown animation batch: {len(exports)}/{len(clips)} converted, "
+        f"{game_object} animation batch: {len(exports)}/{len(clips)} converted, "
         f"{len(failures)} failed."
     )
     if not exports:
-        raise RuntimeError("no Clown animations could be converted")
+        raise RuntimeError(f"no {game_object} animations could be converted")
     return manifest
 
 
