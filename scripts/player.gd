@@ -770,7 +770,8 @@ func reload() -> void:
 	is_reloading = false
 
 func take_damage(amount: float) -> void:
-	if is_dead:
+	# Unity PlayerController.EnableControll rejects hits during IDLE_SHOOT_LOCK.
+	if is_dead or rpg_shoot_lock_remaining > 0.0 or amount <= 0.0:
 		return
 	var armor_reduction := clampf(avatar_armor / 100.0, 0.0, 0.95)
 	health = maxf(0.0, health - amount * (1.0 - armor_reduction))
