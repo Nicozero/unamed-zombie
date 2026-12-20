@@ -144,6 +144,47 @@ SkinnedMeshRenderer:
         self.assertTrue(result["matches_inverse_joint_global_times_mesh_global"])
         self.assertAlmostEqual(result["max_abs_error"], 0.0, places=7)
 
+    def test_bind_pose_tolerance_is_explicit_and_reported(self):
+        prefab = """--- !u!1 &1
+GameObject:
+  m_Name: Mesh
+--- !u!4 &2
+Transform:
+  m_GameObject: {fileID: 1}
+  m_LocalPosition: {x: 2, y: 0, z: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Father: {fileID: 0}
+--- !u!1 &3
+GameObject:
+  m_Name: Bone
+--- !u!4 &4
+Transform:
+  m_GameObject: {fileID: 3}
+  m_LocalPosition: {x: 1, y: 0, z: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Father: {fileID: 0}
+--- !u!137 &5
+SkinnedMeshRenderer:
+  m_GameObject: {fileID: 1}
+"""
+        slightly_rounded_bind_pose = [
+            1.0, 0.0, 0.0, 1.0005,
+            0.0, 1.0, 0.0, 0.0,
+            0.0, 0.0, 1.0, 0.0,
+            0.0, 0.0, 0.0, 1.0,
+        ]
+        strict = _audit_bind_pose_matrices(
+            prefab, "5", ["4"], [slightly_rounded_bind_pose]
+        )
+        tolerant = _audit_bind_pose_matrices(
+            prefab, "5", ["4"], [slightly_rounded_bind_pose], tolerance=0.001
+        )
+        self.assertFalse(strict["matches_inverse_joint_global_times_mesh_global"])
+        self.assertTrue(tolerant["matches_inverse_joint_global_times_mesh_global"])
+        self.assertEqual(tolerant["acceptance_tolerance"], 0.001)
+
     def test_rejects_out_of_range_joint_even_when_its_weight_is_zero(self):
         record = """  m_Skin:
   - weight[0]: 1
