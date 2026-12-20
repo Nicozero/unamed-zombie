@@ -3,10 +3,10 @@ extends SceneTree
 const EnemyCatalog = preload("res://scripts/enemy_catalog.gd")
 
 class MeleeDummy:
-	extends CharacterBody3D
-	var health := 100.0
-	func take_damage(amount: float) -> void:
-		health = maxf(0.0, health - amount)
+    extends CharacterBody3D
+    var health := 100.0
+    func take_damage(amount: float) -> void:
+        health = maxf(0.0, health - amount)
 
 func _initialize() -> void:
     call_deferred("_run_checks")
