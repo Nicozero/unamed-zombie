@@ -4,6 +4,7 @@ class_name ZombieEnemy
 signal died(reward: int, counts_as_player_kill: bool)
 signal summon_minions_requested(minion_type: String, count: int, origin: Vector3)
 signal miantuan_projectiles_requested(source_boss: Node3D, origin: Vector3, directions: Array, speed: float, lifetime: float, freeze_duration: float)
+signal haoke_projectile_requested(origin: Vector3, target_position: Vector3, damage: float, source_boss: Node3D)
 
 const BASE_HP := 55.0
 const BASE_DAMAGE := 9.0
@@ -41,6 +42,12 @@ var _boss_skill_timer := 0.0
 var _boss_rush_timer := 0.0
 var _boss_rushing := false
 var _boss_rush_direction := Vector3.ZERO
+var _boss_rush_speed_ratio := 3.2
+var _boss_rush_damage_ratio := 1.8
+var _haoke_summon_cooldown := 0.0
+var _haoke_summon_active := false
+var _haoke_summon_elapsed := 0.0
+var _haoke_summon_event_fired := false
 var _boss_wind_timer := 0.0
 var _boss_config_extra: Dictionary = {}
 var _freeze_timer := 0.0
@@ -203,18 +210,30 @@ func _physics_process(delta: float) -> void:
 		_boss_wind_timer = maxf(0.0, _boss_wind_timer - delta)
 		_boss_rush_timer = maxf(0.0, _boss_rush_timer - delta)
 		if _boss_rushing:
-			velocity.x = _boss_rush_direction.x * move_speed * 3.2
-			velocity.z = _boss_rush_direction.z * move_speed * 3.2
+			velocity.x = _boss_rush_direction.x * move_speed * _boss_rush_speed_ratio
+			velocity.z = _boss_rush_direction.z * move_speed * _boss_rush_speed_ratio
 			if _boss_rush_timer <= 0.0:
 				_boss_rushing = false
 				attack_timer = attack_interval
 				if is_instance_valid(target) and global_position.distance_to(target.global_position) <= 3.5 and target.has_method("take_damage"):
-					_damage_target(attack_damage * 1.8)
+					_damage_target(attack_damage * _boss_rush_damage_ratio)
+			move_and_slide()
+			return
+		if enemy_type in ["Haoke_A", "Haoke_B"]:
+			var haoke_distance := global_position.distance_to(target.global_position)
+			var rush_range := float(_boss_config_extra.get("rushRange", 10.0))
+			if _boss_skill_timer <= 0.0 and health <= max_health * 0.5 and haoke_distance <= rush_range and haoke_distance > attack_range and _has_clear_target_line():
+				_start_boss_rush(target.global_position - global_position, float(_boss_config_extra.get("rushSpeedRatio", 5.0)), 2.0, float(_boss_config_extra.get("rushCDTime", 8.0)), float(_boss_config_extra.get("rushDmgRatio", 1.0)))
+				move_and_slide()
+				return
+		if enemy_type in ["Haoke_A", "Haoke_B"] and _update_haoke_summon(delta):
+			velocity.x = 0.0
+			velocity.z = 0.0
 			move_and_slide()
 			return
 		if enemy_type in ["Wrestler", "Wrestler_E"] and _boss_wind_timer <= 0.0 and global_position.distance_to(target.global_position) <= float(_boss_config_extra.get("windRange", 12.0)):
 			_start_wrestler_wind()
-		if _boss_skill_timer <= 0.0 and enemy_type in ["Haoke_A", "Haoke_B", "Shark", "Shark_E", "Wrestler", "Wrestler_E"] and global_position.distance_to(target.global_position) > 4.0 and global_position.distance_to(target.global_position) < 15.0:
+		if _boss_skill_timer <= 0.0 and enemy_type in ["Shark", "Shark_E", "Wrestler", "Wrestler_E"] and global_position.distance_to(target.global_position) > 4.0 and global_position.distance_to(target.global_position) < 15.0:
 			_start_boss_rush(target.global_position - global_position)
 			move_and_slide()
 			return
@@ -535,11 +554,46 @@ func trigger_boss_summon() -> void:
 		"Halloween_E":
 			summon_minions_requested.emit("HalloweenSub_E", 3, summon_origin)
 
-func _start_boss_rush(direction: Vector3) -> void:
+func _has_clear_target_line() -> bool:
+	if not is_instance_valid(target) or get_world_3d() == null:
+		return false
+	var ray_from: Vector3 = global_position + Vector3.UP * 1.0
+	var ray_to: Vector3 = target.global_position + Vector3.UP * 0.8
+	var query := PhysicsRayQueryParameters3D.create(ray_from, ray_to, 1)
+	query.exclude = [get_rid()]
+	var hit := get_world_3d().direct_space_state.intersect_ray(query)
+	return hit.is_empty() or hit.get("collider") == target
+
+func _update_haoke_summon(delta: float) -> bool:
+	if not _haoke_summon_active:
+		_haoke_summon_cooldown = maxf(0.0, _haoke_summon_cooldown - delta)
+		var distance := global_position.distance_to(target.global_position)
+		var summon_range := float(_boss_config_extra.get("summonRange", 10.0))
+		if _haoke_summon_cooldown <= 0.0 and distance <= summon_range and distance > attack_range and _has_clear_target_line():
+			_haoke_summon_active = true
+			_haoke_summon_elapsed = 0.0
+			_haoke_summon_event_fired = false
+			_haoke_summon_cooldown = float(_boss_config_extra.get("summonCDTime", 6.0))
+	if not _haoke_summon_active:
+		return false
+	_haoke_summon_elapsed += delta
+	if not _haoke_summon_event_fired and _haoke_summon_elapsed >= 0.75:
+		_haoke_summon_event_fired = true
+		var origin := global_position + Vector3.UP * 1.6
+		var target_position := target.global_position + Vector3.UP * 0.8
+		var damage_ratio := float(_boss_config_extra.get("summonDmgRatio", 1.0))
+		haoke_projectile_requested.emit(origin, target_position, attack_damage * damage_ratio, self)
+	if _haoke_summon_elapsed >= 1.5:
+		_haoke_summon_active = false
+	return true
+
+func _start_boss_rush(direction: Vector3, speed_ratio: float = 3.2, duration: float = 1.25, cooldown: float = 8.0, damage_ratio: float = 1.8) -> void:
 	_boss_rushing = true
 	_boss_rush_direction = direction.normalized()
-	_boss_rush_timer = 1.25
-	_boss_skill_timer = 8.0
+	_boss_rush_speed_ratio = speed_ratio
+	_boss_rush_damage_ratio = damage_ratio
+	_boss_rush_timer = duration
+	_boss_skill_timer = cooldown
 
 func _start_wrestler_wind() -> void:
 	_boss_wind_timer = float(_boss_config_extra.get("windCDTime", 14.0))
