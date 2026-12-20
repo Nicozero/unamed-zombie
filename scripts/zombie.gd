@@ -1381,6 +1381,11 @@ func _complete_death(reward: int, counts_as_player_kill: bool) -> void:
 	_melee_voice_pending = false
 	is_dead = true
 	_death_cleanup_timer = 3.0
+	if enemy_type == "Clown" and is_instance_valid(_clown_visual):
+		_clown_attack_animation_locked = true
+		_clown_is_firing = false
+		var death_animations: Array[StringName] = ["Death01", "Death02", "Death03", "Death04"]
+		_clown_visual.play_animation(death_animations[randi_range(0, death_animations.size() - 1)], 0.05)
 	_boss_death_elapsed = 0.0
 	_boss_death_half_reached = false
 	_boss_death_finished = false
@@ -1419,6 +1424,11 @@ func take_damage(amount: float, caused_by_player: bool = true, attacker: Node3D 
 			_melee_hit_pending = false
 			_melee_voice_pending = false
 			_injured_timer = 0.9
+			if enemy_type == "Clown" and is_instance_valid(_clown_visual):
+				_clown_attack_animation_locked = true
+				_clown_is_firing = false
+				var damage_animations: Array[StringName] = ["damage01", "damage02", "damage03"]
+				_clown_visual.play_animation(damage_animations[randi_range(0, damage_animations.size() - 1)], 0.05)
 		velocity = Vector3.ZERO
 
 func _tick_boss_cooldowns(delta: float) -> void:
