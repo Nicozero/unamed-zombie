@@ -107,3 +107,12 @@ Animation-only outputs:
 - Strengthened `tests/test_swat_npc_visual_assembly.gd` to snapshot all shared-skeleton bone poses before playback and require Carry01 to change a pose. The previous check only counted non-identity poses, which could pass even if animation playback changed nothing.
 - Commits: `70cf3789f1b985cc56495208f7dcce8e9515274a`, `a27c02e5047db555cb5c9af9dfb4899aa25c248c`.
 - **Verification:** test assertions committed; not executed locally in this session. Full CI remains deferred to the milestone checkpoint.
+
+
+## NPCSwat animation-to-skeleton hierarchy fix (2026-12-20)
+
+- Source rig inspection confirmed the 42-node Unity hierarchy contains non-bone helper Transforms between skinned joints (including `Spine_00`, `Spine_0`, and `Head_0`). The previous runtime sync copied each matched node's immediate local transform into a Skeleton3D bone, which discarded those intervening transforms whenever the source and target bone-parent hierarchies differed.
+- Updated `NPCSwat_H01_Combined.gd` to derive each bone's animated local transform from the full global transform relative to its mapped parent bone (or the Skeleton3D for a root bone), then convert that local transform against the target bone rest pose. This preserves helper-node animation when collapsing the Unity Transform hierarchy into Godot's Skeleton3D.
+- Strengthened the Carry01 visual regression to require at least two shared H01 bone poses to change, rather than accepting a single changed bone.
+- Commits: `330e67ff7cf36dded6b4182a776a07b6625cd6f2` (runtime hierarchy sync), `c08a4b239b8bafe90745fd32ddf0b5ca45b5fd49` (multi-bone regression).
+- **Verification:** source hierarchy and code path inspected; Godot runtime tests have not been executed in this session. The change is committed but not yet runtime-validated.
