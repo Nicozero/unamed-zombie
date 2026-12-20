@@ -21,6 +21,9 @@ const H01_MATERIAL: StandardMaterial3D = preload(
 const H02_SCENE: PackedScene = preload(
     "res://assets/unity_import/meshes/skinned/Swat_H02_NPC_Accessory.tscn"
 )
+const RESOURCE_BOX_MATERIAL: StandardMaterial3D = preload(
+    "res://assets/unity_import/materials/Box_02.tres"
+)
 const ANIMATION_MANIFEST := "res://assets/unity_import/animations/npc_swat_animation_batch_manifest.json"
 
 var _rig_root: Node3D
@@ -239,7 +242,7 @@ func attach_resource_box() -> bool:
     cube_mesh.size = Vector3.ONE
     _resource_box.mesh = cube_mesh
     _resource_box.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-    _resource_box.material_override = StandardMaterial3D.new()
+    _resource_box.material_override = RESOURCE_BOX_MATERIAL
     _resource_box_attachment.add_child(_resource_box)
     return true
 
