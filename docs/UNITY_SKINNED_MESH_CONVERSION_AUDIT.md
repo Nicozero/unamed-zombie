@@ -247,3 +247,23 @@ The same Clown prefab references two skinned mesh assets:
 - `Zombie_Clown_H_Head.asset`: 319 vertices, 319 skin records, 10 bind poses, renderer bone order of 10 joints, root bone `Bip01 Spine`.
 
 The asset workflow now audits both renderer-specific bind-pose sets and exports separate animation-compatible skinned GLB pilots. Their Godot import tests verify Skeleton3D bone sets, Skin bind counts, mesh surfaces and bind-pose audit results. These two per-mesh GLBs are not yet merged with the full 34-node Clown animation rig; the integration step must preserve the shared Transform hierarchy and both renderer-specific inverse-bind matrices rather than treating the two skin exports as independent final character scenes.
+
+
+## Clown body/head bind-pose mismatch: quantified export acceptance
+
+The Clown body and head pilots exposed the known small humanoid bind-pose discrepancy. Rather than discarding the meshes or silently changing their inverse-bind matrices, the audit now evaluates the weighted rest-pose vertex displacement produced by the original Unity bind poses against the serialized prefab Transform hierarchy.
+
+Measured source-pose results:
+
+| Mesh | Maximum matrix error | Maximum weighted vertex displacement | RMS displacement |
+|---|---:|---:|---:|
+| Clown body | 0.0007976575 | 0.000467269 Unity units (0.47 mm) | 0.000232893 |
+| Clown head | 0.0007976575 | 0.001217225 Unity units (1.22 mm) | 0.000783203 |
+
+All source skin weight sums remain exactly 1.0. Both GLBs exported with the original serialized inverse-bind matrices unchanged, using explicit pilot-only limits of 0.001 absolute matrix error and 0.0015 Unity units maximum weighted rest-pose displacement. The body uses the `Zombie_Clown` ancestor frame with root bone `Bip01`; the head uses the `Bip01` ancestor frame with root bone `Bip01 Spine`. These are separate renderer coordinate frames and must be respected when the meshes are combined.
+
+Generated pilots:
+- `assets/unity_import/meshes/skinned/Zombie_Clown_H_Body.glb` — 346 vertices, 20 renderer joints.
+- `assets/unity_import/meshes/skinned/Zombie_Clown_H_Head.glb` — 319 vertices, 10 renderer joints.
+
+The audit now reports both the bind-pose matrix error and the actual weighted rest-pose vertex displacement. The Godot 4.7.2 headless import test checks each Skeleton3D joint set, Skin bind count, mesh surfaces and the explicit tolerance fields. Visual inspection and controlled bone deformation remain required before these pilots can be considered character-integration complete.
