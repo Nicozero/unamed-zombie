@@ -215,6 +215,7 @@ def export_mesh(
     renderer_component_file_id: str | None = None,
     animation_compatible_root: bool = False,
     bind_pose_tolerance: float = 1e-4,
+    max_rest_pose_displacement: float = 1e-4,
 ) -> dict[str, Any]:
     report = build_pilot_report(
         source_root, mesh_relative, renderer_relative, renderer_component_file_id,
@@ -224,8 +225,16 @@ def export_mesh(
         maximum_error = report["bind_pose_matrix_audit"]["max_abs_error"]
         raise ValueError(
             "source bind poses do not match resolved prefab transform hierarchy "
-            f"(maximum absolute matrix error: {maximum_error:.9g}; acceptance threshold: 0.0001)"
+            f"(maximum absolute matrix error: {maximum_error:.9g}; acceptance threshold: {bind_pose_tolerance:.9g})"
         )
+    rest_displacement = float(report["rest_pose_deformation_audit"]["max_displacement_units"])
+    if rest_displacement > max_rest_pose_displacement:
+        raise ValueError(
+            f"weighted rest-pose vertex displacement {rest_displacement:.9g} exceeds "
+            f"acceptance threshold {max_rest_pose_displacement:.9g} Unity units"
+        )
+    report["validation"]["rest_pose_deformation_within_export_tolerance"] = True
+    report["validation"]["max_rest_pose_displacement_tolerance_units"] = max_rest_pose_displacement
 
     mesh_text = (source_root / mesh_relative).read_text(encoding="utf-8")
     prefab_text = (source_root / renderer_relative).read_text(encoding="utf-8")
@@ -466,13 +475,15 @@ def main() -> int:
     parser.add_argument("--animation-compatible-root", action="store_true", help="Use the actual parent of the skeleton root as the GLB coordinate frame and emit animated joints as TRS")
     parser.add_argument("--bind-pose-tolerance", type=float, default=1e-4,
                         help="Maximum accepted absolute bind-pose matrix error (default: 0.0001)")
+    parser.add_argument("--max-rest-pose-displacement", type=float, default=1e-4,
+                        help="Maximum accepted weighted rest-pose vertex displacement in Unity units")
     parser.add_argument("--output", type=Path, required=True, help="Output GLB file")
     parser.add_argument("--report", type=Path, required=True, help="Output pilot audit JSON")
     args = parser.parse_args()
     result = export_mesh(
         args.source_root, args.mesh, args.renderer, args.output, args.report,
         args.renderer_component_id, args.animation_compatible_root,
-        args.bind_pose_tolerance,
+        args.bind_pose_tolerance, args.max_rest_pose_displacement,
     )
     print(
         f"Exported skinned GLB: {result['vertex_count']} vertices, "
