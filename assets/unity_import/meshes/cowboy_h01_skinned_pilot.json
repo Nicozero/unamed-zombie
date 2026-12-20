@@ -4775,7 +4775,15 @@
     "active_joint_indices_in_renderer_order": true,
     "bind_pose_count_matches_renderer_joints": true,
     "bind_pose_matrices_match_transform_hierarchy": true,
-    "coordinate_conversion_applied": false,
-    "gltf_exported": false
+    "coordinate_conversion_applied": true,
+    "gltf_exported": true
+  },
+  "glb_validation": {
+    "glb_bytes": 13660,
+    "vertex_count": 144,
+    "joint_count": 2,
+    "primitive_count": 1,
+    "skin_attribute_counts_valid": true,
+    "inverse_bind_matrix_count_valid": true
   }
 }
