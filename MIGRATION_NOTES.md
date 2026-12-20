@@ -294,3 +294,8 @@ Crazy Daily's second assault now starts after the source CrazyDaily wave interva
 ## Cleaner side-quest spawn scaling (2026-12-20)
 
 Source `CleanerMissionController` uses the normal wave table but scales each spawn entry independently with `ceil(count * clamp(0.2 + dayLevel / 300, 0.3, 0.4))`. It caps live enemies at 8, spawns each enemy every 0.2 seconds, and waits half the normal line interval between spawn entries. Side-quest mode 1 now uses that scaled wave instead of the unscaled campaign wave, applies the 8-enemy cap and source cadence, and imports the normal wave/line intervals. Tests validate the normal interval values and level-1 scaled counts.
+
+
+## Boss mission spawn order and repeating support waves (2026-12-20)
+
+Source `BossMissionController` creates the boss first, then spawns its configured support wave while the boss remains alive. Support spawning pauses at 8 live enemies, uses 0.3-second per-enemy cadence, 8-second line gaps, and repeats the support wave after the 3-second wave interval until the boss dies. The Godot port now prepends the boss at the map's boss spawn, applies those cap/cadence values, repeats its imported support wave, and cancels future support spawns when the boss is defeated. Boss interval values are imported and tested.
