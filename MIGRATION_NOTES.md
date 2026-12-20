@@ -347,6 +347,6 @@ The Unity `ZombieController.CheckHit` animation event checks the attack collider
 
 - Normal zombies can hit overlapping players, NPCs, and GuardianForce entities.
 - Charmed zombies route melee damage to uncharmed enemies in `Enemy_Set`, excluding other charmed enemies.
-- The overlap approximation uses the Godot head-height impact point and line-of-sight ray checks; exact Unity bone-collider bounds and animation-event playback still depend on the not-yet-imported character rigs and clips.
+- The overlap approximation uses a Godot head-height distance check without an extra line-of-sight gate, matching the source collider-overlap behavior more closely; exact Unity bone-collider bounds and animation-event playback still depend on the not-yet-imported character rigs and clips.
 
-Regression coverage checks multi-target normal melee and charmed-versus-uncharmed enemy routing. The full Godot 4.7.2 CI workflow passes on commit `9d8f24c6e0b4995910b6dc7c7bd8ba3939414549`: https://github.com/Nicozero/unamed-zombie/actions/runs/50589621310.
+Regression coverage checks multi-target normal melee and charmed-versus-uncharmed enemy routing. The full Godot 4.7.2 CI workflow passes on commit `958627bd38780a267099e88a3353b8e05c4506d0`, including all 28 validation steps: https://github.com/Nicozero/unamed-zombie/actions/runs/50590749361.
