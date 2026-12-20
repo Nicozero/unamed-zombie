@@ -52,10 +52,9 @@ The exporter currently converts vertex streams, normals, tangents, UV channels, 
 
 ## Next work, in dependency order
 
-1. Run Godot 4.7.2 import checks for Arrows, Cowboy H01 and Cowboy trap broken 01; confirm skeletons, meshes and Skin resources import.
-2. Inspect rest pose, skin deformation, normals, tangents and UV orientation in Godot. Structural GLB validation is not visual acceptance.
-3. Investigate the Cowboy full-body 0.000796 bind-pose discrepancy and Swat H02's 11.4472 mismatch. Inspect prefab overrides and bind-pose provenance; do not relax the tolerance to force export. Confirm imported Skeleton3D, joint names, MeshInstance3D, Skin and surfaces. Then add a controlled deformation/rest-pose check.
-3. Inspect the generated meshes in Godot for winding, normals, tangents, UV orientation, scale and skeleton alignment. Structural GLB validity alone is insufficient.
+1. Run Godot 4.7.2 import checks for Arrows, Cowboy H01 and Cowboy trap broken 01; confirm Skeleton3D, joint names, MeshInstance3D, Skin and surfaces.
+2. Inspect rest pose and controlled skin deformation in Godot; then verify winding, normals, tangents, UV orientation, scale and skeleton alignment. Structural GLB validation is not visual acceptance.
+3. Investigate the Cowboy full-body 0.000796 bind-pose discrepancy and Swat H02's 11.4472 mismatch. Inspect prefab overrides and bind-pose provenance; do not relax the tolerance to force export.
 4. Expand exporter tests and source-format coverage before enabling conversion of more skinned meshes. Preserve source renderer joint order and actual Transform hierarchy; reject unresolved or inconsistent bind poses.
 5. Group remaining skinned meshes by rig/renderer pattern and convert validated groups, not all assets blindly.
 6. Build the animation/rig conversion path from serialized Unity animation clips and prefab Transform hierarchies; no FBX/controller pipeline is assumed.
