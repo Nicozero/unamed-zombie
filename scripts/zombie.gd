@@ -440,15 +440,21 @@ func _has_clear_explosion_path(victim: Node3D) -> bool:
 	var hit := world.direct_space_state.intersect_ray(query)
 	return hit.is_empty() or hit.get("collider") == victim
 
-func charm_for_duration(duration: float) -> void:
-	if is_dead or duration <= 0.0:
+func charm_permanently() -> void:
+	if is_dead or is_charmed:
 		return
 	is_charmed = true
-	charm_timer = duration
+	charm_timer = 0.0
 	_original_target = get_tree().get_first_node_in_group("player")
 	target = _find_nearest_other_zombie()
 	if is_instance_valid(_body_material):
 		_body_material.albedo_color = Color(0.25, 0.85, 0.55)
+
+func charm_for_duration(duration: float) -> void:
+	if is_dead or duration <= 0.0:
+		return
+	charm_permanently()
+	charm_timer = duration
 
 func apply_taunt(decoy: Node3D, duration: float) -> void:
 	if is_dead or not is_instance_valid(decoy):
