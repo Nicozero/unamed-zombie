@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
 from unity_skinned_mesh_export import (
-    _basis_convert, _column_major, _glb_document, _is_ancestor_or_self, _transform_parent_map, _validate_glb,
+    _basis_convert, _column_major, _glb_document, _is_ancestor_or_self, _normalize_color_channel, _transform_parent_map, _validate_glb,
 )
 
 
@@ -26,6 +26,19 @@ Transform:
         self.assertTrue(_is_ancestor_or_self("10", "12", parents))
         self.assertTrue(_is_ancestor_or_self("11", "12", parents))
         self.assertFalse(_is_ancestor_or_self("12", "10", parents))
+
+    def test_normalizes_unity_unorm8_vertex_colors_for_gltf(self):
+        colors = _normalize_color_channel([[255, 128, 0, 255], [0, 64, 192, 128]], 2)
+        self.assertEqual(colors[0], (1.0, 128.0 / 255.0, 0.0, 1.0))
+        self.assertEqual(colors[1], (0.0, 64.0 / 255.0, 192.0 / 255.0, 128.0 / 255.0))
+
+    def test_normalizes_unity_snorm8_vertex_colors(self):
+        colors = _normalize_color_channel([[-128, -64, 0, 127]], 3)
+        self.assertEqual(colors[0], (-1.0, -64.0 / 127.0, 0.0, 1.0))
+
+    def test_rejects_unsupported_integer_vertex_color_format(self):
+        with self.assertRaisesRegex(ValueError, "unsupported Unity vertex color format"):
+            _normalize_color_channel([[1, 2, 3, 4]], 6)
 
     def test_reflects_z_in_transform_basis(self):
         source = [
