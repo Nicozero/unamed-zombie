@@ -228,16 +228,29 @@ func _run() -> void:
 		push_error("Wrestler must stop translating inside the one-unit landing threshold while retaining the source jump timer.")
 		quit(1)
 		return
-	boss.call("_update_wrestler_special", expected_jump_duration - 0.1)
+	if not is_equal_approx(target.health, health_before_jump - 25.0):
+		push_error("Wrestler must not hit the player while it remains outside Dummy01 during landing hold.")
+		quit(1)
+		return
+	target.global_position = Vector3(6.5, 0.0, 0.0)
+	boss.call("_update_wrestler_special", 0.01)
+	if not is_equal_approx(target.health, health_before_jump - 50.0):
+		push_error("Wrestler Rush trigger must remain active during the jump landing hold.")
+		quit(1)
+		return
+	target.global_position = Vector3(12.0, 0.0, 0.0)
+	boss.call("_update_wrestler_special", expected_jump_duration - 0.11)
 	if int(boss.get("_wrestler_rush_stage")) != 5:
 		push_error("Wrestler must enter Rush_05 only when its calculated jump duration expires.")
 		quit(1)
 		return
-	if not is_equal_approx(target.health, health_before_jump - 25.0):
-		push_error("Wrestler jump must not add a separate landing hit beyond the Unity rush trigger.")
+	target.global_position = Vector3(6.5, 0.0, 0.0)
+	boss.call("_update_wrestler_special", 0.01)
+	if not is_equal_approx(target.health, health_before_jump - 75.0):
+		push_error("Wrestler Rush trigger must remain active during Rush_05 recovery.")
 		quit(1)
 		return
-	boss.call("_update_wrestler_special", 1.0)
+	boss.call("_update_wrestler_special", 0.99)
 	if int(boss.get("_wrestler_rush_stage")) != 0:
 		push_error("Wrestler Rush must exit after its one-second landing recovery.")
 		quit(1)
