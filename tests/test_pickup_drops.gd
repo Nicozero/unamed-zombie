@@ -18,6 +18,18 @@ func _run() -> void:
 		push_error("Endless pickup chances must preserve the source bullet reduction and crystal/gold defaults.")
 		quit(1)
 		return
+	var source_mesh_paths := [
+		"res://assets/unity_import/Assets/Mesh/weapon_medicine.obj",
+		"res://assets/unity_import/Assets/Mesh/Ammo_Large.obj",
+		"res://assets/unity_import/Assets/Mesh/money.obj",
+		"res://assets/unity_import/Assets/Mesh/crystal.obj",
+	]
+	for mesh_path in source_mesh_paths:
+		var imported_mesh := load(mesh_path) as Mesh
+		if imported_mesh == null or imported_mesh.get_surface_count() <= 0:
+			push_error("Converted Unity pickup mesh must import as a non-empty Godot Mesh: %s" % mesh_path)
+			quit(1)
+			return
 	manager.hp_drop_chance = 100.0
 	manager.bullet_drop_chance = 200.0
 	manager.crystal_drop_chance = 100.0
