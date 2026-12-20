@@ -28,12 +28,12 @@ def _basis_convert(matrix: list[list[float]]) -> list[list[float]]:
 
 def _transform_parent_map(prefab_text: str) -> dict[str, str | None]:
     parents: dict[str, str | None] = {}
-    documents = re.split(r"(?=^--- !u!\\d+ &)", prefab_text, flags=re.MULTILINE)
+    documents = re.split(r"(?=^--- !u!\d+ &)", prefab_text, flags=re.MULTILINE)
     for document in documents:
-        header = re.search(r"^--- !u!(\\d+) &(\\d+)", document, re.MULTILINE)
+        header = re.search(r"^--- !u!(\d+) &(\d+)", document, re.MULTILINE)
         if not header or int(header.group(1)) != 4:
             continue
-        father = re.search(r"m_Father:\\s*\\{fileID:\\s*(-?\\d+)", document)
+        father = re.search(r"m_Father:\s*\{fileID:\s*(-?\d+)", document)
         parent_id = father.group(1) if father and father.group(1) != "0" else None
         parents[header.group(2)] = parent_id
     return parents
