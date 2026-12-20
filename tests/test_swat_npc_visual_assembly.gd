@@ -30,6 +30,26 @@ func _initialize() -> void:
         quit(1)
         return
 
+    var animation_player := instance.find_child("AnimationPlayer", true, false) as AnimationPlayer
+    if animation_player == null or animation_player.get_animation_list().size() != 11:
+        push_error("NPCSwat combined visual must expose all 11 source Animation clips")
+        quit(1)
+        return
+    if not instance.has_method("play_animation") or not instance.has_method("advance_animation"):
+        push_error("NPCSwat combined visual must expose animation playback controls")
+        quit(1)
+        return
+    if not bool(instance.call("play_animation", "Carry01", 0.0)):
+        push_error("NPCSwat must be able to play the source Carry01 animation")
+        quit(1)
+        return
+    instance.call("advance_animation", 0.5)
+    if _count_pose_changes(main_skeleton) == 0:
+        push_error("NPCSwat Carry01 must drive the shared H01 Skeleton3D bone poses")
+        quit(1)
+        return
+    animation_player.stop()
+
     var meshes: Array[MeshInstance3D] = []
     _collect_meshes(instance, meshes)
     if meshes.size() != 5:
@@ -104,7 +124,7 @@ func _initialize() -> void:
     main_skeleton.force_update_all_bone_transforms()
     await process_frame
 
-    print("PASS: NPCSwat combines four H01 meshes on one shared Skeleton3D, preserves both original materials, and the H02 accessory follows Bip01 Head deformation.")
+    print("PASS: NPCSwat combines four H01 meshes, plays all 11 source clips on the shared Skeleton3D, preserves both original materials, and the H02 accessory follows Bip01 Head deformation.")
     instance.free()
     quit(0)
 
@@ -117,6 +137,14 @@ func _find_skeleton(node: Node) -> Skeleton3D:
         if found != null:
             return found
     return null
+
+
+func _count_pose_changes(skeleton: Skeleton3D) -> int:
+    var changed := 0
+    for bone_index in skeleton.get_bone_count():
+        if not skeleton.get_bone_pose(bone_index).is_equal_approx(Transform3D.IDENTITY):
+            changed += 1
+    return changed
 
 
 func _collect_meshes(node: Node, output: Array[MeshInstance3D]) -> void:
