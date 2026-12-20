@@ -21,6 +21,12 @@ const H01_MATERIAL: StandardMaterial3D = preload(
 const H02_SCENE: PackedScene = preload(
     "res://assets/unity_import/meshes/skinned/Swat_H02_NPC_Accessory.tscn"
 )
+const ARROWS_SCENE: PackedScene = preload(
+    "res://assets/unity_import/meshes/skinned/Arrows_02_01_Animated.glb"
+)
+const ARROWS_MATERIAL: StandardMaterial3D = preload(
+    "res://assets/unity_import/materials/Arrows_0.tres"
+)
 const RESOURCE_BOX_MATERIAL: StandardMaterial3D = preload(
     "res://assets/unity_import/materials/Box_02.tres"
 )
@@ -85,6 +91,23 @@ func _build_visual() -> bool:
     head_attachment.bone_name = "Bip01 Head"
     _main_skeleton.add_child(head_attachment)
     head_attachment.add_child(H02_SCENE.instantiate())
+
+    # NPCSwat.prefab has a separate animated Arrows02 child at local Y=2.
+    # Its GLB preserves that source hierarchy and the original four-joint skin.
+    var arrows_root := ARROWS_SCENE.instantiate() as Node3D
+    if arrows_root == null:
+        push_error("NPCSwat Arrows02 animated GLB must import as Node3D.")
+        return false
+    arrows_root.name = "NPCSwat_Arrows02"
+    add_child(arrows_root)
+    _apply_material(arrows_root, ARROWS_MATERIAL)
+    var arrows_player := arrows_root.find_child("AnimationPlayer", true, false) as AnimationPlayer
+    if arrows_player == null or not arrows_player.has_animation("01"):
+        push_error("NPCSwat Arrows02 must include its original animation clip 01.")
+        return false
+    var arrows_animation := arrows_player.get_animation("01")
+    arrows_animation.loop_mode = Animation.LOOP_LINEAR
+    arrows_player.play("01")
 
     _bone_nodes = _build_bone_map(_main_skeleton, _rig_root)
     var mapped_bones := 0
