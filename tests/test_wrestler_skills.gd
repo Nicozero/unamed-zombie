@@ -29,6 +29,10 @@ func _run() -> void:
 	root.add_child(target)
 	target.global_position = Vector3(4.0, 0.0, 0.0)
 	boss.target = target
+	var rush_npc := DummyTarget.new()
+	rush_npc.add_to_group("npcs")
+	root.add_child(rush_npc)
+	rush_npc.global_position = Vector3(1.0, 0.0, 0.0)
 
 	var guardian := DummyTarget.new()
 	guardian.add_to_group("guardian_forces")
@@ -158,6 +162,15 @@ func _run() -> void:
 		push_error("Wrestler Rush trigger must hit a player entering its source two-unit sphere.")
 		quit(1)
 		return
+	if not is_equal_approx(rush_npc.health, 75.0):
+		push_error("Wrestler Rush trigger must also hit NPCs, matching Unity PhysicsLayer.NPC.")
+		quit(1)
+		return
+	boss.call("_damage_wrestler_rush_targets")
+	if not is_equal_approx(rush_npc.health, 75.0):
+		push_error("Wrestler Rush trigger must hit each target only once per Rush state.")
+		quit(1)
+		return
 	target.global_position = Vector3(7.0, 0.0, 0.0)
 	boss.call("_update_wrestler_special", 1.0)
 	if int(boss.get("_wrestler_rush_stage")) != 4:
@@ -240,5 +253,6 @@ func _run() -> void:
 	phase_boss.queue_free()
 	guardian.queue_free()
 	enchanted_enemy.queue_free()
+	rush_npc.queue_free()
 	print("Wrestler skill checks passed: half-health phase, Bellow, Wind, Rush charge, ballistic jump, and recovery.")
 	quit(0)
