@@ -155,7 +155,7 @@ func setup(type_name: String, config: Dictionary, standard_hp: float, standard_d
 
 func _apply_random_run_speed_variant(random_roll: int) -> void:
 	# ZombieController selects two speed-up run animations out of five.
-	if enemy_type.begins_with("Zombie") and posmod(random_roll, 5) >= 3:
+	if enemy_type.begins_with("Zombie") and random_roll % 5 >= 3:
 		move_speed *= float(_boss_config_extra.get("speedUpRatio", 1.0))
 
 func _ready() -> void:
