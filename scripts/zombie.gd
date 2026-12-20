@@ -1065,7 +1065,7 @@ func _update_wrestler_special(delta: float) -> bool:
 	_wrestler_skill_elapsed += delta
 	_wrestler_skill_tick += delta
 	var startup := 0.9
-	var active_time := float(_boss_config_extra.get("windTime", 3.0)) if _wrestler_skill == "wind" else float(_boss_config_extra.get("bellowTime", 2.5))
+	var active_time := 2.0 if _wrestler_skill == "wind" else float(_boss_config_extra.get("bellowTime", 2.5))
 	var damage_range := float(_boss_config_extra.get("windDmgRange", 5.0)) if _wrestler_skill == "wind" else float(_boss_config_extra.get("bellowDmgRange", 9.0))
 	var damage_ratio := float(_boss_config_extra.get("windDmgRatio", 0.4)) if _wrestler_skill == "wind" else float(_boss_config_extra.get("bellowDmgRatio", 0.3))
 	if _wrestler_skill == "wind" and _wrestler_skill_elapsed >= startup and _wrestler_skill_elapsed < startup + active_time:
