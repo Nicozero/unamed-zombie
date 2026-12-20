@@ -84,26 +84,19 @@ static func _build_terraces(parent: Node3D) -> void:
 		body.position = position
 		body.quaternion = Quaternion(float(rotation[0]), float(rotation[1]), float(rotation[2]), float(rotation[3]))
 		body.scale = scale
-		var faces := PackedVector3Array()
 		var surface := SurfaceTool.new()
 		surface.begin(Mesh.PRIMITIVE_TRIANGLES)
 		for i in range(0, indices.size() - 2, 3):
 			var a := vertices[indices[i]]
 			var b := vertices[indices[i + 1]]
 			var c := vertices[indices[i + 2]]
-			faces.append(a)
-			faces.append(b)
-			faces.append(c)
 			surface.add_vertex(a)
 			surface.add_vertex(b)
 			surface.add_vertex(c)
-		if faces.is_empty():
-			continue
 		var collision := CollisionShape3D.new()
-		var concave := ConcavePolygonShape3D.new()
-		concave.set_faces(faces)
-		concave.backface_collision = true
-		collision.shape = concave
+		var convex := ConvexPolygonShape3D.new()
+		convex.points = vertices
+		collision.shape = convex
 		body.add_child(collision)
 		surface.generate_normals()
 		var visual := MeshInstance3D.new()
