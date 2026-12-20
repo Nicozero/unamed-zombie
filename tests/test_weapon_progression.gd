@@ -12,8 +12,8 @@ func _run_checks() -> void:
 	var player = PlayerScript.new()
 	var shotgun := WeaponCatalog.get_weapon("Winchester1200")
 	player.setup_weapon(shotgun)
-	var initial_range := player.weapon_range
-	var upgrade_price := player.get_weapon_upgrade_price("range")
+	var initial_range: float = player.weapon_range
+	var upgrade_price: int = player.get_weapon_upgrade_price("range")
 	if upgrade_price <= 0:
 		failures.append("Shotgun range upgrade price should be positive.")
 	if not player.apply_weapon_upgrade("range"):
@@ -23,7 +23,7 @@ func _run_checks() -> void:
 		failures.append("Range upgrade did not interpolate to source level 2 range.")
 	if player.weapon_range <= initial_range:
 		failures.append("Range upgrade did not increase shotgun targeting distance.")
-	var saved := player._current_weapon_save_data()
+	var saved: Dictionary = player._current_weapon_save_data()
 	if int(saved.get("range_level", 0)) != 2:
 		failures.append("Range upgrade level was not included in the weapon save record.")
 	player.setup_weapon(WeaponCatalog.get_weapon("MP5"))
@@ -32,8 +32,8 @@ func _run_checks() -> void:
 		failures.append("Range upgrade did not persist when switching weapons.")
 	var mp5 := WeaponCatalog.get_weapon("MP5")
 	player.setup_weapon(mp5)
-	var initial_stretch_max := player.weapon_stretch_max
-	var stretch_price := player.get_weapon_upgrade_price("stretch")
+	var initial_stretch_max: float = player.weapon_stretch_max
+	var stretch_price: int = player.get_weapon_upgrade_price("stretch")
 	player.weapon_sight_position = 20.0
 	if stretch_price <= 0:
 		failures.append("MP5 accuracy upgrade price should be positive.")
@@ -58,7 +58,7 @@ func _run_checks() -> void:
 	player._apply_weapon_recoil()
 	if not is_equal_approx(player.weapon_sight_position, expected_stretch_max):
 		failures.append("Weapon recoil did not clamp to the upgraded stretch maximum.")
-	var stretch_saved := player._current_weapon_save_data()
+	var stretch_saved: Dictionary = player._current_weapon_save_data()
 	if int(stretch_saved.get("stretch_level", 0)) != 2:
 		failures.append("Accuracy upgrade level was not included in the weapon save record.")
 	player.setup_weapon(shotgun)
@@ -68,7 +68,7 @@ func _run_checks() -> void:
 	player.magazine_size = 12
 	player.ammo = 4
 	player.reserve_ammo = 30
-	var loaded := player._transfer_reload_ammo()
+	var loaded: int = player._transfer_reload_ammo()
 	if loaded != 8 or player.ammo != 12 or player.reserve_ammo != 22:
 		failures.append("Reload did not transfer the full magazine immediately from reserve ammo.")
 	player.ammo = 3
