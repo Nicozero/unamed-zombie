@@ -4,6 +4,7 @@ class_name EnemyCatalog
 const ENEMY_CONFIG_PATH := "res://data/EnemyCfg.xml"
 const NORMAL_WAVE_PATH := "res://data/EnemyWaveNormalCfg.xml"
 const ENDLESS_BOSS_WAVE_PATH := "res://data/EnemyWaveEndlessBossCfg.xml"
+const ENDLESS_WAVE_PATH := "res://data/EnemyWaveEndlessCfg.xml"
 const CAMPAIGN_BOSS_WAVE_PATH := "res://data/EnemyWaveBossCfg.xml"
 const DAILY_WAVE_PATH := "res://data/EnemyWaveDailyCfg.xml"
 const CRAZY_DAILY_WAVE_PATH := "res://data/EnemyWaveCrazyDailyCfg.xml"
@@ -12,6 +13,9 @@ const MAIN_DIFFICULTY_PATH := "res://data/MainQuestDifficultyCfg.xml"
 static var enemy_configs: Dictionary = {}
 static var normal_waves: Dictionary = {}
 static var endless_waves: Array = []
+static var endless_wave_sets: Dictionary = {}
+static var endless_wave_interval := 6.0
+static var endless_line_interval := 1.0
 static var endless_boss_waves: Dictionary = {}
 static var campaign_boss_waves: Dictionary = {}
 static var daily_waves: Dictionary = {}
@@ -34,6 +38,9 @@ static func load_all() -> void:
 	enemy_configs.clear()
 	normal_waves.clear()
 	endless_waves.clear()
+	endless_wave_sets.clear()
+	endless_wave_interval = 6.0
+	endless_line_interval = 1.0
 	endless_boss_waves.clear()
 	campaign_boss_waves.clear()
 	daily_waves.clear()
@@ -54,6 +61,7 @@ static func load_all() -> void:
 	_load_enemy_configs()
 	_load_main_difficulty()
 	_load_normal_waves()
+	_load_endless_waves()
 	_load_endless_boss_waves()
 	_load_campaign_boss_waves()
 	_load_daily_waves()
@@ -148,6 +156,34 @@ static func _load_normal_waves() -> void:
 			current_level = 0
 			current_groups = []
 
+
+static func _load_endless_waves() -> void:
+	var parser := XMLParser.new()
+	if parser.open(ENDLESS_WAVE_PATH) != OK:
+		push_error("Unable to open source endless wave config: " + ENDLESS_WAVE_PATH)
+		return
+	var current_level := 0
+	var current_groups: Array = []
+	while parser.read() == OK:
+		if parser.get_node_type() == XMLParser.NODE_ELEMENT:
+			var node_name := parser.get_node_name()
+			if node_name == "IntervalCfg":
+				endless_wave_interval = _number(parser, "wave", 6.0)
+				endless_line_interval = _number(parser, "line", 1.0)
+			elif node_name == "WaveEndless":
+				current_level = int(parser.get_named_attribute_value_safe("level"))
+				current_groups = []
+			elif node_name == "enemy" and current_level > 0:
+				current_groups.append({
+					"type": parser.get_named_attribute_value_safe("type"),
+					"count": maxi(1, int(parser.get_named_attribute_value_safe("count"))),
+					"spawn": parser.get_named_attribute_value_safe("spawntype")
+				})
+		elif parser.get_node_type() == XMLParser.NODE_ELEMENT_END and parser.get_node_name() == "WaveEndless":
+			if current_level > 0:
+				endless_wave_sets[current_level] = current_groups.duplicate(true)
+			current_level = 0
+			current_groups = []
 
 static func _load_endless_boss_waves() -> void:
 	var parser := XMLParser.new()
@@ -280,6 +316,19 @@ static func get_campaign_wave(level: int, boss_mission: bool = false) -> Array:
 		if not boss_wave.is_empty():
 			return boss_wave
 	return get_wave(level)
+
+static func get_endless_wave(level: int) -> Array:
+	var selected_level := -1
+	for key in endless_wave_sets.keys():
+		var candidate := int(key)
+		if candidate >= level and (selected_level == -1 or candidate < selected_level):
+			selected_level = candidate
+	if selected_level == -1:
+		for key in endless_wave_sets.keys():
+			var candidate := int(key)
+			if candidate <= level and candidate > selected_level:
+				selected_level = candidate
+	return endless_wave_sets.get(selected_level, []).duplicate(true)
 
 static func get_endless_boss_wave(level: int) -> Array:
 	return endless_boss_waves.get(level, []).duplicate(true)
