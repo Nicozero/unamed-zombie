@@ -1,12 +1,14 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
 
 [ext_resource type="PackedScene" path="res://assets/unity_import/meshes/skinned/Swat_H02_NPC.glb" id="1_swat_h02"]
+[ext_resource type="Script" path="res://assets/unity_import/meshes/skinned/Swat_H02_NPC_Accessory.gd" id="2_swat_script"]
 
 ; Attach this scene under the NPC's Bip01 Head bone.
 ; The local transform chain below reproduces the source NPCSwat prefab:
 ; Bip01 Head -> Avatar_Swat_02_H_A_Skin -> Dummy_Swat02_All
 ; -> Dummy_Swat02_Root -> exported one-bone skinned mesh.
 [node name="Avatar_Swat_02_H_A_Skin" type="Node3D"]
+script = ExtResource("2_swat_script")
 transform = Transform3D(Basis(Vector3(-0.0007960799, 0.000001559952, -0.9999996831), Vector3(-0.9999996831, -0.0000001206209, 0.0007960799), Vector3(-0.000000119379, 1.0, 0.000001560048)), Vector3(0.89126015, 0.0061035, -0.0002860589))
 
 [node name="Dummy_Swat02_All" type="Node3D" parent="."]
