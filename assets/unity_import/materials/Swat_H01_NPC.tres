@@ -5,4 +5,6 @@
 [resource]
 albedo_texture = ExtResource("1_swat_h01_albedo")
 albedo_color = Color(0.588, 0.588, 0.588, 1)
-transparency = 1
+transparency = 0
+metallic = 0.0
+roughness = 0.5
