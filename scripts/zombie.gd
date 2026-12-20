@@ -607,7 +607,10 @@ func _update_wrestler_special(delta: float) -> bool:
 			velocity.x = 0.0
 			velocity.z = 0.0
 			return true
-		if _wrestler_wind_cooldown <= 0.0 and distance <= float(_boss_config_extra.get("windRange", 12.0)) and _has_clear_target_line():
+		var rush_min := float(_boss_config_extra.get("rushRangeMin", 12.0))
+		var rush_max := float(_boss_config_extra.get("rushRange", 25.0))
+		var rush_ready := _boss_skill_timer <= 0.0 and distance >= rush_min and distance <= rush_max
+		if not rush_ready and _wrestler_wind_cooldown <= 0.0 and distance <= float(_boss_config_extra.get("windRange", 12.0)) and _has_clear_target_line():
 			_wrestler_skill = "wind"
 			_wrestler_skill_elapsed = 0.0
 			_wrestler_skill_tick = 0.3
@@ -808,10 +811,3 @@ func _start_boss_rush(direction: Vector3, speed_ratio: float = 3.2, duration: fl
 	_boss_rush_timer = duration
 	_boss_skill_timer = cooldown
 
-func _start_wrestler_wind() -> void:
-	_boss_wind_timer = float(_boss_config_extra.get("windCDTime", 14.0))
-	_boss_skill_timer = 8.0
-	var hit_range := float(_boss_config_extra.get("bellowDmgRange", 5.0))
-	var damage_ratio := float(_boss_config_extra.get("windDmgRatio", 0.4))
-	if is_instance_valid(target) and global_position.distance_to(target.global_position) <= hit_range and target.has_method("take_damage"):
-		_damage_target(attack_damage * damage_ratio)
