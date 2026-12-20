@@ -579,3 +579,8 @@ The Unity `FollowerController.OnHit` path moves a follower into `NPCStateType.De
 ## Resource worker animation-state timing (2026-12-20)
 
 The Unity `NPCTakeResState` and `NPCPutDownResState` each wait until 95% of their corresponding animation has played before calling `FinishTakeUp` or `FinishPutDown`. Both source clips (`TakeUp01` and `PutDown01`) have a one-second stop time, so the state transition occurs at 0.95 seconds. Godot's resource worker previously picked up and delivered immediately on reaching each endpoint. It now models both interaction states and their 0.95-second completion gate. Unity `WorkerController.OnHit` also excludes TakeUp and PutDown from the normal injured-state replacement; Godot now preserves those interactions when non-lethal damage is received. Regression tests cover delayed pickup/delivery and hit behavior during both states.
+
+
+## Boss death-state callback timing (2026-12-20)
+
+Unity `EnemyDeadState` does not finish a boss mission at the instant HP reaches zero. It invokes `OnBossDead` on state entry, `OnBossDeadHalf` when the `Death01` animation reaches 30%, and `OnBossDeadEnd` when it reaches 100%. The default `Death01` clip has a one-second stop time; `OnBossDeadEnd` is what calls `GameSceneController.OnBossDeadOver` and completes a boss mission. Godot now exposes matching 30% and 100% boss-death callbacks and defers campaign/side-boss completion until the latter. This models state timing; the original skinned death animation, camera attachment, and slow-motion cinematic remain part of the unconverted presentation assets.
