@@ -87,6 +87,13 @@ Animation-only outputs:
 **No overall completion percentage is published.** A single percentage would conceal the very different states of gameplay parity, assets, animation, visuals and optional modes.
 
 
+## Legacy Animation bulk-result audit and root-path support (2026-12-21)
+
+- The repository contains a completed bulk-export result manifest for all 369 selected components: 214 fully converted, 4 partial, 151 failed; 725 of 3,868 clip attempts converted and 3,143 failed. This is an existing committed result artifact, not a claim that a new run was executed in this turn.
+- Failure grouping shows several actionable clusters: 24 components fail on camera-like `cg_view` clips with empty Unity transform paths; 17 and 15 scene components fail on similarly named channel animation objects; four HalloweenSub clips are rejected for non-empty float curves. Other failures include empty/no supported transform data and unsupported curve types.
+- Unity's empty AnimationClip path is valid: it targets the Animation component's own GameObject. The converter now accepts an explicitly empty path and binds it to the explicit `unityAnimationRootNode` only for skeleton-only batch rigs. It deliberately does not assume a skinned mesh's skeleton root is the Animation component root.
+- Added regression coverage for root-path parsing/binding and for not making that assumption on skinned rigs. These tests have **not been executed**, and the bulk export has **not** been rerun after this fix. The 24 camera-like failures are candidates for reprocessing, not yet counted as recovered.
+
 ## Legacy Animation playback metadata update (2026-12-21)
 
 - Per-clip export manifests now preserve the serialized Unity clip wrap mode, owning Animation component wrap mode, which value takes precedence, the corresponding Godot loop mode when the Unity value is explicit and supported, and the source `loop_time` flag.
