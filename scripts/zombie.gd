@@ -115,6 +115,9 @@ var _boss_config_extra: Dictionary = {}
 var _freeze_timer := 0.0
 var _pre_freeze_speed := 0.0
 var _body_material: StandardMaterial3D
+var _enemy_voice_player: AudioStreamPlayer3D
+var _enemy_voice_cooldown := 0.0
+var _enemy_voice_cache: Dictionary = {}
 var is_charmed := false
 var charm_timer := 0.0
 var taunt_timer := 0.0
@@ -174,6 +177,11 @@ func _ready() -> void:
 	_navigation_agent.avoidance_enabled = false
 	add_child(_navigation_agent)
 	_build_body()
+	_enemy_voice_player = AudioStreamPlayer3D.new()
+	_enemy_voice_player.name = "EnemyVoice"
+	_enemy_voice_player.max_distance = 55.0
+	_enemy_voice_player.unit_size = 4.0
+	add_child(_enemy_voice_player)
 
 func _build_body() -> void:
 	collision_layer = 1
@@ -251,6 +259,7 @@ func _update_freeze(delta: float) -> bool:
 	return true
 
 func _physics_process(delta: float) -> void:
+	_enemy_voice_cooldown = maxf(0.0, _enemy_voice_cooldown - delta)
 	if is_dead:
 		return
 	if _halloween_minion_lifetime > 0.0:
@@ -785,6 +794,7 @@ func _face_target() -> void:
 	look_at(Vector3(target.global_position.x, global_position.y, target.global_position.z), Vector3.UP)
 
 func _melee_attack() -> void:
+	_play_enemy_voice("attack")
 	if enemy_type.begins_with("Boomer"):
 		_explode()
 		return
@@ -958,6 +968,57 @@ func _damage_target(amount: float) -> void:
 	else:
 		target.take_damage(amount)
 
+func _play_enemy_voice(event_name: String) -> void:
+	if not is_instance_valid(_enemy_voice_player) or _enemy_voice_cooldown > 0.0:
+		return
+	var clips: Array[String] = []
+	if event_name == "bellow":
+		if enemy_type.begins_with("Wrestler"):
+			clips = ["VOWrestlerGrowl01_a.wav", "VOWrestlerGrowl01_b.wav"]
+		elif enemy_type.begins_with("Haoke"):
+			clips = ["VOHaokeBreath01_a.wav"]
+		elif enemy_type.begins_with("FatCook"):
+			clips = ["VOBossFatCookBreath01_a.wav", "VOBossFatCookBreath01_b.wav"]
+	elif event_name == "damage":
+		if enemy_type.begins_with("Wrestler"):
+			clips = ["VOWrestlerHurt01_a.wav", "VOWrestlerHurt01_b.wav"]
+		elif enemy_type.begins_with("Haoke"):
+			clips = ["VOHaokeDamage01_a.wav", "VOHaokeDamage01_b.wav", "VOHaokeDamage02_a.wav", "VOHaokeDamage02_b.wav", "VOHaokeDamage02_c.wav"]
+		elif enemy_type.begins_with("FatCook"):
+			clips = ["VOBossFatCookDamage01_a.wav", "VOBossFatCookDamage01_b.wav", "VOBossFatCookDamage01_c.wav", "VOBossFatCookDamage02_a.wav", "VOBossFatCookDamage02_b.wav", "VOBossFatCookDamage02_c.wav"]
+	elif event_name == "attack":
+		if enemy_type.begins_with("Wrestler"):
+			clips = ["VOWrestlerAttack01_a.wav", "VOWrestlerAttack01_b.wav"]
+		elif enemy_type.begins_with("Haoke"):
+			clips = ["VOHaokeAttack01_a.wav", "VOHaokeAttack01_b.wav", "VOHaokeAttack01_c.wav"]
+		elif enemy_type.begins_with("FatCook"):
+			clips = ["VOBossFatCookAttack01_a.wav", "VOBossFatCookAttack01_b.wav", "VOBossFatCookAttack01_c.wav"]
+		elif enemy_type.begins_with("Clown"):
+			clips = ["VOClownAttack01_a.wav", "VOClownAttack01_b.wav"]
+		elif enemy_type.begins_with("Nurse"):
+			clips = ["VONurseZombieAttack01_a.wav", "VONurseZombieAttack01_b.wav"]
+		elif enemy_type.begins_with("Crow"):
+			clips = ["VoCrowAttack01.wav"]
+		elif enemy_type.contains("Hook"):
+			clips = ["VOZombieHookAttack01_a.wav", "VOZombieHookAttack02_a.wav"]
+		elif enemy_type.begins_with("Zombie"):
+			clips = ["VOZombieAttack01_a.wav", "VOZombieAttack01_b.wav", "VOZombieAttack01_c.wav", "VOZombieAttack01_d.wav"]
+	if clips.is_empty():
+		return
+	var clip_name := clips[randi_range(0, clips.size() - 1)]
+	var stream: AudioStream = _enemy_voice_cache.get(clip_name)
+	if stream == null:
+		var path := "res://assets/unity_import/Assets/AudioClip/%s" % clip_name
+		if not ResourceLoader.exists(path):
+			return
+		stream = load(path) as AudioStream
+		if stream == null:
+			return
+		_enemy_voice_cache[clip_name] = stream
+	_enemy_voice_player.stream = stream
+	_enemy_voice_player.play()
+	_enemy_voice_cooldown = 1.4 if event_name == "attack" else 2.2
+
 func take_damage(amount: float, caused_by_player: bool = true) -> void:
 	if is_dead:
 		return
@@ -966,6 +1027,8 @@ func take_damage(amount: float, caused_by_player: bool = true) -> void:
 		return
 	var previous_health := health
 	health -= amount
+	if is_boss and health > 0.0:
+		_play_enemy_voice("damage")
 	if is_boss and not _boss_phase_triggered and previous_health > max_health * 0.5 and health <= max_health * 0.5:
 		_boss_phase_triggered = true
 		_trigger_boss_phase()
