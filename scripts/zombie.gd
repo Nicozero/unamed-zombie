@@ -1341,6 +1341,10 @@ func _update_haoke_tank(delta: float) -> bool:
 			_haoke_tank_elapsed = 0.0
 			_haoke_tank_direction = (target.global_position - global_position).normalized()
 			_haoke_tank_target_position = target.global_position
+			if is_inside_tree() and is_instance_valid(_navigation_agent):
+				_navigation_agent.target_position = _haoke_tank_target_position
+				_navigation_target = null
+				_navigation_refresh_timer = 0.25
 			_haoke_tank_hit = false
 			_haoke_tank_cooldown = float(_boss_config_extra.get("tankCDTime", 8.0))
 			velocity.y = 10.0
@@ -1350,8 +1354,17 @@ func _update_haoke_tank(delta: float) -> bool:
 	if not is_on_floor():
 		velocity.y -= gravity * delta
 	var tank_speed_ratio := float(_boss_config_extra.get("rushSpeedRatio", 5.0))
-	velocity.x = _haoke_tank_direction.x * move_speed * tank_speed_ratio
-	velocity.z = _haoke_tank_direction.z * move_speed * tank_speed_ratio
+	var tank_offset := _haoke_tank_target_position - global_position
+	tank_offset.y = 0.0
+	var tank_direction := tank_offset.normalized() if tank_offset.length_squared() > 0.001 else _haoke_tank_direction
+	if is_instance_valid(_navigation_agent) and not _navigation_agent.is_navigation_finished():
+		var next_tank_point := _navigation_agent.get_next_path_position()
+		var tank_path_direction := next_tank_point - global_position
+		tank_path_direction.y = 0.0
+		if tank_path_direction.length_squared() > 0.001:
+			tank_direction = tank_path_direction.normalized()
+	velocity.x = tank_direction.x * move_speed * tank_speed_ratio
+	velocity.z = tank_direction.z * move_speed * tank_speed_ratio
 	if not _haoke_tank_hit and global_position.distance_to(_haoke_tank_target_position) < 1.0:
 		_damage_target(attack_damage * float(_boss_config_extra.get("tankDmgRatio", 1.0)))
 		_haoke_tank_hit = true
