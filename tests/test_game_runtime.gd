@@ -624,11 +624,15 @@ func _run_runtime_check() -> void:
         quit(1)
         return
     var worker_distance_before: float = game.resource_worker.global_position.distance_to(game.resource_pickup_marker.global_position)
-    for movement_frame in range(60):
+    for movement_frame in range(75):
         await physics_frame
     var worker_distance_after: float = game.resource_worker.global_position.distance_to(game.resource_pickup_marker.global_position)
     if worker_distance_after >= worker_distance_before - 1.0:
         push_error("Resource worker did not advance along its baked NavigationAgent path. before=%s after=%s" % [worker_distance_before, worker_distance_after])
+        quit(1)
+        return
+    if game.alive_zombies <= 0:
+        push_error("Resource mission did not begin spawning its first source wave after the one-second start delay.")
         quit(1)
         return
     var nav_zombie = ZombieScript.new()
@@ -679,8 +683,9 @@ func _run_runtime_check() -> void:
         push_error("Resource worker pickup or delivery marker did not preserve source scene transforms.")
         quit(1)
         return
-    if game.supply_cache != null or game.spawn_plan.is_empty() or str(game.spawn_plan[0].get("type", "")) != "Zombie_Commis":
-        push_error("Resource side quest did not replace the old cache interaction with source NPC mission waves.")
+    var first_resource_entry: Dictionary = game.resource_mission.selected_wave.get("spawn_info_list", [])[0]
+    if game.supply_cache != null or not game.spawn_plan.is_empty() or not game.resource_spawn_active or str(first_resource_entry.get("type", "")) != "Zombie_Commis":
+        push_error("Resource side quest did not start the continuous source NPC mission wave loop.")
         quit(1)
         return
     if game.resource_mission.call("get_progress_text") != "0 / 2":
