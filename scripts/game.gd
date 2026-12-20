@@ -6,6 +6,7 @@ const MiantuanProjectileScript = preload("res://scripts/miantuan_projectile.gd")
 const HaokeProjectileScript = preload("res://scripts/haoke_projectile.gd")
 const SharkProjectileScript = preload("res://scripts/shark_projectile.gd")
 const HalloweenProjectileScript = preload("res://scripts/halloween_projectile.gd")
+const EnemyBallisticProjectileScript = preload("res://scripts/enemy_ballistic_projectile.gd")
 const HudScript = preload("res://scripts/hud.gd")
 const EnemyCatalog = preload("res://scripts/enemy_catalog.gd")
 const NpcCatalog = preload("res://scripts/npc_catalog.gd")
@@ -856,6 +857,7 @@ func _spawn_zombie(type_name: String, spawn_kind: String, is_boss: bool = false)
 	zombie.haoke_projectile_requested.connect(_on_haoke_projectile_requested)
 	zombie.shark_missile_requested.connect(_on_shark_missile_requested)
 	zombie.halloween_projectiles_requested.connect(_on_halloween_projectiles_requested)
+	zombie.enemy_ballistic_projectile_requested.connect(_on_enemy_ballistic_projectile_requested)
 	if is_boss:
 		zombie.died.connect(func(_reward: int, _counts_as_player_kill: bool): _on_boss_died(0, type_name))
 	add_child(zombie)
@@ -1174,6 +1176,11 @@ func _on_haoke_projectile_requested(origin: Vector3, target_position: Vector3, d
 	var projectile = HaokeProjectileScript.new()
 	add_child(projectile)
 	projectile.call("setup", origin, target_position, 12.0, damage, 2.0, source_boss)
+
+func _on_enemy_ballistic_projectile_requested(origin: Vector3, initial_velocity: Vector3, damage: float, blast_radius: float, source_enemy: Node3D) -> void:
+	var projectile = EnemyBallisticProjectileScript.new()
+	add_child(projectile)
+	projectile.call("setup", origin, initial_velocity, damage, blast_radius, source_enemy)
 
 func _on_halloween_projectiles_requested(origin: Vector3, directions: Array, speed: float, lifetime: float, damage: float, source_boss: Node3D) -> void:
 	for direction in directions:
