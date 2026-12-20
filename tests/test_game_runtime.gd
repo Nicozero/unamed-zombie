@@ -130,6 +130,26 @@ func _run_runtime_check() -> void:
         push_error("Elite Halloween summon event did not request the source three HalloweenSub_E minions.")
         quit(1)
         return
+    var elite_fatcook_probe = ZombieScript.new()
+    elite_fatcook_probe.setup("FatCook_E", EnemyCatalog.get_enemy_config("FatCook_E"), 55.0, 9.0, 10.0, true)
+    var elite_fatcook_events: Array = []
+    elite_fatcook_probe.summon_minions_requested.connect(func(minion_type: String, count: int, _origin: Vector3): elite_fatcook_events.append([minion_type, count]))
+    elite_fatcook_probe.trigger_boss_summon()
+    if elite_fatcook_events.size() != 1 or elite_fatcook_events[0] != ["BoomerTimer_E", 12]:
+        push_error("Elite FatCook summon event did not request the source twelve BoomerTimer_E minions.")
+        quit(1)
+        return
+
+    var normal_halloween_probe = ZombieScript.new()
+    normal_halloween_probe.setup("Halloween", EnemyCatalog.get_enemy_config("Halloween"), 55.0, 9.0, 10.0, true)
+    var normal_halloween_events: Array = []
+    normal_halloween_probe.summon_minions_requested.connect(func(minion_type: String, count: int, _origin: Vector3): normal_halloween_events.append([minion_type, count]))
+    normal_halloween_probe.trigger_boss_summon()
+    if normal_halloween_events.size() != 1 or normal_halloween_events[0] != ["HalloweenSub", 2]:
+        push_error("Normal Halloween summon event did not request the source two HalloweenSub minions.")
+        quit(1)
+        return
+
     var haoke_probe = ZombieScript.new()
     haoke_probe.setup("Haoke_A", EnemyCatalog.get_enemy_config("Haoke_A"), 55.0, 9.0, 10.0, true)
     haoke_probe._start_boss_rush(Vector3.FORWARD)
@@ -176,6 +196,8 @@ func _run_runtime_check() -> void:
 
     boss_probe.free()
     halloween_probe.free()
+    elite_fatcook_probe.free()
+    normal_halloween_probe.free()
     haoke_probe.free()
     wrestler_probe.free()
     ice_probe.free()
