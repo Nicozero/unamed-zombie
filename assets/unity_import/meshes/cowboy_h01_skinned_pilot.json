@@ -4779,7 +4779,7 @@
     "gltf_exported": true
   },
   "glb_validation": {
-    "glb_bytes": 13660,
+    "glb_bytes": 13684,
     "vertex_count": 144,
     "joint_count": 2,
     "primitive_count": 1,
