@@ -143,5 +143,26 @@ func _run() -> void:
 		push_error("Wrestler Rush must exit after its one-second landing recovery.")
 		quit(1)
 		return
-	print("Wrestler skill checks passed: Bellow, Wind, Rush charge, ballistic jump, and recovery.")
+	var phase_boss = ZombieScript.new()
+	phase_boss.setup("Wrestler", {"extra": {"bellowCDTime": 16.0, "rushCDTime": 8.0}}, 100.0, 10.0, 1.0, true)
+	root.add_child(phase_boss)
+	phase_boss.target = target
+	phase_boss.take_damage(51.0)
+	phase_boss.call("_update_wrestler_special", 0.5)
+	if bool(phase_boss.get("_wrestler_half_hp_completed")) or not is_equal_approx(float(phase_boss.get("_wrestler_half_hp_elapsed")), 0.5):
+		push_error("Wrestler half-health phase must hold its one-second source animation before selecting another skill.")
+		quit(1)
+		return
+	phase_boss.call("_update_wrestler_special", 0.5)
+	if not bool(phase_boss.get("_wrestler_half_hp_completed")):
+		push_error("Wrestler half-health phase did not complete after its source animation duration.")
+		quit(1)
+		return
+	phase_boss.call("_update_wrestler_special", 0.01)
+	if phase_boss.get("_wrestler_skill") != "bellow":
+		push_error("Wrestler must resume its normal Bellow-first skill priority after the half-health phase.")
+		quit(1)
+		return
+	phase_boss.queue_free()
+	print("Wrestler skill checks passed: half-health phase, Bellow, Wind, Rush charge, ballistic jump, and recovery.")
 	quit(0)
