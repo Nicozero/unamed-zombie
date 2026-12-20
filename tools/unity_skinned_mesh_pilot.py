@@ -72,6 +72,9 @@ def _decode_streams(text: str) -> dict[str, Any]:
     bases: dict[int, int] = {}
     cursor = 0
     for stream in sorted(strides):
+        # Unity aligns each vertex stream base to a 16-byte boundary.
+        # Some meshes therefore contain padding between stream payloads.
+        cursor = (cursor + 15) & ~15
         bases[stream] = cursor
         cursor += count * strides[stream]
     if cursor != len(payload):
