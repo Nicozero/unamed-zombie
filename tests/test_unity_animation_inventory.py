@@ -66,14 +66,14 @@ AnimationClip:
             self.assertEqual(result["name"], "Attack")
             self.assertEqual(result["guid"], "0123456789abcdef0123456789abcdef")
             self.assertEqual(result["sample_rate"], 30.0)
-            self.assertEqual(result["duration"], 1.0)
+            self.assertEqual(result["duration"], 1.5)\n            self.assertEqual(result["settings_duration"], 1.0)\n            self.assertEqual(result["last_event_time"], 1.5)\n            self.assertTrue(result["settings_duration_exceeded_by_data"])
             self.assertFalse(result["loop_time"])
             self.assertEqual(result["curve_counts"]["m_RotationCurves"], 1)
             self.assertEqual(result["key_counts"]["m_RotationCurves"], 2)
             self.assertEqual(result["curves"]["m_RotationCurves"][0]["path"], "Bip01/Bip01 Spine")
             self.assertEqual(result["curves"]["m_FloatCurves"][0]["attribute"], "m_Enabled")
             self.assertEqual(result["event_count"], 2)
-            self.assertEqual(result["events"][0]["function_name"], "ApplyHit")
+            self.assertEqual(result["events"][0]["function_name"], "ApplyHit")\n            self.assertEqual(result["events"][1]["data"], "SFX_Attack")\n            self.assertEqual(result["events"][1]["int_parameter"], 0)
 
     def test_build_inventory_recurses_and_reports_duplicate_names(self):
         with tempfile.TemporaryDirectory() as temp:
