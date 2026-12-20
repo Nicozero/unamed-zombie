@@ -57,10 +57,18 @@ func _run() -> void:
 	root.add_child(home_node)
 	worker.global_position = Vector3(2.0, 0.0, 0.0)
 	worker.configure_routes(resource_node, home_node, mission, 200.0 * float(worker_config.hp_ratio), float(worker_config.move_speed), 2)
+	if _worker_animation(worker) != "Forward01":
+		push_error("ResourceWorker must start with the source Forward01 animation.")
+		quit(1)
+		return
 	worker.global_position = resource_node.global_position
 	worker._physics_process(0.01)
 	if worker.worker_state != "taking_up" or worker.carrying_resource or not is_equal_approx(worker._interaction_timer, 0.95):
 		push_error("Worker must enter the source one-second TakeUp animation state on resource arrival.")
+		quit(1)
+		return
+	if _worker_animation(worker) != "TakeUp01":
+		push_error("ResourceWorker must play TakeUp01 during resource pickup.")
 		quit(1)
 		return
 	worker.take_damage(10.0)
@@ -79,10 +87,18 @@ func _run() -> void:
 		push_error("Worker must start carrying only after the source TakeUp animation reaches 95%.")
 		quit(1)
 		return
+	if _worker_animation(worker) != "Carry01":
+		push_error("ResourceWorker must play Carry01 while carrying resources.")
+		quit(1)
+		return
 	worker.global_position = home_node.global_position
 	worker._physics_process(0.01)
 	if worker.worker_state != "putting_down" or mission.current_resources != 0:
 		push_error("Worker must enter PutDown at home without delivering resources early.")
+		quit(1)
+		return
+	if _worker_animation(worker) != "PutDown01":
+		push_error("ResourceWorker must play PutDown01 during delivery.")
 		quit(1)
 		return
 	worker.take_damage(10.0)
@@ -96,6 +112,10 @@ func _run() -> void:
 	staggered_worker.configure_routes(resource_node, home_node, mission, 400.0, float(worker_config.move_speed), 2)
 	staggered_worker.global_position = resource_node.global_position
 	staggered_worker.take_damage(10.0)
+	if _worker_animation(staggered_worker) != "Damage01":
+		push_error("ResourceWorker must play Damage01 when injured without a carried resource.")
+		quit(1)
+		return
 	var worker_injury_remaining: float = staggered_worker._injured_timer
 	staggered_worker.take_damage(10.0)
 	if not is_equal_approx(staggered_worker._injured_timer, worker_injury_remaining):
@@ -122,6 +142,10 @@ func _run() -> void:
 		push_error("Worker must deliver its first resource only after PutDown reaches 95% completion.")
 		quit(1)
 		return
+	if _worker_animation(worker) != "Forward01":
+		push_error("ResourceWorker must return to Forward01 after the first delivery.")
+		quit(1)
+		return
 	worker.global_position = resource_node.global_position
 	worker._physics_process(0.01)
 	worker._physics_process(0.96)
@@ -143,6 +167,11 @@ func _run() -> void:
 		return
 	print("NPC resource mission checks passed: imported wave thresholds, worker delivery, objective completion, and damage.")
 	quit(0)
+
+	func _worker_animation(worker: ResourceWorker) -> String:
+		var player := worker.find_child("AnimationPlayer", true, false) as AnimationPlayer
+		return str(player.current_animation) if player != null else ""
+
 
 func _check_source_resource_anchors() -> bool:
 	var expected := {
