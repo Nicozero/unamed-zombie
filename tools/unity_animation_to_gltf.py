@@ -180,9 +180,11 @@ def _node_path_map(gltf: dict[str, Any]) -> dict[str, int]:
         node = nodes[node_index]
         name = str(node.get("name", ""))
         full_path = f"{prefix}/{name}" if prefix else name
-        if full_path in paths:
-            raise ValueError(f"duplicate glTF joint path {full_path!r}")
-        paths[full_path] = node_index
+        # Unity animation bindings address Transforms by name path. When a
+        # hierarchy contains duplicate sibling names, that path is ambiguous;
+        # preserve the first node in source hierarchy traversal order, matching
+        # Unity's first-match path lookup rather than rejecting the whole clip.
+        paths.setdefault(full_path, node_index)
         for child in node.get("children", []):
             visit(child, full_path)
         visiting.remove(node_index)
