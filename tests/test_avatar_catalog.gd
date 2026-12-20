@@ -28,6 +28,12 @@ func _run_checks() -> void:
 	if doctor.get("firstSkill", "") != "Enchant":
 		failures.append("Doctor starter skill mapping was not imported.")
 	var grenade := AvatarCatalogScript.get_skill("Grenade")
+	var level_1_enchant_types := AvatarCatalogScript.get_enchantable_enemy_types(1)
+	var level_20_enchant_types := AvatarCatalogScript.get_enchantable_enemy_types(20)
+	if level_1_enchant_types != ["Zombie_Commis", "BoomerTimer"]:
+		failures.append("Enchant level 1 must unlock only the first two source enemy types.")
+	if level_20_enchant_types.size() != 12 or level_20_enchant_types.back() != "Clown_E":
+		failures.append("Enchant max-level whitelist differs from the source ordered enemy list.")
 	var whirlwind := AvatarCatalogScript.get_skill("Whirlwind")
 	if not is_equal_approx(AvatarCatalogScript.get_skill_stat_value(whirlwind, "damage", 1), 90.0):
 		failures.append("Whirlwind level-1 damage differs from source SkillData.")
