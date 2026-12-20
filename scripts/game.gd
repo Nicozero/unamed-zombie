@@ -828,7 +828,7 @@ func _spawn_zombie(type_name: String, spawn_kind: String, is_boss: bool = false)
 		var nearest_distance := INF
 		for grave in boss_graves:
 			var grave_position := _vector3_from_data(grave)
-			var distance := player.global_position.distance_squared_to(grave_position)
+			var distance: float = player.global_position.distance_squared_to(grave_position)
 			if distance < nearest_distance:
 				nearest_distance = distance
 				spawn_position = grave_position
