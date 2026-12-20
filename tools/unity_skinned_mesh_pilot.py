@@ -191,34 +191,34 @@ def _trs_matrix(position: list[float], rotation: list[float], scale: list[float]
 
 
 def _yaml_vector(block: str, field: str, keys: tuple[str, ...]) -> list[float]:
-    match = re.search(rf"{field}:\\s*\\{{([^}}]+)\\}}", block)
+    match = re.search(rf"{field}:\s*\{{([^}}]+)\}}", block)
     if not match:
         raise ValueError(f"missing Transform field {field}")
     values = {key: float(value) for key, value in re.findall(
-        r"([xyzw]):\\s*([-+0-9.eE]+)", match.group(1)
+        r"([xyzw]):\s*([-+0-9.eE]+)", match.group(1)
     )}
     if any(key not in values for key in keys):
         raise ValueError(f"incomplete Transform field {field}")
     return [values[key] for key in keys]
 
 
-def _transform_matrices(prefab_text: str) -> tuple[dict[str, list[list[float]]], dict[str, str]]:
-    documents = re.split(r"(?=^--- !u!\\d+ &)", prefab_text, flags=re.MULTILINE)
+def _transform_matrices(prefab_text: str) -> tuple[dict[str, list[list[float]]], dict[str, str], dict[str, str]]:
+    documents = re.split(r"(?=^--- !u!\d+ &)", prefab_text, flags=re.MULTILINE)
     names: dict[str, str] = {}
     transforms: dict[str, dict[str, Any]] = {}
     game_object_to_transform: dict[str, str] = {}
     for document in documents:
-        header = re.search(r"^--- !u!(\\d+) &(\\d+)", document, re.MULTILINE)
+        header = re.search(r"^--- !u!(\d+) &(\d+)", document, re.MULTILINE)
         if not header:
             continue
         class_id, file_id = int(header.group(1)), header.group(2)
         if class_id == 1:
-            name = re.search(r"^\\s+m_Name:\\s*(.*)$", document, re.MULTILINE)
+            name = re.search(r"^\s+m_Name:\s*(.*)$", document, re.MULTILINE)
             if name:
                 names[file_id] = name.group(1).strip()
         elif class_id == 4:
-            game_object = re.search(r"m_GameObject:\\s*\\{fileID:\\s*(-?\\d+)", document)
-            father = re.search(r"m_Father:\\s*\\{fileID:\\s*(-?\\d+)", document)
+            game_object = re.search(r"m_GameObject:\s*\{fileID:\s*(-?\d+)", document)
+            father = re.search(r"m_Father:\s*\{fileID:\s*(-?\d+)", document)
             if not game_object:
                 continue
             position = _yaml_vector(document, "m_LocalPosition", ("x", "y", "z"))
@@ -260,20 +260,16 @@ def _audit_bind_pose_matrices(
     prefab_text: str, renderer_component_file_id: str,
     joint_transform_ids: list[str], bind_poses: list[list[float]],
 ) -> dict[str, Any]:
-    documents = re.split(r"(?=^--- !u!\\d+ &)", prefab_text, flags=re.MULTILINE)
+    documents = re.split(r"(?=^--- !u!\d+ &)", prefab_text, flags=re.MULTILINE)
     renderer_block = next((block for block in documents
-                           if re.search(rf"^--- !u!\\d+ &{re.escape(renderer_component_file_id)}$", block, re.MULTILINE)), None)
+                           if re.search(rf"^--- !u!\d+ &{re.escape(renderer_component_file_id)}$", block, re.MULTILINE)), None)
     if renderer_block is None:
         raise ValueError("renderer component block not found for matrix audit")
-    game_object = re.search(r"m_GameObject:\\s*\\{fileID:\\s*(-?\\d+)", renderer_block)
+    game_object = re.search(r"m_GameObject:\s*\{fileID:\s*(-?\d+)", renderer_block)
     if not game_object:
         raise ValueError("renderer has no GameObject reference")
-    globals_by_id, names_by_id = _transform_matrices(prefab_text)
-    _, transform_to_name = _transform_matrices(prefab_text)
-    transform_id = next((key for key, name in transform_to_name.items()
-                         if name == "Arrows" and
-                         re.search(rf"m_GameObject:\\s*\\{{fileID:\\s*{re.escape(game_object.group(1))}\\b", 
-                                   next((d for d in documents if re.search(rf"^--- !u!4 &{key}$", d, re.MULTILINE)), ""))), None)
+    globals_by_id, _names_by_id, game_object_to_transform = _transform_matrices(prefab_text)
+    transform_id = game_object_to_transform.get(game_object.group(1))
     if transform_id is None:
         raise ValueError("could not resolve renderer GameObject to its Transform")
     mesh_global = globals_by_id[transform_id]
