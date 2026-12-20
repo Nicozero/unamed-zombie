@@ -93,6 +93,7 @@ func _run() -> void:
 	blocker.queue_free()
 	await physics_frame
 	target.global_position = Vector3(7.0, 0.0, 0.0)
+	var health_before_jump := target.health
 	boss.call("_update_wrestler_special", 0.1)
 	if int(boss.get("_wrestler_rush_stage")) != 3:
 		push_error("Wrestler must enter its jump phase inside the 6-8 unit jump window.")
@@ -110,6 +111,10 @@ func _run() -> void:
 	boss.call("_update_wrestler_special", 0.6)
 	if int(boss.get("_wrestler_rush_stage")) != 4:
 		push_error("Wrestler jump must transition to landing recovery at its calculated duration.")
+		quit(1)
+		return
+	if not is_equal_approx(target.health, health_before_jump):
+		push_error("Wrestler jump must not add a separate landing hit beyond the Unity rush trigger.")
 		quit(1)
 		return
 	boss.call("_update_wrestler_special", 0.8)
