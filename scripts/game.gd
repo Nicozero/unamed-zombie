@@ -814,10 +814,14 @@ func _spawn_zombie(type_name: String, spawn_kind: String, is_boss: bool = false)
 	zombie.name = "%s_%d" % [type_name, kills + alive_zombies + spawn_group_index]
 	var config := EnemyCatalog.get_enemy_config(type_name)
 	zombie.setup(type_name, config, STANDARD_ENEMY_HP, STANDARD_ENEMY_DPS, _get_standard_enemy_reward(), is_boss)
+	if is_boss and endless_mode:
+		zombie.max_health *= 2.5
+		zombie.health = zombie.max_health
+		bosses_remaining += 1
 	var angle := randf() * TAU
 	var spawn_position := Vector3.ZERO
 	var points: Array = map_spawns.get("nest_spawns", [])
-	if is_boss and map_spawns.has("boss_spawn"):
+	if is_boss and not endless_mode and map_spawns.has("boss_spawn"):
 		spawn_position = _vector3_from_data(map_spawns.get("boss_spawn", [0.0, 0.0, 0.0]))
 	elif spawn_kind == "grave":
 		var graves: Array = map_spawns.get("grave_spawns", [])
