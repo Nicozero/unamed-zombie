@@ -24,6 +24,8 @@
   "key_count": 3024,
   "unbound_curve_count": 0,
   "unbound_key_count": 0,
+  "constant_curve_count": 2,
+  "animated_curve_count": 61,
   "unbound_curves": [],
   "allow_unbound_curves": false,
   "interpolation_counts": {
@@ -474,7 +476,7 @@
     }
   ],
   "glb_validation": {
-    "glb_bytes": 145856,
+    "glb_bytes": 145916,
     "animation_count": 1,
     "track_count": 63,
     "node_count": 35,
