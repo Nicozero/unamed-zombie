@@ -215,7 +215,10 @@ def convert_animation(
     report_path: Path,
 ) -> dict[str, Any]:
     source_root = source_root.expanduser().resolve()
-    clip_path = clip_path.expanduser().resolve()
+    clip_path = clip_path.expanduser()
+    if not clip_path.is_absolute():
+        clip_path = source_root / clip_path
+    clip_path = clip_path.resolve()
     clip_text = clip_path.read_text(encoding="utf-8", errors="replace")
     metadata = parse_animation_clip(clip_path, source_root)
     for field in UNSUPPORTED_CURVES:
