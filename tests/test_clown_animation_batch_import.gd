@@ -82,10 +82,16 @@ func _run() -> void:
         for track_index in animation.get_track_count():
             var path := str(animation.track_get_path(track_index))
             imported_paths[path] = true
-        var expected_paths: Array = report.get("animated_paths", [])
+        # Godot may retain a source-bound path even when its source curves
+        # are constant and therefore absent from animated_paths. Validate
+        # imported tracks against all converter-resolved node bindings.
+        var source_bindings: Array = report.get("node_path_bindings", [])
+        var source_paths := {}
+        for binding in source_bindings:
+            source_paths[str(binding.get("unity_path", ""))] = true
         for imported_path in imported_paths.keys():
             var found_source := false
-            for source_path in expected_paths:
+            for source_path in source_paths.keys():
                 var expected_suffix := EXPECTED_SOURCE_ROOT + str(source_path)
                 if str(imported_path).ends_with(expected_suffix):
                     found_source = true
