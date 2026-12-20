@@ -17,7 +17,7 @@ func _run() -> void:
 		quit(1)
 		return
 	manager.hp_drop_chance = 100.0
-	manager.bullet_drop_chance = 100.0
+	manager.bullet_drop_chance = 200.0
 	manager.crystal_drop_chance = 100.0
 	manager.gold_drop_chance = 100.0
 	var rng := RandomNumberGenerator.new()
