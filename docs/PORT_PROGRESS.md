@@ -235,3 +235,10 @@ Animation-only outputs:
 - Unity animation bindings identify Transforms by name path, so duplicate sibling names can make a path ambiguous. The GLB path index now retains the first node encountered in hierarchy traversal for a duplicate path instead of aborting the entire clip. Added a regression fixture with duplicated Channel/Light/Point-light branches.
 - Commits: `e988124040fbcf2e575072f245d17d41cded7667` (path handling), `9969734e496e0b5a8abcc6376d7a25a47c953e1b` (regression).
 - **Verification:** implementation and source failure reports inspected; regression test has not been executed. The 32 affected scene components have not been rerun, so no recovered clip count is claimed. First-match behavior is an explicit compatibility assumption that still needs comparison against Unity runtime resolution.
+
+## HalloweenSub float-curve source audit (2026-12-21)
+
+- Inspected the only failed clip in the 13-clip HalloweenSub component: `Zombie_Hook_Demon_Attack01`. Its non-empty `m_FloatCurves` are not arbitrary shader values: Unity serializes them with `classID: 65` (BoxCollider) and animate collider properties.
+- The inspected tracks include `m_Center.x/z` on `Zombie_Hook_Demon_03_broken` and `m_Size.x/y/z` plus `m_Center.z` on the `Bip01 Prop1` hierarchy path. The clip also contains ordinary transform animation and gameplay animation events, so rejecting the entire clip discards otherwise convertible motion and its event metadata.
+- Correct conversion requires resolving the actual collider nodes/components and mapping Unity BoxCollider center/size animation to Godot CollisionShape3D/BoxShape3D properties. The HalloweenSub prefab's direct serialized class-ID-65 component scan did not find those colliders on the named objects, so the source may rely on nested/inherited prefab data or another hierarchy mapping. No guessed collider tracks or transform-only "success" are being emitted yet.
+- **Next:** trace the referenced collider objects through prefab modifications/nested source assets, then preserve float-curve records as explicit partial metadata until a verified Godot collision-shape binding is available.
