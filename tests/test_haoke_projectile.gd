@@ -77,11 +77,12 @@ func _run() -> void:
 		else:
 			phase_boss.set("_shark_dive_cooldown", 5.0)
 			phase_boss.set("_shark_missile_cooldown", 6.0)
+		var initial_first := 3.0 if boss_type == "Haoke_A" else 5.0
 		root.add_child(phase_boss)
 		phase_boss.set("_freeze_timer", 5.0)
 		phase_boss.call("_physics_process", 0.5)
 		var live_cooldown := float(phase_boss.get("_haoke_summon_cooldown")) if boss_type == "Haoke_A" else float(phase_boss.get("_shark_dive_cooldown"))
-		if not is_equal_approx(live_cooldown, expected_first - 0.5):
+		if not is_equal_approx(live_cooldown, initial_first - 0.5):
 			push_error("%s cooldown must tick during the integrated frozen/no-target physics path." % boss_type)
 			quit(1)
 			return
@@ -90,8 +91,8 @@ func _run() -> void:
 		phase_boss.call("_tick_boss_cooldowns", 0.5)
 		var first_cooldown := float(phase_boss.get("_haoke_summon_cooldown")) if boss_type == "Haoke_A" else float(phase_boss.get("_shark_dive_cooldown"))
 		var second_cooldown := float(phase_boss.get("_haoke_tank_cooldown")) if boss_type == "Haoke_A" else float(phase_boss.get("_shark_missile_cooldown"))
-		var expected_first := 2.5 if boss_type == "Haoke_A" else 4.5
-		var expected_second := 3.5 if boss_type == "Haoke_A" else 5.5
+		var expected_first := 2.0 if boss_type == "Haoke_A" else 4.0
+		var expected_second := 3.0 if boss_type == "Haoke_A" else 5.0
 		if not is_equal_approx(first_cooldown, expected_first) or not is_equal_approx(second_cooldown, expected_second):
 			push_error("%s skill cooldowns must tick during its source half-health animation." % boss_type)
 			quit(1)
