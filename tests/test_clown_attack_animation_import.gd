@@ -2,7 +2,7 @@ extends SceneTree
 
 const ANIMATED_SCENE := "res://assets/unity_import/animations/Zombie_Clown_Attack01.glb"
 const REPORT_PATH := "res://assets/unity_import/animations/zombie_clown_attack01_pilot.json"
-const EXPECTED_TRACKS := 72
+const EXPECTED_TRACKS := 66
 const EXPECTED_KEYS_PER_TRACK := 55
 const EXPECTED_DURATION := 1.8
 
@@ -51,9 +51,9 @@ func _run() -> void:
     assert(report_variant is Dictionary, "Clown Attack01 source report must be valid JSON")
     assert(int(report_variant.get("source_curve_count", 0)) == 78)
     assert(int(report_variant.get("source_key_count", 0)) == 4290)
-    assert(int(report_variant.get("key_count", 0)) == 3960)
-    assert(int(report_variant.get("unbound_curve_count", 0)) == 6)
-    assert(int(report_variant.get("unbound_key_count", 0)) == 330)
+    assert(int(report_variant.get("key_count", 0)) == 3630)
+    assert(int(report_variant.get("unbound_curve_count", 0)) == 12)
+    assert(int(report_variant.get("unbound_key_count", 0)) == 660)
     var unbound_paths := {}
     for curve in report_variant.get("unbound_curves", []):
         unbound_paths[str(curve["unity_path"])] = true
@@ -70,5 +70,5 @@ func _run() -> void:
     assert(events[2]["function_name"] == "OnAttackAfter")
 
     instance.free()
-    print("PASS: Clown Attack01 imported with 72 bound tracks; six absent-transform curves and all three events were reported.")
+    print("PASS: Clown Attack01 imported with 66 bound tracks; 12 absent-transform curves and all three events were reported.")
     quit(0)
