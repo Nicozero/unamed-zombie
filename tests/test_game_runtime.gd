@@ -637,6 +637,33 @@ func _run_runtime_check() -> void:
         quit(1)
         return
     nav_zombie.queue_free()
+    for resource_scene in ["Depot", "Junkyard", "COM2_KILL_3"]:
+        var previous_iteration := NavigationServer3D.map_get_iteration_id(church_nav_map)
+        game.standalone_map_name = ""
+        game._ensure_map_for_quest({"scene": resource_scene})
+        game._ensure_runtime_navigation()
+        var route_region = game.map_root.get_node_or_null("RuntimeNavigationRegion")
+        if route_region == null or route_region.navigation_mesh == null or route_region.navigation_mesh.get_polygon_count() <= 0:
+            push_error("%s did not produce a usable runtime navigation mesh for its resource mission." % resource_scene)
+            quit(1)
+            return
+        var route_map: RID = route_region.get_navigation_map()
+        var sync_frames := 0
+        while NavigationServer3D.map_get_iteration_id(route_map) < previous_iteration + 2 and sync_frames < 120:
+            await process_frame
+            sync_frames += 1
+        var route_start := game._vector3_from_data(game.map_spawns.get("resource_worker_spawn", [0.0, 0.0, 0.0]))
+        var route_pickup := game._vector3_from_data(game.map_spawns.get("resource_pickup", [0.0, 0.0, 0.0]))
+        var route_home := game._vector3_from_data(game.map_spawns.get("resource_home", [0.0, 0.0, 0.0]))
+        var pickup_start := NavigationServer3D.map_get_closest_point(route_map, route_start)
+        var pickup_end := NavigationServer3D.map_get_closest_point(route_map, route_pickup)
+        var home_end := NavigationServer3D.map_get_closest_point(route_map, route_home)
+        var pickup_path: PackedVector3Array = NavigationServer3D.map_get_path(route_map, pickup_start, pickup_end, true)
+        var home_path: PackedVector3Array = NavigationServer3D.map_get_path(route_map, pickup_end, home_end, true)
+        if pickup_path.size() < 2 or home_path.size() < 2:
+            push_error("%s resource route is not connected. pickup=%d home=%d start_delta=%s pickup_delta=%s home_delta=%s" % [resource_scene, pickup_path.size(), home_path.size(), pickup_start.distance_to(route_start), pickup_end.distance_to(route_pickup), home_end.distance_to(route_home)])
+            quit(1)
+            return
     if game.resource_pickup_marker.global_position.distance_to(Vector3(-26.68949, 0.15625, -6.6668034)) > 0.01 or game.resource_home_marker.global_position.distance_to(Vector3(29.786257, 0.10644531, 14.589769)) > 0.01:
         push_error("Resource worker pickup or delivery marker did not preserve source scene transforms.")
         quit(1)
