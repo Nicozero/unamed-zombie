@@ -1,4 +1,4 @@
-extends Node3D
+extends CharacterBody3D
 class_name RescueFollower
 
 signal died
@@ -7,6 +7,17 @@ var health := 200.0
 var max_health := 200.0
 var move_speed := 1.8
 var is_dead := false
+
+func _ready() -> void:
+	collision_layer = 2
+	collision_mask = 1
+	var collision := CollisionShape3D.new()
+	var capsule := CapsuleShape3D.new()
+	capsule.radius = 0.34
+	capsule.height = 1.65
+	collision.shape = capsule
+	collision.position.y = 0.85
+	add_child(collision)
 
 func setup(starting_health: float, speed: float) -> void:
 	max_health = maxf(1.0, starting_health)
