@@ -1,6 +1,8 @@
 extends SceneTree
 
 const ZombieScript = preload("res://scripts/zombie.gd")
+const GameScript = preload("res://scripts/game.gd")
+const EnemyCatalog = preload("res://scripts/enemy_catalog.gd")
 
 class DummyTarget:
 	extends Node3D
@@ -125,5 +127,25 @@ func _run() -> void:
 		push_error("HalloweenSub must expire at its source 20-second lifetime without awarding a player kill.")
 		quit(1)
 		return
-	print("Halloween checks passed: boss WindSword, replication, summoned minion WindSword, and minion lifetime.")
+	var game = GameScript.new()
+	root.add_child(game)
+	var source_boss = ZombieScript.new()
+	source_boss.setup("Halloween", {"hp_ratio": 1.0}, 1000.0, 10.0, 1.0, true)
+	var normal_sub = ZombieScript.new()
+	var normal_sub_config := EnemyCatalog.get_enemy_config("HalloweenSub")
+	normal_sub.setup("HalloweenSub", normal_sub_config, 55.0, 10.0, 1.0, false)
+	game.call("_apply_halloween_minion_scaling", normal_sub, normal_sub_config, source_boss)
+	if not is_equal_approx(normal_sub.max_health, 100.0) or not is_equal_approx(normal_sub.health, 100.0):
+		push_error("Normal HalloweenSub HP must scale from boss maximum HP by replicationHpRatio 0.1.")
+		quit(1)
+		return
+	var elite_sub = ZombieScript.new()
+	var elite_sub_config := EnemyCatalog.get_enemy_config("HalloweenSub_E")
+	elite_sub.setup("HalloweenSub_E", elite_sub_config, 55.0, 10.0, 1.0, false)
+	game.call("_apply_halloween_minion_scaling", elite_sub, elite_sub_config, source_boss)
+	if not is_equal_approx(elite_sub.max_health, 200.0) or not is_equal_approx(elite_sub.health, 200.0):
+		push_error("Elite HalloweenSub HP must scale from boss maximum HP by replicationHpRatio 0.2.")
+		quit(1)
+		return
+	print("Halloween checks passed: boss WindSword, replication, summoned minion WindSword, lifetime, and HP scaling.")
 	quit(0)
