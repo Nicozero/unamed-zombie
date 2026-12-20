@@ -3,7 +3,7 @@ config_version=5
 
 [application]
 config/name="COM Zombies 2 - Godot Port"
-run/main_scene="res://scenes/main.tscn"
+run/main_scene="res://scenes/title.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/description="Native Godot migration prototype."
 
