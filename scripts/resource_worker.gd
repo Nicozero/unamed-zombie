@@ -14,6 +14,12 @@ var worker_state := "idle"
 var _interaction_timer := 0.0
 var _base_move_speed := 3.2
 const RESOURCE_ACTION_DURATION := 0.95
+const SWAT_VISUAL_SCENE: PackedScene = preload(
+    "res://assets/unity_import/meshes/skinned/NPCSwat_H01_Combined.tscn"
+)
+
+var _visual: Node3D
+var _visual_animation: StringName = &""
 
 func _ready() -> void:
 	super._ready()
@@ -85,6 +91,34 @@ func _finish_resource_action() -> void:
 		move_speed = _base_move_speed * 0.5
 	elif worker_state == "putting_down":
 		_deliver_resource()
+
+func take_damage(amount: float) -> void:
+    super.take_damage(amount)
+    _update_visual_animation()
+
+
+func _update_visual_animation() -> void:
+    if _visual == null or not _visual.has_method("play_animation"):
+        return
+    var desired: StringName = &"Idle01"
+    if is_dead:
+        desired = &"Death01"
+    elif _injured_timer > 0.0:
+        desired = &"Take_Damage01" if carrying_resource else &"Damage01"
+    elif worker_state == "taking_up":
+        desired = &"TakeUp01"
+    elif worker_state == "putting_down":
+        desired = &"PutDown01"
+    elif worker_state == "carrying":
+        desired = &"Carry01"
+    elif worker_state == "to_resource":
+        desired = &"Forward01"
+
+    if desired == _visual_animation:
+        return
+    if bool(_visual.call("play_animation", desired, 0.12)):
+        _visual_animation = desired
+
 
 func _should_react_to_damage() -> bool:
 	# Unity WorkerController.OnHit applies damage during TakeUp/PutDown but
