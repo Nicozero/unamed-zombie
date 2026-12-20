@@ -111,13 +111,13 @@ func _run_checks() -> void:
     var skill_attacker := TargetDummy.new()
     root.add_child(skill_attacker)
     target_probe.take_damage(3.0, true, skill_attacker)
-    if not is_equal_approx(float(target_probe._hatred_set.get(skill_attacker, 0.0)), 4.0):
-        failures.append("Player skill damage must contribute to the same hate table as direct weapon hits.")
+    if not is_equal_approx(float(target_probe._hatred_set.get(skill_attacker, 0.0)), 4.0) or not is_equal_approx(target_probe._injured_timer, 0.9):
+        failures.append("Player skill damage must contribute to the hate table and enter the source injured state.")
     var enemy_attacker := TargetDummy.new()
     root.add_child(enemy_attacker)
     target_probe.take_damage(2.0, false, enemy_attacker)
-    if not is_equal_approx(float(target_probe._hatred_set.get(enemy_attacker, 0.0)), 3.0):
-        failures.append("Non-player enemy hits must still register their attacker in the source hate table.")
+    if not is_equal_approx(float(target_probe._hatred_set.get(enemy_attacker, 0.0)), 3.0) or not is_equal_approx(target_probe._injured_timer, 0.9):
+        failures.append("Non-player enemy hits must register their attacker and enter the source injured state.")
     skill_attacker.queue_free()
     enemy_attacker.queue_free()
     threat_player.remove_from_group("player")
@@ -408,7 +408,9 @@ func _run_checks() -> void:
     var injured_probe = ZombieScript.new()
     injured_probe.setup("Zombie", EnemyCatalog.get_enemy_config("Zombie"), 55.0, 9.0, 10.0, false)
     root.add_child(injured_probe)
-    injured_probe.take_weapon_damage(3.0, "rifle")
+    var injury_attacker := TargetDummy.new()
+    root.add_child(injury_attacker)
+    injured_probe.take_weapon_damage(3.0, "rifle", 0.0, true, injury_attacker)
     if not is_equal_approx(injured_probe._injured_timer, 0.9):
         failures.append("A non-lethal firearm hit must enter the 90%-of-one-second Unity Damage01 reaction.")
     injured_probe.target = null
@@ -462,6 +464,7 @@ func _run_checks() -> void:
     freeze_probe.queue_free()
     frozen_death_probe.queue_free()
     injured_probe.queue_free()
+    injury_attacker.queue_free()
     death_lifecycle_probe.queue_free()
     icegun_probe.queue_free()
     lethal_icegun_probe.queue_free()

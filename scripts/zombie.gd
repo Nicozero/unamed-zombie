@@ -1191,9 +1191,6 @@ func take_weapon_damage(amount: float, weapon_kind: String, freeze_duration: flo
 			apply_freeze(freeze_duration)
 		return
 	take_damage(amount, caused_by_player, attacker)
-	if not is_dead:
-		_injured_timer = 0.9
-		velocity = Vector3.ZERO
 
 func _complete_death(reward: int, counts_as_player_kill: bool) -> void:
 	if _death_cleanup_timer > 0.0:
@@ -1228,6 +1225,10 @@ func take_damage(amount: float, caused_by_player: bool = true, attacker: Node3D 
 		_trigger_boss_phase()
 	if health <= 0.0:
 		_complete_death(reward_value, caused_by_player)
+	elif is_instance_valid(attacker):
+		# Unity EnemyController.OnHit enters EnemyInjuredState for any valid attacker, not just player firearms.
+		_injured_timer = 0.9
+		velocity = Vector3.ZERO
 
 func _tick_boss_cooldowns(delta: float) -> void:
 	_boss_skill_timer = maxf(0.0, _boss_skill_timer - delta)

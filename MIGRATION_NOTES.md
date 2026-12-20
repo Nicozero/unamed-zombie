@@ -467,7 +467,7 @@ Audited Unity `EnemyController.FindTargetPlayer`, `CheckTargetPlayer`, `SetTarge
 
 The source seeds a newly selected target with hate 1, adds incoming weapon damage to the attacker's hate, and checks the highest-hate target every two seconds. The source config sets `monster_hatred_ratio=0`, so the per-frame player-hate decay formula has no effect in this configuration. Godot now tracks the selected target's initial hate, records the attacking player on weapon hits, cleans invalid targets, and switches to the highest-hate valid attacker at the source check cadence. Permanent charm clears the previous hate set before selecting another zombie, matching `EnemyController.EnchantMonster`.
 
-Direct hitscan, Ice Gun, laser, and player explosive-projectile paths now pass the player identity through the weapon-hit API. Regression coverage verifies initial NPC hate, target retention while that hate remains highest, and switching to the attacking player once their accumulated hate exceeds the NPC target.
+Direct hitscan, Ice Gun, laser, player explosive weapons, Swat skill grenades, and player radial skills now pass attacker identity into the same hate table. Any damage call with a valid attacker also enters the source 0.9-second default injured-state window; this includes skill and enemy-on-enemy hits, not just direct firearms. Regression coverage verifies initial NPC hate, target retention while that hate remains highest, switching to the attacking player, and hit reactions for both player skills and non-player attackers.
 
 This brings the single-player attacker/target bookkeeping closer to Unity. Full network co-op PlayerID accounting, remote-hit replication, and all non-weapon skill/guardian `AddHateTarget` call paths remain separate work.
 
