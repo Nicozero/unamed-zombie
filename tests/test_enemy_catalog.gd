@@ -42,6 +42,8 @@ func _run_checks() -> void:
     melee_attacker.call("_damage_zombie_melee_targets")
     if melee_player.health >= 100.0 or melee_npc.health >= 100.0 or melee_guardian.health >= 100.0:
         failures.append("Normal Zombie melee must hit every overlapping player, NPC, and GuardianForce target.")
+    melee_player.remove_from_group("player")
+    melee_npc.remove_from_group("npcs")
     melee_player.queue_free()
     melee_npc.queue_free()
     melee_guardian.queue_free()
@@ -68,6 +70,9 @@ func _run_checks() -> void:
     melee_charmed_attacker.call("_damage_zombie_melee_targets")
     if melee_uncharmed_target.health >= uncharmed_health_before or not is_equal_approx(melee_charmed_target.health, charmed_health_before):
         failures.append("Charmed Zombie melee must damage uncharmed enemies only, matching Enemy_Set targeting.")
+    melee_charmed_attacker.remove_from_group("zombies")
+    melee_uncharmed_target.remove_from_group("zombies")
+    melee_charmed_target.remove_from_group("zombies")
     melee_charmed_attacker.queue_free()
     melee_uncharmed_target.queue_free()
     melee_charmed_target.queue_free()
