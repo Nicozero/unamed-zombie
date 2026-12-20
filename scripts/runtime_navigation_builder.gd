@@ -12,10 +12,10 @@ static func build_for_map(map_root: Node3D) -> NavigationRegion3D:
 	navigation_mesh.geometry_source_geometry_mode = NavigationMesh.SOURCE_GEOMETRY_ROOT_NODE_CHILDREN
 	navigation_mesh.geometry_collision_mask = 1
 	navigation_mesh.agent_radius = 0.34
-	navigation_mesh.agent_height = 1.65
+	navigation_mesh.agent_height = 1.7
 	navigation_mesh.agent_max_climb = 0.5
 	navigation_mesh.agent_max_slope = 45.0
-	navigation_mesh.cell_size = 0.25
+	navigation_mesh.cell_size = 0.17
 	navigation_mesh.cell_height = 0.1
 	navigation_mesh.filter_low_hanging_obstacles = true
 	navigation_mesh.filter_ledge_spans = true
