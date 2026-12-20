@@ -144,6 +144,25 @@ func _run_checks() -> void:
     if taunt_hate_probe.permanent_taunt_active or taunt_hate_probe.target != taunt_original_target or taunt_hate_probe._hatred_set.has(taunt_decoy):
         failures.append("Destroying the Scarecrow decoy must remove its hate entry and restore a valid prior target.")
 
+    var charmed_attacker := ZombieScript.new()
+    charmed_attacker.setup("Zombie", EnemyCatalog.get_enemy_config("Zombie"), 55.0, 9.0, 10.0, false)
+    charmed_attacker.is_charmed = true
+    root.add_child(charmed_attacker)
+    var enemy_victim := ZombieScript.new()
+    enemy_victim.setup("Zombie", EnemyCatalog.get_enemy_config("Zombie"), 55.0, 9.0, 10.0, false)
+    root.add_child(enemy_victim)
+    charmed_attacker.target = enemy_victim
+    var victim_health_before := enemy_victim.health
+    charmed_attacker._damage_target(4.0)
+    if not is_equal_approx(enemy_victim.health, victim_health_before - 4.0):
+        failures.append("A charmed enemy must still deal its configured damage to another enemy.")
+    if not is_equal_approx(float(enemy_victim._hatred_set.get(charmed_attacker, 0.0)), 5.0):
+        failures.append("Enemy-on-enemy hits must attribute hate to the attacking enemy, not discard attacker identity.")
+    if not is_equal_approx(enemy_victim._injured_timer, 0.9):
+        failures.append("Enemy-on-enemy hits must enter the victim's source injured state.")
+    charmed_attacker.queue_free()
+    enemy_victim.queue_free()
+
     var charmed_probe = ZombieScript.new()
     charmed_probe.setup("Zombie", EnemyCatalog.get_enemy_config("Zombie"), 55.0, 9.0, 10.0, false)
     charmed_probe.is_charmed = true
