@@ -13,17 +13,23 @@ func _run() -> void:
 	halloween.summon_minions_requested.connect(func(kind: String, count: int, origin: Vector3) -> void:
 		halloween_events.append({"kind": kind, "count": count})
 	)
-	if not halloween.call("_update_boss_animation_events", 0.49, 0.0) or not halloween_events.is_empty():
+	halloween.call("_update_halloween_special", 0.49, 100.0)
+	if not halloween_events.is_empty() or not bool(halloween.get("_boss_summon_animation_active")):
+		push_error("Halloween replication did not enter its source animation state.")
+		quit(1)
+		return
+	halloween.call("_update_halloween_special", 0.49, 100.0)
+	if not halloween_events.is_empty():
 		push_error("Halloween replication fired before the source animation reached 50 percent.")
 		quit(1)
 		return
-	halloween.call("_update_boss_animation_events", 0.01, 0.0)
+	halloween.call("_update_halloween_special", 0.01, 100.0)
 	if halloween_events.size() != 1 or halloween_events[0].kind != "HalloweenSub" or halloween_events[0].count != 2:
 		push_error("Halloween replication did not spawn two minions at the source 50-percent animation event.")
 		quit(1)
 		return
-	halloween.call("_update_boss_animation_events", 0.5, 0.0)
-	if halloween.get("_boss_summon_animation_active") or absf(float(halloween.get("_boss_summon_cooldown")) - 25.0) > 0.001:
+	halloween.call("_update_halloween_special", 0.5, 100.0)
+	if halloween.get("_boss_summon_animation_active") or absf(float(halloween.get("_boss_summon_cooldown")) - 24.0) > 0.001:
 		push_error("Halloween replication animation or source 25-second cooldown was not preserved.")
 		quit(1)
 		return
@@ -33,13 +39,18 @@ func _run() -> void:
 	halloween_elite.summon_minions_requested.connect(func(kind: String, count: int, origin: Vector3) -> void:
 		halloween_elite_events.append({"kind": kind, "count": count})
 	)
-	halloween_elite.call("_update_boss_animation_events", 0.5, 0.0)
+	halloween_elite.call("_update_halloween_special", 0.5, 100.0)
+	if not halloween_elite_events.is_empty():
+		push_error("Elite Halloween replication fired before its 50-percent animation event.")
+		quit(1)
+		return
+	halloween_elite.call("_update_halloween_special", 0.5, 100.0)
 	if halloween_elite_events.size() != 1 or halloween_elite_events[0].kind != "HalloweenSub_E" or halloween_elite_events[0].count != 3:
 		push_error("Elite Halloween replication did not spawn three minions at 50 percent.")
 		quit(1)
 		return
-	halloween_elite.call("_update_boss_animation_events", 0.5, 0.0)
-	if absf(float(halloween_elite.get("_boss_summon_cooldown")) - 30.0) > 0.001:
+	halloween_elite.call("_update_halloween_special", 0.5, 100.0)
+	if absf(float(halloween_elite.get("_boss_summon_cooldown")) - 28.5) > 0.001:
 		push_error("Elite Halloween replication did not use the source 30-second cooldown.")
 		quit(1)
 		return
