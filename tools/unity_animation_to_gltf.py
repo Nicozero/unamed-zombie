@@ -55,9 +55,10 @@ def _parse_curve_records(text: str, field: str, target_path: str) -> list[dict[s
     curves = []
     for record_index, record in enumerate(records):
         path_match = re.search(r"(?m)^    path:\s*(.*)$", record)
+        # An empty Unity path targets the Animation component GameObject.
         path = path_match.group(1).strip() if path_match else ""
-        if not path:
-            raise ValueError(f"{field} curve {record_index} has an empty transform path")
+        if path_match is None:
+            raise ValueError(f"{field} curve {record_index} has no transform path field")
         curve_match = re.search(
             r"(?ms)^      m_Curve:[ \t]*(.*?)(?=^      m_PreInfinity:|^      m_PostInfinity:|^      m_RotationOrder:|^    path:|\Z)",
             record,
@@ -187,6 +188,10 @@ def _node_path_map(gltf: dict[str, Any]) -> dict[str, int]:
         visiting.remove(node_index)
 
     visit(root, "")
+    # Unity path "" targets the component GameObject, i.e. this animation root.
+    if "" in paths:
+        raise ValueError("animation hierarchy unexpectedly contains an empty node path")
+    paths[""] = root
     return paths
 
 
