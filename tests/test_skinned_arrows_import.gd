@@ -12,11 +12,6 @@ const ASSET_CASES := [
         "label": "Arrows_02_AnimationReady",
     },
     {
-        "path": "res://assets/unity_import/meshes/skinned/Arrows_02_AnimationReady.glb",
-        "bones": ["Bone_Move01", "Dummy_Move02", "Dummy_Root", "Dummy_Rotate"],
-        "label": "Arrows_02_AnimationReady",
-    },
-    {
         "path": "res://assets/unity_import/meshes/skinned/Arrows_02_01_Animated.glb",
         "bones": ["Bone_Move01", "Dummy_Move02", "Dummy_Root", "Dummy_Rotate"],
         "label": "Arrows_02_01_Animated",
