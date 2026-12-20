@@ -57,6 +57,28 @@ func _run() -> void:
 		return
 	target.global_position = Vector3(8.0, 0.0, 0.0)
 
+	# Verify that the imported Clown animation events drive real enemy combat,
+	# not only an isolated AnimationPlayer signal.
+	clown_projectiles.clear()
+	clown.set("_clown_special_mode", true)
+	clown.attack_timer = 0.0
+	clown.call("_start_clown_attack", "Attack01")
+	var clown_visual = clown.get("_clown_visual")
+	clown_visual.advance_animation(1.6)
+	if clown_projectiles.size() != 1 or bool(clown.get("_clown_is_firing")):
+		push_error("Clown Attack01 animation events must fire one projectile and clear is_firing.")
+		quit(1)
+		return
+	clown_visual.advance_animation(1.0)
+	target.health = 100.0
+	clown.attack_timer = 0.0
+	clown.call("_start_clown_attack", "Attack02")
+	clown_visual.advance_animation(1.05)
+	if not is_equal_approx(target.health, 90.0) or not bool(clown.get("_clown_special_mode")):
+		push_error("Clown Attack02 OnAttack event must apply its melee hit and enable special mode.")
+		quit(1)
+		return
+
 	var nurse = ZombieScript.new()
 	nurse.setup("Nurse", EnemyCatalog.get_enemy_config("Nurse"), 100.0, 10.0, 1.0, false)
 	root.add_child(nurse)
