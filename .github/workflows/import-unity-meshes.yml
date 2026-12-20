@@ -112,6 +112,13 @@ jobs:
       - name: Export Swat H02 with the original Unity pose and bind matrices
         run: python3 tools/unity_skinned_mesh_export.py --source-root unity-source --mesh Assets/Mesh/Avatar_Swat_H_02_0.asset --renderer Assets/PrefabInstance/NPCSwat.prefab --renderer-component-id 137766349308368116 --animation-compatible-root --preserve-source-pose --output assets/unity_import/meshes/skinned/Swat_H02_NPC.glb --report assets/unity_import/meshes/swat_h02_npc_skinned_pilot.json
 
+      - name: Export full NPCSwat Transform hierarchy for animation
+        run: python3 tools/unity_skeleton_to_gltf.py --source-root unity-source --renderer Assets/PrefabInstance/NPCSwat.prefab --renderer-component-id 137186406211914012 --output assets/unity_import/animations/NPCSwat_Rig.glb --report assets/unity_import/animations/NPCSwat_Rig.json
+
+      - name: Convert all NPCSwat legacy Animation clips to glTF
+        run: python3 tools/unity_animation_batch_to_gltf.py --source-root unity-source --inventory assets/unity_import/animations/animation_component_inventory.json --source-asset Assets/PrefabInstance/NPCSwat.prefab --game-object NPCSwat --skeleton-glb assets/unity_import/animations/NPCSwat_Rig.glb --output-dir assets/unity_import/animations/NPCSwat --manifest assets/unity_import/animations/npc_swat_animation_batch_manifest.json
+
+
       - name: Audit Swat H01 head accessory skinned mesh
         run: python3 tools/unity_skinned_mesh_pilot.py --source-root unity-source --mesh Assets/Mesh/Avatar_Swat_H_01_5.asset --renderer Assets/PrefabInstance/NPCSwat.prefab --renderer-component-id 137138814301719898 --output assets/unity_import/meshes/swat_h01_accessory_pilot.json
 
