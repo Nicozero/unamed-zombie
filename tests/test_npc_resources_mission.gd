@@ -58,6 +58,39 @@ func _run() -> void:
 	worker.global_position = Vector3(2.0, 0.0, 0.0)
 	worker.configure_routes(resource_node, home_node, mission, 200.0 * float(worker_config.hp_ratio), float(worker_config.move_speed), 2)
 	worker.global_position = resource_node.global_position
+	worker._physics_process(0.01)
+	if worker.worker_state != "taking_up" or worker.carrying_resource or not is_equal_approx(worker._interaction_timer, 0.95):
+		push_error("Worker must enter the source one-second TakeUp animation state on resource arrival.")
+		quit(1)
+		return
+	worker.take_damage(10.0)
+	if worker._injured_timer > 0.0 or worker.worker_state != "taking_up":
+		push_error("Damage during TakeUp must not replace the source resource interaction state with Injured.")
+		quit(1)
+		return
+	worker._physics_process(0.5)
+	worker._physics_process(0.44)
+	if worker.carrying_resource or worker.worker_state != "taking_up":
+		push_error("Worker must not finish TakeUp before 95% of the source clip has elapsed.")
+		quit(1)
+		return
+	worker._physics_process(0.01)
+	if not worker.carrying_resource or worker.worker_state != "carrying":
+		push_error("Worker must start carrying only after the source TakeUp animation reaches 95%.")
+		quit(1)
+		return
+	worker.global_position = home_node.global_position
+	worker._physics_process(0.01)
+	if worker.worker_state != "putting_down" or mission.current_resources != 0:
+		push_error("Worker must enter PutDown at home without delivering resources early.")
+		quit(1)
+		return
+	worker.take_damage(10.0)
+	if worker._injured_timer > 0.0 or worker.worker_state != "putting_down":
+		push_error("Damage during PutDown must not replace the source resource interaction state with Injured.")
+		quit(1)
+		return
+	worker._physics_process(0.96)
 	var staggered_worker := ResourceWorker.new()
 	root.add_child(staggered_worker)
 	staggered_worker.configure_routes(resource_node, home_node, mission, 400.0, float(worker_config.move_speed), 2)
@@ -80,23 +113,31 @@ func _run() -> void:
 		quit(1)
 		return
 	staggered_worker._physics_process(0.1)
-	if not staggered_worker.carrying_resource:
-		push_error("A worker must resume resource pickup after the injury state completes.")
+	if staggered_worker.worker_state != "taking_up" or staggered_worker.carrying_resource:
+		push_error("A worker must resume by entering the source TakeUp state after the injury state completes.")
 		quit(1)
 		return
 	staggered_worker.queue_free()
-	worker._deliver_resource()
-	if mission.current_resources != 1 or mission.is_finished:
-		push_error("Worker first resource delivery did not update mission progress.")
+	if mission.current_resources != 1 or mission.is_finished or worker.worker_state != "to_resource":
+		push_error("Worker must deliver its first resource only after PutDown reaches 95% completion.")
 		quit(1)
 		return
-	worker._deliver_resource()
+	worker.global_position = resource_node.global_position
+	worker._physics_process(0.01)
+	worker._physics_process(0.96)
+	if not worker.carrying_resource:
+		push_error("Worker second resource pickup did not complete its TakeUp animation state.")
+		quit(1)
+		return
+	worker.global_position = home_node.global_position
+	worker._physics_process(0.01)
+	worker._physics_process(0.96)
 	if mission.current_resources != 2 or not mission.is_finished or worker.worker_state != "finished":
-		push_error("Worker second resource delivery did not finish the mission.")
+		push_error("Worker second PutDown animation did not finish the resource mission.")
 		quit(1)
 		return
 	worker.take_damage(50.0)
-	if worker.health != 350.0:
+	if worker.health != 330.0:
 		push_error("Resource worker damage did not use the configured NPC health pool.")
 		quit(1)
 		return
