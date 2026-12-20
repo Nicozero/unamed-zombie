@@ -7656,11 +7656,11 @@
   "skipped": [
     {
       "source": "Assets/Mesh/0/Object001.asset",
-      "reason": "missing index format"
+      "reason": "no supported submesh entries"
     },
     {
       "source": "Assets/Mesh/1/zudang02.asset",
-      "reason": "missing index format"
+      "reason": "no supported submesh entries"
     },
     {
       "source": "Assets/Mesh/Arrows.asset",
@@ -8292,31 +8292,31 @@
     },
     {
       "source": "Assets/Mesh/DDS2street_Open_Close_A_01.asset",
-      "reason": "missing index format"
+      "reason": "no supported submesh entries"
     },
     {
       "source": "Assets/Mesh/DDS2street_back_A_01.asset",
-      "reason": "missing index format"
+      "reason": "no supported submesh entries"
     },
     {
       "source": "Assets/Mesh/DDS2street_back_C_01.asset",
-      "reason": "missing index format"
+      "reason": "no supported submesh entries"
     },
     {
       "source": "Assets/Mesh/DDS2street_close_A_01.asset",
-      "reason": "missing index format"
+      "reason": "no supported submesh entries"
     },
     {
       "source": "Assets/Mesh/DDS2street_close_B_01.asset",
-      "reason": "missing index format"
+      "reason": "no supported submesh entries"
     },
     {
       "source": "Assets/Mesh/DDS2street_corner_A_01.asset",
-      "reason": "missing index format"
+      "reason": "no supported submesh entries"
     },
     {
       "source": "Assets/Mesh/DDS2street_hinge_A_01.asset",
-      "reason": "missing index format"
+      "reason": "no supported submesh entries"
     },
     {
       "source": "Assets/Mesh/Electric_saw_Large.asset",
@@ -8356,7 +8356,7 @@
     },
     {
       "source": "Assets/Mesh/MachineGun_02.asset",
-      "reason": "missing index format"
+      "reason": "no supported submesh entries"
     },
     {
       "source": "Assets/Mesh/Mesh_116.asset",
@@ -8488,7 +8488,7 @@
     },
     {
       "source": "Assets/Mesh/Object25.asset",
-      "reason": "missing index format"
+      "reason": "no supported submesh entries"
     },
     {
       "source": "Assets/Mesh/Rifle_Gatlin.asset",
@@ -8872,151 +8872,151 @@
     },
     {
       "source": "Assets/Mesh/car01.asset",
-      "reason": "missing index format"
+      "reason": "no supported submesh entries"
     },
     {
       "source": "Assets/Mesh/car02.asset",
-      "reason": "missing index format"
+      "reason": "no supported submesh entries"
     },
     {
       "source": "Assets/Mesh/car03.asset",
-      "reason": "missing index format"
+      "reason": "no supported submesh entries"
     },
     {
       "source": "Assets/Mesh/car13.asset",
-      "reason": "missing index format"
+      "reason": "no supported submesh entries"
     },
     {
       "source": "Assets/Mesh/car14.asset",
-      "reason": "missing index format"
+      "reason": "no supported submesh entries"
     },
     {
       "source": "Assets/Mesh/house01.asset",
-      "reason": "missing index format"
+      "reason": "no supported submesh entries"
     },
     {
       "source": "Assets/Mesh/house02.asset",
-      "reason": "missing index format"
+      "reason": "no supported submesh entries"
     },
     {
       "source": "Assets/Mesh/house03.asset",
-      "reason": "missing index format"
+      "reason": "no supported submesh entries"
     },
     {
       "source": "Assets/Mesh/house04.asset",
-      "reason": "missing index format"
+      "reason": "no supported submesh entries"
     },
     {
       "source": "Assets/Mesh/house36.asset",
-      "reason": "missing index format"
+      "reason": "no supported submesh entries"
     },
     {
       "source": "Assets/Mesh/house37.asset",
-      "reason": "missing index format"
+      "reason": "no supported submesh entries"
     },
     {
       "source": "Assets/Mesh/house38.asset",
-      "reason": "missing index format"
+      "reason": "no supported submesh entries"
     },
     {
       "source": "Assets/Mesh/house39.asset",
-      "reason": "missing index format"
+      "reason": "no supported submesh entries"
     },
     {
       "source": "Assets/Mesh/house40.asset",
-      "reason": "missing index format"
+      "reason": "no supported submesh entries"
     },
     {
       "source": "Assets/Mesh/lajitong01.asset",
-      "reason": "missing index format"
+      "reason": "no supported submesh entries"
     },
     {
       "source": "Assets/Mesh/lajitong02.asset",
-      "reason": "missing index format"
+      "reason": "no supported submesh entries"
     },
     {
       "source": "Assets/Mesh/lajitong03.asset",
-      "reason": "missing index format"
+      "reason": "no supported submesh entries"
     },
     {
       "source": "Assets/Mesh/lajitong06.asset",
-      "reason": "missing index format"
+      "reason": "no supported submesh entries"
     },
     {
       "source": "Assets/Mesh/light01.asset",
-      "reason": "missing index format"
+      "reason": "no supported submesh entries"
     },
     {
       "source": "Assets/Mesh/light02.asset",
-      "reason": "missing index format"
+      "reason": "no supported submesh entries"
     },
     {
       "source": "Assets/Mesh/light05.asset",
-      "reason": "missing index format"
+      "reason": "no supported submesh entries"
     },
     {
       "source": "Assets/Mesh/light07.asset",
-      "reason": "missing index format"
+      "reason": "no supported submesh entries"
     },
     {
       "source": "Assets/Mesh/light43.asset",
-      "reason": "missing index format"
+      "reason": "no supported submesh entries"
     },
     {
       "source": "Assets/Mesh/light44.asset",
-      "reason": "missing index format"
+      "reason": "no supported submesh entries"
     },
     {
       "source": "Assets/Mesh/lulan01.asset",
-      "reason": "missing index format"
+      "reason": "no supported submesh entries"
     },
     {
       "source": "Assets/Mesh/lupai04.asset",
-      "reason": "missing index format"
+      "reason": "no supported submesh entries"
     },
     {
       "source": "Assets/Mesh/qizhi01.asset",
-      "reason": "missing index format"
+      "reason": "no supported submesh entries"
     },
     {
       "source": "Assets/Mesh/tree01.asset",
-      "reason": "missing index format"
+      "reason": "no supported submesh entries"
     },
     {
       "source": "Assets/Mesh/tree02.asset",
-      "reason": "missing index format"
+      "reason": "no supported submesh entries"
     },
     {
       "source": "Assets/Mesh/tree03.asset",
-      "reason": "missing index format"
+      "reason": "no supported submesh entries"
     },
     {
       "source": "Assets/Mesh/tree04.asset",
-      "reason": "missing index format"
+      "reason": "no supported submesh entries"
     },
     {
       "source": "Assets/Mesh/tree05.asset",
-      "reason": "missing index format"
+      "reason": "no supported submesh entries"
     },
     {
       "source": "Assets/Mesh/tree06.asset",
-      "reason": "missing index format"
+      "reason": "no supported submesh entries"
     },
     {
       "source": "Assets/Mesh/tree20.asset",
-      "reason": "missing index format"
+      "reason": "no supported submesh entries"
     },
     {
       "source": "Assets/Mesh/tree21.asset",
-      "reason": "missing index format"
+      "reason": "no supported submesh entries"
     },
     {
       "source": "Assets/Mesh/tree22.asset",
-      "reason": "missing index format"
+      "reason": "no supported submesh entries"
     },
     {
       "source": "Assets/Mesh/tree23.asset",
-      "reason": "missing index format"
+      "reason": "no supported submesh entries"
     },
     {
       "source": "Assets/Mesh/water_pipe_06.asset",
@@ -9036,7 +9036,7 @@
     },
     {
       "source": "Assets/Mesh/xiangzi01.asset",
-      "reason": "missing index format"
+      "reason": "no supported submesh entries"
     }
   ]
 }
