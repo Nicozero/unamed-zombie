@@ -16,6 +16,7 @@ static func build(parent: Node3D, data: Dictionary) -> void:
 	_box(parent, "DepotGrave", grave + Vector3(0, 0.8, 0), Vector3(1.2, 1.6, 0.3), BUILDING)
 	_build_nests(parent, data.get("nest_spawns", []))
 	_build_props(parent, data.get("props", []))
+	_build_terraces(parent)
 
 static func _build_bounds(parent: Node3D, center: Vector3, size: Vector3) -> void:
 	var hx := size.x * 0.5
@@ -54,6 +55,65 @@ static func _build_nests(parent: Node3D, points: Array) -> void:
 		glow.emission = GLOW
 		core.material_override = glow
 		root.add_child(core)
+
+
+static func _build_terraces(parent: Node3D) -> void:
+	var file := FileAccess.open("res://data/maps/depot_terraces.json", FileAccess.READ)
+	if file == null:
+		push_warning("Depot terrace mesh data is missing; elevated resource routes may be unavailable.")
+		return
+	var parsed = JSON.parse_string(file.get_as_text())
+	if not parsed is Dictionary:
+		return
+	for terrace in parsed.get("terraces", []):
+		var vertices := PackedVector3Array()
+		for point in terrace.get("vertices", []):
+			vertices.append(_point(point))
+		var indices := PackedInt32Array()
+		for index in terrace.get("indices", []):
+			indices.append(int(index))
+		if vertices.is_empty() or indices.size() < 3:
+			continue
+		var body := StaticBody3D.new()
+		body.name = "Depot_" + str(terrace.get("name", "Terrace"))
+		body.collision_layer = 1
+		body.collision_mask = 1
+		var position := _point(terrace.get("position", [0, 0, 0]))
+		var rotation: Array = terrace.get("rotation", [0, 0, 0, 1])
+		var scale := _point(terrace.get("scale", [1, 1, 1]), Vector3.ONE)
+		body.position = position
+		body.quaternion = Quaternion(float(rotation[0]), float(rotation[1]), float(rotation[2]), float(rotation[3]))
+		body.scale = scale
+		var faces := PackedVector3Array()
+		var surface := SurfaceTool.new()
+		surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+		for i in range(0, indices.size() - 2, 3):
+			var a := vertices[indices[i]]
+			var b := vertices[indices[i + 1]]
+			var c := vertices[indices[i + 2]]
+			faces.append(a)
+			faces.append(b)
+			faces.append(c)
+			surface.add_vertex(a)
+			surface.add_vertex(b)
+			surface.add_vertex(c)
+		if faces.is_empty():
+			continue
+		var collision := CollisionShape3D.new()
+		var concave := ConcavePolygonShape3D.new()
+		concave.set_faces(faces)
+		concave.backface_collision = true
+		collision.shape = concave
+		body.add_child(collision)
+		surface.generate_normals()
+		var visual := MeshInstance3D.new()
+		visual.mesh = surface.commit()
+		var material := StandardMaterial3D.new()
+		material.albedo_color = Color(0.42, 0.39, 0.33)
+		material.roughness = 0.95
+		visual.material_override = material
+		body.add_child(visual)
+		parent.add_child(body)
 
 static func _build_props(parent: Node3D, props: Array) -> void:
 	for item in props:
