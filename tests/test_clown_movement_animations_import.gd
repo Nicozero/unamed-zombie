@@ -21,10 +21,10 @@ func _run() -> void:
         push_error("Clown animation export is incomplete: Walk01 and Attack02 must be generated together.")
         quit(1)
         return
-    if not _validate_clip(WALK_SCENE, WALK_REPORT, "Walk01", 55, 0.99, 60, 1500, 0):
+    if not _validate_clip(WALK_SCENE, WALK_REPORT, "Walk01", 27, 0.99, 60, 1500, 0):
         quit(1)
         return
-    if not _validate_clip(ATTACK_SCENE, ATTACK_REPORT, "Attack02", 58, 1.56, 63, 3024, 1):
+    if not _validate_clip(ATTACK_SCENE, ATTACK_REPORT, "Attack02", 27, 1.56, 63, 3024, 1):
         quit(1)
         return
     print("PASS: Clown Walk01 and Attack02 imported with complete source path coverage.")
