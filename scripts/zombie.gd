@@ -115,8 +115,12 @@ var _fatcook_half_hp_completed := false
 var _boss_config_extra: Dictionary = {}
 var _freeze_timer := 0.0
 var _pre_freeze_speed := 0.0
+var _freeze_shell: MeshInstance3D
+var _freeze_break_particles: GPUParticles3D
 var _body_material: StandardMaterial3D
 var _enemy_voice_player: AudioStreamPlayer3D
+var _status_audio_player: AudioStreamPlayer3D
+var _status_audio_cache: Dictionary = {}
 var _enemy_voice_cooldown := 0.0
 var _enemy_voice_cache: Dictionary = {}
 var is_charmed := false
@@ -183,6 +187,11 @@ func _ready() -> void:
 	_enemy_voice_player.max_distance = 55.0
 	_enemy_voice_player.unit_size = 4.0
 	add_child(_enemy_voice_player)
+	_status_audio_player = AudioStreamPlayer3D.new()
+	_status_audio_player.name = "EnemyStatusAudio"
+	_status_audio_player.max_distance = 45.0
+	_status_audio_player.unit_size = 4.0
+	add_child(_status_audio_player)
 
 func _build_body() -> void:
 	collision_layer = 1
@@ -208,6 +217,7 @@ func _build_body() -> void:
 	if is_boss:
 		visual.scale = Vector3(1.65, 1.55, 1.65)
 	add_child(visual)
+	_build_freeze_visuals()
 
 	var head := MeshInstance3D.new()
 	var head_mesh := SphereMesh.new()
@@ -233,28 +243,101 @@ func _body_color() -> Color:
 		return Color(0.38, 0.28, 0.22)
 	return Color(0.35, 0.48, 0.28)
 
+func _build_freeze_visuals() -> void:
+	_freeze_shell = MeshInstance3D.new()
+	_freeze_shell.name = "FreezeIceShell"
+	var shell_mesh := CapsuleMesh.new()
+	shell_mesh.radius = 0.49
+	shell_mesh.height = 1.92
+	_freeze_shell.mesh = shell_mesh
+	_freeze_shell.position.y = 0.9
+	_freeze_shell.scale = Vector3(1.15, 1.08, 1.15)
+	var shell_material := StandardMaterial3D.new()
+	shell_material.albedo_color = Color(0.55, 0.86, 1.0, 0.32)
+	shell_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	shell_material.shading_mode = BaseMaterial3D.SHADING_MODE_PER_PIXEL
+	shell_material.roughness = 0.2
+	shell_material.metallic = 0.12
+	_freeze_shell.material_override = shell_material
+	_freeze_shell.visible = false
+	add_child(_freeze_shell)
+
+	_freeze_break_particles = GPUParticles3D.new()
+	_freeze_break_particles.name = "FreezeIceBreak"
+	_freeze_break_particles.position.y = 0.9
+	_freeze_break_particles.amount = 18
+	_freeze_break_particles.lifetime = 0.55
+	_freeze_break_particles.one_shot = true
+	_freeze_break_particles.explosiveness = 0.95
+	_freeze_break_particles.emitting = false
+	var particle_process := ParticleProcessMaterial.new()
+	particle_process.direction = Vector3.UP
+	particle_process.spread = 180.0
+	particle_process.initial_velocity_min = 1.2
+	particle_process.initial_velocity_max = 3.8
+	particle_process.gravity = Vector3(0.0, -3.5, 0.0)
+	particle_process.scale_min = 0.07
+	particle_process.scale_max = 0.16
+	_freeze_break_particles.process_material = particle_process
+	var shard_mesh := SphereMesh.new()
+	shard_mesh.radius = 0.07
+	shard_mesh.height = 0.14
+	var shard_material := StandardMaterial3D.new()
+	shard_material.albedo_color = Color(0.58, 0.88, 1.0, 0.9)
+	shard_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	shard_mesh.material = shard_material
+	_freeze_break_particles.draw_pass_1 = shard_mesh
+	add_child(_freeze_break_particles)
+
+func _play_status_sound(clip_name: String) -> void:
+	if not is_instance_valid(_status_audio_player):
+		return
+	var stream: AudioStream = _status_audio_cache.get(clip_name)
+	if stream == null:
+		var path := "res://assets/unity_import/Assets/AudioClip/%s" % clip_name
+		if not ResourceLoader.exists(path):
+			return
+		stream = load(path) as AudioStream
+		if stream == null:
+			return
+		_status_audio_cache[clip_name] = stream
+	_status_audio_player.stream = stream
+	_status_audio_player.play()
+
 func apply_freeze(duration: float) -> void:
 	if duration <= 0.0 or is_dead:
 		return
-	if _freeze_timer <= 0.0:
+	var entering_frozen_state := _freeze_timer <= 0.0
+	if entering_frozen_state:
 		_pre_freeze_speed = move_speed
+		_play_status_sound("Weap_freeze_hit01.wav")
 	_freeze_timer = maxf(_freeze_timer, duration)
 	move_speed = 0.0
+	if is_instance_valid(_freeze_shell):
+		_freeze_shell.visible = true
 	if is_instance_valid(_body_material):
 		_body_material.albedo_color = Color(0.35, 0.78, 0.95)
 		_body_material.emission_enabled = true
 		_body_material.emission = Color(0.12, 0.55, 0.9)
+
+func _exit_frozen_state() -> void:
+	move_speed = _pre_freeze_speed
+	_pre_freeze_speed = 0.0
+	_freeze_timer = 0.0
+	if is_instance_valid(_freeze_shell):
+		_freeze_shell.visible = false
+	if is_instance_valid(_freeze_break_particles):
+		_freeze_break_particles.restart()
+	if is_instance_valid(_body_material):
+		_body_material.albedo_color = Color(0.72, 0.24, 0.12) if is_boss else _body_color()
+		_body_material.emission_enabled = false
 
 func _update_freeze(delta: float) -> bool:
 	if _freeze_timer <= 0.0:
 		return false
 	_freeze_timer = maxf(0.0, _freeze_timer - delta)
 	if _freeze_timer <= 0.0:
-		move_speed = _pre_freeze_speed
-		_pre_freeze_speed = 0.0
-		if is_instance_valid(_body_material):
-			_body_material.albedo_color = Color(0.72, 0.24, 0.12) if is_boss else _body_color()
-			_body_material.emission_enabled = false
+		_exit_frozen_state()
 		return false
 	velocity = Vector3.ZERO
 	return true
@@ -295,6 +378,10 @@ func _physics_process(delta: float) -> void:
 	if is_boss:
 		_tick_boss_cooldowns(delta)
 	_refresh_target_if_needed(delta)
+	# Unity's FROZEN_STATE runs its own timer even when no target remains.
+	if _update_freeze(delta):
+		move_and_slide()
+		return
 	if not is_instance_valid(target):
 		return
 	if enemy_type in ["HalloweenSub", "HalloweenSub_E"]:
@@ -317,9 +404,6 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 		return
 	if enemy_type.begins_with("Nurse") and _nurse_skill_stage > 0 and _update_nurse_skill(delta):
-		move_and_slide()
-		return
-	if _update_freeze(delta):
 		move_and_slide()
 		return
 	attack_timer = maxf(0.0, attack_timer - delta)
@@ -1043,8 +1127,20 @@ func _play_enemy_voice(event_name: String) -> void:
 	_enemy_voice_player.play()
 	_enemy_voice_cooldown = 1.4 if event_name == "attack" else 2.2
 
+func take_weapon_damage(amount: float, weapon_kind: String, freeze_duration: float = 0.0, caused_by_player: bool = true) -> void:
+	if is_dead or amount <= 0.0:
+		return
+	if weapon_kind.to_lower() == "icegun":
+		take_damage(amount, caused_by_player)
+		if is_dead:
+			_play_status_sound("Weap_freeze_burst01.wav")
+		else:
+			apply_freeze(freeze_duration)
+		return
+	take_damage(amount, caused_by_player)
+
 func take_damage(amount: float, caused_by_player: bool = true) -> void:
-	if is_dead:
+	if is_dead or amount <= 0.0:
 		return
 	# Unity Haoke ignores hits during its tank state; Shark hides its body and disables its collider while diving.
 	if (enemy_type in ["Haoke_A", "Haoke_B"] and _haoke_tank_active) or (enemy_type in ["Shark", "Shark_E"] and _shark_dive_active):
