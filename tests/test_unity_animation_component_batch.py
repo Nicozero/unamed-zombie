@@ -67,6 +67,12 @@ class UnityAnimationComponentBatchTests(unittest.TestCase):
                 "game_object_name": "ZombieRoot",
                 "game_object_file_id": "1",
                 "component_file_id": "111",
+                "enabled": True,
+                "play_automatically": False,
+                "wrap_mode": 2,
+                "animate_physics": True,
+                "culling_type": 0,
+                "default_clip": {"file_id": 123, "guid": "a" * 32},
                 "clip_references": [
                     {"role": "available_clip", "source": "Assets/Idle.anim"},
                     {"role": "available_clip", "source": "Assets/Attack.anim"},
@@ -102,6 +108,14 @@ class UnityAnimationComponentBatchTests(unittest.TestCase):
             self.assertEqual(manifest["clips_failed"], 1)
             self.assertEqual(manifest["components"][0]["status"], "partial")
             self.assertEqual(len(manifest["components"][0]["failures"]), 1)
+            self.assertEqual(manifest["components"][0]["component_settings"], {
+                "enabled": True,
+                "play_automatically": False,
+                "wrap_mode_unity": 2,
+                "animate_physics": True,
+                "culling_type_unity": 0,
+                "default_clip": {"file_id": 123, "guid": "a" * 32},
+            })
 
 
 if __name__ == "__main__":
