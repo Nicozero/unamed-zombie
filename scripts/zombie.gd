@@ -95,6 +95,8 @@ var _crow_rush_duration := 0.0
 var _crow_rush_hit_targets: Dictionary = {}
 var _clown_special_range := 10.0
 var _clown_special_mode := false
+var _nurse_skill_stage := 0
+var _nurse_skill_elapsed := 0.0
 var _boss_config_extra: Dictionary = {}
 var _freeze_timer := 0.0
 var _pre_freeze_speed := 0.0
@@ -275,6 +277,9 @@ func _physics_process(delta: float) -> void:
 			_update_crow_rush(delta)
 			move_and_slide()
 			return
+	if enemy_type.begins_with("Nurse") and _nurse_skill_stage > 0 and _update_nurse_skill(delta):
+		move_and_slide()
+		return
 	if _update_freeze(delta):
 		move_and_slide()
 		return
@@ -348,6 +353,15 @@ func _physics_process(delta: float) -> void:
 		_face_target()
 		if attack_timer <= 0.0:
 			_ranged_attack()
+	elif enemy_type.begins_with("Nurse") and distance <= attack_range:
+		velocity.x = move_toward(velocity.x, 0.0, move_speed * 5.0 * delta)
+		velocity.z = move_toward(velocity.z, 0.0, move_speed * 5.0 * delta)
+		_face_target()
+		if attack_timer <= 0.0:
+			if randi_range(0, 99) >= 80:
+				_start_nurse_skill()
+			else:
+				_ranged_attack()
 	elif _is_ranged_type() and distance <= attack_range:
 		velocity.x = move_toward(velocity.x, 0.0, move_speed * 5.0 * delta)
 		velocity.z = move_toward(velocity.z, 0.0, move_speed * 5.0 * delta)
@@ -638,6 +652,29 @@ func _melee_attack() -> void:
 	if enemy_type.begins_with("Clown"):
 		_clown_special_mode = true
 	attack_timer = attack_interval
+
+func _start_nurse_skill() -> void:
+	_nurse_skill_stage = 1
+	_nurse_skill_elapsed = 0.0
+	velocity = Vector3.ZERO
+
+func _update_nurse_skill(delta: float) -> bool:
+	if _nurse_skill_stage <= 0:
+		return false
+	velocity = Vector3.ZERO
+	_face_target()
+	_nurse_skill_elapsed += delta
+	if _nurse_skill_stage == 1 and _nurse_skill_elapsed >= 1.52:
+		_nurse_skill_stage = 2
+		_nurse_skill_elapsed = 0.0
+	elif _nurse_skill_stage == 2 and _nurse_skill_elapsed >= 1.5:
+		_nurse_skill_stage = 3
+		_nurse_skill_elapsed = 0.0
+	elif _nurse_skill_stage == 3 and _nurse_skill_elapsed >= 0.95:
+		_nurse_skill_stage = 0
+		_nurse_skill_elapsed = 0.0
+		attack_timer = attack_interval
+	return true
 
 func _ranged_attack() -> void:
 	if is_instance_valid(target) and target.has_method("take_damage"):
