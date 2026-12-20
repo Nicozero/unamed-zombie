@@ -26,6 +26,32 @@ def _basis_convert(matrix: list[list[float]]) -> list[list[float]]:
     ]
 
 
+def _transform_parent_map(prefab_text: str) -> dict[str, str | None]:
+    parents: dict[str, str | None] = {}
+    documents = re.split(r"(?=^--- !u!\\d+ &)", prefab_text, flags=re.MULTILINE)
+    for document in documents:
+        header = re.search(r"^--- !u!(\\d+) &(\\d+)", document, re.MULTILINE)
+        if not header or int(header.group(1)) != 4:
+            continue
+        father = re.search(r"m_Father:\\s*\\{fileID:\\s*(-?\\d+)", document)
+        parent_id = father.group(1) if father and father.group(1) != "0" else None
+        parents[header.group(2)] = parent_id
+    return parents
+
+
+def _is_ancestor_or_self(candidate: str, transform_id: str, parents: dict[str, str | None]) -> bool:
+    visited: set[str] = set()
+    current: str | None = transform_id
+    while current is not None:
+        if current == candidate:
+            return True
+        if current in visited:
+            raise ValueError(f"Transform parent cycle at {current}")
+        visited.add(current)
+        current = parents.get(current)
+    return False
+
+
 def _column_major(matrix: list[list[float]]) -> list[float]:
     return [matrix[row][column] for column in range(4) for row in range(4)]
 
@@ -228,8 +254,11 @@ def export_arrows(source_root: Path, glb_path: Path, report_path: Path) -> dict[
         raise ValueError("renderer joint list contains duplicate Transform IDs")
     joint_globals = {joint_id: globals_by_id[joint_id] for joint_id in joint_ids}
     root_joints = [item for item in hierarchy if item["parent_transform_file_id"] not in joint_set]
-    if len(root_joints) != 1 or root_joints[0]["parent_transform_file_id"] != renderer_transform_id:
-        raise ValueError("pilot requires exactly one skeleton root parented to the renderer Transform")
+    parent_map = _transform_parent_map(prefab_text)
+    if len(root_joints) != 1 or not _is_ancestor_or_self(
+        root_joints[0]["parent_transform_file_id"], renderer_transform_id, parent_map
+    ):
+        raise ValueError("pilot requires one skeleton root whose parent is an ancestor of the renderer Transform")
 
     root_node = 0
     mesh_node = 1
