@@ -332,7 +332,8 @@ def build_pilot_report(source_root: Path, mesh_relative: str, renderer_relative:
         "decoded_channels": vertex["decoded_channels"],
         "skin": skin,
         "bind_pose_count": len(bind_poses),
-        "bind_poses_row_major": bind_poses,\n        "bind_pose_matrix_audit": matrix_audit,
+        "bind_poses_row_major": bind_poses,
+        "bind_pose_matrix_audit": matrix_audit,
         "validation": {
             "vertex_streams_contiguous": True,
             "skin_records_match_vertices": True,
