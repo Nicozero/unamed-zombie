@@ -505,6 +505,7 @@ def export_mesh(
         joint_node_by_id = transform_node_by_id
         root_name = names_by_id.get(root_parent_id) or Path(mesh_relative).stem
         root_children = top_level_nodes
+        skin_skeleton_node = top_level_nodes[0] if len(top_level_nodes) == 1 else root_node
         nodes: list[dict[str, Any]] = []
     else:
         joint_node_by_id = {joint_id: 2 + index for index, joint_id in enumerate(joint_ids)}
@@ -585,7 +586,7 @@ def export_mesh(
         "skins": [{
             "inverseBindMatrices": ibm_accessor,
             "joints": [joint_node_by_id[joint_id] for joint_id in joint_ids],
-            **({"skeleton": root_node} if full_animation_hierarchy else
+            **({"skeleton": skin_skeleton_node} if full_animation_hierarchy else
                {"skeleton": joint_node_by_id[root_joints[0]["transform_file_id"]]}
                if len(root_joints) == 1 else {}),
         }],
