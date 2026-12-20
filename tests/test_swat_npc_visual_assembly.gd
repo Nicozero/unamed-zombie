@@ -7,6 +7,9 @@ const H01_MATERIAL: StandardMaterial3D = preload(
 const H02_MATERIAL: StandardMaterial3D = preload(
     "res://assets/unity_import/materials/Swat_H02_NPC.tres"
 )
+const ARROWS_MATERIAL: StandardMaterial3D = preload(
+    "res://assets/unity_import/materials/Arrows_0.tres"
+)
 
 
 func _initialize() -> void:
@@ -86,6 +89,11 @@ func _initialize() -> void:
         quit(1)
         return
 
+    if ARROWS_MATERIAL.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED or not is_equal_approx(ARROWS_MATERIAL.roughness, 0.5) or not ARROWS_MATERIAL.albedo_color.is_equal_approx(Color.WHITE):
+        push_error("NPCSwat Arrows_0 material must preserve the original opaque white Standard material defaults.")
+        quit(1)
+        return
+
     var meshes: Array[MeshInstance3D] = []
     _collect_meshes(instance, meshes)
     if meshes.size() != 6:
@@ -137,6 +145,10 @@ func _initialize() -> void:
         return
     if arrows_player == null or not arrows_player.has_animation("01") or arrows_player.current_animation != "01":
         push_error("NPCSwat Arrows02 must autoplay its source animation 01")
+        quit(1)
+        return
+    if arrows_player.get_animation("01").loop_mode != Animation.LOOP_LINEAR:
+        push_error("NPCSwat Arrows02 clip 01 must loop like its Unity WrapMode.Loop source")
         quit(1)
         return
 
