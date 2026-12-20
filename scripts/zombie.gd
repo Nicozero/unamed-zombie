@@ -687,7 +687,7 @@ func _update_wrestler_rush(delta: float) -> bool:
 			_wrestler_rush_stage = 3
 			_wrestler_rush_elapsed = 0.0
 			return true
-		if distance < jump_min or _wrestler_rush_elapsed >= float(_boss_config_extra.get("rushTime", 6.0)):
+		if (distance < jump_min and _has_clear_target_line()) or _wrestler_rush_elapsed >= float(_boss_config_extra.get("rushTime", 6.0)):
 			_wrestler_rush_stage = 5
 			_wrestler_rush_elapsed = 0.0
 			velocity.x = 0.0
