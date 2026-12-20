@@ -64,6 +64,9 @@ jobs:
       - name: Map Unity legacy Animation components to source clips
         run: python3 tools/unity_animation_component_inventory.py --source-root unity-source --clip-inventory assets/unity_import/animations/animation_inventory.json --output assets/unity_import/animations/animation_component_inventory.json
 
+      - name: Test generic legacy Animation component batch exporter
+        run: python3 -m unittest discover -s tests -p 'test_unity_animation_component_batch.py'
+
       - name: Batch-convert every resolvable legacy Animation component
         run: python3 tools/unity_animation_component_batch.py --source-root unity-source --inventory assets/unity_import/animations/animation_component_inventory.json --output-dir assets/unity_import/animations/batch_all --manifest assets/unity_import/animations/animation_component_batch_manifest.json
 
