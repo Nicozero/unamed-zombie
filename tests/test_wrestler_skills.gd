@@ -122,7 +122,7 @@ func _run() -> void:
 		quit(1)
 		return
 	target.global_position = Vector3(7.0, 0.0, 0.0)
-	boss.call("_update_wrestler_special", 0.9)
+	boss.call("_update_wrestler_special", 1.0)
 	if int(boss.get("_wrestler_rush_stage")) != 4:
 		push_error("Wrestler must finish the one-second Rush_03 clip before launching.")
 		quit(1)
