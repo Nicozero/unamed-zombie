@@ -12,6 +12,8 @@ on:
       - tools/unity_skinned_mesh_export.py
       - tests/test_unity_skinned_mesh_pilot.py
       - tests/test_unity_skinned_mesh_export.py
+      - tools/unity_skinned_mesh_batch_audit.py
+      - tests/test_unity_skinned_mesh_batch_audit.py
       - tools/unity_animation_inventory.py
       - tests/test_unity_animation_inventory.py
       - .github/workflows/import-unity-meshes.yml
@@ -48,6 +50,9 @@ jobs:
       - name: Inventory Unity skinned meshes and renderer links
         run: python3 tools/unity_skinned_mesh_inventory.py --source-root unity-source --output assets/unity_import/meshes/skinned_mesh_inventory.json
 
+      - name: Audit all skinned mesh bind poses and renderer references
+        run: python3 tools/unity_skinned_mesh_batch_audit.py --source-root unity-source --inventory assets/unity_import/meshes/skinned_mesh_inventory.json --output assets/unity_import/meshes/skinned_mesh_bind_pose_audit.json
+
       - name: Export and validate Arrows skinned mesh pilot
         run: python3 tools/unity_skinned_mesh_export.py --source-root unity-source --output assets/unity_import/meshes/skinned/Arrows.glb --report assets/unity_import/meshes/arrows_skinned_pilot.json
 
@@ -63,23 +68,11 @@ jobs:
       - name: Audit Cowboy full-body mesh against alternate prefab instance
         run: python3 tools/unity_skinned_mesh_pilot.py --source-root unity-source --mesh Assets/Mesh/Avatar_Cowboy_H_Body_3.asset --renderer Assets/PrefabInstance/Cowboy_2_0.prefab --output assets/unity_import/meshes/cowboy_body_alt_skinned_pilot.json
 
-      - name: Audit one-joint Swat avatar skinned mesh pilot
-        run: python3 tools/unity_skinned_mesh_pilot.py --source-root unity-source --mesh Assets/Mesh/Avatar_Swat_H_02_0.asset --renderer Assets/PrefabInstance/NPCSwat.prefab --output assets/unity_import/meshes/swat_h02_skinned_pilot.json
-
       - name: Audit one-joint Cowboy trap mesh pilot
         run: python3 tools/unity_skinned_mesh_pilot.py --source-root unity-source --mesh Assets/Mesh/Skill_Cowboy_01_Broken_01.asset --renderer Assets/PrefabInstance/CowboyTrapBroken.prefab --output assets/unity_import/meshes/cowboy_trap_broken_01_pilot.json
 
       - name: Export one-joint Cowboy trap mesh pilot
         run: python3 tools/unity_skinned_mesh_export.py --source-root unity-source --mesh Assets/Mesh/Skill_Cowboy_01_Broken_01.asset --renderer Assets/PrefabInstance/CowboyTrapBroken.prefab --output assets/unity_import/meshes/skinned/Cowboy_Trap_Broken_01.glb --report assets/unity_import/meshes/cowboy_trap_broken_01_pilot.json
-
-      - name: Audit Mike H01 four-joint skinned mesh pilot
-        run: python3 tools/unity_skinned_mesh_pilot.py --source-root unity-source --mesh Assets/Mesh/Avatar_Mike_H_01_5.asset --renderer Assets/PrefabInstance/NPCMike.prefab --output assets/unity_import/meshes/mike_h01_5_skinned_pilot.json
-
-      - name: Audit Miantuan projectile three-joint skinned mesh pilot
-        run: python3 tools/unity_skinned_mesh_pilot.py --source-root unity-source --mesh Assets/Mesh/Box004.asset --renderer Assets/PrefabInstance/Projectile_Miantuan.prefab --output assets/unity_import/meshes/miantuan_projectile_skinned_pilot.json
-
-      - name: Export Miantuan projectile three-joint skinned mesh pilot
-        run: python3 tools/unity_skinned_mesh_export.py --source-root unity-source --mesh Assets/Mesh/Box004.asset --renderer Assets/PrefabInstance/Projectile_Miantuan.prefab --output assets/unity_import/meshes/skinned/Miantuan_Projectile.glb --report assets/unity_import/meshes/miantuan_projectile_skinned_pilot.json
 
 
 
