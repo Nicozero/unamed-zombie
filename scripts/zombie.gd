@@ -288,8 +288,8 @@ func _physics_process(delta: float) -> void:
 		_target_refresh_timer = maxf(0.0, _target_refresh_timer - delta)
 		if _target_refresh_timer <= 0.0:
 			if is_charmed:
-				var target_is_charmed := bool(target.get("is_charmed")) if is_instance_valid(target) else true
-				var target_is_dead := bool(target.get("is_dead")) if is_instance_valid(target) else true
+				var target_is_charmed := target.get("is_charmed") == true if is_instance_valid(target) else true
+				var target_is_dead := target.get("is_dead") == true if is_instance_valid(target) else true
 				if not is_instance_valid(target) or target_is_charmed or target_is_dead:
 					target = _find_nearest_other_zombie()
 			else:
