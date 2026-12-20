@@ -71,8 +71,8 @@ jobs:
       - name: Test imported skinned GLB pilots
         run: Godot_v4.7.2-stable_linux.x86_64 --headless --path . --script res://tests/test_skinned_arrows_import.gd
 
-      - name: Test imported Clown Attack01 animation
-        run: Godot_v4.7.2-stable_linux.x86_64 --headless --path . --script res://tests/test_clown_attack_animation_import.gd
+      - name: Test imported Clown Walk01 and Attack02 animations
+        run: Godot_v4.7.2-stable_linux.x86_64 --headless --path . --script res://tests/test_clown_movement_animations_import.gd
 
       - name: Test imported-art title screen
         run: Godot_v4.7.2-stable_linux.x86_64 --headless --path . --script res://tests/test_title_screen.gd
