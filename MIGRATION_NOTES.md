@@ -239,3 +239,12 @@ The gameplay smoke test now also advances the live Church resource worker for 60
 
 
 The resource spawner was corrected to mirror the source controller's continuous coroutine loop rather than waiting for the previous wave to be cleared. It uses the first selected wave after the one-second startup delay, chooses another random wave after each 4-second wave interval, waits 0.3 seconds after each enemy spawn plus the 3-second line interval, and enforces the eight-enemy cap by retrying after one second. The live Church smoke test verifies that the worker advances along its baked path while the first resource wave begins. Full Godot 4.7.2 CI passes on commit 6d6d1d00500ac46acf27b8cc29b267b6f804210b. Workflow: https://github.com/Nicozero/unamed-zombie/actions/runs/50569209834.
+
+
+## Boss summon animation event timing (2026-12-20)
+
+FatCook's source Skill02 animation clip is 1.0 second long and calls SummonTimerBoomer at 0.7667 seconds. The port now starts the summon state only after the boss has crossed its half-health phase, its 1-second summon cooldown is ready, and the target is within the source 5-to-7-unit range. The animation-event timer emits the normal/elite BoomerTimer summon request at the source event time (8 normal or 12 elite).
+
+Halloween's Zombie_Hook_Demon_Attack02_01 clip is also 1.0 second; HalloweenReplicationState calls OnReplicationCast at 50 percent. The port dispatches normal/elite HalloweenSub summons at 0.5 seconds (2 normal or 3 elite) and reads the source replicationCDTime from EnemyCfg (25 seconds normal, 30 seconds elite). These are timer-driven event dispatches; the full Unity boss animation clips and visual animation playback are not yet imported. FatCook's subsequent Skill03 miantuan-throw animation event also remains to be ported.
+
+A dedicated Godot 4.7.2 test verifies the normal and elite summon types/counts, FatCook's exact event timing/range gate, Halloween's 50-percent event, and both replication cooldown values. Full CI passes on commit 08972b14812fdd6045a0f6f02a232ae72a111f13. Workflow: https://github.com/Nicozero/unamed-zombie/actions/runs/50569657177.
