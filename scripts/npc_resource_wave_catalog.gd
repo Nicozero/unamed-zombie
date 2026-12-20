@@ -17,8 +17,8 @@ static func load_all() -> void:
 	var current_wave: Dictionary = {}
 	while parser.read() == OK:
 		var node_type := parser.get_node_type()
-		var node_name := parser.get_node_name()
 		if node_type == XMLParser.NODE_ELEMENT:
+			var node_name := parser.get_node_name()
 			match node_name:
 				"IntervalCfg":
 					line_interval = parser.get_named_attribute_value_safe("line").to_float()
@@ -34,7 +34,7 @@ static func load_all() -> void:
 							"spawn": parser.get_named_attribute_value_safe("spawn")
 						})
 						current_wave["spawn_info_list"] = entries
-		elif node_type == XMLParser.NODE_ELEMENT_END and node_name == "WaveNpc":
+		elif node_type == XMLParser.NODE_ELEMENT_END and parser.get_node_name() == "WaveNpc":
 			if not current_wave.is_empty():
 				wave_sets.append(current_wave.duplicate(true))
 			current_wave.clear()
