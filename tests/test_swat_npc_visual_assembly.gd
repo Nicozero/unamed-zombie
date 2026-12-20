@@ -58,6 +58,15 @@ func _initialize() -> void:
         return
     animation_player.stop()
 
+    if H01_MATERIAL.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED or H02_MATERIAL.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED:
+        push_error("NPCSwat Unity Standard materials must remain opaque like their source materials.")
+        quit(1)
+        return
+    if not is_equal_approx(H01_MATERIAL.roughness, 0.5) or not is_equal_approx(H02_MATERIAL.roughness, 0.5):
+        push_error("NPCSwat Unity Standard materials must preserve the source default 0.5 smoothness.")
+        quit(1)
+        return
+
     var meshes: Array[MeshInstance3D] = []
     _collect_meshes(instance, meshes)
     if meshes.size() != 5:
