@@ -1106,6 +1106,7 @@ func _update_wrestler_special(delta: float) -> bool:
 			_wrestler_skill_elapsed = 0.0
 			_wrestler_skill_tick = 0.3
 			_wrestler_bellow_cooldown = float(_boss_config_extra.get("bellowCDTime", 16.0))
+			_play_enemy_voice("bellow")
 			velocity.x = 0.0
 			velocity.z = 0.0
 			return true
@@ -1116,12 +1117,14 @@ func _update_wrestler_special(delta: float) -> bool:
 			_wrestler_rush_stage = 1
 			_wrestler_rush_elapsed = 0.0
 			_wrestler_rush_hit_targets.clear()
+			_play_enemy_voice("attack")
 			return true
 		if not rush_ready and _wrestler_wind_cooldown <= 0.0 and distance <= float(_boss_config_extra.get("windRange", 12.0)) and _has_clear_target_line():
 			_wrestler_skill = "wind"
 			_wrestler_skill_elapsed = 0.0
 			_wrestler_skill_tick = 0.3
 			_wrestler_wind_cooldown = float(_boss_config_extra.get("windCDTime", 14.0))
+			_play_enemy_voice("attack")
 			return true
 		return false
 
@@ -1407,6 +1410,7 @@ func _update_haoke_tank(delta: float) -> bool:
 		if _haoke_tank_cooldown <= 0.0 and distance < tank_range and distance > attack_range and _has_clear_target_line():
 			_haoke_tank_active = true
 			_haoke_tank_elapsed = 0.0
+			_play_enemy_voice("attack")
 			_haoke_tank_direction = (target.global_position - global_position).normalized()
 			_haoke_tank_target_position = target.global_position
 			if is_inside_tree() and is_instance_valid(_navigation_agent):
@@ -1446,6 +1450,7 @@ func _update_haoke_tank(delta: float) -> bool:
 func _start_boss_rush(direction: Vector3, speed_ratio: float = 3.2, duration: float = 1.25, cooldown: float = 8.0, damage_ratio: float = 1.8, hit_radius: float = 3.5) -> void:
 	_boss_rushing = true
 	_boss_rush_direction = direction.normalized()
+	_play_enemy_voice("attack")
 	var rush_start_position := global_position if is_inside_tree() else position
 	_boss_rush_target_position = rush_start_position + direction
 	if is_instance_valid(target):
