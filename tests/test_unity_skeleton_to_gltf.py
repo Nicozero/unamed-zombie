@@ -140,18 +140,18 @@ AnimationClip:
   - curve:
       serializedVersion: 2
       m_Curve:
-      - time: 0
-        value: {x: 0, y: 0, z: 0}
-        inSlope: {x: 0, y: 0, z: 0}
-        outSlope: {x: 1, y: 0, z: 0}
-        tangentMode: 0
-        weightedMode: 0
-      - time: 1
-        value: {x: 1, y: 0, z: 0}
-        inSlope: {x: 1, y: 0, z: 0}
-        outSlope: {x: 0, y: 0, z: 0}
-        tangentMode: 0
-        weightedMode: 0
+        - time: 0
+          value: {x: 0, y: 0, z: 0}
+          inSlope: {x: 0, y: 0, z: 0}
+          outSlope: {x: 1, y: 0, z: 0}
+          tangentMode: 0
+          weightedMode: 0
+        - time: 1
+          value: {x: 1, y: 0, z: 0}
+          inSlope: {x: 1, y: 0, z: 0}
+          outSlope: {x: 0, y: 0, z: 0}
+          tangentMode: 0
+          weightedMode: 0
     path: Bip01/Bip01 Head
   m_ScaleCurves: []
   m_FloatCurves: []
