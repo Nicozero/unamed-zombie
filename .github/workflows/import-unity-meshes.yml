@@ -22,10 +22,12 @@ on:
       - tests/test_unity_animation_component_inventory.py
       - tools/unity_animation_to_gltf.py
       - tools/unity_animation_batch_to_gltf.py
+      - tools/unity_animation_component_batch.py
       - tools/unity_skeleton_to_gltf.py
       - tests/test_unity_skeleton_to_gltf.py
       - tests/test_unity_animation_to_gltf.py
       - tests/test_unity_animation_batch_to_gltf.py
+      - tests/test_unity_animation_component_batch.py
       - .github/workflows/import-unity-meshes.yml
   workflow_dispatch:
 
@@ -61,6 +63,9 @@ jobs:
 
       - name: Map Unity legacy Animation components to source clips
         run: python3 tools/unity_animation_component_inventory.py --source-root unity-source --clip-inventory assets/unity_import/animations/animation_inventory.json --output assets/unity_import/animations/animation_component_inventory.json
+
+      - name: Batch-convert every resolvable legacy Animation component
+        run: python3 tools/unity_animation_component_batch.py --source-root unity-source --inventory assets/unity_import/animations/animation_component_inventory.json --output-dir assets/unity_import/animations/batch_all --manifest assets/unity_import/animations/animation_component_batch_manifest.json
 
       - name: Convert supported static Unity meshes to GLB
         run: python3 tools/unity_mesh_to_gltf.py --source-root unity-source --output-dir assets/unity_import/meshes
