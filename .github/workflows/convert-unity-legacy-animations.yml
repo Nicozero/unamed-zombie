@@ -28,6 +28,17 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
 
+      - name: Preflight all selected Unity source files
+        env:
+          PYTHONPATH: tools
+        run: |
+          python3 tools/unity_animation_component_batch.py \
+            --source-root unity-source \
+            --inventory assets/unity_import/animations/animation_component_inventory.json \
+            --output-dir build/legacy-animation-batch \
+            --manifest build/legacy-animation-batch-manifest.json \
+            --preflight-only
+
       - name: Run full legacy Animation component batch
         id: convert
         env:
