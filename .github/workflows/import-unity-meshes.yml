@@ -49,6 +49,9 @@ jobs:
       - name: Audit Cowboy avatar skinned mesh pilot
         run: python3 tools/unity_skinned_mesh_pilot.py --source-root unity-source --mesh Assets/Mesh/Avatar_Cowboy_H_01.asset --renderer Assets/PrefabInstance/Cowboy_2.prefab --output assets/unity_import/meshes/cowboy_h01_skinned_pilot.json
 
+      - name: Export Cowboy two-joint skinned mesh pilot
+        run: python3 tools/unity_skinned_mesh_export.py --source-root unity-source --mesh Assets/Mesh/Avatar_Cowboy_H_01.asset --renderer Assets/PrefabInstance/Cowboy_2.prefab --output assets/unity_import/meshes/skinned/Cowboy_H01.glb --report assets/unity_import/meshes/cowboy_h01_skinned_pilot.json
+
       - name: Audit Cowboy full-body skinned mesh pilot
         run: python3 tools/unity_skinned_mesh_pilot.py --source-root unity-source --mesh Assets/Mesh/Avatar_Cowboy_H_Body_3.asset --renderer Assets/PrefabInstance/Cowboy_2.prefab --output assets/unity_import/meshes/cowboy_body_skinned_pilot.json
 
