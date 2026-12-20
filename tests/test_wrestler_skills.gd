@@ -90,8 +90,7 @@ func _run() -> void:
 		push_error("Wrestler must not abort a too-close Rush when a wall blocks the target.")
 		quit(1)
 		return
-	blocker.queue_free()
-	await physics_frame
+	blocker.free()
 	target.global_position = Vector3(7.0, 0.0, 0.0)
 	var health_before_jump := target.health
 	var expected_jump_duration := maxf(0.1, boss.global_position.distance_to(target.global_position) - 1.0) / 10.0
