@@ -16,6 +16,18 @@ func _run_checks() -> void:
         failures.append("Nurse archetype missing from EnemyCfg.xml.")
     if not EnemyCatalog.enemy_configs.has("Boomer_E"):
         failures.append("Boomer_E archetype missing from EnemyCfg.xml.")
+    var speed_variant_probe = load("res://scripts/zombie.gd").new()
+    speed_variant_probe.enemy_type = "Zombie"
+    speed_variant_probe.move_speed = 2.8
+    speed_variant_probe.set("_boss_config_extra", {"speedUpRatio": 1.7})
+    speed_variant_probe.call("_apply_random_run_speed_variant", 3)
+    if not is_equal_approx(speed_variant_probe.move_speed, 4.76):
+        failures.append("ZombieController speed-up run variant must apply its source 1.7x multiplier on two of five animation rolls.")
+    speed_variant_probe.move_speed = 2.8
+    speed_variant_probe.call("_apply_random_run_speed_variant", 2)
+    if not is_equal_approx(speed_variant_probe.move_speed, 2.8):
+        failures.append("ZombieController normal run animation must preserve its base movement speed.")
+    speed_variant_probe.free()
     var boss_config: Dictionary = EnemyCatalog.get_enemy_config("FatCook")
     var boss = load("res://scripts/zombie.gd").new()
     boss.setup("FatCook", boss_config, 55.0, 9.0, 10.0, true)
