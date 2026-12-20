@@ -1,6 +1,5 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=2 format=3]
 
-[ext_resource type="PackedScene" path="res://assets/unity_import/meshes/skinned/Swat_H02_NPC.glb" id="1_swat_h02"]
 [ext_resource type="Script" path="res://assets/unity_import/meshes/skinned/Swat_H02_NPC_Accessory.gd" id="2_swat_script"]
 
 ; Attach this scene under the NPC's Bip01 Head bone.
