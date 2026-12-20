@@ -4,6 +4,21 @@ extends RefCounted
 const DEFAULT_MANIFEST_PATH := "res://assets/unity_import/unity_asset_manifest.json"
 const IMPORT_ROOT := "res://assets/unity_import/"
 
+const MANUAL_CONVERSIONS := {
+    "8229e1c3c937f77409cb0a96078ef685": {
+        "source": "Assets/Material/Avatar_Swat_A_1.mat",
+        "destination": "materials/Swat_H01_NPC.tres",
+    },
+    "73241d970b3f73e4ca1afc7e01cac9a2": {
+        "source": "Assets/Material/Avatar_Swat_A_02.mat",
+        "destination": "materials/Swat_H02_NPC.tres",
+    },
+    "11f4d2fcf001119498ffa09acdd4dc70": {
+        "source": "Assets/Material/Box_02.mat",
+        "destination": "materials/Box_02.tres",
+    },
+}
+
 var _manifest: Dictionary = {}
 var _guid_to_source: Dictionary = {}
 var _source_to_resource: Dictionary = {}
@@ -29,6 +44,14 @@ func _init(manifest_path: String = DEFAULT_MANIFEST_PATH) -> void:
         if source_path.is_empty() or destination_path.is_empty():
             continue
         _source_to_resource[source_path] = IMPORT_ROOT + destination_path
+    for guid in MANUAL_CONVERSIONS:
+        var manual_entry: Dictionary = MANUAL_CONVERSIONS[guid]
+        var manual_source := str(manual_entry.get("source", ""))
+        var manual_destination := str(manual_entry.get("destination", ""))
+        if manual_source.is_empty() or manual_destination.is_empty():
+            continue
+        _guid_to_source[guid] = manual_source
+        _source_to_resource[manual_source] = IMPORT_ROOT + manual_destination
 
 func get_source_path(guid: String) -> String:
     return str(_guid_to_source.get(guid.to_lower(), ""))
