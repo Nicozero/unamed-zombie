@@ -115,6 +115,7 @@ var _fatcook_half_hp_completed := false
 var _boss_config_extra: Dictionary = {}
 var _freeze_timer := 0.0
 var _pre_freeze_speed := 0.0
+var _injured_timer := 0.0
 var _freeze_shell: MeshInstance3D
 var _freeze_break_particles: GPUParticles3D
 var _body_material: StandardMaterial3D
@@ -307,6 +308,7 @@ func _play_status_sound(clip_name: String) -> void:
 func apply_freeze(duration: float) -> void:
 	if duration <= 0.0 or is_dead:
 		return
+	_injured_timer = 0.0
 	var entering_frozen_state := _freeze_timer <= 0.0
 	if entering_frozen_state:
 		_pre_freeze_speed = move_speed
@@ -377,6 +379,13 @@ func _physics_process(delta: float) -> void:
 	# Source boss Dologic ticks skill cooldowns even while the boss is idle, frozen, or in its half-HP animation.
 	if is_boss:
 		_tick_boss_cooldowns(delta)
+	# Unity's Damage01 clip is one second; EnemyInjuredState exits at 90% playback.
+	if _injured_timer > 0.0:
+		_injured_timer = maxf(0.0, _injured_timer - delta)
+		velocity = Vector3.ZERO
+		if _injured_timer > 0.0:
+			move_and_slide()
+			return
 	_refresh_target_if_needed(delta)
 	# Unity's FROZEN_STATE runs its own timer even when no target remains.
 	if _update_freeze(delta):
@@ -1138,6 +1147,9 @@ func take_weapon_damage(amount: float, weapon_kind: String, freeze_duration: flo
 			apply_freeze(freeze_duration)
 		return
 	take_damage(amount, caused_by_player)
+	if not is_dead:
+		_injured_timer = 0.9
+		velocity = Vector3.ZERO
 
 func take_damage(amount: float, caused_by_player: bool = true) -> void:
 	if is_dead or amount <= 0.0:
