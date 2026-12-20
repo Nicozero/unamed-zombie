@@ -193,6 +193,7 @@ func _run_runtime_check() -> void:
         push_error("Source Hostage attack priority did not select the nearest living NPC before the player.")
         quit(1)
         return
+    hostage_priority_probe._ray_distance(hostage_priority_probe.global_position + Vector3.UP, Vector3.FORWARD, 1.0)
     hostage_priority_probe.queue_free()
 
     var enchanted_target = ZombieScript.new()
