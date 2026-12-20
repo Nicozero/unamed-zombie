@@ -427,6 +427,13 @@ func _update_fatcook_combo(delta: float, target_distance: float) -> bool:
 	if _fatcook_combo_stage > 0:
 		_face_target()
 		if _fatcook_combo_stage == 1:
+			# Skill01_01 focus animation; Unity transitions at 90 percent.
+			_fatcook_combo_elapsed += delta
+			velocity = Vector3.ZERO
+			if _fatcook_combo_elapsed >= 0.99:
+				_fatcook_combo_stage = 2
+				_fatcook_combo_elapsed = 0.0
+		elif _fatcook_combo_stage == 2:
 			_fatcook_combo_elapsed += delta
 			_fatcook_combo_total += delta
 			var previous := _fatcook_combo_elapsed - delta
@@ -440,22 +447,24 @@ func _update_fatcook_combo(delta: float, target_distance: float) -> bool:
 						_damage_target(attack_damage * float(_boss_config_extra.get("damageRatioCombo", 0.6)))
 			var combo_time := float(_boss_config_extra.get("comboAttackTime", 4.0))
 			if _fatcook_combo_total >= combo_time:
-				_fatcook_combo_stage = 2
+				_fatcook_combo_stage = 3
 				_fatcook_combo_elapsed = 0.0
 				velocity = Vector3.ZERO
 			else:
 				var toward := target.global_position - global_position
 				toward.y = 0.0
 				if toward.length_squared() > 0.01:
-					velocity.x = toward.normalized().x * move_speed
-					velocity.z = toward.normalized().z * move_speed
-		elif _fatcook_combo_stage == 2:
+					var direction := toward.normalized()
+					velocity.x = direction.x * move_speed
+					velocity.z = direction.z * move_speed
+		elif _fatcook_combo_stage == 3:
+			# Skill01_03 end animation; source exits at 90 percent.
 			_fatcook_combo_elapsed += delta
 			velocity = Vector3.ZERO
 			if _fatcook_combo_elapsed >= 2.13:
-				_fatcook_combo_stage = 3
+				_fatcook_combo_stage = 4
 				_fatcook_combo_elapsed = 0.0
-		elif _fatcook_combo_stage == 3:
+		elif _fatcook_combo_stage == 4:
 			_fatcook_combo_elapsed += delta
 			velocity = Vector3.ZERO
 			if _fatcook_combo_elapsed >= float(_boss_config_extra.get("comboRestTime", 3.0)):
