@@ -67,5 +67,27 @@ func _run() -> void:
 		return
 	haoke_boss.free()
 	shark_boss.free()
+
+	for boss_type in ["Haoke_A", "Shark"]:
+		var phase_boss := ZombieScript.new()
+		phase_boss.setup(boss_type, EnemyCatalog.get_enemy_config(boss_type), 100.0, 10.0, 1.0, true)
+		phase_boss.take_damage(phase_boss.max_health * 0.51)
+		if not bool(phase_boss.get("_boss_phase_triggered")):
+			push_error("%s must enter its source half-health phase after crossing 50 percent HP." % boss_type)
+			quit(1)
+			return
+		if not bool(phase_boss.call("_update_simple_boss_half_hp", 0.5)) or bool(phase_boss.get("_simple_half_hp_completed")):
+			push_error("%s half-health animation must remain active for its first 0.5 seconds." % boss_type)
+			quit(1)
+			return
+		if not bool(phase_boss.call("_update_simple_boss_half_hp", 0.5)) or not bool(phase_boss.get("_simple_half_hp_completed")):
+			push_error("%s half-health animation must complete at the source one-second clip duration." % boss_type)
+			quit(1)
+			return
+		if bool(phase_boss.call("_update_simple_boss_half_hp", 0.01)):
+			push_error("%s must resume normal skill selection after its half-health animation." % boss_type)
+			quit(1)
+			return
+		phase_boss.free()
 	print("Haoke projectile checks passed: ballistic collision and player/NPC blast damage.")
 	quit(0)
