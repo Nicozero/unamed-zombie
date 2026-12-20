@@ -439,3 +439,8 @@ A full pass through `WrestlerController.cs`, `WrestlerRushState.cs`, `HaokeRushT
 - Regression coverage checks configured timeout, trigger entry/re-entry, trigger activity during landing/recovery, and the concurrent Rush_05 timing.
 
 The full Godot 4.7.2 workflow passes on commit `8e4d079291b51b608c0f8289be382957b81cf699`, including the Wrestler skill test and gameplay-scene smoke test: https://github.com/Nicozero/unamed-zombie/actions/runs/50598750631.
+
+
+## Clown alternating special-attack reset parity (2026-12-20)
+
+The Unity `ClownController.DetermineNormalState` alternates into its projectile special after a melee attack, but clears `is_enter_special_attack` whenever the target is no longer inside `specailAttackRange`. The Godot reset previously lived only in the in-range movement branch, so a target that moved beyond the general view range could leave the special mode latched and receive a special projectile immediately on returning. The reset now runs before the general view-range branch, and `tests/test_clown_nurse_attacks.gd` exercises the beyond-view-range case through the physics update.
