@@ -1166,7 +1166,7 @@ func _on_player_died() -> void:
 func _on_shark_missile_requested(origin: Vector3, target: Node3D, damage: float, source_boss: Node3D) -> void:
 	var projectile = SharkProjectileScript.new()
 	add_child(projectile)
-	projectile.call("setup", origin, target, 20.0, 10.0, damage, source_boss)
+	projectile.call("setup", origin, target, 20.0, 5.0, damage, source_boss)
 
 func _on_haoke_projectile_requested(origin: Vector3, target_position: Vector3, damage: float, source_boss: Node3D) -> void:
 	var projectile = HaokeProjectileScript.new()
