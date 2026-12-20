@@ -105,7 +105,7 @@ def _decode_streams(text: str) -> dict[str, Any]:
 def _parse_skin(text: str, vertex_count: int, joint_count: int) -> dict[str, Any]:
     block = _section(text, "m_Skin")
     records = list(re.finditer(
-        r"(?ms)^[ \\t]*- weight\\[0\\]:[ \\t]*([^\\n]+)(.*?)(?=^[ \\t]*- weight\\[0\\]:|\\Z)",
+        r"(?ms)^[ \t]*- weight\[0\]:[ \t]*([^\n]+)(.*?)(?=^[ \t]*- weight\[0\]:|\Z)",
         block,
     ))
     if len(records) != vertex_count:
@@ -113,10 +113,10 @@ def _parse_skin(text: str, vertex_count: int, joint_count: int) -> dict[str, Any
     weights_out, joints_out = [], []
     for vertex, record in enumerate(records):
         weights = [float(record.group(1))] + [
-            float(x) for x in re.findall(r"weight\\[\\d\\]:\\s*([^\\s]+)", record.group(2))
+            float(x) for x in re.findall(r"weight\[\d\]:\s*([^\s]+)", record.group(2))
         ]
         joints = [
-            int(x) for x in re.findall(r"boneIndex\\[\\d\\]:\\s*(\\d+)", record.group(2))
+            int(x) for x in re.findall(r"boneIndex\[\d\]:\s*(\d+)", record.group(2))
         ]
         if len(weights) != 4 or len(joints) != 4:
             raise ValueError(f"vertex {vertex} does not have four weights and four joint indices")
