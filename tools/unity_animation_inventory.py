@@ -97,12 +97,32 @@ def parse_animation_clip(path: Path, source_root: Path) -> dict[str, Any]:
         for field in CURVE_FIELDS
     }
     event_block = _top_level_section(text, "m_Events")
-    event_times = [
-        float(value) for value in re.findall(
-            r"(?m)^[ \t]*-\s*time:\s*([-+0-9.eE]+)\s*$", event_block
+    events = []
+    event_records = re.split(r"(?m)^\\s+- time:\\s*", event_block)[1:]
+    for record in event_records:
+        time_match = re.match(r"([-+0-9.eE]+)", record)
+
+        def event_scalar(field: str) -> str | None:
+            match = re.search(rf"(?m)^\\s+{field}:\\s*(.*)$", record)
+            return match.group(1).strip() if match else None
+
+        object_reference = re.search(
+            r"(?m)^\\s+objectReferenceParameter:\\s*\\{fileID:\\s*(-?\\d+)",
+            record,
         )
-    ]
-    event_names = re.findall(r"(?m)^\s+functionName:\s*(.*)$", event_block)
+        float_parameter = event_scalar("floatParameter")
+        int_parameter = event_scalar("intParameter")
+        message_options = event_scalar("messageOptions")
+        events.append({
+            "time": float(time_match.group(1)) if time_match else None,
+            "function_name": event_scalar("functionName") or "",
+            "data": event_scalar("data") or "",
+            "object_reference_file_id": int(object_reference.group(1)) if object_reference else None,
+            "float_parameter": float(float_parameter) if float_parameter not in (None, "") else None,
+            "int_parameter": int(int_parameter) if int_parameter not in (None, "") else None,
+            "message_options": int(message_options) if message_options not in (None, "") else None,
+        })
+    event_times = [event["time"] for event in events if event["time"] is not None]
     settings = _parse_settings(text)
     all_times = [
         time
@@ -112,9 +132,9 @@ def parse_animation_clip(path: Path, source_root: Path) -> dict[str, Any]:
         if time is not None
     ]
     inferred_duration = max(all_times, default=0.0)
-    duration = settings["duration"]
-    if duration is None:
-        duration = inferred_duration
+    settings_duration = settings["duration"]
+    observed_duration = max([inferred_duration, *event_times], default=0.0)
+    duration = max(settings_duration or 0.0, observed_duration)
 
     relative = path.relative_to(source_root).as_posix()
     return {
@@ -128,17 +148,18 @@ def parse_animation_clip(path: Path, source_root: Path) -> dict[str, Any]:
         "sample_rate": float(sample_match.group(1)) if sample_match else None,
         **settings,
         "duration": duration,
+        "settings_duration": settings_duration,
         "inferred_last_key_time": inferred_duration,
+        "last_event_time": max(event_times, default=None),
+        "settings_duration_exceeded_by_data": (
+            settings_duration is not None and observed_duration > settings_duration + 1e-6
+        ),
         "curve_counts": {key: len(value) for key, value in curves_by_type.items()},
         "key_counts": {key: sum(curve["key_count"] for curve in value)
                        for key, value in curves_by_type.items()},
         "curves": curves_by_type,
-        "event_count": len(event_times),
-        "events": [
-            {"time": event_times[index] if index < len(event_times) else None,
-             "function_name": event_names[index] if index < len(event_names) else ""}
-            for index in range(max(len(event_times), len(event_names)))
-        ],
+        "event_count": len(events),
+        "events": events,
     }
 
 
