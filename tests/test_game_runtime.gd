@@ -176,15 +176,19 @@ func _run_runtime_check() -> void:
         return
     var wrestler_probe = ZombieScript.new()
     wrestler_probe.setup("Wrestler", EnemyCatalog.get_enemy_config("Wrestler"), 55.0, 9.0, 10.0, true)
+    var wrestler_target := Node3D.new()
+    root.add_child(wrestler_target)
     root.add_child(wrestler_probe)
-    wrestler_probe.target = game.player
-    wrestler_probe.global_position = game.player.global_position + Vector3(4.0, 0.0, 0.0)
+    wrestler_target.global_position = Vector3(504.0, 0.0, 500.0)
+    wrestler_probe.global_position = Vector3(500.0, 0.0, 500.0)
+    wrestler_probe.target = wrestler_target
     wrestler_probe.set("_wrestler_bellow_cooldown", 5.0)
     wrestler_probe.set("_wrestler_rush_cooldown", 5.0)
     if not wrestler_probe.call("_update_wrestler_special", 0.01) or not is_equal_approx(float(wrestler_probe.get("_wrestler_wind_cooldown")), 14.0):
         push_error("Wrestler Wind state did not load its source cooldown through the new skill state machine.")
         quit(1)
         return
+    wrestler_target.queue_free()
     var rescue_follower = RescueFollowerScript.new()
     rescue_follower.setup(200.0, 1.8)
     root.add_child(rescue_follower)
