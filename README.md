@@ -114,3 +114,15 @@ Unity `.asset`, `.prefab`, `.unity`, `.anim` and `.mat` files are not directly l
 
 ## Attribution and licensing
 The source repository includes an MIT license. The original enemy and wave configuration files were ported from that repository. See [LICENSE](LICENSE). Third-party Call of Mini Zombies 2 art, audio, names and other game assets may have separate rights and are not included in this prototype.
+
+## Special-enemy parity work
+
+The Godot port now includes source-driven behavior and regression coverage for:
+
+- **Wrestler:** Bellow/Wind timing, Rush charge, jump preparation and trajectory, landing recovery, half-health phase, and radius-based Rush trigger hits.
+- **Halloween:** WindSword's three-projectile spread and animation event, replication timing, summoned minion lifetime, minion WindSword, and boss-relative minion health scaling.
+- **Crow:** Rush speed, travel duration, hit radius, and re-enable delay.
+- **Clown:** separate melee and special ranges, ballistic special projectile, and blast radius.
+- **Nurse:** ballistic spit attack and the timed vomit-skill animation sequence.
+
+Godot headless regression tests cover these behaviors and run in the Godot 4.7.2 headless checks workflow. Animation and particle presentation that depends on original Unity assets remains subject to Godot-side visual reconstruction; gameplay timing and damage behavior are tested separately.
