@@ -621,7 +621,7 @@ func _update_wrestler_special(delta: float) -> bool:
 		var rush_max := float(_boss_config_extra.get("rushRange", 25.0))
 		var rush_ready := _wrestler_rush_cooldown <= 0.0 and distance >= rush_min and distance <= rush_max and _has_clear_target_line()
 		if rush_ready:
-			_wrestler_rush_stage = 0
+			_wrestler_rush_stage = 1
 			_wrestler_rush_elapsed = 0.0
 			_wrestler_rush_hit = false
 			_wrestler_rush_cooldown = float(_boss_config_extra.get("rushCDTime", 8.0))
