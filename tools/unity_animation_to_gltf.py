@@ -64,14 +64,19 @@ def _parse_curve_records(text: str, field: str, target_path: str) -> list[dict[s
         )
         if not curve_match:
             raise ValueError(f"{field} curve {path!r} has no m_Curve key list")
+        curve_keys_text = curve_match.group(1).strip()
+        if curve_keys_text in ("", "[]"):
+            continue
         key_matches = list(re.finditer(
             r"(?m)^        time:\s*([-+0-9.eE]+)\s*$",
-            curve_match.group(1),
+            curve_keys_text,
         ))
+        if not key_matches:
+            raise ValueError(f"{field} curve {path!r} has malformed non-empty key data")
         keys = []
         for key_index, match in enumerate(key_matches):
-            end = key_matches[key_index + 1].start() if key_index + 1 < len(key_matches) else len(curve_match.group(1))
-            key_text = curve_match.group(1)[match.start():end]
+            end = key_matches[key_index + 1].start() if key_index + 1 < len(key_matches) else len(curve_keys_text)
+            key_text = curve_keys_text[match.start():end]
             value_match = re.search(r"(?m)^        value:\s*\{([^}]+)\}", key_text)
             if not value_match:
                 raise ValueError(f"{field} curve {path!r} key {key_index} has no vector value")
