@@ -8,6 +8,7 @@ var max_health := 200.0
 var move_speed := 1.8
 var is_dead := false
 var _last_steering_direction := Vector3.ZERO
+var _follow_target: Node3D
 const STOP_DISTANCE_SQUARED := 2.0
 const OBSTACLE_PROBE_DISTANCE := 0.9
 const STEERING_ANGLES := [0.0, 0.523599, -0.523599, 1.047198, -1.047198, 1.570796, -1.570796, 2.094395, -2.094395, 3.141593]
@@ -29,11 +30,16 @@ func setup(starting_health: float, speed: float) -> void:
 	health = max_health
 	move_speed = maxf(0.0, speed)
 
-func follow_target(follow_target: Node3D, delta: float) -> void:
-	if is_dead or not is_instance_valid(follow_target) or delta <= 0.0:
-		velocity = Vector3.ZERO
+func follow_target(target_node: Node3D, _delta: float = 0.0) -> void:
+	_follow_target = target_node
+
+func _physics_process(delta: float) -> void:
+	if is_dead or not is_instance_valid(_follow_target) or delta <= 0.0:
+		velocity.x = 0.0
+		velocity.z = 0.0
+		move_and_slide()
 		return
-	var offset := follow_target.global_position - global_position
+	var offset := _follow_target.global_position - global_position
 	var horizontal_offset := Vector3(offset.x, 0.0, offset.z)
 	if horizontal_offset.length_squared() < STOP_DISTANCE_SQUARED:
 		velocity.x = 0.0
