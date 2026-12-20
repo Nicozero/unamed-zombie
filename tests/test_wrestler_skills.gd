@@ -123,6 +123,11 @@ func _run() -> void:
 		push_error("Wrestler Rush charge must use the configured rush speed ratio.")
 		quit(1)
 		return
+	var wrestler_rush_agent := boss.get_node("NavigationAgent") as NavigationAgent3D
+	if wrestler_rush_agent.target_position.distance_to(target.global_position) > 0.01:
+		push_error("Wrestler Rush charge must route toward its target through the NavigationAgent.")
+		quit(1)
+		return
 	var blocker := StaticBody3D.new()
 	var blocker_shape := CollisionShape3D.new()
 	var blocker_box := BoxShape3D.new()
