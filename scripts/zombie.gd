@@ -48,6 +48,12 @@ var _haoke_summon_cooldown := 0.0
 var _haoke_summon_active := false
 var _haoke_summon_elapsed := 0.0
 var _haoke_summon_event_fired := false
+var _haoke_tank_cooldown := 0.0
+var _haoke_tank_active := false
+var _haoke_tank_elapsed := 0.0
+var _haoke_tank_direction := Vector3.ZERO
+var _haoke_tank_target_position := Vector3.ZERO
+var _haoke_tank_hit := false
 var _boss_wind_timer := 0.0
 var _boss_config_extra: Dictionary = {}
 var _freeze_timer := 0.0
@@ -229,6 +235,9 @@ func _physics_process(delta: float) -> void:
 		if enemy_type in ["Haoke_A", "Haoke_B"] and _update_haoke_summon(delta):
 			velocity.x = 0.0
 			velocity.z = 0.0
+			move_and_slide()
+			return
+		if enemy_type in ["Haoke_A", "Haoke_B"] and _update_haoke_tank(delta):
 			move_and_slide()
 			return
 		if enemy_type in ["Wrestler", "Wrestler_E"] and _boss_wind_timer <= 0.0 and global_position.distance_to(target.global_position) <= float(_boss_config_extra.get("windRange", 12.0)):
@@ -585,6 +594,35 @@ func _update_haoke_summon(delta: float) -> bool:
 		haoke_projectile_requested.emit(origin, target_position, attack_damage * damage_ratio, self)
 	if _haoke_summon_elapsed >= 1.5:
 		_haoke_summon_active = false
+	return true
+
+func _update_haoke_tank(delta: float) -> bool:
+	if not _haoke_tank_active:
+		_haoke_tank_cooldown = maxf(0.0, _haoke_tank_cooldown - delta)
+		var distance := global_position.distance_to(target.global_position)
+		var tank_range := float(_boss_config_extra.get("tankRange", 10.0))
+		if _haoke_tank_cooldown <= 0.0 and distance < tank_range and distance > attack_range and _has_clear_target_line():
+			_haoke_tank_active = true
+			_haoke_tank_elapsed = 0.0
+			_haoke_tank_direction = (target.global_position - global_position).normalized()
+			_haoke_tank_target_position = target.global_position
+			_haoke_tank_hit = false
+			_haoke_tank_cooldown = float(_boss_config_extra.get("tankCDTime", 8.0))
+			velocity.y = 10.0
+	if not _haoke_tank_active:
+		return false
+	_haoke_tank_elapsed += delta
+	var tank_speed_ratio := float(_boss_config_extra.get("rushSpeedRatio", 5.0))
+	velocity.x = _haoke_tank_direction.x * move_speed * tank_speed_ratio
+	velocity.z = _haoke_tank_direction.z * move_speed * tank_speed_ratio
+	if not _haoke_tank_hit and global_position.distance_to(_haoke_tank_target_position) < 1.0:
+		_damage_target(attack_damage * float(_boss_config_extra.get("tankDmgRatio", 1.0)))
+		_haoke_tank_hit = true
+	if _haoke_tank_hit or _haoke_tank_elapsed >= 2.0:
+		_haoke_tank_active = false
+		velocity.x = 0.0
+		velocity.z = 0.0
+		attack_timer = attack_interval
 	return true
 
 func _start_boss_rush(direction: Vector3, speed_ratio: float = 3.2, duration: float = 1.25, cooldown: float = 8.0, damage_ratio: float = 1.8) -> void:
