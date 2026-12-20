@@ -14,6 +14,7 @@ func _initialize() -> void:
 	call_deferred("_run")
 
 func _run() -> void:
+	EnemyCatalog.load_all()
 	var boss = ZombieScript.new()
 	boss.setup("Halloween", {
 		"damage_ratio": 2.6,
