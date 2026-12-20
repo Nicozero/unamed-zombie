@@ -71,6 +71,13 @@ func _run() -> void:
 		push_error("Haoke tank charge must set the NavigationAgent destination to its captured source tank_target.")
 		quit(1)
 		return
+	tank_probe.set("_haoke_tank_elapsed", 1.9)
+	tank_probe.call("_update_haoke_tank", 0.2)
+	var expected_tank_recoil := -tank_probe.global_transform.basis.z * 5.0 + Vector3.UP * 7.0
+	if tank_probe.velocity.distance_to(expected_tank_recoil) > 0.01:
+		push_error("Haoke tank completion must apply the source backwards/upward velocity-change impulse.")
+		quit(1)
+		return
 	tank_probe.queue_free()
 	tank_target.queue_free()
 	var shark_boss := ZombieScript.new()
