@@ -148,3 +148,10 @@ Animation-only outputs:
 - Expanded regression coverage to assert all six run/carry/fear/idle clips loop and all five hit/death/resource-interaction clips clamp. This prevents untested wrap-mode regressions in clips beyond Carry01 and Forward01.
 - Commit: `845723959d2b09b62c5700247f9a22182f6e8520`.
 - **Verification:** original state logic was inspected; Godot test execution remains deferred.
+
+
+## NPCSwat Arrows02 material/playback regression (2026-12-20)
+
+- Extended the visual assembly test to validate the converted `Arrows_0` material retains the source opaque white Standard defaults and 0.5 roughness, and that the Arrows02 `01` clip loops as declared by its Unity `WrapMode.Loop` source.
+- Commit: `31d8b2c888a99eb1e0340a2a828569134596602d`.
+- **Verification:** source material and Animation component metadata inspected; runtime test remains pending.
