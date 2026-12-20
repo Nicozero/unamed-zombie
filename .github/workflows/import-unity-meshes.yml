@@ -1,0 +1,45 @@
+name: Convert Unity static meshes to GLB
+
+on:
+  push:
+    branches: [godot-4.7.2-port]
+    paths:
+      - tools/unity_mesh_to_gltf.py
+      - tests/test_unity_mesh_converter.py
+      - .github/workflows/import-unity-meshes.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  convert-static-meshes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout Godot destination
+        uses: actions/checkout@v4
+
+      - name: Checkout original Unity source
+        uses: actions/checkout@v4
+        with:
+          repository: ShadowOsmium/COM-Zombies-2-Overhauled
+          ref: main
+          path: unity-source
+
+      - name: Convert supported static Unity meshes to GLB
+        run: python3 tools/unity_mesh_to_gltf.py --source-root unity-source --output-dir assets/unity_import/meshes
+
+      - name: Commit converted GLB assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/unity_import/meshes
+          if git diff --cached --quiet; then
+            echo "No new static Unity mesh assets to import."
+            exit 0
+          fi
+          git commit -m "Convert Unity static meshes to GLB"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
