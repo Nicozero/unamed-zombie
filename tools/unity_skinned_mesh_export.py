@@ -26,6 +26,74 @@ def _basis_convert(matrix: list[list[float]]) -> list[list[float]]:
     ]
 
 
+
+def _matrix_to_trs(matrix: list[list[float]]) -> tuple[list[float], list[float], list[float]]:
+    """Decompose a non-sheared column-vector transform matrix into glTF TRS."""
+    translation = [matrix[row][3] for row in range(3)]
+    columns = [[matrix[row][column] for row in range(3)] for column in range(3)]
+    scales = [sum(value * value for value in column) ** 0.5 for column in columns]
+    if any(scale < 1e-10 for scale in scales):
+        raise ValueError("animation-compatible joint transform has a zero scale")
+    rotation_columns = [
+        [value / scales[index] for value in columns[index]]
+        for index in range(3)
+    ]
+    dot = lambda a, b: sum(a[index] * b[index] for index in range(3))
+    if any(abs(dot(rotation_columns[a], rotation_columns[b])) > 1e-4
+           for a, b in ((0, 1), (0, 2), (1, 2))):
+        raise ValueError("animation-compatible joint transform contains shear")
+    determinant = dot(
+        rotation_columns[0],
+        [
+            rotation_columns[1][1] * rotation_columns[2][2] - rotation_columns[1][2] * rotation_columns[2][1],
+            rotation_columns[1][2] * rotation_columns[2][0] - rotation_columns[1][0] * rotation_columns[2][2],
+            rotation_columns[1][0] * rotation_columns[2][1] - rotation_columns[1][1] * rotation_columns[2][0],
+        ],
+    )
+    if determinant < 0.0:
+        scales[0] = -scales[0]
+        rotation_columns[0] = [-value for value in rotation_columns[0]]
+    rotation = [
+        [rotation_columns[column][row] for column in range(3)]
+        for row in range(3)
+    ]
+    trace = rotation[0][0] + rotation[1][1] + rotation[2][2]
+    if trace > 0.0:
+        factor = (trace + 1.0) ** 0.5 * 2.0
+        quaternion = [
+            (rotation[2][1] - rotation[1][2]) / factor,
+            (rotation[0][2] - rotation[2][0]) / factor,
+            (rotation[1][0] - rotation[0][1]) / factor,
+            0.25 * factor,
+        ]
+    elif rotation[0][0] > rotation[1][1] and rotation[0][0] > rotation[2][2]:
+        factor = (1.0 + rotation[0][0] - rotation[1][1] - rotation[2][2]) ** 0.5 * 2.0
+        quaternion = [
+            0.25 * factor,
+            (rotation[0][1] + rotation[1][0]) / factor,
+            (rotation[0][2] + rotation[2][0]) / factor,
+            (rotation[2][1] - rotation[1][2]) / factor,
+        ]
+    elif rotation[1][1] > rotation[2][2]:
+        factor = (1.0 + rotation[1][1] - rotation[0][0] - rotation[2][2]) ** 0.5 * 2.0
+        quaternion = [
+            (rotation[0][1] + rotation[1][0]) / factor,
+            0.25 * factor,
+            (rotation[1][2] + rotation[2][1]) / factor,
+            (rotation[0][2] - rotation[2][0]) / factor,
+        ]
+    else:
+        factor = (1.0 + rotation[2][2] - rotation[0][0] - rotation[1][1]) ** 0.5 * 2.0
+        quaternion = [
+            (rotation[0][2] + rotation[2][0]) / factor,
+            (rotation[1][2] + rotation[2][1]) / factor,
+            0.25 * factor,
+            (rotation[1][0] - rotation[0][1]) / factor,
+        ]
+    length = sum(value * value for value in quaternion) ** 0.5
+    quaternion = [value / length for value in quaternion]
+    return translation, quaternion, scales
+
 def _transform_parent_map(prefab_text: str) -> dict[str, str | None]:
     parents: dict[str, str | None] = {}
     documents = re.split(r"(?=^--- !u!\d+ &)", prefab_text, flags=re.MULTILINE)
@@ -141,7 +209,7 @@ def _validate_glb(data: bytes, expected_vertices: int, expected_joints: int) -> 
     }
 
 
-def export_mesh(source_root: Path, mesh_relative: str, renderer_relative: str, glb_path: Path, report_path: Path, renderer_component_file_id: str | None = None) -> dict[str, Any]:
+def export_mesh(source_root: Path, mesh_relative: str, renderer_relative: str, glb_path: Path, report_path: Path, renderer_component_file_id: str | None = None, animation_compatible_root: bool = False) -> dict[str, Any]:
     report = build_pilot_report(source_root, mesh_relative, renderer_relative, renderer_component_file_id)
     if not report["bind_pose_matrix_audit"]["matches_inverse_joint_global_times_mesh_global"]:
         maximum_error = report["bind_pose_matrix_audit"]["max_abs_error"]
@@ -285,27 +353,48 @@ def export_mesh(source_root: Path, mesh_relative: str, renderer_relative: str, g
     root_joints = [item for item in hierarchy if item["parent_transform_file_id"] not in joint_set]
     if len(root_joints) != 1:
         raise ValueError("pilot requires exactly one root joint in the renderer bone hierarchy")
-    # glTF's skin root is represented relative to the mesh renderer space.
-    # The Unity skeleton root may be parented above, below, or beside the renderer;
-    # its renderer-relative matrix is derived from the two resolved global transforms.
+    identity = [[1.0 if row == column else 0.0 for column in range(4)] for row in range(4)]
+    root_parent_id = root_joints[0]["parent_transform_file_id"]
+    root_parent_global = (
+        globals_by_id[root_parent_id]
+        if animation_compatible_root and root_parent_id in globals_by_id
+        else renderer_global if not animation_compatible_root else identity
+    )
+    mesh_local = (
+        _matrix_multiply(_matrix_inverse(root_parent_global), renderer_global)
+        if animation_compatible_root else identity
+    )
 
     root_node = 0
     mesh_node = 1
     joint_node_by_id = {joint_id: 2 + index for index, joint_id in enumerate(joint_ids)}
-    nodes: list[dict[str, Any]] = [
-        {"name": f"{Path(mesh_relative).stem}_RendererRoot", "children": [mesh_node, joint_node_by_id[root_joints[0]["transform_file_id"]]]},
-        {"name": f"{Path(mesh_relative).stem}_Mesh", "mesh": 0, "skin": 0},
-    ]
+    root_node_record: dict[str, Any] = {
+        "name": f"{Path(mesh_relative).stem}_AnimationRoot" if animation_compatible_root
+                else f"{Path(mesh_relative).stem}_RendererRoot",
+        "children": [mesh_node, joint_node_by_id[root_joints[0]["transform_file_id"]]],
+    }
+    mesh_node_record: dict[str, Any] = {
+        "name": f"{Path(mesh_relative).stem}_Mesh", "mesh": 0, "skin": 0,
+    }
+    if animation_compatible_root:
+        mesh_node_record["matrix"] = _column_major(_basis_convert(mesh_local))
+    nodes: list[dict[str, Any]] = [root_node_record, mesh_node_record]
     for item in hierarchy:
         joint_id = item["transform_file_id"]
         parent_id = item["parent_transform_file_id"]
-        parent_global = joint_globals[parent_id] if parent_id in joint_set else renderer_global
+        parent_global = joint_globals[parent_id] if parent_id in joint_set else root_parent_global
         local = _matrix_multiply(_matrix_inverse(parent_global), joint_globals[joint_id])
         converted = _basis_convert(local)
-        node: dict[str, Any] = {
-            "name": item["name"] or f"Joint_{joint_id}",
-            "matrix": _column_major(converted),
-        }
+        node: dict[str, Any] = {"name": item["name"] or f"Joint_{joint_id}"}
+        if animation_compatible_root:
+            translation, rotation, scale = _matrix_to_trs(converted)
+            node.update({
+                "translation": translation,
+                "rotation": rotation,
+                "scale": scale,
+            })
+        else:
+            node["matrix"] = _column_major(converted)
         children = [child["transform_file_id"] for child in hierarchy
                     if child["parent_transform_file_id"] == joint_id]
         if children:
@@ -344,6 +433,9 @@ def export_mesh(source_root: Path, mesh_relative: str, renderer_relative: str, g
     glb_path.parent.mkdir(parents=True, exist_ok=True)
     glb_path.write_bytes(glb)
     report["validation"]["coordinate_conversion_applied"] = True
+    report["validation"]["animation_compatible_root_frame"] = animation_compatible_root
+    if animation_compatible_root:
+        report["validation"]["animation_root_parent_transform_id"] = root_parent_id
     report["validation"]["gltf_exported"] = True
     report["glb_validation"] = validation
     report_path.parent.mkdir(parents=True, exist_ok=True)
@@ -357,10 +449,11 @@ def main() -> int:
     parser.add_argument("--mesh", default="Assets/Mesh/Arrows.asset", help="Unity Mesh YAML path relative to source root")
     parser.add_argument("--renderer", default="Assets/Resources/prefabs/npc/Res_Home.prefab", help="Prefab or scene containing the matching SkinnedMeshRenderer")
     parser.add_argument("--renderer-component-id", help="Select an exact SkinnedMeshRenderer component when a prefab contains duplicate mesh references")
+    parser.add_argument("--animation-compatible-root", action="store_true", help="Use the actual parent of the skeleton root as the GLB coordinate frame and emit animated joints as TRS")
     parser.add_argument("--output", type=Path, required=True, help="Output GLB file")
     parser.add_argument("--report", type=Path, required=True, help="Output pilot audit JSON")
     args = parser.parse_args()
-    result = export_mesh(args.source_root, args.mesh, args.renderer, args.output, args.report, args.renderer_component_id)
+    result = export_mesh(args.source_root, args.mesh, args.renderer, args.output, args.report, args.renderer_component_id, args.animation_compatible_root)
     print(
         f"Exported skinned GLB: {result['vertex_count']} vertices, "
         f"{result['joint_count']} joints, {result['primitive_count']} primitives."
