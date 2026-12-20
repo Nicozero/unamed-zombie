@@ -124,3 +124,10 @@ Animation-only outputs:
 - The converter already preserves these as explicit unbound-curve records instead of silently binding them to the wrong node. Added regression checks that the report's unbound count matches its full curve list, opt-in is explicit, every unbound path belongs to the reviewed missing-helper set, and each record retains a supported transform property and positive source key count.
 - Commit: `a6e73571d84324640081b66e2d08c3914052a8cf`.
 - **Remaining parity gap:** the missing helper nodes' source rest transforms are not present in the NPCSwat prefab rig export. Their curves remain unbound pending identification of the correct source rig/prefab variant; they are not fabricated or discarded. The Godot regression has not been executed in this session.
+
+
+## NPCSwat prefab child audit (2026-12-20)
+
+- Compared the original Unity `Assets/PrefabInstance/NPCSwat.prefab` against the Godot combined visual. The source root has an additional enabled `Arrows02` child at local position `(0, 2, 0)`, with its own legacy Animation component (clip `01`) and enabled skinned `Arrows_02` renderer. The converted animated mesh exists as `Arrows_02_01_Animated.glb`; its source animation report validates 42 vertices, four joints, 12 channels, and no unbound curves. The renderer uses source material GUID `4dec44a5a3e41f84387180e1a48e2b12` (`Arrows_0.mat`) and texture GUID `c318b79f0f32eb645910bfda0b38686d` (`Arrows_0.png`).
+- The source `Box01` child has a disabled MeshRenderer, so its omission from the runtime visual is intentional. The enabled Arrows02 child is not yet assembled into `NPCSwat_H01_Combined.tscn`; this is a newly confirmed visual parity gap, not an assumed unused asset.
+- Next asset batch: convert the original Arrows_0 material faithfully, assemble the animated arrow child at its source transform, and add a regression for its mesh, four-joint skin, material, and clip playback.
