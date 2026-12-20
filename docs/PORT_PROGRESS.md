@@ -140,3 +140,11 @@ Animation-only outputs:
 - Expanded the visual assembly regression from five to six meshes and added checks for the Arrows02 four-joint skeleton, material texture, and autoplay clip.
 - Commits: `95cc7e0ba23ac6773ec7a1fb1375bc4d75125589` (material), `3980502e021aa618d6c543304812e554eaa83ab2` (assembly), `e33bdba497ff068be462e37aeca169035c1646ed` (regression).
 - **Verification:** source prefab, source material and texture GUIDs, and converted animation report were inspected. Godot import/runtime tests remain unexecuted; in particular, imported GLB root transform placement and arrow animation playback still need runtime confirmation.
+
+
+## NPCSwat animation state-wrap regression (2026-12-20)
+
+- Compared the original Unity `NPCRunState`, `NPCFearState`, `NPCIdleState`, `NPCInjuredState`, `NPCDeadState`, `NPCTakeResState`, and `NPCPutDownResState` against the Godot clip setup.
+- Expanded regression coverage to assert all six run/carry/fear/idle clips loop and all five hit/death/resource-interaction clips clamp. This prevents untested wrap-mode regressions in clips beyond Carry01 and Forward01.
+- Commit: `845723959d2b09b62c5700247f9a22182f6e8520`.
+- **Verification:** original state logic was inspected; Godot test execution remains deferred.
