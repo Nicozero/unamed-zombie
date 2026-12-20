@@ -147,7 +147,7 @@ func _run() -> void:
 	var death_stages: Array[String] = []
 	death_probe.boss_death_half.connect(func() -> void: death_stages.append("half"))
 	death_probe.boss_death_finished.connect(func(_enemy_type: String) -> void: death_stages.append("finished"))
-	death_probe.take_damage(1000.0)
+	death_probe.take_damage(death_probe.health + 1.0)
 	if not death_probe.is_dead or not death_stages.is_empty():
 		push_error("Boss death sequence must begin on lethal damage and defer its 30%/100% callbacks.")
 		quit(1)
