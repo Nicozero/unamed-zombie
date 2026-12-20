@@ -620,7 +620,6 @@ func _update_wrestler_special(delta: float) -> bool:
 			_wrestler_rush_stage = 1
 			_wrestler_rush_elapsed = 0.0
 			_wrestler_rush_hit = false
-			_wrestler_rush_cooldown = float(_boss_config_extra.get("rushCDTime", 8.0))
 			return true
 		if not rush_ready and _wrestler_wind_cooldown <= 0.0 and distance <= float(_boss_config_extra.get("windRange", 12.0)) and _has_clear_target_line():
 			_wrestler_skill = "wind"
@@ -671,6 +670,7 @@ func _update_wrestler_rush(delta: float) -> bool:
 			_wrestler_rush_stage = 2
 			_wrestler_rush_elapsed = 0.0
 			_wrestler_rush_hit = false
+			_wrestler_rush_cooldown = float(_boss_config_extra.get("rushCDTime", 8.0))
 		return true
 	if _wrestler_rush_stage == 2:
 		var offset := target.global_position - global_position
