@@ -35,6 +35,7 @@ func _run() -> void:
 	EnemyCatalog.load_all()
 	var enemy = ZombieScript.new()
 	enemy.setup("Zombie", EnemyCatalog.get_enemy_config("Zombie"), 100.0, 10.0, 1.0, false)
+	var health_before_hit: float = enemy.health
 	enemy.add_to_group("zombies")
 	root.add_child(enemy)
 	enemy.global_position = Vector3.ZERO
@@ -46,9 +47,9 @@ func _run() -> void:
 	projectile.setup(Vector3(-3.0, 0.8, 0.0), Vector3.RIGHT, 35.0, 5.0, expected_damage, null, attacker)
 	for frame in range(30):
 		await physics_frame
-		if enemy.health < 10.0:
+		if enemy.health < health_before_hit:
 			break
-	if not is_equal_approx(enemy.health, 100.0 - expected_damage):
+	if not is_equal_approx(enemy.health, health_before_hit - expected_damage):
 		push_error("Baseball projectile did not apply its source per-shot damage on enemy collision.")
 		quit(1)
 		return
