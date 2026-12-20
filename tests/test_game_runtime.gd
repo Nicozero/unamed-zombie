@@ -683,7 +683,8 @@ func _run_runtime_check() -> void:
         push_error("Resource worker pickup or delivery marker did not preserve source scene transforms.")
         quit(1)
         return
-    var first_resource_entry: Dictionary = game.resource_mission.selected_wave.get("spawn_info_list", [])[0]
+    var selected_resource_wave: Dictionary = game.resource_mission.get("selected_wave")
+    var first_resource_entry: Dictionary = selected_resource_wave.get("spawn_info_list", [])[0]
     if game.supply_cache != null or not game.spawn_plan.is_empty() or not game.resource_spawn_active or str(first_resource_entry.get("type", "")) != "Zombie_Commis":
         push_error("Resource side quest did not start the continuous source NPC mission wave loop.")
         quit(1)
