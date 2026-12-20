@@ -28,6 +28,10 @@ var _target_refresh_timer := 0.0
 var _navigation_agent: NavigationAgent3D
 var _navigation_target: Node3D
 var _navigation_refresh_timer := 0.0
+var _boss_summon_cooldown := 0.0
+var _boss_summon_animation_active := false
+var _boss_summon_animation_elapsed := 0.0
+var _boss_summon_event_fired := false
 var _configured := false
 var _boss_phase_triggered := false
 var _boss_skill_timer := 0.0
@@ -249,6 +253,44 @@ func _get_navigation_direction(delta: float) -> Vector3:
 	if direction.length_squared() < 0.02:
 		return Vector3.ZERO
 	return direction.normalized()
+
+func _update_boss_animation_events(delta: float, target_distance: float) -> bool:
+	if enemy_type in ["Halloween", "Halloween_E"]:
+		if not _boss_summon_animation_active:
+			_boss_summon_cooldown = maxf(0.0, _boss_summon_cooldown - delta)
+			if _boss_summon_cooldown <= 0.0:
+				_boss_summon_animation_active = true
+				_boss_summon_animation_elapsed = 0.0
+				_boss_summon_event_fired = false
+		if not _boss_summon_animation_active:
+			return false
+		_boss_summon_animation_elapsed += delta
+		if not _boss_summon_event_fired and _boss_summon_animation_elapsed >= 0.5:
+			_boss_summon_event_fired = true
+			trigger_boss_summon()
+		if _boss_summon_animation_elapsed >= 1.0:
+			_boss_summon_animation_active = false
+			_boss_summon_cooldown = maxf(0.0, float(_boss_config_extra.get("replicationCDTime", 8.0)))
+		return true
+	if enemy_type in ["FatCook", "FatCook_E"]:
+		_boss_summon_cooldown = maxf(0.0, _boss_summon_cooldown - delta)
+		if not _boss_phase_triggered:
+			return false
+		if not _boss_summon_animation_active and _boss_summon_cooldown <= 0.0 and target_distance > 5.0 and target_distance <= 7.0:
+			_boss_summon_animation_active = true
+			_boss_summon_animation_elapsed = 0.0
+			_boss_summon_event_fired = false
+		if not _boss_summon_animation_active:
+			return false
+		_boss_summon_animation_elapsed += delta
+		if not _boss_summon_event_fired and _boss_summon_animation_elapsed >= 0.7666667:
+			_boss_summon_event_fired = true
+			trigger_boss_summon()
+		if _boss_summon_animation_elapsed >= 1.0:
+			_boss_summon_animation_active = false
+			_boss_summon_cooldown = 1.0
+		return true
+	return false
 
 func _select_target() -> void:
 	var preferred_group := "npcs" if attack_priority == "Hostage" else "player"
