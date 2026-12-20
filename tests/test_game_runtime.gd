@@ -4,6 +4,7 @@ const MainScene = preload("res://scenes/main.tscn")
 const ZombieScript = preload("res://scripts/zombie.gd")
 const EnemyCatalog = preload("res://scripts/enemy_catalog.gd")
 const SaveManagerScript = preload("res://scripts/save_manager.gd")
+const RescueFollowerScript = preload("res://scripts/rescue_follower.gd")
 
 func _initialize() -> void:
     call_deferred("_run_runtime_check")
@@ -176,6 +177,24 @@ func _run_runtime_check() -> void:
         push_error("Wrestler wind attack did not load its source cooldown.")
         quit(1)
         return
+    var rescue_follower = RescueFollowerScript.new()
+    rescue_follower.setup(200.0, 1.8)
+    root.add_child(rescue_follower)
+    rescue_follower.add_to_group("npcs")
+    rescue_follower.global_position = Vector3(101.5, 0.0, 100.0)
+    var follower_health_before: float = rescue_follower.health
+    var hostage_priority_probe = ZombieScript.new()
+    hostage_priority_probe.setup("Zombie", EnemyCatalog.get_enemy_config("Zombie"), 55.0, 9.0, 10.0, false)
+    root.add_child(hostage_priority_probe)
+    hostage_priority_probe.global_position = Vector3(100.0, 0.0, 100.0)
+    hostage_priority_probe.target = game.player
+    hostage_priority_probe._select_target()
+    if hostage_priority_probe.target != rescue_follower:
+        push_error("Source Hostage attack priority did not select the nearest living NPC before the player.")
+        quit(1)
+        return
+    hostage_priority_probe.queue_free()
+
     var enchanted_target = ZombieScript.new()
     enchanted_target.setup("Zombie", EnemyCatalog.get_enemy_config("Zombie"), 55.0, 9.0, 10.0, false)
     enchanted_target.is_charmed = true
@@ -192,7 +211,12 @@ func _run_runtime_check() -> void:
         push_error("Normal Boomer must damage enchanted enemies in the source Enemy_Enchant_Set.")
         quit(1)
         return
+    if not (rescue_follower.health < follower_health_before):
+        push_error("Normal Boomer must damage the source NPC_Set through FollowerController.OnHit.")
+        quit(1)
+        return
     enchanted_target.queue_free()
+    rescue_follower.queue_free()
 
     boss_probe.free()
     halloween_probe.free()
