@@ -161,6 +161,14 @@ func _run_checks() -> void:
         failures.append("Endless wave selection must use the next configured level tier.")
     if not is_equal_approx(EnemyCatalog.endless_wave_interval, 6.0) or not is_equal_approx(EnemyCatalog.endless_line_interval, 1.0):
         failures.append("Endless wave/line intervals differ from source config.")
+    var shark_config: Dictionary = EnemyCatalog.get_enemy_config("Shark")
+    var shark_extra: Dictionary = shark_config.get("extra", {})
+    var shark_elite_config: Dictionary = EnemyCatalog.get_enemy_config("Shark_E")
+    var shark_elite_extra: Dictionary = shark_elite_config.get("extra", {})
+    if not is_equal_approx(float(shark_extra.get("missileRange", 0.0)), 20.0) or not is_equal_approx(float(shark_extra.get("diveCDTime", 0.0)), 25.0) or not is_equal_approx(float(shark_extra.get("diveTime", 0.0)), 3.0):
+        failures.append("Shark missile/dive tuning differs from source EnemyCfg.")
+    if not is_equal_approx(float(shark_elite_extra.get("missileCDTime", 0.0)), 8.0) or not is_equal_approx(float(shark_elite_extra.get("diveDmgRatio", 0.0)), 2.0):
+        failures.append("Shark_E missile/dive tuning differs from source EnemyCfg.")
     var haoke_config: Dictionary = EnemyCatalog.get_enemy_config("Haoke_A")
     var haoke_extra: Dictionary = haoke_config.get("extra", {})
     if not is_equal_approx(float(haoke_extra.get("summonRange", 0.0)), 12.0) or not is_equal_approx(float(haoke_extra.get("summonCDTime", 0.0)), 10.0):
