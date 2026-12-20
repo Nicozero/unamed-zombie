@@ -1120,7 +1120,9 @@ func _damage_target(amount: float) -> void:
 	if not is_instance_valid(target) or not target.has_method("take_damage"):
 		return
 	if target is ZombieEnemy:
-		target.take_damage(amount, false)
+		# A charmed enemy is the actual attacker; preserve its identity for the
+		# victim's Unity-style hatred table and injured-state transition.
+		target.take_damage(amount, false, self)
 	else:
 		target.take_damage(amount)
 
