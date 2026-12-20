@@ -339,3 +339,14 @@ A direct comparison with `SharkDiveState`, `SharkRushState`, `HaokeRushState`, `
 Godot 4.7.2 CI passes on commit `fd8923a8ab89b45295a1a8b22e9193119ad3bac0`, including the full 28-step validation workflow: https://github.com/Nicozero/unamed-zombie/actions/runs/50589299545.
 
 The original Unity models, textures, animation clips, VFX and audio are still not imported. The destination currently remains a systems/gameplay prototype with procedural placeholder meshes; visual asset conversion is a separate outstanding stage.
+
+
+## Normal Zombie melee target parity (2026-12-20)
+
+The Unity `ZombieController.CheckHit` animation event checks the attack collider against every relevant target collider, rather than applying damage only to the currently selected target. The Godot implementation now resolves the melee impact against all nearby visible targets in the corresponding source groups:
+
+- Normal zombies can hit overlapping players, NPCs, and GuardianForce entities.
+- Charmed zombies route melee damage to uncharmed enemies in `Enemy_Set`, excluding other charmed enemies.
+- The overlap approximation uses the Godot head-height impact point and line-of-sight ray checks; exact Unity bone-collider bounds and animation-event playback still depend on the not-yet-imported character rigs and clips.
+
+Regression coverage checks multi-target normal melee and charmed-versus-uncharmed enemy routing. The full Godot 4.7.2 CI workflow passes on commit `9d8f24c6e0b4995910b6dc7c7bd8ba3939414549`: https://github.com/Nicozero/unamed-zombie/actions/runs/50589621310.
