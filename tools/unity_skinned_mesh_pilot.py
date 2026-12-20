@@ -104,14 +104,20 @@ def _decode_streams(text: str) -> dict[str, Any]:
 
 def _parse_skin(text: str, vertex_count: int, joint_count: int) -> dict[str, Any]:
     block = _section(text, "m_Skin")
-    records = re.split(r"(?m)^\s*- weight\[0\]:", block)
-    records = records[1:]
+    records = list(re.finditer(
+        r"(?ms)^[ \\t]*- weight\\[0\\]:[ \\t]*([^\\n]+)(.*?)(?=^[ \\t]*- weight\\[0\\]:|\\Z)",
+        block,
+    ))
     if len(records) != vertex_count:
         raise ValueError(f"skin record count {len(records)} != vertex count {vertex_count}")
     weights_out, joints_out = [], []
     for vertex, record in enumerate(records):
-        weights = [float(x) for x in re.findall(r"weight\[\d\]:\s*([^\s]+)", record)]
-        joints = [int(x) for x in re.findall(r"boneIndex\[\d\]:\s*(\d+)", record)]
+        weights = [float(record.group(1))] + [
+            float(x) for x in re.findall(r"weight\\[\\d\\]:\\s*([^\\s]+)", record.group(2))
+        ]
+        joints = [
+            int(x) for x in re.findall(r"boneIndex\\[\\d\\]:\\s*(\\d+)", record.group(2))
+        ]
         if len(weights) != 4 or len(joints) != 4:
             raise ValueError(f"vertex {vertex} does not have four weights and four joint indices")
         if any(not math.isfinite(w) or w < 0 for w in weights):
