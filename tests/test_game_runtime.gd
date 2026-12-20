@@ -425,6 +425,36 @@ func _run_runtime_check() -> void:
         quit(1)
         return
 
+    var campaign_boss = game._get_active_boss()
+    if not is_instance_valid(campaign_boss):
+        game._spawn_zombie("Halloween", "grave", true)
+        campaign_boss = game._get_active_boss()
+    if not is_instance_valid(campaign_boss):
+        push_error("Campaign level 20 did not create its Halloween boss for the death-state test.")
+        quit(1)
+        return
+    campaign_boss.take_damage(float(campaign_boss.health) + 1.0)
+    if game.campaign.completed_levels.has(20):
+        push_error("Campaign boss mission must not complete immediately on lethal damage.")
+        quit(1)
+        return
+    campaign_boss._physics_process(0.29)
+    campaign_boss._physics_process(0.02)
+    if game.campaign.completed_levels.has(20):
+        push_error("Campaign boss mission must wait for the full source Death01 animation.")
+        quit(1)
+        return
+    campaign_boss._physics_process(0.68)
+    if game.campaign.completed_levels.has(20):
+        push_error("Campaign boss mission completed before the source Death01 end callback.")
+        quit(1)
+        return
+    campaign_boss._physics_process(0.02)
+    if not game.campaign.completed_levels.has(20):
+        push_error("Campaign boss mission did not complete on the source Death01 end callback.")
+        quit(1)
+        return
+
     game.wave = 24
     game._start_next_wave()
     if game.wave != 25 or not game.campaign.is_boss_mission() or not game.active_map_scene.ends_with("/Lab_Boss_02.unity") or game.map_root.get_node_or_null("LabBossNest_10") == null or game.map_root.get_node_or_null("LabBossSpawnAnchor") == null:
