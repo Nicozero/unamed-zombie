@@ -65,12 +65,74 @@ var weapon_inventory: Dictionary = {}
 var camera: Camera3D
 var pivot: Node3D
 var weapon_root: Node3D
+var _weapon_audio_players: Array[AudioStreamPlayer3D] = []
+var _weapon_audio_index := 0
+var _weapon_audio_cache: Dictionary = {}
 
 func _ready() -> void:
 	health = max_health
 	ammo = magazine_size
 	_build_character()
+	_build_weapon_audio_pool()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+func _build_weapon_audio_pool() -> void:
+	for index in range(4):
+		var audio_player := AudioStreamPlayer3D.new()
+		audio_player.name = "WeaponAudio%d" % index
+		audio_player.max_distance = 55.0
+		audio_player.unit_size = 4.0
+		add_child(audio_player)
+		_weapon_audio_players.append(audio_player)
+
+func _get_weapon_fire_sound() -> String:
+	var kind := weapon_type.to_lower()
+	if kind == "shotgun":
+		return "ShotShotGun01_a.wav"
+	if kind == "pistol":
+		return "ShotPistol01_a.wav"
+	if kind == "gatlin" or kind == "gatling":
+		return "ShotGatlin02.wav"
+	if kind in ["rpg", "rocketlauncher", "m32", "pgm"]:
+		return "ShotRPG01_a.wav"
+	if kind == "ioncannon":
+		return "ShotIonGun01_a.wav"
+	if kind == "icegun":
+		return "ShotCryoGun01_a.wav"
+	if kind == "laser":
+		return "ShotLaserGun01.wav"
+	if kind == "grenade":
+		return "ShotGrenade01_a.wav"
+	return "ShotRifle01_a.wav"
+
+func _get_weapon_reload_sound() -> String:
+	var kind := weapon_type.to_lower()
+	if kind == "shotgun":
+		return "ReloadShotGun01.wav"
+	if kind in ["rpg", "rocketlauncher", "m32", "pgm"]:
+		return "ReloadRPG01.wav"
+	if kind == "grenade":
+		return "ReloadGrenade01.wav"
+	if kind == "laser":
+		return "ReloadLaserGun01.wav"
+	return "ReloadRifle01.wav"
+
+func _play_weapon_sound(file_name: String) -> void:
+	if _weapon_audio_players.is_empty():
+		return
+	var stream: AudioStream = _weapon_audio_cache.get(file_name)
+	if stream == null:
+		var path := "res://assets/unity_import/Assets/AudioClip/%s" % file_name
+		if not ResourceLoader.exists(path):
+			return
+		stream = load(path) as AudioStream
+		if stream == null:
+			return
+		_weapon_audio_cache[file_name] = stream
+	var audio_player := _weapon_audio_players[_weapon_audio_index]
+	_weapon_audio_index = (_weapon_audio_index + 1) % _weapon_audio_players.size()
+	audio_player.stream = stream
+	audio_player.play()
 
 func setup_weapon(config: Dictionary) -> void:
 	var next_weapon_id := str(config.get("name", "MP5"))
@@ -427,6 +489,7 @@ func fire() -> void:
 		return
 	ammo -= 1
 	fire_cooldown = fire_interval
+	_play_weapon_sound(_get_weapon_fire_sound())
 	if weapon_type.to_lower() == "rocketlauncher" or current_weapon_id.to_lower() == "rpg":
 		rpg_shoot_lock_remaining = 1.0
 	var hit_any := false
@@ -614,6 +677,7 @@ func reload() -> void:
 	if not can_start_reload() or _transfer_reload_ammo() <= 0:
 		return
 	is_reloading = true
+	_play_weapon_sound(_get_weapon_reload_sound())
 	await get_tree().create_timer(get_reload_animation_duration() * 0.85).timeout
 	if not is_inside_tree():
 		return
