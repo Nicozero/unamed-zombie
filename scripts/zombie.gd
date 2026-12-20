@@ -122,6 +122,7 @@ var _freeze_shell: MeshInstance3D
 var _freeze_break_particles: GPUParticles3D
 var _body_material: StandardMaterial3D
 var _enemy_voice_player: AudioStreamPlayer3D
+var _enemy_hit_audio_player: AudioStreamPlayer3D
 var _status_audio_player: AudioStreamPlayer3D
 var _status_audio_cache: Dictionary = {}
 var _enemy_voice_cooldown := 0.0
@@ -190,6 +191,11 @@ func _ready() -> void:
 	_enemy_voice_player.max_distance = 55.0
 	_enemy_voice_player.unit_size = 4.0
 	add_child(_enemy_voice_player)
+	_enemy_hit_audio_player = AudioStreamPlayer3D.new()
+	_enemy_hit_audio_player.name = "EnemyHitAudio"
+	_enemy_hit_audio_player.max_distance = 40.0
+	_enemy_hit_audio_player.unit_size = 3.5
+	add_child(_enemy_hit_audio_player)
 	_status_audio_player = AudioStreamPlayer3D.new()
 	_status_audio_player.name = "EnemyStatusAudio"
 	_status_audio_player.max_distance = 45.0
@@ -1177,11 +1183,30 @@ func _play_enemy_voice(event_name: String) -> void:
 	_enemy_voice_player.play()
 	_enemy_voice_cooldown = 1.4 if event_name == "attack" else 2.2
 
+func _play_enemy_hit_sound(weapon_kind: String) -> void:
+	if not is_instance_valid(_enemy_hit_audio_player):
+		return
+	var kind := weapon_kind.to_lower()
+	var clips: Array[String] = []
+	if kind in ["rifle", "assault_rifle", "pistol", "shotgun", "gatlin", "gatling", "machinegun"]:
+		clips = ["BulletHitBody01_a.wav", "BulletHitBody01_b.wav", "BulletHitBody01_c.wav", "BulletHitBody01_d.wav"]
+	elif kind == "baseball":
+		clips = ["BluntHitBody01_a.wav", "BluntHitBody01_b.wav"]
+	if clips.is_empty():
+		return
+	var clip_name := clips[randi_range(0, clips.size() - 1)]
+	var stream := load("res://assets/unity_import/Assets/AudioClip/%s" % clip_name) as AudioStream
+	if stream == null:
+		return
+	_enemy_hit_audio_player.stream = stream
+	_enemy_hit_audio_player.play()
+
 func take_weapon_damage(amount: float, weapon_kind: String, freeze_duration: float = 0.0, caused_by_player: bool = true, attacker: Node3D = null) -> void:
 	if is_dead or amount <= 0.0:
 		return
 	if (enemy_type in ["Haoke_A", "Haoke_B"] and _haoke_tank_active) or (enemy_type in ["Shark", "Shark_E"] and _shark_dive_active):
 		return
+	_play_enemy_hit_sound(weapon_kind)
 	if weapon_kind.to_lower() == "icegun":
 		var already_frozen := _freeze_timer > 0.0
 		take_damage(amount, caused_by_player, attacker, already_frozen)
