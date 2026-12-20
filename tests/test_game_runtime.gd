@@ -608,6 +608,12 @@ func _run_runtime_check() -> void:
         push_error("Church resource mission did not bake a usable navigation mesh from the imported collision blockout.")
         quit(1)
         return
+    await physics_frame
+    var church_worker_path: PackedVector3Array = NavigationServer3D.map_get_path(resource_navigation.get_navigation_map(), game.resource_worker.global_position, game.resource_pickup_marker.global_position, true)
+    if church_worker_path.size() < 2:
+        push_error("Church resource worker could not obtain a path through the runtime-baked map navigation mesh.")
+        quit(1)
+        return
     if game.resource_pickup_marker.global_position.distance_to(Vector3(-26.68949, 0.15625, -6.6668034)) > 0.01 or game.resource_home_marker.global_position.distance_to(Vector3(29.786257, 0.10644531, 14.589769)) > 0.01:
         push_error("Resource worker pickup or delivery marker did not preserve source scene transforms.")
         quit(1)
