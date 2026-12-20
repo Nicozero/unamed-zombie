@@ -205,3 +205,12 @@ Animation-only outputs:
 - Added `.github/workflows/convert-unity-legacy-animations.yml`, a separate manual-only workflow. It checks out this Godot port and the original Unity source, runs the existing batch exporter across the checked-in 369-component selection, and uploads the component GLBs, skeletons, reports, and summary manifest as a reviewable artifact. Commit: `389b32fc3920cb239d5023d44fd5d0a8563b63d4`.
 - The workflow does not modify the repository with generated outputs and does not launch the full Godot validation workflow. The batch has **not** been executed: this GitHub connection cannot dispatch workflows. It must be started from the repository's Actions page. Review its artifact and failure manifest before importing or committing the generated assets.
 - **Verification:** workflow and script source were inspected; no Python tests, batch export, Godot import, or runtime checks were executed in this session.
+
+
+## Bulk animation source preflight (2026-12-21)
+
+- Added a preflight mode to the legacy Animation batch exporter. Before converting, it checks every selected component's source prefab/scene and each unique referenced animation clip exists under the checked-out Unity source root. It rejects paths that escape that root and reports the selected component, prefab, and unique clip counts.
+- Added regression coverage for duplicate clip-path deduplication, unselected components, missing source files, and path traversal rejection.
+- Wired preflight as a separate first step in the manual bulk-conversion workflow, so missing or unsafe source paths fail before the expensive export begins.
+- Commits: `59b8ad8f08059ef1c3c72f14431601f3c2c29813` (preflight), `65c5121d1096bc9fa596ec6a11927a7b8892cc87` (tests), `d5161601825967a7574b078ee97d98f834095b72` (workflow).
+- **Verification:** source and test code inspected; tests and preflight have not been executed. Bulk conversion and Godot import remain pending.
