@@ -1219,10 +1219,7 @@ func _spawn_minion(type_name: String, origin: Vector3, index: int, source_hallow
 	minion.name = "%s_Summoned_%d" % [type_name, index]
 	var config := EnemyCatalog.get_enemy_config(type_name)
 	minion.setup(type_name, config, STANDARD_ENEMY_HP, STANDARD_ENEMY_DPS, _get_standard_enemy_reward(), false)
-	if type_name in ["HalloweenSub", "HalloweenSub_E"] and is_instance_valid(source_halloween_boss):
-		var replication_ratio := float(config.get("extra", {}).get("replicationHpRatio", 0.1))
-		minion.max_health = maxf(1.0, source_halloween_boss.max_health * replication_ratio)
-		minion.health = minion.max_health
+	_apply_halloween_minion_scaling(minion, config, source_halloween_boss)
 	minion.target = player
 	minion.add_to_group("zombies")
 	minion.died.connect(_on_zombie_died)
@@ -1232,6 +1229,15 @@ func _spawn_minion(type_name: String, origin: Vector3, index: int, source_hallow
 	var angle := TAU * float(index) / 8.0
 	minion.global_position = origin + Vector3(cos(angle) * 2.0, 0.0, sin(angle) * 2.0)
 	alive_zombies += 1
+
+func _apply_halloween_minion_scaling(minion: ZombieEnemy, config: Dictionary, source_halloween_boss: ZombieEnemy) -> void:
+	if not is_instance_valid(source_halloween_boss):
+		return
+	if minion.enemy_type not in ["HalloweenSub", "HalloweenSub_E"]:
+		return
+	var replication_ratio := float(config.get("extra", {}).get("replicationHpRatio", 0.1))
+	minion.max_health = maxf(1.0, source_halloween_boss.max_health * replication_ratio)
+	minion.health = minion.max_health
 
 func _on_campaign_started(quest: Dictionary) -> void:
 	if is_instance_valid(hud):
