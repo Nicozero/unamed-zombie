@@ -32,6 +32,7 @@ var _main_skeleton: Skeleton3D
 var _bone_nodes: Array[Node3D] = []
 var _resource_box_attachment: BoneAttachment3D
 var _resource_box: MeshInstance3D
+var _source_animation_lengths: Dictionary = {}
 var _ready_success := false
 
 
@@ -138,7 +139,13 @@ func _build_animation_library() -> bool:
 
     for entry in exports:
         var clip_name := str(entry.get("name", ""))
+        var source_duration := float(entry.get("duration", 0.0))
+        if source_duration > 0.0:
+            _source_animation_lengths[clip_name] = source_duration
         if clip_name == "Carry01":
+            var carry_animation := library.get_animation("Carry01")
+            if carry_animation != null and source_duration > 0.0:
+                carry_animation.length = source_duration
             continue
         var scene_path := "res://" + str(entry.get("output", ""))
         var packed := load(scene_path) as PackedScene
@@ -161,6 +168,8 @@ func _build_animation_library() -> bool:
         if animation == null:
             push_error("Could not duplicate NPCSwat animation: " + clip_name)
             return false
+        if source_duration > 0.0:
+            animation.length = source_duration
         _configure_animation_wrap(clip_name, animation)
         var add_error := library.add_animation(clip_name, animation)
         if add_error != OK:
@@ -204,6 +213,10 @@ func play_animation(animation_name: StringName, custom_blend: float = 0.12,
     _animation_player.advance(0.0)
     _sync_skeleton()
     return true
+
+
+func get_source_animation_length(animation_name: StringName) -> float:
+    return float(_source_animation_lengths.get(String(animation_name), 0.0))
 
 
 func advance_animation(delta: float) -> void:
