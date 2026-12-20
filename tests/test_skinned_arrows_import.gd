@@ -22,6 +22,26 @@ const ASSET_CASES := [
         "label": "Swat_H02_NPC",
     },
     {
+        "path": "res://assets/unity_import/meshes/skinned/Swat_H01_Accessory.glb",
+        "bones": ["Bip01 Head", "Bip01 Prop1", "Bip01 Prop2", "Bip01 Spine", "Bip01 Spine1", "Bip01 L UpperArm", "Bip01 L Forearm", "Bip01 R Forearm", "Bip01 R UpperArm", "Bip01 Pelvis", "Bip01 R Calf", "Bip01 R Thigh", "Bip01 R Foot", "Bip01 L Calf", "Bip01 L Thigh"],
+        "label": "Swat_H01_Accessory",
+    },
+    {
+        "path": "res://assets/unity_import/meshes/skinned/Swat_H01_Body.glb",
+        "bones": ["Bip01 Prop1", "Bip01 Prop2", "Bip01 R Forearm", "Bip01 R UpperArm", "Bip01 Spine", "Bip01 Pelvis", "Bip01 Head", "Bip01 R Clavicle", "Bip01 Spine1", "Bip01 L Thigh", "Bip01 R Thigh", "Bip01 R Calf", "Bip01 L UpperArm", "Bip01 L Calf", "Bip01 L Foot", "Bip01 R Foot", "Bip01 L Clavicle", "Bip01", "Bip01 L Forearm"],
+        "label": "Swat_H01_Body",
+    },
+    {
+        "path": "res://assets/unity_import/meshes/skinned/Swat_H01_Head.glb",
+        "bones": ["Bip01 Head", "Bip01 Prop1", "Bip01 Prop2", "Bip01 Spine", "Bip01 Spine1", "Bip01 L Clavicle", "Bip01 L UpperArm", "Bip01 R Clavicle", "Bip01 R UpperArm", "Bip01 L Forearm", "Bip01 R Forearm"],
+        "label": "Swat_H01_Head",
+    },
+    {
+        "path": "res://assets/unity_import/meshes/skinned/Swat_H01_Neck.glb",
+        "bones": ["Bip01 Head", "Bip01 L Clavicle", "Bip01 L UpperArm", "Bip01 Prop1", "Bip01 Prop2", "Bip01 R Clavicle", "Bip01 R UpperArm", "Bip01 Spine", "Bip01 Spine1"],
+        "label": "Swat_H01_Neck",
+    },
+    {
         "path": "res://assets/unity_import/meshes/skinned/Cowboy_H01.glb",
         "bones": ["Cowboy_01_C01", "Cowboy_01_C00"],
         "label": "Cowboy_H01",
