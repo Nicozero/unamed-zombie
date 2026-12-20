@@ -1,0 +1,5690 @@
+{
+  "source_repository": "ShadowOsmium/COM-Zombies-2-Overhauled",
+  "format": "glTF 2.0 binary",
+  "converted_count": 118,
+  "skipped_count": 1184,
+  "converted": [
+    {
+      "source": "Assets/Mesh/44 magnum.asset",
+      "output": "44 magnum.glb",
+      "vertices": 266,
+      "triangles": 162,
+      "primitives": 1,
+      "bytes": 14884
+    },
+    {
+      "source": "Assets/Mesh/Ammo_Large.asset",
+      "output": "Ammo_Large.glb",
+      "vertices": 221,
+      "triangles": 134,
+      "primitives": 1,
+      "bytes": 12552
+    },
+    {
+      "source": "Assets/Mesh/Arrowhead.asset",
+      "output": "Arrowhead.glb",
+      "vertices": 32,
+      "triangles": 19,
+      "primitives": 1,
+      "bytes": 2784
+    },
+    {
+      "source": "Assets/Mesh/Bowling_pin.asset",
+      "output": "Bowling_pin.glb",
+      "vertices": 98,
+      "triangles": 92,
+      "primitives": 1,
+      "bytes": 6396
+    },
+    {
+      "source": "Assets/Mesh/Box01.asset",
+      "output": "Box01.glb",
+      "vertices": 24,
+      "triangles": 12,
+      "primitives": 1,
+      "bytes": 2328
+    },
+    {
+      "source": "Assets/Mesh/Box01_0.asset",
+      "output": "Box01_0.glb",
+      "vertices": 24,
+      "triangles": 12,
+      "primitives": 1,
+      "bytes": 2328
+    },
+    {
+      "source": "Assets/Mesh/Box01_1.asset",
+      "output": "Box01_1.glb",
+      "vertices": 24,
+      "triangles": 12,
+      "primitives": 1,
+      "bytes": 2328
+    },
+    {
+      "source": "Assets/Mesh/Box01_10.asset",
+      "output": "Box01_10.glb",
+      "vertices": 24,
+      "triangles": 12,
+      "primitives": 1,
+      "bytes": 2328
+    },
+    {
+      "source": "Assets/Mesh/Box01_11.asset",
+      "output": "Box01_11.glb",
+      "vertices": 24,
+      "triangles": 12,
+      "primitives": 1,
+      "bytes": 2328
+    },
+    {
+      "source": "Assets/Mesh/Box01_12.asset",
+      "output": "Box01_12.glb",
+      "vertices": 24,
+      "triangles": 12,
+      "primitives": 1,
+      "bytes": 2328
+    },
+    {
+      "source": "Assets/Mesh/Box01_13.asset",
+      "output": "Box01_13.glb",
+      "vertices": 24,
+      "triangles": 12,
+      "primitives": 1,
+      "bytes": 2328
+    },
+    {
+      "source": "Assets/Mesh/Box01_14.asset",
+      "output": "Box01_14.glb",
+      "vertices": 24,
+      "triangles": 12,
+      "primitives": 1,
+      "bytes": 2328
+    },
+    {
+      "source": "Assets/Mesh/Box01_15.asset",
+      "output": "Box01_15.glb",
+      "vertices": 24,
+      "triangles": 12,
+      "primitives": 1,
+      "bytes": 2328
+    },
+    {
+      "source": "Assets/Mesh/Box01_16.asset",
+      "output": "Box01_16.glb",
+      "vertices": 24,
+      "triangles": 12,
+      "primitives": 1,
+      "bytes": 2328
+    },
+    {
+      "source": "Assets/Mesh/Box01_2.asset",
+      "output": "Box01_2.glb",
+      "vertices": 24,
+      "triangles": 12,
+      "primitives": 1,
+      "bytes": 2328
+    },
+    {
+      "source": "Assets/Mesh/Box01_23.asset",
+      "output": "Box01_23.glb",
+      "vertices": 24,
+      "triangles": 12,
+      "primitives": 1,
+      "bytes": 2336
+    },
+    {
+      "source": "Assets/Mesh/Box01_3.asset",
+      "output": "Box01_3.glb",
+      "vertices": 24,
+      "triangles": 12,
+      "primitives": 1,
+      "bytes": 2328
+    },
+    {
+      "source": "Assets/Mesh/Box01_4.asset",
+      "output": "Box01_4.glb",
+      "vertices": 24,
+      "triangles": 12,
+      "primitives": 1,
+      "bytes": 2328
+    },
+    {
+      "source": "Assets/Mesh/Box01_5.asset",
+      "output": "Box01_5.glb",
+      "vertices": 24,
+      "triangles": 12,
+      "primitives": 1,
+      "bytes": 2328
+    },
+    {
+      "source": "Assets/Mesh/Box01_6.asset",
+      "output": "Box01_6.glb",
+      "vertices": 24,
+      "triangles": 12,
+      "primitives": 1,
+      "bytes": 2328
+    },
+    {
+      "source": "Assets/Mesh/Box01_7.asset",
+      "output": "Box01_7.glb",
+      "vertices": 24,
+      "triangles": 12,
+      "primitives": 1,
+      "bytes": 2328
+    },
+    {
+      "source": "Assets/Mesh/Box01_8.asset",
+      "output": "Box01_8.glb",
+      "vertices": 24,
+      "triangles": 12,
+      "primitives": 1,
+      "bytes": 2328
+    },
+    {
+      "source": "Assets/Mesh/Box01_9.asset",
+      "output": "Box01_9.glb",
+      "vertices": 24,
+      "triangles": 12,
+      "primitives": 1,
+      "bytes": 2328
+    },
+    {
+      "source": "Assets/Mesh/Box02.asset",
+      "output": "Box02.glb",
+      "vertices": 24,
+      "triangles": 12,
+      "primitives": 1,
+      "bytes": 2336
+    },
+    {
+      "source": "Assets/Mesh/Box_02_0.asset",
+      "output": "Box_02_0.glb",
+      "vertices": 24,
+      "triangles": 12,
+      "primitives": 1,
+      "bytes": 2348
+    },
+    {
+      "source": "Assets/Mesh/Cone001.asset",
+      "output": "Cone001.glb",
+      "vertices": 84,
+      "triangles": 80,
+      "primitives": 1,
+      "bytes": 5624
+    },
+    {
+      "source": "Assets/Mesh/Cone001_0.asset",
+      "output": "Cone001_0.glb",
+      "vertices": 111,
+      "triangles": 144,
+      "primitives": 1,
+      "bytes": 7332
+    },
+    {
+      "source": "Assets/Mesh/Cone001_1.asset",
+      "output": "Cone001_1.glb",
+      "vertices": 50,
+      "triangles": 48,
+      "primitives": 1,
+      "bytes": 3820
+    },
+    {
+      "source": "Assets/Mesh/Cone01.asset",
+      "output": "Cone01.glb",
+      "vertices": 82,
+      "triangles": 76,
+      "primitives": 1,
+      "bytes": 5520
+    },
+    {
+      "source": "Assets/Mesh/Cone01_0.asset",
+      "output": "Cone01_0.glb",
+      "vertices": 50,
+      "triangles": 48,
+      "primitives": 1,
+      "bytes": 3816
+    },
+    {
+      "source": "Assets/Mesh/Cone01_1.asset",
+      "output": "Cone01_1.glb",
+      "vertices": 38,
+      "triangles": 36,
+      "primitives": 1,
+      "bytes": 3164
+    },
+    {
+      "source": "Assets/Mesh/Cylinder02.asset",
+      "output": "Cylinder02.glb",
+      "vertices": 29,
+      "triangles": 22,
+      "primitives": 1,
+      "bytes": 2656
+    },
+    {
+      "source": "Assets/Mesh/Fin.asset",
+      "output": "Fin.glb",
+      "vertices": 33,
+      "triangles": 50,
+      "primitives": 1,
+      "bytes": 3000
+    },
+    {
+      "source": "Assets/Mesh/Fin_E.asset",
+      "output": "Fin_E.glb",
+      "vertices": 33,
+      "triangles": 50,
+      "primitives": 1,
+      "bytes": 3000
+    },
+    {
+      "source": "Assets/Mesh/Line03.asset",
+      "output": "Line03.glb",
+      "vertices": 51,
+      "triangles": 49,
+      "primitives": 1,
+      "bytes": 3880
+    },
+    {
+      "source": "Assets/Mesh/Lottery Draw.asset",
+      "output": "Lottery Draw.glb",
+      "vertices": 106,
+      "triangles": 56,
+      "primitives": 1,
+      "bytes": 6560
+    },
+    {
+      "source": "Assets/Mesh/Object01.asset",
+      "output": "Object01.glb",
+      "vertices": 4,
+      "triangles": 2,
+      "primitives": 1,
+      "bytes": 1316
+    },
+    {
+      "source": "Assets/Mesh/Object01_0.asset",
+      "output": "Object01_0.glb",
+      "vertices": 38,
+      "triangles": 20,
+      "primitives": 1,
+      "bytes": 3072
+    },
+    {
+      "source": "Assets/Mesh/Object01_2.asset",
+      "output": "Object01_2.glb",
+      "vertices": 32,
+      "triangles": 32,
+      "primitives": 1,
+      "bytes": 2852
+    },
+    {
+      "source": "Assets/Mesh/Object01_4.asset",
+      "output": "Object01_4.glb",
+      "vertices": 4,
+      "triangles": 2,
+      "primitives": 1,
+      "bytes": 1276
+    },
+    {
+      "source": "Assets/Mesh/Object02.asset",
+      "output": "Object02.glb",
+      "vertices": 36,
+      "triangles": 16,
+      "primitives": 1,
+      "bytes": 2948
+    },
+    {
+      "source": "Assets/Mesh/Object03.asset",
+      "output": "Object03.glb",
+      "vertices": 74,
+      "triangles": 72,
+      "primitives": 1,
+      "bytes": 5112
+    },
+    {
+      "source": "Assets/Mesh/Object03_0.asset",
+      "output": "Object03_0.glb",
+      "vertices": 40,
+      "triangles": 20,
+      "primitives": 1,
+      "bytes": 3168
+    },
+    {
+      "source": "Assets/Mesh/Object04.asset",
+      "output": "Object04.glb",
+      "vertices": 40,
+      "triangles": 20,
+      "primitives": 1,
+      "bytes": 3168
+    },
+    {
+      "source": "Assets/Mesh/Object05.asset",
+      "output": "Object05.glb",
+      "vertices": 34,
+      "triangles": 20,
+      "primitives": 1,
+      "bytes": 2880
+    },
+    {
+      "source": "Assets/Mesh/Object06.asset",
+      "output": "Object06.glb",
+      "vertices": 30,
+      "triangles": 16,
+      "primitives": 1,
+      "bytes": 2660
+    },
+    {
+      "source": "Assets/Mesh/Object07.asset",
+      "output": "Object07.glb",
+      "vertices": 38,
+      "triangles": 20,
+      "primitives": 1,
+      "bytes": 3072
+    },
+    {
+      "source": "Assets/Mesh/Object08.asset",
+      "output": "Object08.glb",
+      "vertices": 34,
+      "triangles": 20,
+      "primitives": 1,
+      "bytes": 2880
+    },
+    {
+      "source": "Assets/Mesh/Object09.asset",
+      "output": "Object09.glb",
+      "vertices": 30,
+      "triangles": 16,
+      "primitives": 1,
+      "bytes": 2664
+    },
+    {
+      "source": "Assets/Mesh/Object10.asset",
+      "output": "Object10.glb",
+      "vertices": 22,
+      "triangles": 12,
+      "primitives": 1,
+      "bytes": 2256
+    },
+    {
+      "source": "Assets/Mesh/Object11.asset",
+      "output": "Object11.glb",
+      "vertices": 24,
+      "triangles": 12,
+      "primitives": 1,
+      "bytes": 2344
+    },
+    {
+      "source": "Assets/Mesh/Object13.asset",
+      "output": "Object13.glb",
+      "vertices": 38,
+      "triangles": 24,
+      "primitives": 1,
+      "bytes": 3096
+    },
+    {
+      "source": "Assets/Mesh/Plane.asset",
+      "output": "Plane.glb",
+      "vertices": 196,
+      "triangles": 200,
+      "primitives": 1,
+      "bytes": 11756
+    },
+    {
+      "source": "Assets/Mesh/Plane001.asset",
+      "output": "Plane001.glb",
+      "vertices": 112,
+      "triangles": 110,
+      "primitives": 1,
+      "bytes": 7168
+    },
+    {
+      "source": "Assets/Mesh/Plane01.asset",
+      "output": "Plane01.glb",
+      "vertices": 4,
+      "triangles": 2,
+      "primitives": 1,
+      "bytes": 1228
+    },
+    {
+      "source": "Assets/Mesh/Plane01_0.asset",
+      "output": "Plane01_0.glb",
+      "vertices": 4,
+      "triangles": 2,
+      "primitives": 1,
+      "bytes": 1280
+    },
+    {
+      "source": "Assets/Mesh/Plane01_1.asset",
+      "output": "Plane01_1.glb",
+      "vertices": 4,
+      "triangles": 2,
+      "primitives": 1,
+      "bytes": 1228
+    },
+    {
+      "source": "Assets/Mesh/Plane01_2.asset",
+      "output": "Plane01_2.glb",
+      "vertices": 4,
+      "triangles": 2,
+      "primitives": 1,
+      "bytes": 1224
+    },
+    {
+      "source": "Assets/Mesh/Plane01_4.asset",
+      "output": "Plane01_4.glb",
+      "vertices": 4,
+      "triangles": 2,
+      "primitives": 1,
+      "bytes": 1320
+    },
+    {
+      "source": "Assets/Mesh/Plane01_5.asset",
+      "output": "Plane01_5.glb",
+      "vertices": 4,
+      "triangles": 2,
+      "primitives": 1,
+      "bytes": 1276
+    },
+    {
+      "source": "Assets/Mesh/Plane01_6.asset",
+      "output": "Plane01_6.glb",
+      "vertices": 4,
+      "triangles": 2,
+      "primitives": 1,
+      "bytes": 1228
+    },
+    {
+      "source": "Assets/Mesh/Plane02.asset",
+      "output": "Plane02.glb",
+      "vertices": 4,
+      "triangles": 2,
+      "primitives": 1,
+      "bytes": 1280
+    },
+    {
+      "source": "Assets/Mesh/Plane04.asset",
+      "output": "Plane04.glb",
+      "vertices": 29,
+      "triangles": 32,
+      "primitives": 1,
+      "bytes": 2704
+    },
+    {
+      "source": "Assets/Mesh/Plane04_0.asset",
+      "output": "Plane04_0.glb",
+      "vertices": 16,
+      "triangles": 8,
+      "primitives": 1,
+      "bytes": 1936
+    },
+    {
+      "source": "Assets/Mesh/Skill_Dortor_01_01.asset",
+      "output": "Skill_Dortor_01_01.glb",
+      "vertices": 259,
+      "triangles": 176,
+      "primitives": 1,
+      "bytes": 14632
+    },
+    {
+      "source": "Assets/Mesh/Skill_Mike_01_02.asset",
+      "output": "Skill_Mike_01_02.glb",
+      "vertices": 40,
+      "triangles": 48,
+      "primitives": 1,
+      "bytes": 3340
+    },
+    {
+      "source": "Assets/Mesh/Skill_Swat_01.asset",
+      "output": "Skill_Swat_01.glb",
+      "vertices": 111,
+      "triangles": 136,
+      "primitives": 1,
+      "bytes": 7284
+    },
+    {
+      "source": "Assets/Mesh/Sphere01.asset",
+      "output": "Sphere01.glb",
+      "vertices": 559,
+      "triangles": 960,
+      "primitives": 1,
+      "bytes": 33728
+    },
+    {
+      "source": "Assets/Mesh/Sphere01_0.asset",
+      "output": "Sphere01_0.glb",
+      "vertices": 213,
+      "triangles": 360,
+      "primitives": 1,
+      "bytes": 13524
+    },
+    {
+      "source": "Assets/Mesh/Stone01.asset",
+      "output": "Stone01.glb",
+      "vertices": 28,
+      "triangles": 18,
+      "primitives": 1,
+      "bytes": 2572
+    },
+    {
+      "source": "Assets/Mesh/Stone01_0.asset",
+      "output": "Stone01_0.glb",
+      "vertices": 28,
+      "triangles": 18,
+      "primitives": 1,
+      "bytes": 2572
+    },
+    {
+      "source": "Assets/Mesh/Stone01_1.asset",
+      "output": "Stone01_1.glb",
+      "vertices": 42,
+      "triangles": 30,
+      "primitives": 1,
+      "bytes": 3320
+    },
+    {
+      "source": "Assets/Mesh/Swivel_Angle_L_Hand.asset",
+      "output": "Swivel_Angle_L_Hand.glb",
+      "vertices": 6,
+      "triangles": 8,
+      "primitives": 1,
+      "bytes": 1452
+    },
+    {
+      "source": "Assets/Mesh/Swivel_Angle_R_Hand.asset",
+      "output": "Swivel_Angle_R_Hand.glb",
+      "vertices": 6,
+      "triangles": 8,
+      "primitives": 1,
+      "bytes": 1452
+    },
+    {
+      "source": "Assets/Mesh/USP45.asset",
+      "output": "USP45.glb",
+      "vertices": 132,
+      "triangles": 84,
+      "primitives": 1,
+      "bytes": 7980
+    },
+    {
+      "source": "Assets/Mesh/Weapon_AK47.asset",
+      "output": "Weapon_AK47.glb",
+      "vertices": 316,
+      "triangles": 240,
+      "primitives": 1,
+      "bytes": 17756
+    },
+    {
+      "source": "Assets/Mesh/Weapon_Grenade_Launcher.asset",
+      "output": "Weapon_Grenade_Launcher.glb",
+      "vertices": 433,
+      "triangles": 308,
+      "primitives": 1,
+      "bytes": 23776
+    },
+    {
+      "source": "Assets/Mesh/Weapon_Grenade_RPGh.asset",
+      "output": "Weapon_Grenade_RPGh.glb",
+      "vertices": 74,
+      "triangles": 62,
+      "primitives": 1,
+      "bytes": 5056
+    },
+    {
+      "source": "Assets/Mesh/Weapon_Grenade_RPGm.asset",
+      "output": "Weapon_Grenade_RPGm.glb",
+      "vertices": 213,
+      "triangles": 124,
+      "primitives": 1,
+      "bytes": 12108
+    },
+    {
+      "source": "Assets/Mesh/Weapon_LaserGun.asset",
+      "output": "Weapon_LaserGun.glb",
+      "vertices": 369,
+      "triangles": 204,
+      "primitives": 1,
+      "bytes": 20080
+    },
+    {
+      "source": "Assets/Mesh/Weapon_MP5.asset",
+      "output": "Weapon_MP5.glb",
+      "vertices": 212,
+      "triangles": 122,
+      "primitives": 1,
+      "bytes": 12052
+    },
+    {
+      "source": "Assets/Mesh/Weapon_MachineGun_03.asset",
+      "output": "Weapon_MachineGun_03.glb",
+      "vertices": 378,
+      "triangles": 210,
+      "primitives": 1,
+      "bytes": 20548
+    },
+    {
+      "source": "Assets/Mesh/Weapon_Rifle_M16.asset",
+      "output": "Weapon_Rifle_M16.glb",
+      "vertices": 340,
+      "triangles": 256,
+      "primitives": 1,
+      "bytes": 19000
+    },
+    {
+      "source": "Assets/Mesh/Weapon_ShotGun_03.asset",
+      "output": "Weapon_ShotGun_03.glb",
+      "vertices": 364,
+      "triangles": 272,
+      "primitives": 1,
+      "bytes": 20244
+    },
+    {
+      "source": "Assets/Mesh/XM1014.asset",
+      "output": "XM1014.glb",
+      "vertices": 308,
+      "triangles": 166,
+      "primitives": 1,
+      "bytes": 16920
+    },
+    {
+      "source": "Assets/Mesh/Zombie_Clown_Ball.asset",
+      "output": "Zombie_Clown_Ball.glb",
+      "vertices": 64,
+      "triangles": 80,
+      "primitives": 1,
+      "bytes": 4684
+    },
+    {
+      "source": "Assets/Mesh/box.asset",
+      "output": "box.glb",
+      "vertices": 24,
+      "triangles": 12,
+      "primitives": 1,
+      "bytes": 2348
+    },
+    {
+      "source": "Assets/Mesh/crystal.asset",
+      "output": "crystal.glb",
+      "vertices": 82,
+      "triangles": 44,
+      "primitives": 1,
+      "bytes": 5336
+    },
+    {
+      "source": "Assets/Mesh/guangxian_01.asset",
+      "output": "guangxian_01.glb",
+      "vertices": 50,
+      "triangles": 48,
+      "primitives": 1,
+      "bytes": 3816
+    },
+    {
+      "source": "Assets/Mesh/lamp.asset",
+      "output": "lamp.glb",
+      "vertices": 4,
+      "triangles": 2,
+      "primitives": 1,
+      "bytes": 1316
+    },
+    {
+      "source": "Assets/Mesh/lamp01.asset",
+      "output": "lamp01.glb",
+      "vertices": 4,
+      "triangles": 2,
+      "primitives": 1,
+      "bytes": 1316
+    },
+    {
+      "source": "Assets/Mesh/lamp02.asset",
+      "output": "lamp02.glb",
+      "vertices": 4,
+      "triangles": 2,
+      "primitives": 1,
+      "bytes": 1320
+    },
+    {
+      "source": "Assets/Mesh/lamp03.asset",
+      "output": "lamp03.glb",
+      "vertices": 4,
+      "triangles": 2,
+      "primitives": 1,
+      "bytes": 1320
+    },
+    {
+      "source": "Assets/Mesh/lamp04.asset",
+      "output": "lamp04.glb",
+      "vertices": 4,
+      "triangles": 2,
+      "primitives": 1,
+      "bytes": 1316
+    },
+    {
+      "source": "Assets/Mesh/lamp05.asset",
+      "output": "lamp05.glb",
+      "vertices": 4,
+      "triangles": 2,
+      "primitives": 1,
+      "bytes": 1320
+    },
+    {
+      "source": "Assets/Mesh/lamp06.asset",
+      "output": "lamp06.glb",
+      "vertices": 4,
+      "triangles": 2,
+      "primitives": 1,
+      "bytes": 1320
+    },
+    {
+      "source": "Assets/Mesh/lamp07.asset",
+      "output": "lamp07.glb",
+      "vertices": 4,
+      "triangles": 2,
+      "primitives": 1,
+      "bytes": 1316
+    },
+    {
+      "source": "Assets/Mesh/lamp08.asset",
+      "output": "lamp08.glb",
+      "vertices": 4,
+      "triangles": 2,
+      "primitives": 1,
+      "bytes": 1320
+    },
+    {
+      "source": "Assets/Mesh/lamp09.asset",
+      "output": "lamp09.glb",
+      "vertices": 4,
+      "triangles": 2,
+      "primitives": 1,
+      "bytes": 1320
+    },
+    {
+      "source": "Assets/Mesh/lamp10.asset",
+      "output": "lamp10.glb",
+      "vertices": 4,
+      "triangles": 2,
+      "primitives": 1,
+      "bytes": 1320
+    },
+    {
+      "source": "Assets/Mesh/lamp11.asset",
+      "output": "lamp11.glb",
+      "vertices": 4,
+      "triangles": 2,
+      "primitives": 1,
+      "bytes": 1316
+    },
+    {
+      "source": "Assets/Mesh/lamp12.asset",
+      "output": "lamp12.glb",
+      "vertices": 4,
+      "triangles": 2,
+      "primitives": 1,
+      "bytes": 1320
+    },
+    {
+      "source": "Assets/Mesh/lamp_0.asset",
+      "output": "lamp_0.glb",
+      "vertices": 4,
+      "triangles": 2,
+      "primitives": 1,
+      "bytes": 1320
+    },
+    {
+      "source": "Assets/Mesh/lamp_01.asset",
+      "output": "lamp_01.glb",
+      "vertices": 4,
+      "triangles": 2,
+      "primitives": 1,
+      "bytes": 1320
+    },
+    {
+      "source": "Assets/Mesh/lamp_02.asset",
+      "output": "lamp_02.glb",
+      "vertices": 4,
+      "triangles": 2,
+      "primitives": 1,
+      "bytes": 1320
+    },
+    {
+      "source": "Assets/Mesh/lamp_04.asset",
+      "output": "lamp_04.glb",
+      "vertices": 4,
+      "triangles": 2,
+      "primitives": 1,
+      "bytes": 1320
+    },
+    {
+      "source": "Assets/Mesh/lamp_06.asset",
+      "output": "lamp_06.glb",
+      "vertices": 4,
+      "triangles": 2,
+      "primitives": 1,
+      "bytes": 1320
+    },
+    {
+      "source": "Assets/Mesh/lamp_09.asset",
+      "output": "lamp_09.glb",
+      "vertices": 4,
+      "triangles": 2,
+      "primitives": 1,
+      "bytes": 1320
+    },
+    {
+      "source": "Assets/Mesh/lamp_1.asset",
+      "output": "lamp_1.glb",
+      "vertices": 4,
+      "triangles": 2,
+      "primitives": 1,
+      "bytes": 1320
+    },
+    {
+      "source": "Assets/Mesh/light_01_1.asset",
+      "output": "light_01_1.glb",
+      "vertices": 119,
+      "triangles": 192,
+      "primitives": 1,
+      "bytes": 8000
+    },
+    {
+      "source": "Assets/Mesh/light_04_1.asset",
+      "output": "light_04_1.glb",
+      "vertices": 8,
+      "triangles": 4,
+      "primitives": 1,
+      "bytes": 1520
+    },
+    {
+      "source": "Assets/Mesh/map.asset",
+      "output": "map.glb",
+      "vertices": 173,
+      "triangles": 101,
+      "primitives": 1,
+      "bytes": 10044
+    },
+    {
+      "source": "Assets/Mesh/money.asset",
+      "output": "money.glb",
+      "vertices": 215,
+      "triangles": 152,
+      "primitives": 1,
+      "bytes": 12376
+    },
+    {
+      "source": "Assets/Mesh/plant_01.asset",
+      "output": "plant_01.glb",
+      "vertices": 218,
+      "triangles": 162,
+      "primitives": 1,
+      "bytes": 12572
+    },
+    {
+      "source": "Assets/Mesh/plant_02.asset",
+      "output": "plant_02.glb",
+      "vertices": 218,
+      "triangles": 162,
+      "primitives": 1,
+      "bytes": 12572
+    },
+    {
+      "source": "Assets/Mesh/press your luck.asset",
+      "output": "press your luck.glb",
+      "vertices": 901,
+      "triangles": 507,
+      "primitives": 1,
+      "bytes": 47444
+    },
+    {
+      "source": "Assets/Mesh/sky_0.asset",
+      "output": "sky_0.glb",
+      "vertices": 52,
+      "triangles": 60,
+      "primitives": 1,
+      "bytes": 3976
+    },
+    {
+      "source": "Assets/Mesh/weapon_medicine.asset",
+      "output": "weapon_medicine.glb",
+      "vertices": 100,
+      "triangles": 50,
+      "primitives": 1,
+      "bytes": 6236
+    }
+  ],
+  "skipped": [
+    {
+      "source": "Assets/Mesh/0/Object001.asset",
+      "reason": "missing index format"
+    },
+    {
+      "source": "Assets/Mesh/1/zudang02.asset",
+      "reason": "missing index format"
+    },
+    {
+      "source": "Assets/Mesh/Arrows.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Arrows_02.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Cowboy_H_01.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Cowboy_H_01_0.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Cowboy_H_01_1.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Cowboy_H_02.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Cowboy_H_02_0.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Cowboy_H_02_1.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Cowboy_H_02_2.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Cowboy_H_02_3.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Cowboy_H_02_4.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Cowboy_H_02_5.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Cowboy_H_Body.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Cowboy_H_Body_0.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Cowboy_H_Body_1.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Cowboy_H_Body_2.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Cowboy_H_Body_3.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Cowboy_H_Body_4.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Cowboy_H_Body_5.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Cowboy_H_C_01.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Cowboy_H_C_01_0.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Cowboy_H_Head.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Cowboy_H_Head_0.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Cowboy_H_Head_1.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Cowboy_H_Head_2.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Cowboy_H_Head_3.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Cowboy_H_Head_4.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Cowboy_H_Head_5.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Cowboy_H_Neck.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Cowboy_H_Neck_0.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Cowboy_H_Neck_1.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Cowboy_H_Neck_2.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Cowboy_H_Neck_3.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Cowboy_H_Neck_4.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Cowboy_H_Neck_5.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Doctress_H_Body.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Doctress_H_Body_0.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Doctress_H_Head.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Doctress_H_Head_0.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Doctress_H_Neck.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Doctress_H_Neck_0.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Doctress_L_01.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Doctress_L_01_0.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Doctress_L_01_1.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Doctress_L_01_2.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Doctress_L_01_3.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Doctress_L_B_01.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Doctress_L_B_01_0.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Doctress_L_Body.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Doctress_L_Body_0.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Doctress_L_Body_1.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Doctress_L_Body_2.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Doctress_L_Body_3.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Doctress_L_Head.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Doctress_L_Head_0.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Doctress_L_Head_1.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Doctress_L_Head_2.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Doctress_L_Head_3.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Doctress_L_Neck.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Doctress_L_Neck_0.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Doctress_L_Neck_1.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Doctress_L_Neck_2.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Doctress_L_Neck_3.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Hostagel01_H_01.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Hostagel01_H_Body.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Hostagel01_H_Head.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Hostagel01_H_Neck.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Joe_H_B_02.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Joe_H_B_02_0.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Joe_H_Body.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Joe_H_Body_0.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Joe_H_Body_1.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Joe_H_Body_2.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Joe_H_Body_3.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Joe_H_C_01.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Joe_H_C_01_0.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Joe_H_Head.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Joe_H_Head_0.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Joe_H_Head_1.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Joe_H_Head_2.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Joe_H_Head_3.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Joe_H_Neck.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Joe_H_Neck_0.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Joe_H_Neck_1.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Joe_H_Neck_2.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Joe_H_Neck_3.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Mike_H_01.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Mike_H_01_0.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Mike_H_01_1.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Mike_H_01_2.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Mike_H_01_3.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Mike_H_01_4.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Mike_H_01_5.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Mike_H_Body.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Mike_H_Body_0.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Mike_H_Body_1.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Mike_H_Body_2.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Mike_H_Body_3.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Mike_H_Body_4.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Mike_H_Body_5.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Mike_H_Head.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Mike_H_Head_0.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Mike_H_Head_1.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Mike_H_Head_2.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Mike_H_Head_3.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Mike_H_Head_4.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Mike_H_Head_5.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Mike_H_Neck.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Mike_H_Neck_0.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Mike_H_Neck_1.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Mike_H_Neck_2.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Mike_H_Neck_3.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Mike_H_Neck_4.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Mike_H_Neck_5.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Swat_H_01.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Swat_H_01_0.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Swat_H_01_1.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Swat_H_01_2.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Swat_H_01_3.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Swat_H_01_4.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Swat_H_01_5.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Swat_H_01_Body.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Swat_H_01_Body_0.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Swat_H_01_Body_1.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Swat_H_01_Body_2.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Swat_H_01_Body_3.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Swat_H_01_Body_4.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Swat_H_01_Body_5.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Swat_H_01_Head.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Swat_H_01_Head_0.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Swat_H_01_Head_1.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Swat_H_01_Head_2.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Swat_H_01_Head_3.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Swat_H_01_Head_4.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Swat_H_01_Head_5.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Swat_H_01_Neck.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Swat_H_01_Neck_0.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Swat_H_01_Neck_1.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Swat_H_01_Neck_2.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Swat_H_01_Neck_3.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Swat_H_01_Neck_4.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Swat_H_01_Neck_5.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Swat_H_02.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Avatar_Swat_H_02_0.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Box004.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Box01_17.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Box01_18.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Box01_19.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Box01_20.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Box01_21.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Box01_22.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Box01_24.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Cartridge _case01.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Cartridge _case02.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Channel_3-limb tube_A_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Channel_3-limb tube_A_01_0.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Channel_3-limb tube_B_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Channel_3-limb tube_B_01_0.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Channel_corner_A_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Channel_corner_B_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Channel_corner_B_01_0.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Channel_straight_A_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Channel_straight_B_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Channel_straight_C_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Channel_stright_A_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Channel_stright_B_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Clough_close_A_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Clough_close_B_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Clough_close_C_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Clough_open_A_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Clough_open_B_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Combined Mesh (root scene).asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Combined Mesh (root scene)_0.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Combined Mesh (root scene)_1.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Combined Mesh (root scene)_10.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Combined Mesh (root scene)_11.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Combined Mesh (root scene)_12.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Combined Mesh (root scene)_13.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Combined Mesh (root scene)_14.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Combined Mesh (root scene)_15.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Combined Mesh (root scene)_16.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Combined Mesh (root scene)_17.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Combined Mesh (root scene)_18.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Combined Mesh (root scene)_19.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Combined Mesh (root scene)_2.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Combined Mesh (root scene)_20.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Combined Mesh (root scene)_21.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Combined Mesh (root scene)_22.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Combined Mesh (root scene)_3.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Combined Mesh (root scene)_4.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Combined Mesh (root scene)_5.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Combined Mesh (root scene)_6.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Combined Mesh (root scene)_7.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Combined Mesh (root scene)_8.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Combined Mesh (root scene)_9.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Cone01_2.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Cone02.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Cranny.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Cranny_0.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Cylinder01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/DDS2street_Open_Close_A_01.asset",
+      "reason": "missing index format"
+    },
+    {
+      "source": "Assets/Mesh/DDS2street_back_A_01.asset",
+      "reason": "missing index format"
+    },
+    {
+      "source": "Assets/Mesh/DDS2street_back_C_01.asset",
+      "reason": "missing index format"
+    },
+    {
+      "source": "Assets/Mesh/DDS2street_close_A_01.asset",
+      "reason": "missing index format"
+    },
+    {
+      "source": "Assets/Mesh/DDS2street_close_B_01.asset",
+      "reason": "missing index format"
+    },
+    {
+      "source": "Assets/Mesh/DDS2street_corner_A_01.asset",
+      "reason": "missing index format"
+    },
+    {
+      "source": "Assets/Mesh/DDS2street_hinge_A_01.asset",
+      "reason": "missing index format"
+    },
+    {
+      "source": "Assets/Mesh/Door_close_A_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Door_destory_A_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Door_open_A_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Door_open_C_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Door_open_D_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Door_open_E_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Electric_saw_Large.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/HaoKe_B_01_High.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/HaoKe_B_02_High.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/HaoKe_B_03_High.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/HaoKe_G_01_High.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/HaoKe_G_02_High.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Ice_Weapon_Broken.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Ice_Weapon_Broken_0.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Laboratory_Plant_01.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/MachineGun_02.asset",
+      "reason": "missing index format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_0.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_1.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_10.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_100.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_101.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_102.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_103.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_104.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_105.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_106.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_107.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_108.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_109.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_11.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_110.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_111.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_112.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_113.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_114.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_115.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_116.asset",
+      "reason": "missing serialized vertex or index bytes"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_117.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_118.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_119.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_12.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_120.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_121.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_122.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_123.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_124.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_125.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_126.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_127.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_128.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_129.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_13.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_130.asset",
+      "reason": "missing serialized vertex or index bytes"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_131.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_132.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_133.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_134.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_135.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_136.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_137.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_138.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_139.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_14.asset",
+      "reason": "missing serialized vertex or index bytes"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_140.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_141.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_142.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_143.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_144.asset",
+      "reason": "missing serialized vertex or index bytes"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_145.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_146.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_147.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_148.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_149.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_15.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_150.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_151.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_152.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_153.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_154.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_155.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_156.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_157.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_158.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_159.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_16.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_160.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_161.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_162.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_163.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_164.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_165.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_166.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_167.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_168.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_169.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_17.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_170.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_171.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_172.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_173.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_174.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_175.asset",
+      "reason": "missing serialized vertex or index bytes"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_176.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_177.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_178.asset",
+      "reason": "missing serialized vertex or index bytes"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_179.asset",
+      "reason": "missing serialized vertex or index bytes"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_18.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_180.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_181.asset",
+      "reason": "missing serialized vertex or index bytes"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_182.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_183.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_184.asset",
+      "reason": "missing serialized vertex or index bytes"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_185.asset",
+      "reason": "missing serialized vertex or index bytes"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_186.asset",
+      "reason": "missing serialized vertex or index bytes"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_187.asset",
+      "reason": "missing serialized vertex or index bytes"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_188.asset",
+      "reason": "missing serialized vertex or index bytes"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_189.asset",
+      "reason": "missing serialized vertex or index bytes"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_19.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_190.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_191.asset",
+      "reason": "missing serialized vertex or index bytes"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_192.asset",
+      "reason": "missing serialized vertex or index bytes"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_193.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_194.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_195.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_196.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_197.asset",
+      "reason": "missing serialized vertex or index bytes"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_198.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_199.asset",
+      "reason": "missing serialized vertex or index bytes"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_2.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_20.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_200.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_201.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_21.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_22.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_23.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_24.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_25.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_26.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_27.asset",
+      "reason": "missing serialized vertex or index bytes"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_28.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_29.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_3.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_30.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_31.asset",
+      "reason": "missing serialized vertex or index bytes"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_32.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_33.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_34.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_35.asset",
+      "reason": "missing serialized vertex or index bytes"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_36.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_37.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_38.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_39.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_4.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_40.asset",
+      "reason": "missing serialized vertex or index bytes"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_41.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_42.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_43.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_44.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_45.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_46.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_47.asset",
+      "reason": "missing serialized vertex or index bytes"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_48.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_49.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_5.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_50.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_51.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_52.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_53.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_54.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_55.asset",
+      "reason": "missing serialized vertex or index bytes"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_56.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_57.asset",
+      "reason": "missing serialized vertex or index bytes"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_58.asset",
+      "reason": "missing serialized vertex or index bytes"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_59.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_6.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_60.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_61.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_62.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_63.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_64.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_65.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_66.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_67.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_68.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_69.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_7.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_70.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_71.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_72.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_73.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_74.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_75.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_76.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_77.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_78.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_79.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_8.asset",
+      "reason": "missing serialized vertex or index bytes"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_80.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_81.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_82.asset",
+      "reason": "missing serialized vertex or index bytes"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_83.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_84.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_85.asset",
+      "reason": "missing serialized vertex or index bytes"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_86.asset",
+      "reason": "missing serialized vertex or index bytes"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_87.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_88.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_89.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_9.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_90.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_91.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_92.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_93.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_94.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_95.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_96.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_97.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_98.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Mesh_99.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Object001.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Object002.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Object004.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Object01_1.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Object01_3.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Object01_E_1.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Object25.asset",
+      "reason": "missing index format"
+    },
+    {
+      "source": "Assets/Mesh/Partition_wall_A_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Plane01_3.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Refuge.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Rifle_Gatlin.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Serving_platter.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Sewage_hinge_A_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Shield.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Skill_Cowboy_01_Broken_01.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Skill_Cowboy_01_Broken_02.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Skill_Cowboy_01_Broken_03.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Skill_Cowboy_01_Broken_04.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Skill_Cowboy_01_Broken_05.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Skill_Cowboy_01_Broken_06.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Skill_Cowboy_01_Broken_07.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Skill_Cowboy_Trap_01.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Skill_Cowboy_Trap_02.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Skill_Mike_01_01.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Stone.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Stone_0.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Swat02_High.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/TV_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Weapon_CryoGun_01.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Weapon_CryoGun_02.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Weapon_CryoGun_Ice.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Weapon_Grenade_AT4.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Weapon_IonCannon_01.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Weapon_IonCannon_02.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Weapon_IonCannon_03.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Weapon_Winchester1200.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_Broken_Clown_Body.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_Broken_Clown_Head01.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_Broken_Clown_Head02.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_Broken_Normal_Body.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_Broken_Normal_Head01.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_Broken_Normal_Head02.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_Broken_Nurse_Body.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_Broken_Nurse_Head01.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_Broken_Nurse_Head02.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_Broken_Self_Body.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_Broken_Self_Head01.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_Broken_Self_Head02.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_Clown_H_Body.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_Clown_H_Head.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_Clown_H_Neck.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_Cowboy_Green_Purple_L_Cap.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_EliteFatCook_H_Apron.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_EliteFatCook_H_Body 1.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_EliteFatCook_H_Cap.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_EliteFatCook_H_Head.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_EliteFatCook_H_Scart.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_EliteFatCook_H_Weapon01.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_EliteFatCook_H_Weapon02.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_FatCook_H_Apron.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_FatCook_H_Body.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_FatCook_H_Cap.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_FatCook_H_Head.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_FatCook_H_Scart.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_FatCook_H_Weapon01.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_FatCook_H_Weapon02.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_Guter_Trennung_01.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_Guter_Trennung_02.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_Guter_Trennung_03.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_Guter_Trennung_E_01.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_Guter_Trennung_E_02.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_Guter_Trennung_E_03.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_Guter_Trennung_Weapon.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_Guter_Trennung_Weapon_E.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_Hook_Demon_01.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_Hook_Demon_02.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_Hook_Demon_03_broken.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_Hook_Demon_E_01.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_Hook_Demon_E_02_broken.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_Hook_Demon_E_03.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_Little_Cook_Body.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_Little_Cook_Cap.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_Little_Cook_Cap01_Break.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_Little_Cook_Cap01_E_Break.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_Little_Cook_Cap_E.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_Little_Cook_E_Body.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_Little_Cook_E_Cap.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_Little_Cook_E_Head.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_Little_Cook_E_Neck.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_Little_Cook_Head.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_Little_Cook_Head_Break.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_Little_Cook_Head_E.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_Little_Cook_Head_E_Break.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_Little_Cook_Neck.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_Little_Cook_Neck_E.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_Normal_H_Body.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_Normal_H_Head.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_Normal_H_Neck.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_Nurse_H_01.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_Nurse_H_Body.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_Nurse_H_Head.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_Nurse_H_Neck.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_Policeman.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_Self_H_Body.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_Self_H_Head.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_Self_H_Neck.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_Weapon_Broken.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_Wrestler_H_Body.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_Wrestler_H_Body_E.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_Wrestler_H_Head.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/Zombie_Wrestler_H_Head_E.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/ZombiesII_Map.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/action_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/action_02.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/action_03.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/action_05.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/action_06.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/action_07.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/action_08.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/action_09.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/action_10.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/animation_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/animation_02.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/apparatus_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/apparatus_02.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/board_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/board_01_0.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/board_02.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/board_02_0.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/board_03.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/board_03_0.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/board_04.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/board_05.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/board_06.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/board_07.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/board_08.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/board_08_0.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/board_09.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/board_09_0.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/bottle_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/box_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/box_01_0.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/box_02.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/box_03.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/box_04.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/box_05.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/box_06.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/box_07.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/box_08.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/box_09.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/box_10.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/box_11.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/box_12.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/box_13.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/box_14.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/box_15.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/box_16.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/box_17.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/box_18.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/box_19.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/box_20.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/box_21.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/bumper_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/bus_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/camerar_06.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/camerar_07.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/camerar_08.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/camerar_09.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/camerar_10.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/camerar_11.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/camerar_12.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/camerar_13.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/car door_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/car piler_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/car piler_02.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/car piler_03.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/car piler_04.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/car piler_05.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/car piler_06.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/car01.asset",
+      "reason": "missing index format"
+    },
+    {
+      "source": "Assets/Mesh/car02.asset",
+      "reason": "missing index format"
+    },
+    {
+      "source": "Assets/Mesh/car03.asset",
+      "reason": "missing index format"
+    },
+    {
+      "source": "Assets/Mesh/car13.asset",
+      "reason": "missing index format"
+    },
+    {
+      "source": "Assets/Mesh/car14.asset",
+      "reason": "missing index format"
+    },
+    {
+      "source": "Assets/Mesh/car_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/car_02.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/car_03.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/car_04.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/car_05.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/car_06.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/car_07.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/car_08.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/car_09.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/car_10.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/car_11.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/car_12.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/car_13.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/car_14.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/car_15.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/car_16.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/car_17.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/car_18.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/car_19.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/car_20.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/car_21.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/car_22.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/car_23.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/car_24.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/car_25.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/car_26.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/car_27.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/car_28.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/chair_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/chair_02.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/chair_03.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/chair_04.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/chair_05.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/chest_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/chest_02.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/chest_03.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/chest_04.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/chest_05.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/chest_06.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/chest_07.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/chest_08.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/chest_09.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/chest_10.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/chest_11.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/chest_12.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/chest_17.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/chest_18.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/chest_19.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/chest_20.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/chest_21.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/chest_22.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/chest_23.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/chest_24.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/chest_25.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/chest_26.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/chest_27.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/chest_28.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/chest_29.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/chest_30.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/chest_31.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/chest_32.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/chest_33.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/chest_34.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/chest_35.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/chest_36.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/chest_37.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/chest_38.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/chest_39.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/chest_40.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/chest_41.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/chest_42.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/chest_43.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/chest_44.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/chest_45.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/chest_46.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/computer_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/computer_02.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/computer_03.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/computer_04.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/computer_05.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/computer_06.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/computer_07.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/console_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/console_02.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/container_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/container_02.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/container_03.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/container_04.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/container_05.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/container_06.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/container_07.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/covers_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/covers_02.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/crane_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/cranes_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/cross_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/door_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/drums_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/drums_02.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/drums_027.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/drums_03.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/drums_04.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/drums_05.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/drums_06.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/drums_07.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/drums_08.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/drums_09.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/drums_10.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/drums_11.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/drums_12.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/drums_13.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/drums_14.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/drums_15.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/drums_16.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/drums_17.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/drums_18.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/drums_19.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/drums_20.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/drums_21.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/drums_22.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/drums_23.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/drums_24.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/drums_25.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/drums_26.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/electric box_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/electric box_02.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/electric box_04.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/equipment_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/equipment_02.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/equipment_03.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/equipment_04.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/equipment_05.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/equipment_06.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/equipment_07.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/equipment_08.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/equipment_09.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/floor.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/floor_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/floor_01_0.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/floor_01_1.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/floor_02.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/floor_02_0.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/floor_03.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/fluorescent lamp_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/fluorescent lamp_02.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/garbage bags_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/gate_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/gate_02.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/gate_03.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/gate_06.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/grave_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/hanger_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/hill.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/house01.asset",
+      "reason": "missing index format"
+    },
+    {
+      "source": "Assets/Mesh/house02.asset",
+      "reason": "missing index format"
+    },
+    {
+      "source": "Assets/Mesh/house03.asset",
+      "reason": "missing index format"
+    },
+    {
+      "source": "Assets/Mesh/house04.asset",
+      "reason": "missing index format"
+    },
+    {
+      "source": "Assets/Mesh/house36.asset",
+      "reason": "missing index format"
+    },
+    {
+      "source": "Assets/Mesh/house37.asset",
+      "reason": "missing index format"
+    },
+    {
+      "source": "Assets/Mesh/house38.asset",
+      "reason": "missing index format"
+    },
+    {
+      "source": "Assets/Mesh/house39.asset",
+      "reason": "missing index format"
+    },
+    {
+      "source": "Assets/Mesh/house40.asset",
+      "reason": "missing index format"
+    },
+    {
+      "source": "Assets/Mesh/house_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/house_01_0.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/house_02.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/house_02_0.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/incubator_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/incubator_02.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/incubator_03.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/incubator_04.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/incubator_05.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/incubator_06.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/incubator_07.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/jar_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/jar_02.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/jar_03.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/kit_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/kit_02.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/kit_03.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/kit_04.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/kit_05.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/kit_06.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/kit_07.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/kit_08.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/kit_09.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/lajitong01.asset",
+      "reason": "missing index format"
+    },
+    {
+      "source": "Assets/Mesh/lajitong02.asset",
+      "reason": "missing index format"
+    },
+    {
+      "source": "Assets/Mesh/lajitong03.asset",
+      "reason": "missing index format"
+    },
+    {
+      "source": "Assets/Mesh/lajitong06.asset",
+      "reason": "missing index format"
+    },
+    {
+      "source": "Assets/Mesh/light sticks_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/light sticks_02.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/light01.asset",
+      "reason": "missing index format"
+    },
+    {
+      "source": "Assets/Mesh/light02.asset",
+      "reason": "missing index format"
+    },
+    {
+      "source": "Assets/Mesh/light05.asset",
+      "reason": "missing index format"
+    },
+    {
+      "source": "Assets/Mesh/light07.asset",
+      "reason": "missing index format"
+    },
+    {
+      "source": "Assets/Mesh/light43.asset",
+      "reason": "missing index format"
+    },
+    {
+      "source": "Assets/Mesh/light44.asset",
+      "reason": "missing index format"
+    },
+    {
+      "source": "Assets/Mesh/light_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/light_01_0.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/light_02.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/light_02_0.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/light_03.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/light_03_0.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/light_04.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/light_04_0.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/light_05.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/light_05_0.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/light_06.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/light_07.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/light_08.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/light_09.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/light_10.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/light_11.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/light_12.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/light_13.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/light_14.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/light_15.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/light_20.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/lulan01.asset",
+      "reason": "missing index format"
+    },
+    {
+      "source": "Assets/Mesh/lupai04.asset",
+      "reason": "missing index format"
+    },
+    {
+      "source": "Assets/Mesh/machine_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/map_0.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/medium box_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/medium box_02.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/medium box_03.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/nuclear power_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/obstacle_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/obstacle_02.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/obstacle_03.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/obstacle_04.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/old_tree_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/old_tree_02.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/package_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/package_02.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/package_03.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/package_04.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/package_05.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/package_06.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/package_07.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/package_08.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/package_09.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/package_10.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/package_11.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/package_12.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/package_13.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/package_14.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/package_15.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/partition_door_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/partition_door_01_0.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/partition_door_02.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/partition_door_02_0.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/partition_door_03.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/partition_door_04.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/partition_door_04_0.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/partition_door_05.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/partition_door_05_0.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/partition_door_06.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/partition_door_06_0.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/partition_door_07.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/pillar_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/pillar_01_0.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/pillar_02.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/pillar_02_0.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/pillar_03.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/pillar_03_0.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/pillar_04.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/pillar_04_0.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/pillar_05.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/pillar_06.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/pillar_07.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/pillar_08.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/pillar_09.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/pillar_10.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/pillar_11.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/pillar_12.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/pillar_13.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/pillar_14.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/pipe_04.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/pipe_09.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/pipe_17.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/pipeline_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/pipeline_02.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/pipeline_03.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/pipeline_04.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/qizhi01.asset",
+      "reason": "missing index format"
+    },
+    {
+      "source": "Assets/Mesh/railing.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/reinforced pipe_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/reinforced pipe_02.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/reinforced pipe_03.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/reinforced pipe_04.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/reinforced pipe_05.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/reinforced pipe_06.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/reinforced pipe_07.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/reinforced pipe_08.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/sky.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/small test tube_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/small test tube_02.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/small test tube_03.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/small test tube_04.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/steering wheelr_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/step_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/street light_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/street light_02.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/street light_03.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/street light_04.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/street light_05.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/street light_06.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/street light_07.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/street light_08.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/street light_09.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/sundries_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/sundries_02.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/sundries_03.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/sundries_04.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/sundries_05.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/sundries_06.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/sundries_07.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/sundries_08.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/sundries_09.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/sundries_10.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/sundries_11.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/sundries_12.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/sundries_13.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/sundries_14.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/sundries_15.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/sundries_16.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/sundries_17.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/sundries_18.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/sundries_19.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/sundries_20.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/sundries_21.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/sundries_22.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/sundries_23.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/sundries_24.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/sundries_25.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/sundries_26.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/sundries_27.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/sundries_28.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/sundries_29.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/sundries_30.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/sundries_31.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/sundries_32.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/sundries_33.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/sundries_34.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/sundries_35.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/sundries_36.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/sundries_37.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/sundries_39.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/support_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/support_02.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/support_03.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/support_04.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/support_05.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/support_06.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/support_07.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/support_08.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/support_09.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/support_10.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/support_11.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/support_12.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/switch_05.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/table_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/terrace_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/terrace_02.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/terrace_03.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/terrace_04.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/terrace_05.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/terrace_06.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/test tank _01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/test tank _02.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/test tank _03.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/test tank _04.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/test tank _05.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/test tank _06.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/test tank _07.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/test tank _08.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/things_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/things_04.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tire piles_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tire piles_02.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tire piles_03.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tire piles_04.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tire piles_05.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tire piles_06.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tire piles_07.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tire piles_08.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tire piles_09.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tire piles_10.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tire_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tire_02.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tire_03.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tire_04.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tire_05.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tire_06.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tire_07.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tire_08.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tire_09.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tire_10.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tire_11.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tire_12.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tire_13.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tire_14.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tire_15.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tire_16.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tire_17.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tire_18.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tire_19.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tire_20.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tire_21.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tire_22.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tire_23.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tongs_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tongs_02.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tongs_03.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tongs_04.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tool_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tool_02.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tool_03.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/top_house.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tractor_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/trash_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/trash_02.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/trash_03.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/trash_04.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/trash_05.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree01.asset",
+      "reason": "missing index format"
+    },
+    {
+      "source": "Assets/Mesh/tree02.asset",
+      "reason": "missing index format"
+    },
+    {
+      "source": "Assets/Mesh/tree03.asset",
+      "reason": "missing index format"
+    },
+    {
+      "source": "Assets/Mesh/tree04.asset",
+      "reason": "missing index format"
+    },
+    {
+      "source": "Assets/Mesh/tree05.asset",
+      "reason": "missing index format"
+    },
+    {
+      "source": "Assets/Mesh/tree06.asset",
+      "reason": "missing index format"
+    },
+    {
+      "source": "Assets/Mesh/tree20.asset",
+      "reason": "missing index format"
+    },
+    {
+      "source": "Assets/Mesh/tree21.asset",
+      "reason": "missing index format"
+    },
+    {
+      "source": "Assets/Mesh/tree22.asset",
+      "reason": "missing index format"
+    },
+    {
+      "source": "Assets/Mesh/tree23.asset",
+      "reason": "missing index format"
+    },
+    {
+      "source": "Assets/Mesh/tree_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_01_0.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_02.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_02_0.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_03.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_03_0.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_04.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_04_0.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_05.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_05_0.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_06.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_06_0.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_07.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_07_0.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_08.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_08_0.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_09.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_09_0.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_10.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_10_0.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_11.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_11_0.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_12.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_12_0.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_13.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_13_0.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_14.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_14_0.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_15.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_15_0.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_16.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_16_0.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_17.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_17_0.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_18.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_18_0.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_19.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_19_0.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_20.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_20_0.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_21.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_21_0.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_22.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_22_0.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_23.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_23_0.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_24.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_24_0.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_25.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_25_0.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_26.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_27.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_28.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_29.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_30.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_31.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_32.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_33.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_34.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_35.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_36.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_37.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_38.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_39.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_40.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_41.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_42.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_43.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_44.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_45.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/tree_46.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/trunk of the tree_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/trunk of the tree_02.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/trunk of the tree_03.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/trunk of the tree_04.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/wall_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/wall_01_0.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/wall_01_1.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/wall_01_2.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/wall_01_3.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/wall_02.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/wall_02_0.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/wall_03.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/wall_03_0.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/wall_04.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/wall_05.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/wall_06.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/wall_07.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/wall_08.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/wall_09.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/wall_10.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/water_pipe_06.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/water_pipe_09.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/water_pipe_16.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/water_pipe_19.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/water_pipe_20.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/water_pipe_21.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/water_pipe_23.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/water_pipe_24.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/water_pipe_26.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/water_pipe_27.asset",
+      "reason": "skinned mesh requires a skeleton/skin conversion"
+    },
+    {
+      "source": "Assets/Mesh/water_pipe_39.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/water_tower_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/well car_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/well car_02.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/well car_03.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/well car_04.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/well car_05.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/well car_06.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/well car_07.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/well car_08.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/well drums_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/well drums_02.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/well drums_03.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/well drums_04.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/well drums_05.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/well drums_06.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/well drums_07.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/well drums_08.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/well dustbin_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/well dustbin_02.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/well dustbin_03.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/well elechtric box_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/well waste basket_01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/windows01.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/windows02.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/windows03.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/windows04.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/windows05.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/windows06.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/windows07.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/windows08.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/windows09.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/windows10.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/windows11.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/windows12.asset",
+      "reason": "unsupported vertex component format"
+    },
+    {
+      "source": "Assets/Mesh/xiangzi01.asset",
+      "reason": "missing index format"
+    }
+  ]
+}
