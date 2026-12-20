@@ -228,3 +228,10 @@ Animation-only outputs:
 - Wired preflight as a separate first step in the manual bulk-conversion workflow, so missing or unsafe source paths fail before the expensive export begins.
 - Commits: `59b8ad8f08059ef1c3c72f14431601f3c2c29813` (preflight), `65c5121d1096bc9fa596ec6a11927a7b8892cc87` (tests), `d5161601825967a7574b078ee97d98f834095b72` (workflow).
 - **Verification:** source and test code inspected; tests and preflight have not been executed. Bulk conversion and Godot import remain pending.
+
+## Legacy Animation duplicate hierarchy-path recovery (2026-12-21)
+
+- Inspected representative failures from the 17 `Channel_3-limb tube_B_animation_01` components and 15 `Channel_straight_C_animation_01` components. Their clips fail before curve binding because the scene hierarchy contains duplicate name paths such as `Channel_3-limb tube_B_animation_01/Channel_3-limb tube_B_light/Point light`.
+- Unity animation bindings identify Transforms by name path, so duplicate sibling names can make a path ambiguous. The GLB path index now retains the first node encountered in hierarchy traversal for a duplicate path instead of aborting the entire clip. Added a regression fixture with duplicated Channel/Light/Point-light branches.
+- Commits: `e988124040fbcf2e575072f245d17d41cded7667` (path handling), `9969734e496e0b5a8abcc6376d7a25a47c953e1b` (regression).
+- **Verification:** implementation and source failure reports inspected; regression test has not been executed. The 32 affected scene components have not been rerun, so no recovered clip count is claimed. First-match behavior is an explicit compatibility assumption that still needs comparison against Unity runtime resolution.
