@@ -574,8 +574,8 @@ func _has_clear_target_line() -> bool:
 	return hit.is_empty() or hit.get("collider") == target
 
 func _update_haoke_summon(delta: float) -> bool:
+	_haoke_summon_cooldown = maxf(0.0, _haoke_summon_cooldown - delta)
 	if not _haoke_summon_active:
-		_haoke_summon_cooldown = maxf(0.0, _haoke_summon_cooldown - delta)
 		var distance := global_position.distance_to(target.global_position)
 		var summon_range := float(_boss_config_extra.get("summonRange", 10.0))
 		if _haoke_summon_cooldown <= 0.0 and distance <= summon_range and distance > attack_range and _has_clear_target_line():
@@ -597,8 +597,8 @@ func _update_haoke_summon(delta: float) -> bool:
 	return true
 
 func _update_haoke_tank(delta: float) -> bool:
+	_haoke_tank_cooldown = maxf(0.0, _haoke_tank_cooldown - delta)
 	if not _haoke_tank_active:
-		_haoke_tank_cooldown = maxf(0.0, _haoke_tank_cooldown - delta)
 		var distance := global_position.distance_to(target.global_position)
 		var tank_range := float(_boss_config_extra.get("tankRange", 10.0))
 		if _haoke_tank_cooldown <= 0.0 and distance < tank_range and distance > attack_range and _has_clear_target_line():
@@ -612,6 +612,8 @@ func _update_haoke_tank(delta: float) -> bool:
 	if not _haoke_tank_active:
 		return false
 	_haoke_tank_elapsed += delta
+	if not is_on_floor():
+		velocity.y -= gravity * delta
 	var tank_speed_ratio := float(_boss_config_extra.get("rushSpeedRatio", 5.0))
 	velocity.x = _haoke_tank_direction.x * move_speed * tank_speed_ratio
 	velocity.z = _haoke_tank_direction.z * move_speed * tank_speed_ratio
