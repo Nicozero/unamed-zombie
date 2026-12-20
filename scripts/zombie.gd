@@ -41,6 +41,8 @@ var _boss_miantuan_throw_pending := false
 var _boss_miantuan_throw_timer := 0.0
 var _configured := false
 var _boss_phase_triggered := false
+var _simple_half_hp_elapsed := 0.0
+var _simple_half_hp_completed := false
 var _boss_skill_timer := 0.0
 var _boss_rush_timer := 0.0
 var _boss_rushing := false
@@ -315,6 +317,9 @@ func _physics_process(delta: float) -> void:
 		_boss_skill_timer = maxf(0.0, _boss_skill_timer - delta)
 		_boss_wind_timer = maxf(0.0, _boss_wind_timer - delta)
 		if enemy_type in ["Wrestler", "Wrestler_E"] and _update_wrestler_special(delta):
+			move_and_slide()
+			return
+		if enemy_type in ["Haoke_A", "Haoke_B", "Shark", "Shark_E"] and _update_simple_boss_half_hp(delta):
 			move_and_slide()
 			return
 		var boss_target_distance := global_position.distance_to(target.global_position)
@@ -927,10 +932,19 @@ func take_damage(amount: float, caused_by_player: bool = true) -> void:
 		died.emit(reward_value, caused_by_player)
 		queue_free()
 
+func _update_simple_boss_half_hp(delta: float) -> bool:
+	if not _boss_phase_triggered or _simple_half_hp_completed:
+		return false
+	_simple_half_hp_elapsed += delta
+	velocity.x = 0.0
+	velocity.z = 0.0
+	if _simple_half_hp_elapsed >= 1.0:
+		_simple_half_hp_completed = true
+	return true
+
 func _trigger_boss_phase() -> void:
 	# Crossing half health enters the source phase/skill state. The summon
 	# itself is dispatched later by the boss animation event.
-	_boss_skill_timer = 5.0
 	if enemy_type in ["FatCook", "FatCook_E"]:
 		_fatcook_half_hp_elapsed = 0.0
 		_fatcook_half_hp_completed = false
