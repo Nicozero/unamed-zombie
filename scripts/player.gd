@@ -64,56 +64,56 @@ var pivot: Node3D
 var weapon_root: Node3D
 
 func _ready() -> void:
-    health = max_health
-    ammo = magazine_size
-    _build_character()
-    Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	health = max_health
+	ammo = magazine_size
+	_build_character()
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func setup_weapon(config: Dictionary) -> void:
-    var next_weapon_id := str(config.get("name", "MP5"))
-    if not current_weapon_id.is_empty() and weapon_inventory.has(current_weapon_id):
-        weapon_inventory[current_weapon_id] = _current_weapon_save_data()
-    weapon_config = config.duplicate(true)
-    current_weapon_id = next_weapon_id
-    var display_name := str(config.get("display_name", next_weapon_id))
-    weapon_name = display_name
-    weapon_type = str(config.get("type", "Rifle"))
-    magazine_size = int(config.get("magazine_size", magazine_size))
-    if weapon_inventory.has(next_weapon_id):
-        var saved: Dictionary = weapon_inventory[next_weapon_id]
-        weapon_damage_level = clampi(int(saved.get("damage_level", 1)), 1, maxi(1, int(config.get("max_level", 1))))
-        weapon_frequency_level = clampi(int(saved.get("frequency_level", 1)), 1, maxi(1, int(config.get("max_level", 1))))
-        weapon_clip_level = clampi(int(saved.get("clip_level", 1)), 1, maxi(1, int(config.get("max_level", 1))))
-        weapon_range_level = clampi(int(saved.get("range_level", 1)), 1, maxi(1, int(config.get("max_level", 1))))
-        weapon_stretch_level = clampi(int(saved.get("stretch_level", 1)), 1, maxi(1, int(config.get("max_level", 1))))
-        ammo = int(saved.get("ammo", magazine_size))
-        reserve_ammo = int(saved.get("reserve", 0))
-    else:
-        var total_bullets := int(config.get("initial_bullets", magazine_size + reserve_ammo))
-        ammo = mini(magazine_size, total_bullets)
-        reserve_ammo = maxi(0, total_bullets - ammo)
-        weapon_damage_level = 1
-        weapon_frequency_level = 1
-        weapon_clip_level = 1
-        weapon_range_level = 1
-        weapon_stretch_level = 1
-        weapon_inventory[next_weapon_id] = _current_weapon_save_data()
-    var clip_conf_base := int(config.get("magazine_size", magazine_size))
-    var clip_conf_max := int(config.get("magazine_max", clip_conf_base))
-    var max_level := maxi(1, int(config.get("max_level", 1)))
-    magazine_size = int(float(clip_conf_base) + float(weapon_clip_level - 1) * float(clip_conf_max - clip_conf_base) / float(maxi(1, max_level - 1)))
-    ammo = mini(ammo, magazine_size)
-    base_fire_interval = maxf(0.05, WeaponCatalogScript.get_weapon_frequency(config, weapon_frequency_level))
-    fire_interval = maxf(0.05, base_fire_interval / combo_rate_ratio)
-    var range_base := float(config.get("range", 0.0))
-    var range_max := float(config.get("range_max", range_base))
-    weapon_range = range_base + float(weapon_range_level - 1) * (range_max - range_base) / float(maxi(1, max_level - 1))
-    if weapon_range <= 0.0:
-        weapon_range = 70.0
-    _update_weapon_sight_origin(true)
-    base_weapon_damage = WeaponCatalogScript.get_weapon_damage_per_shot(config, weapon_damage_level) * avatar_damage_multiplier
-    weapon_damage = base_weapon_damage * combo_damage_ratio
-    _rebuild_weapon_visual()
+	var next_weapon_id := str(config.get("name", "MP5"))
+	if not current_weapon_id.is_empty() and weapon_inventory.has(current_weapon_id):
+		weapon_inventory[current_weapon_id] = _current_weapon_save_data()
+	weapon_config = config.duplicate(true)
+	current_weapon_id = next_weapon_id
+	var display_name := str(config.get("display_name", next_weapon_id))
+	weapon_name = display_name
+	weapon_type = str(config.get("type", "Rifle"))
+	magazine_size = int(config.get("magazine_size", magazine_size))
+	if weapon_inventory.has(next_weapon_id):
+		var saved: Dictionary = weapon_inventory[next_weapon_id]
+		weapon_damage_level = clampi(int(saved.get("damage_level", 1)), 1, maxi(1, int(config.get("max_level", 1))))
+		weapon_frequency_level = clampi(int(saved.get("frequency_level", 1)), 1, maxi(1, int(config.get("max_level", 1))))
+		weapon_clip_level = clampi(int(saved.get("clip_level", 1)), 1, maxi(1, int(config.get("max_level", 1))))
+		weapon_range_level = clampi(int(saved.get("range_level", 1)), 1, maxi(1, int(config.get("max_level", 1))))
+		weapon_stretch_level = clampi(int(saved.get("stretch_level", 1)), 1, maxi(1, int(config.get("max_level", 1))))
+		ammo = int(saved.get("ammo", magazine_size))
+		reserve_ammo = int(saved.get("reserve", 0))
+	else:
+		var total_bullets := int(config.get("initial_bullets", magazine_size + reserve_ammo))
+		ammo = mini(magazine_size, total_bullets)
+		reserve_ammo = maxi(0, total_bullets - ammo)
+		weapon_damage_level = 1
+		weapon_frequency_level = 1
+		weapon_clip_level = 1
+		weapon_range_level = 1
+		weapon_stretch_level = 1
+		weapon_inventory[next_weapon_id] = _current_weapon_save_data()
+	var clip_conf_base := int(config.get("magazine_size", magazine_size))
+	var clip_conf_max := int(config.get("magazine_max", clip_conf_base))
+	var max_level := maxi(1, int(config.get("max_level", 1)))
+	magazine_size = int(float(clip_conf_base) + float(weapon_clip_level - 1) * float(clip_conf_max - clip_conf_base) / float(maxi(1, max_level - 1)))
+	ammo = mini(ammo, magazine_size)
+	base_fire_interval = maxf(0.05, WeaponCatalogScript.get_weapon_frequency(config, weapon_frequency_level))
+	fire_interval = maxf(0.05, base_fire_interval / combo_rate_ratio)
+	var range_base := float(config.get("range", 0.0))
+	var range_max := float(config.get("range_max", range_base))
+	weapon_range = range_base + float(weapon_range_level - 1) * (range_max - range_base) / float(maxi(1, max_level - 1))
+	if weapon_range <= 0.0:
+		weapon_range = 70.0
+	_update_weapon_sight_origin(true)
+	base_weapon_damage = WeaponCatalogScript.get_weapon_damage_per_shot(config, weapon_damage_level) * avatar_damage_multiplier
+	weapon_damage = base_weapon_damage * combo_damage_ratio
+	_rebuild_weapon_visual()
 
 func _current_weapon_save_data() -> Dictionary:
 	return {
@@ -278,286 +278,286 @@ func configure_skill(config: Dictionary, level: int = 1) -> void:
 	skill_cooldown = 0.0
 
 func can_add_reserve_ammo(amount: int) -> bool:
-    return amount > 0 and ammo + reserve_ammo + amount <= 19999
+	return amount > 0 and ammo + reserve_ammo + amount <= 19999
 
 func add_reserve_ammo(amount: int) -> bool:
-    if not can_add_reserve_ammo(amount):
-        return false
-    reserve_ammo += amount
-    return true
+	if not can_add_reserve_ammo(amount):
+		return false
+	reserve_ammo += amount
+	return true
 
 func add_battle_reserve_ammo(amount: int) -> bool:
-    if amount <= 0:
-        return false
-    reserve_ammo += amount
-    return true
+	if amount <= 0:
+		return false
+	reserve_ammo += amount
+	return true
 
 func equip_weapon(config: Dictionary) -> void:
-    setup_weapon(config)
-    is_reloading = false
-    fire_cooldown = 0.0
+	setup_weapon(config)
+	is_reloading = false
+	fire_cooldown = 0.0
 
 func _build_character() -> void:
-    var collider := CollisionShape3D.new()
-    var capsule := CapsuleShape3D.new()
-    capsule.radius = 0.38
-    capsule.height = 1.8
-    collider.shape = capsule
-    collider.position.y = 0.9
-    add_child(collider)
+	var collider := CollisionShape3D.new()
+	var capsule := CapsuleShape3D.new()
+	capsule.radius = 0.38
+	capsule.height = 1.8
+	collider.shape = capsule
+	collider.position.y = 0.9
+	add_child(collider)
 
-    var body := MeshInstance3D.new()
-    var body_mesh := CapsuleMesh.new()
-    body_mesh.radius = 0.36
-    body_mesh.height = 1.65
-    body.mesh = body_mesh
-    body.position.y = 0.9
-    var body_mat := StandardMaterial3D.new()
-    body_mat.albedo_color = Color(0.18, 0.34, 0.42)
-    body.material_override = body_mat
-    add_child(body)
+	var body := MeshInstance3D.new()
+	var body_mesh := CapsuleMesh.new()
+	body_mesh.radius = 0.36
+	body_mesh.height = 1.65
+	body.mesh = body_mesh
+	body.position.y = 0.9
+	var body_mat := StandardMaterial3D.new()
+	body_mat.albedo_color = Color(0.18, 0.34, 0.42)
+	body.material_override = body_mat
+	add_child(body)
 
-    pivot = Node3D.new()
-    pivot.position = Vector3(0, 1.55, 0)
-    add_child(pivot)
-    camera = Camera3D.new()
-    camera.position = Vector3(0, 0.25, 4.6)
-    camera.current = true
-    pivot.add_child(camera)
-    camera.look_at(Vector3.ZERO, Vector3.UP)
-    _rebuild_weapon_visual()
+	pivot = Node3D.new()
+	pivot.position = Vector3(0, 1.55, 0)
+	add_child(pivot)
+	camera = Camera3D.new()
+	camera.position = Vector3(0, 0.25, 4.6)
+	camera.current = true
+	pivot.add_child(camera)
+	camera.look_at(Vector3.ZERO, Vector3.UP)
+	_rebuild_weapon_visual()
 
 
 func _rebuild_weapon_visual() -> void:
-    if not is_instance_valid(camera):
-        return
-    if is_instance_valid(weapon_root):
-        weapon_root.queue_free()
-    weapon_root = Node3D.new()
-    weapon_root.name = "WeaponVisual_" + current_weapon_id
-    weapon_root.position = Vector3(0.34, -0.28, -0.58)
-    camera.add_child(weapon_root)
-    var is_shotgun := weapon_type.to_lower() == "shotgun"
-    var receiver := BoxMesh.new()
-    receiver.size = Vector3(0.19, 0.16, 0.52 if is_shotgun else 0.42)
-    _add_weapon_mesh(receiver, Vector3(0.0, 0.0, 0.0), Color(0.105, 0.12, 0.13))
-    var stock := BoxMesh.new()
-    stock.size = Vector3(0.17, 0.13, 0.26)
-    _add_weapon_mesh(stock, Vector3(0.0, 0.015, 0.31), Color(0.19, 0.16, 0.12))
-    var grip := BoxMesh.new()
-    grip.size = Vector3(0.11, 0.22, 0.13)
-    _add_weapon_mesh(grip, Vector3(0.0, -0.16, 0.08), Color(0.12, 0.13, 0.13))
-    var magazine := BoxMesh.new()
-    magazine.size = Vector3(0.12, 0.2 if is_shotgun else 0.25, 0.15)
-    _add_weapon_mesh(magazine, Vector3(0.0, -0.17, -0.04), Color(0.16, 0.17, 0.17))
-    var barrel_count := 2 if is_shotgun else 1
-    for index in range(barrel_count):
-        var barrel := CylinderMesh.new()
-        barrel.top_radius = 0.027 if is_shotgun else 0.018
-        barrel.bottom_radius = barrel.top_radius
-        barrel.height = 0.42 if is_shotgun else 0.36
-        var x_offset := (float(index) - 0.5) * 0.075 if is_shotgun else 0.0
-        var barrel_node := _add_weapon_mesh(barrel, Vector3(x_offset, 0.015, -0.43), Color(0.075, 0.085, 0.09))
-        barrel_node.rotation.x = PI * 0.5
+	if not is_instance_valid(camera):
+		return
+	if is_instance_valid(weapon_root):
+		weapon_root.queue_free()
+	weapon_root = Node3D.new()
+	weapon_root.name = "WeaponVisual_" + current_weapon_id
+	weapon_root.position = Vector3(0.34, -0.28, -0.58)
+	camera.add_child(weapon_root)
+	var is_shotgun := weapon_type.to_lower() == "shotgun"
+	var receiver := BoxMesh.new()
+	receiver.size = Vector3(0.19, 0.16, 0.52 if is_shotgun else 0.42)
+	_add_weapon_mesh(receiver, Vector3(0.0, 0.0, 0.0), Color(0.105, 0.12, 0.13))
+	var stock := BoxMesh.new()
+	stock.size = Vector3(0.17, 0.13, 0.26)
+	_add_weapon_mesh(stock, Vector3(0.0, 0.015, 0.31), Color(0.19, 0.16, 0.12))
+	var grip := BoxMesh.new()
+	grip.size = Vector3(0.11, 0.22, 0.13)
+	_add_weapon_mesh(grip, Vector3(0.0, -0.16, 0.08), Color(0.12, 0.13, 0.13))
+	var magazine := BoxMesh.new()
+	magazine.size = Vector3(0.12, 0.2 if is_shotgun else 0.25, 0.15)
+	_add_weapon_mesh(magazine, Vector3(0.0, -0.17, -0.04), Color(0.16, 0.17, 0.17))
+	var barrel_count := 2 if is_shotgun else 1
+	for index in range(barrel_count):
+		var barrel := CylinderMesh.new()
+		barrel.top_radius = 0.027 if is_shotgun else 0.018
+		barrel.bottom_radius = barrel.top_radius
+		barrel.height = 0.42 if is_shotgun else 0.36
+		var x_offset := (float(index) - 0.5) * 0.075 if is_shotgun else 0.0
+		var barrel_node := _add_weapon_mesh(barrel, Vector3(x_offset, 0.015, -0.43), Color(0.075, 0.085, 0.09))
+		barrel_node.rotation.x = PI * 0.5
 
 func _add_weapon_mesh(mesh: Mesh, local_position: Vector3, color: Color) -> MeshInstance3D:
-    var instance := MeshInstance3D.new()
-    instance.mesh = mesh
-    instance.position = local_position
-    var material := StandardMaterial3D.new()
-    material.albedo_color = color
-    material.metallic = 0.45
-    material.roughness = 0.55
-    instance.material_override = material
-    weapon_root.add_child(instance)
-    return instance
+	var instance := MeshInstance3D.new()
+	instance.mesh = mesh
+	instance.position = local_position
+	var material := StandardMaterial3D.new()
+	material.albedo_color = color
+	material.metallic = 0.45
+	material.roughness = 0.55
+	instance.material_override = material
+	weapon_root.add_child(instance)
+	return instance
 
 func _unhandled_input(event: InputEvent) -> void:
-    if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-        rotate_y(-event.relative.x * mouse_sensitivity)
-        pitch = clampf(pitch - event.relative.y * mouse_sensitivity, -0.85, 0.45)
-        pivot.rotation.x = pitch
-    elif event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
-        Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-    elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-        if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
-            Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		rotate_y(-event.relative.x * mouse_sensitivity)
+		pitch = clampf(pitch - event.relative.y * mouse_sensitivity, -0.85, 0.45)
+		pivot.rotation.x = pitch
+	elif event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _physics_process(delta: float) -> void:
-    if is_dead:
-        return
-    fire_cooldown = maxf(0.0, fire_cooldown - delta)
-    rpg_shoot_lock_remaining = maxf(0.0, rpg_shoot_lock_remaining - delta)
-    _recover_weapon_sight(delta)
-    skill_cooldown = maxf(0.0, skill_cooldown - delta)
-    _update_combo(delta)
-    if Input.is_action_just_pressed("skill"):
-        use_skill()
-    var input_2d := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
-    _update_weapon_sight_origin(false, not input_2d.is_zero_approx())
-    var direction := (transform.basis * Vector3(input_2d.x, 0, input_2d.y)).normalized()
-    velocity.x = direction.x * move_speed
-    velocity.z = direction.z * move_speed
-    if not is_on_floor():
-        velocity.y -= gravity * delta
-    elif Input.is_action_just_pressed("jump"):
-        velocity.y = 5.0
-    else:
-        velocity.y = 0.0
-    move_and_slide()
-    if Input.is_action_pressed("fire"):
-        fire()
-    if Input.is_action_just_pressed("reload"):
-        reload()
+	if is_dead:
+		return
+	fire_cooldown = maxf(0.0, fire_cooldown - delta)
+	rpg_shoot_lock_remaining = maxf(0.0, rpg_shoot_lock_remaining - delta)
+	_recover_weapon_sight(delta)
+	skill_cooldown = maxf(0.0, skill_cooldown - delta)
+	_update_combo(delta)
+	if Input.is_action_just_pressed("skill"):
+		use_skill()
+	var input_2d := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
+	_update_weapon_sight_origin(false, not input_2d.is_zero_approx())
+	var direction := (transform.basis * Vector3(input_2d.x, 0, input_2d.y)).normalized()
+	velocity.x = direction.x * move_speed
+	velocity.z = direction.z * move_speed
+	if not is_on_floor():
+		velocity.y -= gravity * delta
+	elif Input.is_action_just_pressed("jump"):
+		velocity.y = 5.0
+	else:
+		velocity.y = 0.0
+	move_and_slide()
+	if Input.is_action_pressed("fire"):
+		fire()
+	if Input.is_action_just_pressed("reload"):
+		reload()
 
 func fire() -> void:
-    if is_dead or is_reloading or fire_cooldown > 0.0:
-        return
-    if ammo <= 0:
-        reload()
-        return
-    ammo -= 1
-    fire_cooldown = fire_interval
-    if weapon_type.to_lower() == "rocketlauncher" or current_weapon_id.to_lower() == "rpg":
-        rpg_shoot_lock_remaining = 1.0
-    var hit_any := false
-    var weapon_type_lower := weapon_type.to_lower()
-    var direction: Vector3 = -camera.global_transform.basis.z
-    if weapon_type_lower == "rifle" or weapon_type_lower == "pistol" or weapon_type_lower == "gatling":
-        direction = _get_recoil_fire_direction()
-    _apply_weapon_recoil()
-    if weapon_type_lower == "icegun":
-        _fire_ice_beam(direction)
-        return
-    if weapon_type_lower == "laser":
-        _fire_piercing_beam(direction)
-        return
-    if weapon_type_lower == "rpg" or weapon_type_lower == "m32" or weapon_type_lower == "ioncannon" or weapon_type_lower == "pgm":
-        var projectile_damage := weapon_damage
-        var blast_radius := 4.0
-        var projectile_speed := 20.0
-        var projectile_color := Color(1.0, 0.38, 0.12)
-        var source_blast_radius := float(weapon_config.get("explode_range", 0.0))
-        if source_blast_radius > 0.0:
-            blast_radius = source_blast_radius
-        if weapon_type_lower == "pgm":
-            projectile_speed = 20.0
-            projectile_color = Color(0.72, 0.78, 0.88)
-        elif weapon_type_lower == "ioncannon":
-            projectile_speed = 28.0
-            projectile_color = Color(0.25, 0.75, 1.0)
-        var projectile = ProjectileScript.new()
-        projectile.configure(direction, projectile_damage, blast_radius, projectile_speed, get_rid(), projectile_color, float(weapon_config.get("combo_base", 0.0)), self)
-        if weapon_type_lower == "pgm":
-            projectile.homing_target = _find_pgm_target(direction)
-        get_parent().add_child(projectile)
-        projectile.global_position = camera.global_position + direction * 0.8
-        return
-    var pellet_count := 8 if weapon_type.to_lower() == "shotgun" else 1
-    var damage_per_pellet := weapon_damage / float(pellet_count)
-    for pellet in range(pellet_count):
-        var spread_x := randf_range(-0.045, 0.045) if pellet_count > 1 else 0.0
-        var spread_y := randf_range(-0.045, 0.045) if pellet_count > 1 else 0.0
-        var pellet_direction := (direction + camera.global_transform.basis.x * spread_x + camera.global_transform.basis.y * spread_y).normalized()
-        var from := camera.global_position
-        var to := from + pellet_direction * weapon_range
-        var query := PhysicsRayQueryParameters3D.create(from, to)
-        query.exclude = [get_rid()]
-        query.collision_mask = 1
-        var hit := get_world_3d().direct_space_state.intersect_ray(query)
-        if not hit.is_empty():
-            var collider = hit.get("collider")
-            if collider and collider.has_method("take_damage"):
-                collider.take_damage(damage_per_pellet)
-                hit_any = true
-    if hit_any:
-        add_combo_value(float(weapon_config.get("combo_base", 0.0)))
+	if is_dead or is_reloading or fire_cooldown > 0.0:
+		return
+	if ammo <= 0:
+		reload()
+		return
+	ammo -= 1
+	fire_cooldown = fire_interval
+	if weapon_type.to_lower() == "rocketlauncher" or current_weapon_id.to_lower() == "rpg":
+		rpg_shoot_lock_remaining = 1.0
+	var hit_any := false
+	var weapon_type_lower := weapon_type.to_lower()
+	var direction: Vector3 = -camera.global_transform.basis.z
+	if weapon_type_lower == "rifle" or weapon_type_lower == "pistol" or weapon_type_lower == "gatling":
+		direction = _get_recoil_fire_direction()
+	_apply_weapon_recoil()
+	if weapon_type_lower == "icegun":
+		_fire_ice_beam(direction)
+		return
+	if weapon_type_lower == "laser":
+		_fire_piercing_beam(direction)
+		return
+	if weapon_type_lower == "rpg" or weapon_type_lower == "m32" or weapon_type_lower == "ioncannon" or weapon_type_lower == "pgm":
+		var projectile_damage := weapon_damage
+		var blast_radius := 4.0
+		var projectile_speed := 20.0
+		var projectile_color := Color(1.0, 0.38, 0.12)
+		var source_blast_radius := float(weapon_config.get("explode_range", 0.0))
+		if source_blast_radius > 0.0:
+			blast_radius = source_blast_radius
+		if weapon_type_lower == "pgm":
+			projectile_speed = 20.0
+			projectile_color = Color(0.72, 0.78, 0.88)
+		elif weapon_type_lower == "ioncannon":
+			projectile_speed = 28.0
+			projectile_color = Color(0.25, 0.75, 1.0)
+		var projectile = ProjectileScript.new()
+		projectile.configure(direction, projectile_damage, blast_radius, projectile_speed, get_rid(), projectile_color, float(weapon_config.get("combo_base", 0.0)), self)
+		if weapon_type_lower == "pgm":
+			projectile.homing_target = _find_pgm_target(direction)
+		get_parent().add_child(projectile)
+		projectile.global_position = camera.global_position + direction * 0.8
+		return
+	var pellet_count := 8 if weapon_type.to_lower() == "shotgun" else 1
+	var damage_per_pellet := weapon_damage / float(pellet_count)
+	for pellet in range(pellet_count):
+		var spread_x := randf_range(-0.045, 0.045) if pellet_count > 1 else 0.0
+		var spread_y := randf_range(-0.045, 0.045) if pellet_count > 1 else 0.0
+		var pellet_direction := (direction + camera.global_transform.basis.x * spread_x + camera.global_transform.basis.y * spread_y).normalized()
+		var from := camera.global_position
+		var to := from + pellet_direction * weapon_range
+		var query := PhysicsRayQueryParameters3D.create(from, to)
+		query.exclude = [get_rid()]
+		query.collision_mask = 1
+		var hit := get_world_3d().direct_space_state.intersect_ray(query)
+		if not hit.is_empty():
+			var collider = hit.get("collider")
+			if collider and collider.has_method("take_damage"):
+				collider.take_damage(damage_per_pellet)
+				hit_any = true
+	if hit_any:
+		add_combo_value(float(weapon_config.get("combo_base", 0.0)))
 
 
 func _find_pgm_target(direction: Vector3) -> Node3D:
-    var best_target: Node3D
-    var best_distance := weapon_range
-    for enemy in get_tree().get_nodes_in_group("zombies"):
-        if not is_instance_valid(enemy):
-            continue
-        var target_point: Vector3 = enemy.global_position + Vector3.UP * 0.85
-        var offset: Vector3 = target_point - camera.global_position
-        var distance := offset.length()
-        if distance <= 0.1 or distance >= best_distance:
-            continue
-        if direction.dot(offset / distance) < 0.72:
-            continue
-        var query := PhysicsRayQueryParameters3D.create(camera.global_position, target_point)
-        query.exclude = [get_rid()]
-        query.collision_mask = 1
-        var hit := get_world_3d().direct_space_state.intersect_ray(query)
-        if not hit.is_empty() and hit.get("collider") != enemy:
-            continue
-        best_target = enemy
-        best_distance = distance
-    return best_target
+	var best_target: Node3D
+	var best_distance := weapon_range
+	for enemy in get_tree().get_nodes_in_group("zombies"):
+		if not is_instance_valid(enemy):
+			continue
+		var target_point: Vector3 = enemy.global_position + Vector3.UP * 0.85
+		var offset: Vector3 = target_point - camera.global_position
+		var distance := offset.length()
+		if distance <= 0.1 or distance >= best_distance:
+			continue
+		if direction.dot(offset / distance) < 0.72:
+			continue
+		var query := PhysicsRayQueryParameters3D.create(camera.global_position, target_point)
+		query.exclude = [get_rid()]
+		query.collision_mask = 1
+		var hit := get_world_3d().direct_space_state.intersect_ray(query)
+		if not hit.is_empty() and hit.get("collider") != enemy:
+			continue
+		best_target = enemy
+		best_distance = distance
+	return best_target
 
 func _fire_ice_beam(direction: Vector3) -> void:
-    var freeze_duration := float(weapon_config.get("frozen_time", 2.5))
-    var hit_any := false
-    var cone_limit := cos(deg_to_rad(30.0))
-    for enemy in get_tree().get_nodes_in_group("zombies"):
-        if not is_instance_valid(enemy) or not enemy.has_method("take_damage"):
-            continue
-        var target_point: Vector3 = enemy.global_position + Vector3.UP * 0.85
-        var offset: Vector3 = target_point - camera.global_position
-        var distance := offset.length()
-        if distance > weapon_range or distance <= 0.1:
-            continue
-        var target_direction := offset / distance
-        if direction.dot(target_direction) < cone_limit:
-            continue
-        var query := PhysicsRayQueryParameters3D.create(camera.global_position, target_point)
-        query.exclude = [get_rid()]
-        query.collision_mask = 1
-        var hit := get_world_3d().direct_space_state.intersect_ray(query)
-        if hit.is_empty() or hit.get("collider") == enemy:
-            enemy.take_damage(weapon_damage)
-            hit_any = true
-            if enemy.has_method("apply_freeze"):
-                enemy.apply_freeze(freeze_duration)
-    if hit_any:
-        add_combo_value(float(weapon_config.get("combo_base", 0.0)))
+	var freeze_duration := float(weapon_config.get("frozen_time", 2.5))
+	var hit_any := false
+	var cone_limit := cos(deg_to_rad(30.0))
+	for enemy in get_tree().get_nodes_in_group("zombies"):
+		if not is_instance_valid(enemy) or not enemy.has_method("take_damage"):
+			continue
+		var target_point: Vector3 = enemy.global_position + Vector3.UP * 0.85
+		var offset: Vector3 = target_point - camera.global_position
+		var distance := offset.length()
+		if distance > weapon_range or distance <= 0.1:
+			continue
+		var target_direction := offset / distance
+		if direction.dot(target_direction) < cone_limit:
+			continue
+		var query := PhysicsRayQueryParameters3D.create(camera.global_position, target_point)
+		query.exclude = [get_rid()]
+		query.collision_mask = 1
+		var hit := get_world_3d().direct_space_state.intersect_ray(query)
+		if hit.is_empty() or hit.get("collider") == enemy:
+			enemy.take_damage(weapon_damage)
+			hit_any = true
+			if enemy.has_method("apply_freeze"):
+				enemy.apply_freeze(freeze_duration)
+	if hit_any:
+		add_combo_value(float(weapon_config.get("combo_base", 0.0)))
 
 func _fire_piercing_beam(direction: Vector3) -> void:
-    var targets: Array[Dictionary] = []
-    for enemy in get_tree().get_nodes_in_group("zombies"):
-        if not is_instance_valid(enemy) or not enemy.has_method("take_damage"):
-            continue
-        var target_point: Vector3 = enemy.global_position + Vector3.UP * 0.85
-        var offset: Vector3 = target_point - camera.global_position
-        var distance := offset.length()
-        if distance > weapon_range or distance <= 0.1:
-            continue
-        var target_direction := offset / distance
-        if direction.dot(target_direction) < 0.995:
-            continue
-        targets.append({"enemy": enemy, "point": target_point, "distance": distance})
-    targets.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(a.distance) < float(b.distance))
-    for target_data in targets:
-        var enemy = target_data.enemy
-        var query := PhysicsRayQueryParameters3D.create(camera.global_position, target_data.point)
-        query.exclude = [get_rid()]
-        query.collision_mask = 1
-        var hit := get_world_3d().direct_space_state.intersect_ray(query)
-        if not hit.is_empty() and hit.get("collider") != enemy:
-            continue
-        enemy.take_damage(weapon_damage)
-        add_combo_value(float(weapon_config.get("combo_base", 0.0)))
+	var targets: Array[Dictionary] = []
+	for enemy in get_tree().get_nodes_in_group("zombies"):
+		if not is_instance_valid(enemy) or not enemy.has_method("take_damage"):
+			continue
+		var target_point: Vector3 = enemy.global_position + Vector3.UP * 0.85
+		var offset: Vector3 = target_point - camera.global_position
+		var distance := offset.length()
+		if distance > weapon_range or distance <= 0.1:
+			continue
+		var target_direction := offset / distance
+		if direction.dot(target_direction) < 0.995:
+			continue
+		targets.append({"enemy": enemy, "point": target_point, "distance": distance})
+	targets.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(a.distance) < float(b.distance))
+	for target_data in targets:
+		var enemy = target_data.enemy
+		var query := PhysicsRayQueryParameters3D.create(camera.global_position, target_data.point)
+		query.exclude = [get_rid()]
+		query.collision_mask = 1
+		var hit := get_world_3d().direct_space_state.intersect_ray(query)
+		if not hit.is_empty() and hit.get("collider") != enemy:
+			continue
+		enemy.take_damage(weapon_damage)
+		add_combo_value(float(weapon_config.get("combo_base", 0.0)))
 
 func add_combo_value(value: float) -> void:
-    if value <= 0.0:
-        return
-    combo_value = minf(40.0, combo_value + value)
-    var next_tier := ComboProgressionScript.tier_for_value(combo_value, combo_tier)
-    if next_tier > combo_tier:
-        combo_tier = next_tier
-        _apply_combo_tier()
+	if value <= 0.0:
+		return
+	combo_value = minf(40.0, combo_value + value)
+	var next_tier := ComboProgressionScript.tier_for_value(combo_value, combo_tier)
+	if next_tier > combo_tier:
+		combo_tier = next_tier
+		_apply_combo_tier()
 
 func _update_combo(delta: float) -> void:
 	if combo_value <= 0.0:
@@ -571,54 +571,54 @@ func get_combo_limit() -> float:
 	return ComboProgressionScript.limit_for_tier(combo_tier)
 
 func _apply_combo_tier() -> void:
-    combo_damage_ratio = 1.0
-    combo_rate_ratio = 1.0
-    if combo_tier > 0:
-        var combo_configs: Array = AvatarCatalogScript.combo_configs
-        var index := mini(combo_tier - 1, combo_configs.size() - 1)
-        if index >= 0:
-            var config: Dictionary = combo_configs[index]
-            combo_damage_ratio = float(config.get("DmgRatio", 1.0))
-            combo_rate_ratio = float(config.get("RateRatio", 1.0))
-    weapon_damage = base_weapon_damage * combo_damage_ratio
-    fire_interval = maxf(0.05, base_fire_interval / combo_rate_ratio)
+	combo_damage_ratio = 1.0
+	combo_rate_ratio = 1.0
+	if combo_tier > 0:
+		var combo_configs: Array = AvatarCatalogScript.combo_configs
+		var index := mini(combo_tier - 1, combo_configs.size() - 1)
+		if index >= 0:
+			var config: Dictionary = combo_configs[index]
+			combo_damage_ratio = float(config.get("DmgRatio", 1.0))
+			combo_rate_ratio = float(config.get("RateRatio", 1.0))
+	weapon_damage = base_weapon_damage * combo_damage_ratio
+	fire_interval = maxf(0.05, base_fire_interval / combo_rate_ratio)
 
 func _transfer_reload_ammo() -> int:
-    if ammo >= magazine_size or reserve_ammo <= 0:
-        return 0
-    var loaded := mini(magazine_size - ammo, reserve_ammo)
-    ammo += loaded
-    reserve_ammo -= loaded
-    return loaded
+	if ammo >= magazine_size or reserve_ammo <= 0:
+		return 0
+	var loaded := mini(magazine_size - ammo, reserve_ammo)
+	ammo += loaded
+	reserve_ammo -= loaded
+	return loaded
 
 func can_start_reload() -> bool:
-    if is_dead or is_reloading or ammo >= magazine_size or reserve_ammo <= 0:
-        return false
-    if (weapon_type.to_lower() == "rocketlauncher" or current_weapon_id.to_lower() == "rpg") and rpg_shoot_lock_remaining > 0.0:
-        return false
-    return true
+	if is_dead or is_reloading or ammo >= magazine_size or reserve_ammo <= 0:
+		return false
+	if (weapon_type.to_lower() == "rocketlauncher" or current_weapon_id.to_lower() == "rpg") and rpg_shoot_lock_remaining > 0.0:
+		return false
+	return true
 
 func get_reload_animation_duration() -> float:
-    return reload_seconds / maxf(0.01, avatar_reload_ratio)
+	return reload_seconds / maxf(0.01, avatar_reload_ratio)
 
 func reload() -> void:
-    if not can_start_reload() or _transfer_reload_ammo() <= 0:
-        return
-    is_reloading = true
-    await get_tree().create_timer(get_reload_animation_duration() * 0.85).timeout
-    if not is_inside_tree():
-        return
-    is_reloading = false
+	if not can_start_reload() or _transfer_reload_ammo() <= 0:
+		return
+	is_reloading = true
+	await get_tree().create_timer(get_reload_animation_duration() * 0.85).timeout
+	if not is_inside_tree():
+		return
+	is_reloading = false
 
 func take_damage(amount: float) -> void:
-    if is_dead:
-        return
-    var armor_reduction := clampf(avatar_armor / 100.0, 0.0, 0.95)
-    health = maxf(0.0, health - amount * (1.0 - armor_reduction))
-    if health <= 0.0:
-        is_dead = true
-        died.emit()
-        Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	if is_dead:
+		return
+	var armor_reduction := clampf(avatar_armor / 100.0, 0.0, 0.95)
+	health = maxf(0.0, health - amount * (1.0 - armor_reduction))
+	if health <= 0.0:
+		is_dead = true
+		died.emit()
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 
 func use_skill() -> void:
