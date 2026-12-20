@@ -19,7 +19,7 @@ This tracker is the status record for the port. A feature is not marked **verifi
 | Static mesh conversion | 1,005 of 1,302 source mesh assets converted to GLB; 49 legacy index-format omissions were recovered; 30 remaining skipped records have empty geometry data | **Verified conversion batch** |
 | Skinned mesh inventory | 267 meshes inventoried; all 267 skin-record counts match vertex counts; 248 have renderer references in scanned prefabs/scenes, 19 have no discovered reference; 559 renderer references recorded | **Verified inventory** |
 | Skinned GLB pilot | Arrows (66 vertices/4 joints) and Cowboy H01 (144 vertices/2 joints) exported; bind-pose hierarchy errors below 0.000001 | **Exporter structural validation passed; Godot import test pending** |
-| Cowboy full-body skin | 256 vertices/19 joints; first prefab instance has maximum bind-pose mismatch 0.000796, above the 0.0001 acceptance threshold. A second prefab instance is being audited before classifying it as a source mismatch. | **Blocked pending bind-pose provenance/override investigation** |
+| Cowboy full-body skin | 256 vertices/19 joints; first prefab instance has maximum bind-pose mismatch 0.000796, above the 0.0001 acceptance threshold. The alternate `Cowboy_2_0.prefab` audit produced the same per-joint errors, so choosing the duplicate prefab instance does not resolve it. The offending upper-body branches include serialized local rotation offsets on `Bip01 Spine` (Euler hint approximately 0.0456° on two axes) and `Spine_00` (approximately -90.00303° rather than -90°). These are plausible causes of the small matrix discrepancy, but bind-pose provenance has not yet been proven. Keep the mesh blocked pending a controlled rest-pose comparison; do not relax the tolerance merely to force export. | **Blocked pending bind-pose provenance/rest-pose comparison** |
 | Animations | Source contains 395 animation clips; original animation conversion/reconstruction is not complete | **Not complete** |
 | Visual assets | Original character models, source map meshes, materials/textures and effects are not yet comprehensively converted; procedural placeholders remain | **Not complete** |
 | Audio | Source includes 233 WAV and 7 MP3 files; target currently has imported audio files, but complete source-to-runtime audio mapping is not verified | **Partial** |
@@ -43,7 +43,7 @@ Pilot outputs:
 |---|---:|---:|---:|---|
 | `Assets/Mesh/Arrows.asset` | 66 | 4 | 0.0000004681 | `assets/unity_import/meshes/skinned/Arrows.glb` |
 | `Assets/Mesh/Avatar_Cowboy_H_01.asset` | 144 | 2 | 0.0000008481 | `assets/unity_import/meshes/skinned/Cowboy_H01.glb` |
-| `Assets/Mesh/Avatar_Cowboy_H_Body_3.asset` | 256 | 19 | 0.0007963515 in `Cowboy_2.prefab` | Not exported pending alternate-prefab audit |
+| `Assets/Mesh/Avatar_Cowboy_H_Body_3.asset` | 256 | 19 | 0.0007963515 in `Cowboy_2.prefab` | Not exported; both prefab instances have the same small mismatch |
 
 The exporter currently converts vertex streams, normals, tangents, UV channels, indices, skin weights/joints, joint hierarchy and inverse bind matrices for the validated pilot format. It is not yet approved for batch conversion of all 267 skinned meshes.
 
