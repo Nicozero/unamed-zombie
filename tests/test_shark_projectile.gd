@@ -80,8 +80,14 @@ func _run() -> void:
 	var player_health := nearby_player.health
 	var npc_health := nearby_npc.health
 	var charmed_health := charmed_enemy.health
+	const DecoyScript = preload("res://scripts/skill_decoy.gd")
+	var guardian := DecoyScript.new()
+	guardian.setup(100.0, 10.0, 5.0, 30.0, 5.0)
+	root.add_child(guardian)
+	guardian.global_position = Vector3(-2.0, 0.0, 0.0)
+	var guardian_health := guardian.health
 	shark_area.call("_damage_shark_targets", 3.0, 15.0)
-	if nearby_player.health != player_health - 15.0 or nearby_npc.health != npc_health - 15.0 or charmed_enemy.health != charmed_health - 15.0:
+	if nearby_player.health != player_health - 15.0 or nearby_npc.health != npc_health - 15.0 or charmed_enemy.health != charmed_health - 15.0 or guardian.health != guardian_health - 15.0:
 		push_error("Shark rush/dive area impact must hit nearby players, hostages, and charmed enemies like the source controller.")
 		quit(1)
 		return
@@ -101,6 +107,7 @@ func _run() -> void:
 		push_error("Shark must preserve source dive priority even when its target is already inside normal attack range.")
 		quit(1)
 		return
+	guardian.queue_free()
 	nearby_player.queue_free()
 	nearby_npc.queue_free()
 	charmed_enemy.queue_free()
