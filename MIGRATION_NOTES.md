@@ -350,3 +350,10 @@ The Unity `ZombieController.CheckHit` animation event checks the attack collider
 - The overlap approximation uses a Godot head-height distance check without an extra line-of-sight gate, matching the source collider-overlap behavior more closely; exact Unity bone-collider bounds and animation-event playback still depend on the not-yet-imported character rigs and clips.
 
 Regression coverage checks multi-target normal melee and charmed-versus-uncharmed enemy routing. The full Godot 4.7.2 CI workflow passes on commit `958627bd38780a267099e88a3353b8e05c4506d0`, including all 28 validation steps: https://github.com/Nicozero/unamed-zombie/actions/runs/50590749361.
+
+
+## Haoke tank navigation parity (2026-12-20)
+
+Haoke's tank state now captures the source `tank_target`, assigns it to the Godot `NavigationAgent3D`, and follows the next path position at the imported `rushSpeedRatio`. It retains the source one-unit arrival check, two-second movement timeout, and configured `tankDmgRatio`. A headless regression verifies that entering the tank state sets the agent destination to the captured target.
+
+The full Godot 4.7.2 workflow passes on commit `9b69c4c45d7b391ca561f9a104cf41c8beb9c20d`: https://github.com/Nicozero/unamed-zombie/actions/runs/50590903528.
