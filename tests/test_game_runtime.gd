@@ -589,6 +589,44 @@ func _run_runtime_check() -> void:
         quit(1)
         return
 
+    game.standalone_map_name = ""
+    game.side_quest_mode = true
+    game.side_quest_level = 4
+    game.active_side_quest = {"mode": 3, "scene": "Church", "description": "Recover Supplies"}
+    game.wave = 3
+    game._start_next_wave()
+    if not game.active_map_scene.ends_with("/Church.unity") or not is_instance_valid(game.resource_worker) or not is_instance_valid(game.resource_mission):
+        push_error("Resource side quest did not load its source map, worker, and mission controller.")
+        quit(1)
+        return
+    if game.resource_worker.global_position.distance_to(Vector3(-20.570702, 0.15625, -19.949703)) > 0.01 or game.resource_worker.get("move_speed") != 3.2:
+        push_error("Resource worker did not use the extracted Church spawn or source walk speed.")
+        quit(1)
+        return
+    if game.resource_pickup_marker.global_position.distance_to(Vector3(-26.68949, 0.15625, -6.6668034)) > 0.01 or game.resource_home_marker.global_position.distance_to(Vector3(29.786257, 0.10644531, 14.589769)) > 0.01:
+        push_error("Resource worker pickup or delivery marker did not preserve source scene transforms.")
+        quit(1)
+        return
+    if game.supply_cache != null or game.spawn_plan.is_empty() or str(game.spawn_plan[0].get("type", "")) != "Zombie_Commis":
+        push_error("Resource side quest did not replace the old cache interaction with source NPC mission waves.")
+        quit(1)
+        return
+    if game.resource_mission.call("get_progress_text") != "0 / 2":
+        push_error("Resource mission did not initialize its two-delivery objective.")
+        quit(1)
+        return
+    game.resource_mission.call("add_resources", 1)
+    if game.resource_mission.call("get_progress_text") != "1 / 2" or game.game_over:
+        push_error("First resource delivery did not update progress without completing the mission.")
+        quit(1)
+        return
+    game.resource_mission.call("add_resources", 1)
+    if not game.game_over or game.hud.objective_label.text != "SIDE QUEST COMPLETE":
+        push_error("Second resource delivery did not complete the resource side quest.")
+        quit(1)
+        return
+    game.game_over = false
+
     game.player.take_damage(100000.0)
     if not game.game_over:
         push_error("Player death did not end the game.")
