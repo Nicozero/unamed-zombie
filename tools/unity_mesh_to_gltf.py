@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 import re
 import struct
 from pathlib import Path
@@ -199,6 +198,7 @@ def convert_mesh_text(text: str) -> tuple[bytes | None, dict[str, Any]]:
             index_data[: index_count_total * index_size],
         )
         primitives: list[dict[str, Any]] = []
+        triangle_count = 0
         binary = bytearray()
         views: list[dict[str, int]] = []
         accessors: list[dict[str, Any]] = []
@@ -252,6 +252,7 @@ def convert_mesh_text(text: str) -> tuple[bytes | None, dict[str, Any]]:
                 [max(indices)] if indices else [0],
             )
             primitives.append({"attributes": dict(attributes), "indices": index_accessor, "mode": 4})
+            triangle_count += len(indices) // 3
 
         if not primitives:
             raise ValueError("mesh has no triangle primitives")
@@ -280,7 +281,7 @@ def convert_mesh_text(text: str) -> tuple[bytes | None, dict[str, Any]]:
         )
         return glb, {
             "vertices": vertex_count,
-            "triangles": sum(primitive["indices"] for primitive in []),
+            "triangles": triangle_count,
             "primitives": len(primitives),
             "bytes": len(glb),
         }
