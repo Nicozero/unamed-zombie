@@ -145,6 +145,12 @@ func _run_checks() -> void:
     var selected_normal_wave: Array = EnemyCatalog.get_campaign_wave(3, false)
     if selected_normal_wave.is_empty() or selected_normal_wave[0].get("type", "") != EnemyCatalog.get_wave(3)[0].get("type", ""):
         failures.append("Non-boss campaign missions should keep the normal wave composition.")
+    var endless_spawn_30: Dictionary = EnemyCatalog.get_endless_spawn_parameters(30)
+    var endless_spawn_35: Dictionary = EnemyCatalog.get_endless_spawn_parameters(35)
+    if endless_spawn_30.get("max_enemies", 0) != 12 or not is_equal_approx(float(endless_spawn_30.get("spawn_rate", 0.0)), 0.75):
+        failures.append("Endless day-30 spawn cap/rate differs from source.")
+    if endless_spawn_35.get("max_enemies", 0) != 16 or not is_equal_approx(float(endless_spawn_35.get("spawn_rate", 0.0)), 0.675):
+        failures.append("Endless day-35 spawn scaling differs from source.")
     if EnemyCatalog.endless_wave_sets.size() != 15:
         failures.append("Expected 15 source Endless enemy wave tiers; got %d." % EnemyCatalog.endless_wave_sets.size())
     var endless_day_30: Array = EnemyCatalog.get_endless_wave(30)
