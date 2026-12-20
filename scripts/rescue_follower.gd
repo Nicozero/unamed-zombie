@@ -159,6 +159,9 @@ func take_damage(amount: float) -> void:
 		_fear_timer = 0.0
 		velocity = Vector3.ZERO
 		died.emit()
-	elif _injured_timer <= 0.0 and _fear_timer <= 0.0:
+	elif _injured_timer <= 0.0 and _fear_timer <= 0.0 and _should_react_to_damage():
 		# Unity FollowerController randomly chooses its five-second Fear state or 95% hit reaction.
 		_start_hit_reaction(fear_on_hit and randi_range(0, 99) % 2 == 0)
+
+func _should_react_to_damage() -> bool:
+	return true
