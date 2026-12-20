@@ -64,6 +64,11 @@ var _shark_dive_cooldown := 0.0
 var _shark_dive_active := false
 var _shark_dive_elapsed := 0.0
 var _boss_wind_timer := 0.0
+var _wrestler_skill := ""
+var _wrestler_skill_elapsed := 0.0
+var _wrestler_skill_tick := 0.0
+var _wrestler_wind_cooldown := 0.0
+var _wrestler_bellow_cooldown := 0.0
 var _boss_config_extra: Dictionary = {}
 var _freeze_timer := 0.0
 var _pre_freeze_speed := 0.0
@@ -223,6 +228,9 @@ func _physics_process(delta: float) -> void:
 	if is_boss:
 		_boss_skill_timer = maxf(0.0, _boss_skill_timer - delta)
 		_boss_wind_timer = maxf(0.0, _boss_wind_timer - delta)
+		if enemy_type in ["Wrestler", "Wrestler_E"] and _update_wrestler_special(delta):
+			move_and_slide()
+			return
 		_boss_rush_timer = maxf(0.0, _boss_rush_timer - delta)
 		if enemy_type in ["Haoke_A", "Haoke_B"]:
 			_haoke_summon_cooldown = maxf(0.0, _haoke_summon_cooldown - delta)
@@ -255,8 +263,6 @@ func _physics_process(delta: float) -> void:
 		if enemy_type in ["Shark", "Shark_E"] and _update_shark_special(delta):
 			move_and_slide()
 			return
-		if enemy_type in ["Wrestler", "Wrestler_E"] and _boss_wind_timer <= 0.0 and global_position.distance_to(target.global_position) <= float(_boss_config_extra.get("windRange", 12.0)):
-			_start_wrestler_wind()
 		if enemy_type in ["Shark", "Shark_E"] and _boss_skill_timer <= 0.0:
 			var shark_distance := global_position.distance_to(target.global_position)
 			var shark_rush_range := float(_boss_config_extra.get("rushRange", 10.0))
@@ -585,6 +591,89 @@ func trigger_boss_summon() -> void:
 			summon_minions_requested.emit("HalloweenSub", 2, summon_origin)
 		"Halloween_E":
 			summon_minions_requested.emit("HalloweenSub_E", 3, summon_origin)
+
+
+func _update_wrestler_special(delta: float) -> bool:
+	_wrestler_wind_cooldown = maxf(0.0, _wrestler_wind_cooldown - delta)
+	_wrestler_bellow_cooldown = maxf(0.0, _wrestler_bellow_cooldown - delta)
+	if _wrestler_skill == "":
+		var distance := global_position.distance_to(target.global_position)
+		# Unity prioritizes Bellow, then Rush, then Wind.
+		if _wrestler_bellow_cooldown <= 0.0:
+			_wrestler_skill = "bellow"
+			_wrestler_skill_elapsed = 0.0
+			_wrestler_skill_tick = 0.3
+			_wrestler_bellow_cooldown = float(_boss_config_extra.get("bellowCDTime", 16.0))
+			velocity.x = 0.0
+			velocity.z = 0.0
+			return true
+		if _wrestler_wind_cooldown <= 0.0 and distance <= float(_boss_config_extra.get("windRange", 12.0)) and _has_clear_target_line():
+			_wrestler_skill = "wind"
+			_wrestler_skill_elapsed = 0.0
+			_wrestler_skill_tick = 0.3
+			_wrestler_wind_cooldown = float(_boss_config_extra.get("windCDTime", 14.0))
+			return true
+		return false
+
+	_wrestler_skill_elapsed += delta
+	_wrestler_skill_tick += delta
+	var startup := 0.3
+	var active_time := float(_boss_config_extra.get("windTime", 3.0)) if _wrestler_skill == "wind" else float(_boss_config_extra.get("bellowTime", 2.5))
+	var damage_range := float(_boss_config_extra.get("windDmgRange", 5.0)) if _wrestler_skill == "wind" else float(_boss_config_extra.get("bellowDmgRange", 9.0))
+	var damage_ratio := float(_boss_config_extra.get("windDmgRatio", 0.4)) if _wrestler_skill == "wind" else float(_boss_config_extra.get("bellowDmgRatio", 0.3))
+	if _wrestler_skill == "wind":
+		var toward := target.global_position - global_position
+		toward.y = 0.0
+		if toward.length_squared() > 0.01:
+			var direction := toward.normalized()
+			var speed_ratio := float(_boss_config_extra.get("windSpeedRatio", 1.3))
+			velocity.x = direction.x * move_speed * speed_ratio
+			velocity.z = direction.z * move_speed * speed_ratio
+	else:
+		velocity.x = move_toward(velocity.x, 0.0, move_speed * 8.0 * delta)
+		velocity.z = move_toward(velocity.z, 0.0, move_speed * 8.0 * delta)
+
+	if _wrestler_skill_elapsed >= startup and _wrestler_skill_elapsed < startup + active_time and _wrestler_skill_tick >= 0.3:
+		_wrestler_skill_tick = 0.0
+		_damage_wrestler_skill_targets(damage_range, attack_damage * damage_ratio)
+	if _wrestler_skill_elapsed >= startup + active_time + 0.4:
+		_wrestler_skill = ""
+		_wrestler_skill_elapsed = 0.0
+		_wrestler_skill_tick = 0.0
+		velocity.x = 0.0
+		velocity.z = 0.0
+		attack_timer = attack_interval
+	return true
+
+func _damage_wrestler_skill_targets(radius: float, damage: float) -> void:
+	var victims: Array[Node] = []
+	victims.append_array(get_tree().get_nodes_in_group("player"))
+	victims.append_array(get_tree().get_nodes_in_group("npcs"))
+	if _wrestler_skill == "wind":
+		victims.append_array(get_tree().get_nodes_in_group("guardian_forces"))
+	for enemy in get_tree().get_nodes_in_group("zombies"):
+		if enemy != self and is_instance_valid(enemy) and enemy.is_charmed:
+			victims.append(enemy)
+	for victim in victims:
+		if not is_instance_valid(victim) or not victim is Node3D or not victim.has_method("take_damage"):
+			continue
+		var point: Vector3 = victim.global_position + Vector3.UP * 0.8
+		if global_position.distance_to(point) > radius or not _has_clear_line_to(victim as Node3D):
+			continue
+		if victim is ZombieEnemy:
+			victim.take_damage(damage, false)
+		else:
+			victim.take_damage(damage)
+
+func _has_clear_line_to(victim: Node3D) -> bool:
+	if get_world_3d() == null:
+		return true
+	var ray_from := global_position + Vector3.UP * 1.6
+	var ray_to := victim.global_position + Vector3.UP * 0.8
+	var query := PhysicsRayQueryParameters3D.create(ray_from, ray_to, 1)
+	query.exclude = [get_rid()]
+	var hit := get_world_3d().direct_space_state.intersect_ray(query)
+	return hit.is_empty() or hit.get("collider") == victim
 
 func _update_shark_special(delta: float) -> bool:
 	_shark_dive_cooldown = maxf(0.0, _shark_dive_cooldown - delta)
