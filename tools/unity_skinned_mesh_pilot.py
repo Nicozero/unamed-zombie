@@ -273,7 +273,10 @@ def _transform_matrices(prefab_text: str) -> tuple[dict[str, list[list[float]]],
 def _audit_bind_pose_matrices(
     prefab_text: str, renderer_component_file_id: str,
     joint_transform_ids: list[str], bind_poses: list[list[float]],
+    tolerance: float = 1e-4,
 ) -> dict[str, Any]:
+    if tolerance < 0:
+        raise ValueError("bind-pose tolerance must be non-negative")
     documents = re.split(r"(?=^--- !u!\d+ &)", prefab_text, flags=re.MULTILINE)
     renderer_block = next((block for block in documents
                            if re.search(rf"^--- !u!\d+ &{re.escape(renderer_component_file_id)}$", block, re.MULTILINE)), None)
@@ -299,11 +302,16 @@ def _audit_bind_pose_matrices(
     return {
         "per_joint_max_abs_error": errors,
         "max_abs_error": maximum,
-        "matches_inverse_joint_global_times_mesh_global": maximum < 1e-4,
+        "matches_inverse_joint_global_times_mesh_global": maximum <= tolerance,
+        "acceptance_tolerance": tolerance,
         "matrix_convention": "Unity row-major fields; column-vector TRS; bindPose = inverse(jointGlobal) * rendererGlobal",
     }
 
-def build_pilot_report(source_root: Path, mesh_relative: str, renderer_relative: str, renderer_component_file_id: str | None = None) -> dict[str, Any]:
+def build_pilot_report(
+    source_root: Path, mesh_relative: str, renderer_relative: str,
+    renderer_component_file_id: str | None = None,
+    bind_pose_tolerance: float = 1e-4,
+) -> dict[str, Any]:
     mesh_path = source_root / mesh_relative
     renderer_path = source_root / renderer_relative
     mesh_text = mesh_path.read_text(encoding="utf-8")
@@ -332,6 +340,7 @@ def build_pilot_report(source_root: Path, mesh_relative: str, renderer_relative:
         renderer["component_file_id"],
         [item["transform_file_id"] for item in renderer["bone_hierarchy"]],
         bind_poses,
+        bind_pose_tolerance,
     )
     return {
         "source_mesh": mesh_relative,
@@ -366,10 +375,15 @@ def main() -> int:
     parser.add_argument("--mesh", default="Assets/Mesh/Arrows.asset")
     parser.add_argument("--renderer", default="Assets/Resources/prefabs/npc/Res_Home.prefab")
     parser.add_argument("--renderer-component-id", help="Select an exact SkinnedMeshRenderer component when a prefab contains duplicate mesh references")
+    parser.add_argument("--bind-pose-tolerance", type=float, default=1e-4,
+                        help="Maximum accepted absolute bind-pose matrix error (default: 0.0001)")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     try:
-        report = build_pilot_report(args.source_root, args.mesh, args.renderer, args.renderer_component_id)
+        report = build_pilot_report(
+            args.source_root, args.mesh, args.renderer, args.renderer_component_id,
+            args.bind_pose_tolerance,
+        )
     except (OSError, ValueError, struct.error) as error:
         print(f"skinned mesh pilot validation failed: {error}", file=sys.stderr)
         return 1
