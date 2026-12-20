@@ -43,6 +43,9 @@ jobs:
       - name: Test rescue follower obstacle steering
         run: Godot_v4.7.2-stable_linux.x86_64 --headless --path . --script res://tests/test_npc_navigation.gd
 
+      - name: Test NPC resource mission and worker
+        run: Godot_v4.7.2-stable_linux.x86_64 --headless --path . --script res://tests/test_npc_resources_mission.gd
+
       - name: Test imported avatar and skill configuration
         run: Godot_v4.7.2-stable_linux.x86_64 --headless --path . --script res://tests/test_avatar_catalog.gd
 
