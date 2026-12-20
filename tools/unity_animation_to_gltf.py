@@ -226,6 +226,21 @@ def convert_animation(
     if not curves:
         raise ValueError("animation clip contains no supported transform curves")
 
+    clip_wrap_mode = metadata.get("clip_wrap_mode")
+    is_looping = clip_wrap_mode == 2 or bool(metadata.get("loop_time"))
+    source_key_count = sum(len(curve["keys"]) for curve in curves)
+    duration = metadata.get("duration")
+    if duration is not None:
+        for curve in curves:
+            keys = curve["keys"]
+            if duration > keys[-1]["time"] + 1e-7:
+                terminal = dict(keys[0] if is_looping else keys[-1])
+                terminal["time"] = duration
+                if not is_looping:
+                    terminal["in_slope"] = [0.0] * len(terminal["value"])
+                    terminal["out_slope"] = [0.0] * len(terminal["value"])
+                keys.append(terminal)
+
     gltf, binary = _read_glb(mesh_glb)
     node_paths = _node_path_map(gltf)
     channels = []
@@ -324,6 +339,7 @@ def convert_animation(
         "event_count": metadata["event_count"],
         "events": metadata["events"],
         "track_count": len(channels),
+        "source_key_count": source_key_count,
         "key_count": total_keys,
         "interpolation_counts": interpolation_counts,
         "node_path_bindings": bound_paths,
