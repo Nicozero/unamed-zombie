@@ -26,6 +26,7 @@ Mesh:
     baseVertex: 0
     firstVertex: 0
     vertexCount: 3
+  m_Shapes: {}
   m_IndexFormat: 0
   m_IndexBuffer: {index_bytes.hex()}
   m_Skin:{skin}
@@ -76,6 +77,7 @@ class UnityMeshConverterTests(unittest.TestCase):
         self.assertIsNotNone(glb)
         self.assertEqual(metadata["vertices"], 3)
         self.assertEqual(metadata["primitives"], 1)
+        self.assertEqual(metadata["triangles"], 1)
         self.assertEqual(glb[:4], b"glTF")
         magic, version, total_length = struct.unpack("<4sII", glb[:12])
         self.assertEqual(magic, b"glTF")
