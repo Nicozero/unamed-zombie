@@ -1093,6 +1093,7 @@ func apply_permanent_taunt(decoy: Node3D) -> void:
 		_original_target = target
 	permanent_taunt_active = true
 	permanent_taunt_target = decoy
+	_hatred_set[decoy] = float(_hatred_set.get(decoy, 0.0)) + 1000.0
 	target = decoy
 
 func apply_taunt(decoy: Node3D, duration: float) -> void:

@@ -470,3 +470,8 @@ The source seeds a newly selected target with hate 1, adds incoming weapon damag
 Direct hitscan, Ice Gun, laser, and player explosive-projectile paths now pass the player identity through the weapon-hit API. Regression coverage verifies initial NPC hate, target retention while that hate remains highest, and switching to the attacking player once their accumulated hate exceeds the NPC target.
 
 This brings the single-player attacker/target bookkeeping closer to Unity. Full network co-op PlayerID accounting, remote-hit replication, and all non-weapon skill/guardian `AddHateTarget` call paths remain separate work.
+
+
+## Scarecrow hate-taunt integration (2026-12-20)
+
+Unity `ScarecrowController.TauntMonster` calls `EnemyController.AddHateTarget(this, 1000f)` for every enemy in range, and `OnScarecrowTriger` removes that target from each enemy's hate set when the decoy is destroyed. Godot's permanent decoy taunt now adds the same 1000 hate value. When the decoy disappears, the existing invalid-target cleanup removes its stale hate entry and restores the previous valid target. Regression coverage checks the 1000-point threat and target restoration on decoy destruction.

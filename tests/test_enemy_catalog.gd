@@ -114,6 +114,24 @@ func _run_checks() -> void:
     threat_player.free()
 
     # Charmed enemies reacquire another uncharmed zombie after their target dies.
+    var taunt_hate_probe = ZombieScript.new()
+    taunt_hate_probe.setup("Zombie", EnemyCatalog.get_enemy_config("Zombie"), 55.0, 9.0, 10.0, false)
+    root.add_child(taunt_hate_probe)
+    var taunt_original_target = TargetDummy.new()
+    taunt_original_target.add_to_group("npcs")
+    root.add_child(taunt_original_target)
+    taunt_hate_probe.target = taunt_original_target
+    taunt_hate_probe._remember_hate_target(taunt_original_target)
+    var taunt_decoy := Node3D.new()
+    root.add_child(taunt_decoy)
+    taunt_hate_probe.apply_permanent_taunt(taunt_decoy)
+    if taunt_hate_probe.target != taunt_decoy or not is_equal_approx(float(taunt_hate_probe._hatred_set.get(taunt_decoy, 0.0)), 1000.0):
+        failures.append("Scarecrow taunt must add the source 1000 hate to the decoy target.")
+    taunt_decoy.free()
+    taunt_hate_probe._physics_process(0.1)
+    if taunt_hate_probe.permanent_taunt_active or taunt_hate_probe.target != taunt_original_target or taunt_hate_probe._hatred_set.has(taunt_decoy):
+        failures.append("Destroying the Scarecrow decoy must remove its hate entry and restore a valid prior target.")
+
     var charmed_probe = ZombieScript.new()
     charmed_probe.setup("Zombie", EnemyCatalog.get_enemy_config("Zombie"), 55.0, 9.0, 10.0, false)
     charmed_probe.is_charmed = true
@@ -133,6 +151,8 @@ func _run_checks() -> void:
         failures.append("Charmed enemies should reacquire another uncharmed zombie when their current enemy target disappears.")
     charmed_probe.free()
     charmed_target_b.free()
+    taunt_hate_probe.queue_free()
+    taunt_original_target.queue_free()
 
     if str(EnemyCatalog.get_enemy_config("Zombie").get("attack_priority", "")) != "Hostage":
         failures.append("Zombie attack priority should import the source Hostage target priority.")
