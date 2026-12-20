@@ -98,7 +98,7 @@ def parse_animation_clip(path: Path, source_root: Path) -> dict[str, Any]:
     }
     event_block = _top_level_section(text, "m_Events")
     events = []
-    event_records = re.split(r"(?m)^\s+- time:\s*", event_block)[1:]
+    event_records = re.split(r"(?m)^\s*- time:\s*", event_block)[1:]
     for record in event_records:
         time_match = re.match(r"([-+0-9.eE]+)", record)
 
