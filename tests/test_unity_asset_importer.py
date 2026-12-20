@@ -24,14 +24,14 @@ class UnityAssetImporterTests(unittest.TestCase):
             texture.parent.mkdir(parents=True)
             texture.write_bytes(b"fake-png-bytes")
             guid = "0123456789abcdef0123456789abcdef"
-            Path(str(texture) + ".meta").write_text(f"fileFormatVersion: 2\\nguid: {guid}\\n", encoding="utf-8")
+            Path(str(texture) + ".meta").write_text(f"fileFormatVersion: 2\nguid: {guid}\n", encoding="utf-8")
 
             material = assets / "Materials" / "zombie.mat"
             material.parent.mkdir(parents=True)
             missing_guid = "abcdef0123456789abcdef0123456789"
             material.write_text(
-                f"m_Texture: {{fileID: 2800000, guid: {guid}, type: 3}}\\n"
-                f"m_Missing: {{fileID: 2800000, guid: {missing_guid}, type: 3}}\\n",
+                f"m_Texture: {{fileID: 2800000, guid: {guid}, type: 3}}\n"
+                f"m_Missing: {{fileID: 2800000, guid: {missing_guid}, type: 3}}\n",
                 encoding="utf-8",
             )
 
