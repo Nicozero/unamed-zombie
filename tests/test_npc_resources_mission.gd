@@ -63,6 +63,12 @@ func _run() -> void:
 	staggered_worker.configure_routes(resource_node, home_node, mission, 400.0, float(worker_config.move_speed), 2)
 	staggered_worker.global_position = resource_node.global_position
 	staggered_worker.take_damage(10.0)
+	var worker_injury_remaining: float = staggered_worker._injured_timer
+	staggered_worker.take_damage(10.0)
+	if not is_equal_approx(staggered_worker._injured_timer, worker_injury_remaining):
+		push_error("Repeated worker hits must not restart an already active Unity injured state.")
+		quit(1)
+		return
 	staggered_worker._physics_process(0.5)
 	if staggered_worker.carrying_resource:
 		push_error("A worker must not collect resources while the Unity NPC injured state is active.")
