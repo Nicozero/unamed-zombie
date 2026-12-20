@@ -196,6 +196,14 @@ AnimationClip:
                 root / "rig.json",
             )
             animated_glb = root / "Zombie_Clown_Attack.glb"
+            with self.assertRaisesRegex(ValueError, "no matching glTF joint node"):
+                ANIMATION.convert_animation(
+                    skeleton_glb,
+                    clip,
+                    root,
+                    root / "strict.glb",
+                    root / "strict.json",
+                )
             report = ANIMATION.convert_animation(
                 skeleton_glb,
                 clip,
