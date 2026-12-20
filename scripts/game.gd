@@ -758,7 +758,7 @@ func _upgrade_weapon(track: String) -> void:
 	if not is_instance_valid(player):
 		return
 	var currency_type := int(player.weapon_config.get("upgrade_currency_type", 1))
-	var price := player.get_weapon_upgrade_price(track)
+	var price: int = player.get_weapon_upgrade_price(track)
 	if price <= 0:
 		if is_instance_valid(hud):
 			hud.show_message("UPGRADE MAXED OR UNAVAILABLE")
