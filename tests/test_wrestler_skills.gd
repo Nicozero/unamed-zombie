@@ -36,17 +36,33 @@ func _run() -> void:
 		push_error("Wrestler Bellow must use its configured 16-second cooldown.")
 		quit(1)
 		return
+	var bellow_health_before := target.health
+	boss.call("_update_wrestler_special", 0.88)
+	if not is_equal_approx(target.health, bellow_health_before):
+		push_error("Wrestler Bellow must wait for the 90-percent startup animation threshold.")
+		quit(1)
+		return
+	boss.call("_update_wrestler_special", 0.02)
+	if not is_equal_approx(target.health, bellow_health_before - 3.0):
+		push_error("Wrestler Bellow must begin its configured damage ticks after startup.")
+		quit(1)
+		return
 	boss.set("_wrestler_skill", "")
 	boss.set("_wrestler_bellow_cooldown", 5.0)
-	boss.set("_boss_skill_timer", 20.0)
+	boss.set("_wrestler_rush_cooldown", 20.0)
 	if not boss.call("_update_wrestler_special", 0.01) or boss.get("_wrestler_skill") != "wind":
 		push_error("Wrestler should enter Wind when in range and Rush is not ready.")
 		quit(1)
 		return
 	var expected_speed := float(boss.move_speed) * 1.3
 	boss.call("_update_wrestler_special", 0.1)
+	if not is_zero_approx(Vector2(boss.velocity.x, boss.velocity.z).length()):
+		push_error("Wrestler Wind must remain stopped during its startup animation.")
+		quit(1)
+		return
+	boss.call("_update_wrestler_special", 0.8)
 	if not is_equal_approx(Vector2(boss.velocity.x, boss.velocity.z).length(), expected_speed):
-		push_error("Wrestler Wind must apply the configured movement-speed multiplier.")
+		push_error("Wrestler Wind must apply its movement-speed multiplier after startup.")
 		quit(1)
 		return
 	boss.set("_wrestler_skill", "bellow")
@@ -96,7 +112,12 @@ func _run() -> void:
 	var expected_jump_duration := maxf(0.1, boss.global_position.distance_to(target.global_position) - 1.0) / 10.0
 	boss.call("_update_wrestler_special", 0.1)
 	if int(boss.get("_wrestler_rush_stage")) != 3:
-		push_error("Wrestler must enter its jump phase inside the 6-8 unit jump window.")
+		push_error("Wrestler must enter its jump preparation phase inside the 6-8 unit jump window.")
+		quit(1)
+		return
+	boss.call("_update_wrestler_special", 1.0)
+	if int(boss.get("_wrestler_rush_stage")) != 4:
+		push_error("Wrestler must finish the one-second Rush_03 clip before launching.")
 		quit(1)
 		return
 	if not is_equal_approx(float(boss.get("_wrestler_rush_jump_duration")), expected_jump_duration):
@@ -108,18 +129,18 @@ func _run() -> void:
 		push_error("Wrestler jump must launch toward the captured target with an upward ballistic component.")
 		quit(1)
 		return
-	boss.call("_update_wrestler_special", 0.6)
-	if int(boss.get("_wrestler_rush_stage")) != 4:
-		push_error("Wrestler jump must transition to landing recovery at its calculated duration.")
+	boss.call("_update_wrestler_special", expected_jump_duration)
+	if int(boss.get("_wrestler_rush_stage")) != 5:
+		push_error("Wrestler jump must transition to its Rush_05 landing animation at the calculated duration.")
 		quit(1)
 		return
 	if not is_equal_approx(target.health, health_before_jump):
 		push_error("Wrestler jump must not add a separate landing hit beyond the Unity rush trigger.")
 		quit(1)
 		return
-	boss.call("_update_wrestler_special", 0.8)
+	boss.call("_update_wrestler_special", 1.0)
 	if int(boss.get("_wrestler_rush_stage")) != 0:
-		push_error("Wrestler Rush must exit after its landing recovery.")
+		push_error("Wrestler Rush must exit after its one-second landing recovery.")
 		quit(1)
 		return
 	print("Wrestler skill checks passed: Bellow, Wind, Rush charge, ballistic jump, and recovery.")
