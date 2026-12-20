@@ -749,7 +749,7 @@ func _damage_wrestler_rush_targets() -> void:
 	var damage := attack_damage * float(_boss_config_extra.get("rushDmgRatio", 2.5))
 	for group_name in ["player", "npcs"]:
 		for candidate in get_tree().get_nodes_in_group(group_name):
-			if not candidate is Node3D or not candidate.has_method("take_damage"):
+			if not (candidate is Node3D) or not candidate.has_method("take_damage"):
 				continue
 			var instance_id := candidate.get_instance_id()
 			if _wrestler_rush_hit_targets.has(instance_id):
