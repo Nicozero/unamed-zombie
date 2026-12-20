@@ -53,6 +53,9 @@ jobs:
       - name: Test imported enemy and wave configuration
         run: Godot_v4.7.2-stable_linux.x86_64 --headless --path . --script res://tests/test_enemy_catalog.gd
 
+      - name: Test enemy pickup drops and collection
+        run: Godot_v4.7.2-stable_linux.x86_64 --headless --path . --script res://tests/test_pickup_drops.gd
+
       - name: Test boss animation summon events
         run: Godot_v4.7.2-stable_linux.x86_64 --headless --path . --script res://tests/test_boss_animation_events.gd
       - name: Test Wrestler boss skill behavior
