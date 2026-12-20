@@ -1142,8 +1142,11 @@ func _update_shark_special(delta: float) -> bool:
 	if _shark_dive_active:
 		_shark_dive_elapsed += delta
 		var dive_direction := (target.global_position - global_position).normalized()
-		velocity.x = dive_direction.x * move_speed * float(_boss_config_extra.get("diveSpeedRatio", 3.0))
-		velocity.z = dive_direction.z * move_speed * float(_boss_config_extra.get("diveSpeedRatio", 3.0))
+		# SharkDiveState calls OnSharkDiveReady(), which sets the nav speed to rush_speed_ratio.
+		# The original controller reads diveSpeedRatio but never uses it for this movement.
+		var dive_speed_ratio := float(_boss_config_extra.get("rushSpeedRatio", 5.0))
+		velocity.x = dive_direction.x * move_speed * dive_speed_ratio
+		velocity.z = dive_direction.z * move_speed * dive_speed_ratio
 		if not is_on_floor():
 			velocity.y -= gravity * delta
 		if _shark_dive_elapsed >= float(_boss_config_extra.get("diveTime", 1.0)):
