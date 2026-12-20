@@ -17,7 +17,9 @@ func _run() -> void:
 		"windSpeedRatio": 1.3, "windRange": 12.0, "windCDTime": 14.0,
 		"windDmgRatio": 0.4, "windDmgRange": 5.0, "windTime": 3.0,
 		"bellowCDTime": 16.0, "bellowDmgRatio": 0.3, "bellowDmgRange": 9.0,
-		"bellowTime": 2.5, "rushRange": 25.0, "rushRangeMin": 12.0
+		"bellowTime": 2.5, "rushRange": 25.0, "rushRangeMin": 12.0,
+		"rushSpeedRatio": 2.0, "rushTime": 6.0, "rushJumpRange": 8.0,
+		"rushJumpRangeMin": 6.0, "rushDmgRatio": 2.5
 	}}, 100.0, 10.0, 1.0, true)
 	root.add_child(boss)
 	var target := DummyTarget.new()
@@ -69,5 +71,30 @@ func _run() -> void:
 		push_error("Wrestler Rush charge must use the configured rush speed ratio.")
 		quit(1)
 		return
-	print("Wrestler skill checks passed: Bellow priority/cooldown, Wind speed/damage, and Rush charge.")
+	target.global_position = Vector3(7.0, 0.0, 0.0)
+	boss.call("_update_wrestler_special", 0.1)
+	if int(boss.get("_wrestler_rush_stage")) != 3:
+		push_error("Wrestler must enter its jump phase inside the 6-8 unit jump window.")
+		quit(1)
+		return
+	if not is_equal_approx(float(boss.get("_wrestler_rush_jump_duration")), 0.6):
+		push_error("Wrestler jump duration must use the source 10-unit-per-second travel calculation.")
+		quit(1)
+		return
+	var launch_velocity: Vector3 = boss.get("_wrestler_rush_jump_velocity")
+	if not is_equal_approx(Vector2(launch_velocity.x, launch_velocity.z).length(), 10.0) or launch_velocity.y <= 0.0:
+		push_error("Wrestler jump must launch toward the captured target with an upward ballistic component.")
+		quit(1)
+		return
+	boss.call("_update_wrestler_special", 0.6)
+	if int(boss.get("_wrestler_rush_stage")) != 4:
+		push_error("Wrestler jump must transition to landing recovery at its calculated duration.")
+		quit(1)
+		return
+	boss.call("_update_wrestler_special", 0.8)
+	if int(boss.get("_wrestler_rush_stage")) != 0:
+		push_error("Wrestler Rush must exit after its landing recovery.")
+		quit(1)
+		return
+	print("Wrestler skill checks passed: Bellow, Wind, Rush charge, ballistic jump, and recovery.")
 	quit(0)
