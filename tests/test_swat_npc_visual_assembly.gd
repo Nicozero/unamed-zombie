@@ -18,6 +18,7 @@ func _initialize() -> void:
 
     var instance := packed.instantiate()
     root.add_child(instance)
+    await process_frame
 
     var main_skeleton := _find_skeleton(instance)
     if main_skeleton == null:
