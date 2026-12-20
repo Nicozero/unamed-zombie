@@ -9,14 +9,14 @@
       "source": "Assets/Mesh/Arrows.asset",
       "guid": "5b0471d4ee2b4414f9f06485d691df3d",
       "vertex_count": 66,
-      "skin_record_count": 0,
+      "skin_record_count": 66,
       "bind_pose_count": 4,
-      "max_bone_index": null,
+      "max_bone_index": 2,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/Resources/prefabs/npc/Res_Home.prefab",
@@ -106,14 +106,14 @@
       "source": "Assets/Mesh/Arrows_02.asset",
       "guid": "efbfa1711279c01489ed0af59f86cfb8",
       "vertex_count": 42,
-      "skin_record_count": 0,
+      "skin_record_count": 42,
       "bind_pose_count": 4,
-      "max_bone_index": null,
+      "max_bone_index": 3,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/NPC.prefab",
@@ -326,14 +326,14 @@
       "source": "Assets/Mesh/Avatar_Cowboy_H_01.asset",
       "guid": "83eab2f7fd8a5ca4ba3f57cf630d24b5",
       "vertex_count": 144,
-      "skin_record_count": 0,
+      "skin_record_count": 144,
       "bind_pose_count": 2,
-      "max_bone_index": null,
+      "max_bone_index": 1,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Cowboy_2.prefab",
@@ -422,14 +422,14 @@
       "source": "Assets/Mesh/Avatar_Cowboy_H_01_0.asset",
       "guid": "c9934cb99e215ee459b3e423898702c5",
       "vertex_count": 144,
-      "skin_record_count": 0,
+      "skin_record_count": 144,
       "bind_pose_count": 2,
-      "max_bone_index": null,
+      "max_bone_index": 1,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Cowboy_3.prefab",
@@ -518,14 +518,14 @@
       "source": "Assets/Mesh/Avatar_Cowboy_H_01_1.asset",
       "guid": "94cee4ce6f4647044b5a574267db23c0",
       "vertex_count": 144,
-      "skin_record_count": 0,
+      "skin_record_count": 144,
       "bind_pose_count": 2,
-      "max_bone_index": null,
+      "max_bone_index": 1,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Cowboy.prefab",
@@ -668,14 +668,14 @@
       "source": "Assets/Mesh/Avatar_Cowboy_H_02.asset",
       "guid": "239e8459045f67b4caa863e42c336aeb",
       "vertex_count": 157,
-      "skin_record_count": 0,
+      "skin_record_count": 157,
       "bind_pose_count": 16,
-      "max_bone_index": null,
+      "max_bone_index": 8,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/Scene/Projects/UINew/Scenes/UIShop.unity",
@@ -808,14 +808,14 @@
       "source": "Assets/Mesh/Avatar_Cowboy_H_02_0.asset",
       "guid": "e130508df7c2f4046be83a5f32957160",
       "vertex_count": 117,
-      "skin_record_count": 0,
+      "skin_record_count": 117,
       "bind_pose_count": 16,
-      "max_bone_index": null,
+      "max_bone_index": 4,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Cowboy.prefab",
@@ -1073,14 +1073,14 @@
       "source": "Assets/Mesh/Avatar_Cowboy_H_02_1.asset",
       "guid": "d997f4eaa61723d4c8c26aa110aa1b33",
       "vertex_count": 157,
-      "skin_record_count": 0,
+      "skin_record_count": 157,
       "bind_pose_count": 16,
-      "max_bone_index": null,
+      "max_bone_index": 4,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/Scene/Projects/UINew/Scenes/UIShop.unity",
@@ -1213,14 +1213,14 @@
       "source": "Assets/Mesh/Avatar_Cowboy_H_02_2.asset",
       "guid": "013e1f055e583c24dabdbd2dbcb00b56",
       "vertex_count": 117,
-      "skin_record_count": 0,
+      "skin_record_count": 117,
       "bind_pose_count": 16,
-      "max_bone_index": null,
+      "max_bone_index": 4,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Cowboy_1.prefab",
@@ -1478,14 +1478,14 @@
       "source": "Assets/Mesh/Avatar_Cowboy_H_02_3.asset",
       "guid": "0b137dc592f889c4ba2ac8dc314b2bfa",
       "vertex_count": 157,
-      "skin_record_count": 0,
+      "skin_record_count": 157,
       "bind_pose_count": 16,
-      "max_bone_index": null,
+      "max_bone_index": 8,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Cowboy_2.prefab",
@@ -1743,14 +1743,14 @@
       "source": "Assets/Mesh/Avatar_Cowboy_H_02_4.asset",
       "guid": "e3cca31694a2dd74e9fbc1e1bfe39f2e",
       "vertex_count": 157,
-      "skin_record_count": 0,
+      "skin_record_count": 157,
       "bind_pose_count": 16,
-      "max_bone_index": null,
+      "max_bone_index": 4,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Cowboy_3.prefab",
@@ -2008,14 +2008,14 @@
       "source": "Assets/Mesh/Avatar_Cowboy_H_02_5.asset",
       "guid": "1528795dd6e3f174fa52447212182a25",
       "vertex_count": 117,
-      "skin_record_count": 0,
+      "skin_record_count": 117,
       "bind_pose_count": 16,
-      "max_bone_index": null,
+      "max_bone_index": 4,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/NPCCowboy.prefab",
@@ -2148,14 +2148,14 @@
       "source": "Assets/Mesh/Avatar_Cowboy_H_Body.asset",
       "guid": "a7ecebbdadd91bb41a1b19dcae5442bb",
       "vertex_count": 256,
-      "skin_record_count": 0,
+      "skin_record_count": 256,
       "bind_pose_count": 19,
-      "max_bone_index": null,
+      "max_bone_index": 18,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/Scene/Projects/UINew/Scenes/UIShop.unity",
@@ -2309,14 +2309,14 @@
       "source": "Assets/Mesh/Avatar_Cowboy_H_Body_0.asset",
       "guid": "e3788493342f9144ba5a90242ef05e42",
       "vertex_count": 256,
-      "skin_record_count": 0,
+      "skin_record_count": 256,
       "bind_pose_count": 19,
-      "max_bone_index": null,
+      "max_bone_index": 18,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Cowboy.prefab",
@@ -2616,14 +2616,14 @@
       "source": "Assets/Mesh/Avatar_Cowboy_H_Body_1.asset",
       "guid": "73608bf14d61da546878f480062808d9",
       "vertex_count": 292,
-      "skin_record_count": 0,
+      "skin_record_count": 292,
       "bind_pose_count": 20,
-      "max_bone_index": null,
+      "max_bone_index": 19,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/Scene/Projects/UINew/Scenes/UIShop.unity",
@@ -2784,14 +2784,14 @@
       "source": "Assets/Mesh/Avatar_Cowboy_H_Body_2.asset",
       "guid": "9b7b54812f6b7ee43ba86b814365c6cc",
       "vertex_count": 256,
-      "skin_record_count": 0,
+      "skin_record_count": 256,
       "bind_pose_count": 19,
-      "max_bone_index": null,
+      "max_bone_index": 18,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Cowboy_1.prefab",
@@ -3091,14 +3091,14 @@
       "source": "Assets/Mesh/Avatar_Cowboy_H_Body_3.asset",
       "guid": "a7b97efb8a562c14581a73a557c29bc6",
       "vertex_count": 256,
-      "skin_record_count": 0,
+      "skin_record_count": 256,
       "bind_pose_count": 19,
-      "max_bone_index": null,
+      "max_bone_index": 18,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Cowboy_2.prefab",
@@ -3398,14 +3398,14 @@
       "source": "Assets/Mesh/Avatar_Cowboy_H_Body_4.asset",
       "guid": "f351cb5a4f71f284d9fcb41d0fc06bf5",
       "vertex_count": 292,
-      "skin_record_count": 0,
+      "skin_record_count": 292,
       "bind_pose_count": 20,
-      "max_bone_index": null,
+      "max_bone_index": 19,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Cowboy_3.prefab",
@@ -3719,14 +3719,14 @@
       "source": "Assets/Mesh/Avatar_Cowboy_H_Body_5.asset",
       "guid": "0542c0930688e6148817993186837b02",
       "vertex_count": 256,
-      "skin_record_count": 0,
+      "skin_record_count": 256,
       "bind_pose_count": 19,
-      "max_bone_index": null,
+      "max_bone_index": 18,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/NPCCowboy.prefab",
@@ -3880,14 +3880,14 @@
       "source": "Assets/Mesh/Avatar_Cowboy_H_C_01.asset",
       "guid": "d42fd874843c5484ba9fa3598d128e89",
       "vertex_count": 152,
-      "skin_record_count": 0,
+      "skin_record_count": 152,
       "bind_pose_count": 16,
-      "max_bone_index": null,
+      "max_bone_index": 8,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/Scene/Projects/UINew/Scenes/UIShop.unity",
@@ -4020,14 +4020,14 @@
       "source": "Assets/Mesh/Avatar_Cowboy_H_C_01_0.asset",
       "guid": "ba86399e7c7389f44838bc7abce9dffe",
       "vertex_count": 152,
-      "skin_record_count": 0,
+      "skin_record_count": 152,
       "bind_pose_count": 16,
-      "max_bone_index": null,
+      "max_bone_index": 8,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Doctor_3.prefab",
@@ -4285,14 +4285,14 @@
       "source": "Assets/Mesh/Avatar_Cowboy_H_Head.asset",
       "guid": "725cbb6b9549e474c9eeef6d6f8f99c7",
       "vertex_count": 106,
-      "skin_record_count": 0,
+      "skin_record_count": 106,
       "bind_pose_count": 11,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/Scene/Projects/UINew/Scenes/UIShop.unity",
@@ -4390,14 +4390,14 @@
       "source": "Assets/Mesh/Avatar_Cowboy_H_Head_0.asset",
       "guid": "dc2ead02b1704aa42b9e1ef3308b71c3",
       "vertex_count": 106,
-      "skin_record_count": 0,
+      "skin_record_count": 106,
       "bind_pose_count": 11,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Cowboy.prefab",
@@ -4585,14 +4585,14 @@
       "source": "Assets/Mesh/Avatar_Cowboy_H_Head_1.asset",
       "guid": "6265406f29f0a9445ab23ba5695834d5",
       "vertex_count": 106,
-      "skin_record_count": 0,
+      "skin_record_count": 106,
       "bind_pose_count": 11,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/Scene/Projects/UINew/Scenes/UIShop.unity",
@@ -4690,14 +4690,14 @@
       "source": "Assets/Mesh/Avatar_Cowboy_H_Head_2.asset",
       "guid": "a60ea552ad926f341998a9aefec4d1c2",
       "vertex_count": 106,
-      "skin_record_count": 0,
+      "skin_record_count": 106,
       "bind_pose_count": 11,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Cowboy_1.prefab",
@@ -4885,14 +4885,14 @@
       "source": "Assets/Mesh/Avatar_Cowboy_H_Head_3.asset",
       "guid": "79703e99d21dde240a639b732ed9e1b0",
       "vertex_count": 106,
-      "skin_record_count": 0,
+      "skin_record_count": 106,
       "bind_pose_count": 11,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Cowboy_2.prefab",
@@ -5080,14 +5080,14 @@
       "source": "Assets/Mesh/Avatar_Cowboy_H_Head_4.asset",
       "guid": "afbbc4bddf87d094e9de64a13e9c7a97",
       "vertex_count": 106,
-      "skin_record_count": 0,
+      "skin_record_count": 106,
       "bind_pose_count": 11,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Cowboy_3.prefab",
@@ -5275,14 +5275,14 @@
       "source": "Assets/Mesh/Avatar_Cowboy_H_Head_5.asset",
       "guid": "9f9cb27f80b6d2747bc8bc4338efdb17",
       "vertex_count": 106,
-      "skin_record_count": 0,
+      "skin_record_count": 106,
       "bind_pose_count": 11,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/NPCCowboy.prefab",
@@ -5380,14 +5380,14 @@
       "source": "Assets/Mesh/Avatar_Cowboy_H_Neck.asset",
       "guid": "e08be71e84d62eb45a03addff69de5a9",
       "vertex_count": 16,
-      "skin_record_count": 0,
+      "skin_record_count": 16,
       "bind_pose_count": 9,
-      "max_bone_index": null,
+      "max_bone_index": 8,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/Scene/Projects/UINew/Scenes/UIShop.unity",
@@ -5471,14 +5471,14 @@
       "source": "Assets/Mesh/Avatar_Cowboy_H_Neck_0.asset",
       "guid": "39d38abc29d7e9c4f92fc1d3b9f9b6c1",
       "vertex_count": 16,
-      "skin_record_count": 0,
+      "skin_record_count": 16,
       "bind_pose_count": 9,
-      "max_bone_index": null,
+      "max_bone_index": 8,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Cowboy.prefab",
@@ -5638,14 +5638,14 @@
       "source": "Assets/Mesh/Avatar_Cowboy_H_Neck_1.asset",
       "guid": "b1180512326f5a64db17f810b0d400d5",
       "vertex_count": 20,
-      "skin_record_count": 0,
+      "skin_record_count": 20,
       "bind_pose_count": 10,
-      "max_bone_index": null,
+      "max_bone_index": 9,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/Scene/Projects/UINew/Scenes/UIShop.unity",
@@ -5736,14 +5736,14 @@
       "source": "Assets/Mesh/Avatar_Cowboy_H_Neck_2.asset",
       "guid": "c0b9bec906919bb499a623f785d1a57b",
       "vertex_count": 16,
-      "skin_record_count": 0,
+      "skin_record_count": 16,
       "bind_pose_count": 9,
-      "max_bone_index": null,
+      "max_bone_index": 8,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Cowboy_1.prefab",
@@ -5903,14 +5903,14 @@
       "source": "Assets/Mesh/Avatar_Cowboy_H_Neck_3.asset",
       "guid": "8d28ddc8795f68e419a906cee3663a82",
       "vertex_count": 16,
-      "skin_record_count": 0,
+      "skin_record_count": 16,
       "bind_pose_count": 9,
-      "max_bone_index": null,
+      "max_bone_index": 8,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Cowboy_2.prefab",
@@ -6070,14 +6070,14 @@
       "source": "Assets/Mesh/Avatar_Cowboy_H_Neck_4.asset",
       "guid": "52e9bb910ae8305479572fc8df412001",
       "vertex_count": 20,
-      "skin_record_count": 0,
+      "skin_record_count": 20,
       "bind_pose_count": 10,
-      "max_bone_index": null,
+      "max_bone_index": 9,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Cowboy_3.prefab",
@@ -6251,14 +6251,14 @@
       "source": "Assets/Mesh/Avatar_Cowboy_H_Neck_5.asset",
       "guid": "4c74faee796174c4889fd5932f6cfe7a",
       "vertex_count": 16,
-      "skin_record_count": 0,
+      "skin_record_count": 16,
       "bind_pose_count": 9,
-      "max_bone_index": null,
+      "max_bone_index": 8,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/NPCCowboy.prefab",
@@ -6342,14 +6342,14 @@
       "source": "Assets/Mesh/Avatar_Doctress_H_Body.asset",
       "guid": "28ad46db4055d824cb737b812ade7899",
       "vertex_count": 263,
-      "skin_record_count": 0,
+      "skin_record_count": 263,
       "bind_pose_count": 20,
-      "max_bone_index": null,
+      "max_bone_index": 19,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/Scene/Projects/UINew/Scenes/UIShop.unity",
@@ -6510,14 +6510,14 @@
       "source": "Assets/Mesh/Avatar_Doctress_H_Body_0.asset",
       "guid": "6994a1ce4ecf83b4c96bde29820529d5",
       "vertex_count": 263,
-      "skin_record_count": 0,
+      "skin_record_count": 263,
       "bind_pose_count": 20,
-      "max_bone_index": null,
+      "max_bone_index": 19,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Doctor_3.prefab",
@@ -6831,14 +6831,14 @@
       "source": "Assets/Mesh/Avatar_Doctress_H_Head.asset",
       "guid": "446cacec39dc33b4b80cecde453fd7d0",
       "vertex_count": 92,
-      "skin_record_count": 0,
+      "skin_record_count": 92,
       "bind_pose_count": 11,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/Scene/Projects/UINew/Scenes/UIShop.unity",
@@ -6936,14 +6936,14 @@
       "source": "Assets/Mesh/Avatar_Doctress_H_Head_0.asset",
       "guid": "a6fc5901c2e0ece4fbcaed91b8140cca",
       "vertex_count": 92,
-      "skin_record_count": 0,
+      "skin_record_count": 92,
       "bind_pose_count": 11,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Doctor_3.prefab",
@@ -7131,14 +7131,14 @@
       "source": "Assets/Mesh/Avatar_Doctress_H_Neck.asset",
       "guid": "43e77de20b24b2a42a10847db50c79d3",
       "vertex_count": 8,
-      "skin_record_count": 0,
+      "skin_record_count": 8,
       "bind_pose_count": 10,
-      "max_bone_index": null,
+      "max_bone_index": 9,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/Scene/Projects/UINew/Scenes/UIShop.unity",
@@ -7229,14 +7229,14 @@
       "source": "Assets/Mesh/Avatar_Doctress_H_Neck_0.asset",
       "guid": "0772e7170a1201a4099c276e2778ecd9",
       "vertex_count": 8,
-      "skin_record_count": 0,
+      "skin_record_count": 8,
       "bind_pose_count": 10,
-      "max_bone_index": null,
+      "max_bone_index": 9,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Doctor_3.prefab",
@@ -7410,14 +7410,14 @@
       "source": "Assets/Mesh/Avatar_Doctress_L_01.asset",
       "guid": "47a57f1e2aebbdf4ead465c308597058",
       "vertex_count": 144,
-      "skin_record_count": 0,
+      "skin_record_count": 144,
       "bind_pose_count": 13,
-      "max_bone_index": null,
+      "max_bone_index": 5,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/NPCDoctor.prefab",
@@ -7633,14 +7633,14 @@
       "source": "Assets/Mesh/Avatar_Doctress_L_01_0.asset",
       "guid": "7b58644415d6c1d4b921fab70bdb3b6f",
       "vertex_count": 144,
-      "skin_record_count": 0,
+      "skin_record_count": 144,
       "bind_pose_count": 13,
-      "max_bone_index": null,
+      "max_bone_index": 5,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/Scene/Projects/UINew/Scenes/UIShop.unity",
@@ -7752,14 +7752,14 @@
       "source": "Assets/Mesh/Avatar_Doctress_L_01_1.asset",
       "guid": "353e64ffd2273714a957847352cf4329",
       "vertex_count": 144,
-      "skin_record_count": 0,
+      "skin_record_count": 144,
       "bind_pose_count": 13,
-      "max_bone_index": null,
+      "max_bone_index": 5,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Doctor_1.prefab",
@@ -7975,14 +7975,14 @@
       "source": "Assets/Mesh/Avatar_Doctress_L_01_2.asset",
       "guid": "690957de0519c554fa6af6a4e06a5684",
       "vertex_count": 144,
-      "skin_record_count": 0,
+      "skin_record_count": 144,
       "bind_pose_count": 13,
-      "max_bone_index": null,
+      "max_bone_index": 5,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Doctor_2.prefab",
@@ -8198,14 +8198,14 @@
       "source": "Assets/Mesh/Avatar_Doctress_L_01_3.asset",
       "guid": "2a421b90b4efdc0439ef2dc4405e0f03",
       "vertex_count": 144,
-      "skin_record_count": 0,
+      "skin_record_count": 144,
       "bind_pose_count": 13,
-      "max_bone_index": null,
+      "max_bone_index": 5,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Doctor.prefab",
@@ -8317,14 +8317,14 @@
       "source": "Assets/Mesh/Avatar_Doctress_L_B_01.asset",
       "guid": "2ff79b2dc195c82439f1d4ff47771f37",
       "vertex_count": 81,
-      "skin_record_count": 0,
+      "skin_record_count": 81,
       "bind_pose_count": 5,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/Scene/Projects/UINew/Scenes/UIShop.unity",
@@ -8380,14 +8380,14 @@
       "source": "Assets/Mesh/Avatar_Doctress_L_B_01_0.asset",
       "guid": "70918e0fa620f674c9cc384e2fa3fa02",
       "vertex_count": 81,
-      "skin_record_count": 0,
+      "skin_record_count": 81,
       "bind_pose_count": 5,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Doctor_2.prefab",
@@ -8491,14 +8491,14 @@
       "source": "Assets/Mesh/Avatar_Doctress_L_Body.asset",
       "guid": "9bda381854b4c194ea9e1b7a35b1eb61",
       "vertex_count": 237,
-      "skin_record_count": 0,
+      "skin_record_count": 237,
       "bind_pose_count": 20,
-      "max_bone_index": null,
+      "max_bone_index": 19,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/NPCDoctor.prefab",
@@ -8812,14 +8812,14 @@
       "source": "Assets/Mesh/Avatar_Doctress_L_Body_0.asset",
       "guid": "9e74cd07117b0254b86b0c329138e29b",
       "vertex_count": 237,
-      "skin_record_count": 0,
+      "skin_record_count": 237,
       "bind_pose_count": 20,
-      "max_bone_index": null,
+      "max_bone_index": 19,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/Scene/Projects/UINew/Scenes/UIShop.unity",
@@ -8980,14 +8980,14 @@
       "source": "Assets/Mesh/Avatar_Doctress_L_Body_1.asset",
       "guid": "b9d669896d0034e43a196405795a5318",
       "vertex_count": 237,
-      "skin_record_count": 0,
+      "skin_record_count": 237,
       "bind_pose_count": 20,
-      "max_bone_index": null,
+      "max_bone_index": 19,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Doctor_1.prefab",
@@ -9301,14 +9301,14 @@
       "source": "Assets/Mesh/Avatar_Doctress_L_Body_2.asset",
       "guid": "4ad8a99f39404b345ab708e7a54cef0f",
       "vertex_count": 237,
-      "skin_record_count": 0,
+      "skin_record_count": 237,
       "bind_pose_count": 20,
-      "max_bone_index": null,
+      "max_bone_index": 19,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Doctor_2.prefab",
@@ -9622,14 +9622,14 @@
       "source": "Assets/Mesh/Avatar_Doctress_L_Body_3.asset",
       "guid": "5349c5c9bb1bd2a41ad35004dcfdc053",
       "vertex_count": 237,
-      "skin_record_count": 0,
+      "skin_record_count": 237,
       "bind_pose_count": 20,
-      "max_bone_index": null,
+      "max_bone_index": 19,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Doctor.prefab",
@@ -9790,14 +9790,14 @@
       "source": "Assets/Mesh/Avatar_Doctress_L_Head.asset",
       "guid": "479d085151a2da941bd725bbe309bed9",
       "vertex_count": 60,
-      "skin_record_count": 0,
+      "skin_record_count": 60,
       "bind_pose_count": 11,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/NPCDoctor.prefab",
@@ -9985,14 +9985,14 @@
       "source": "Assets/Mesh/Avatar_Doctress_L_Head_0.asset",
       "guid": "ddfeab38c7875d74dba73add312d2efd",
       "vertex_count": 60,
-      "skin_record_count": 0,
+      "skin_record_count": 60,
       "bind_pose_count": 11,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/Scene/Projects/UINew/Scenes/UIShop.unity",
@@ -10090,14 +10090,14 @@
       "source": "Assets/Mesh/Avatar_Doctress_L_Head_1.asset",
       "guid": "b7899b48a5d59094e911654a3f9ef543",
       "vertex_count": 60,
-      "skin_record_count": 0,
+      "skin_record_count": 60,
       "bind_pose_count": 11,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Doctor_1.prefab",
@@ -10285,14 +10285,14 @@
       "source": "Assets/Mesh/Avatar_Doctress_L_Head_2.asset",
       "guid": "26bf94309c0cdc940b481f558da19d25",
       "vertex_count": 60,
-      "skin_record_count": 0,
+      "skin_record_count": 60,
       "bind_pose_count": 11,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Doctor_2.prefab",
@@ -10480,14 +10480,14 @@
       "source": "Assets/Mesh/Avatar_Doctress_L_Head_3.asset",
       "guid": "5ecc0d3d1b9de2344a9ae65bbbd17353",
       "vertex_count": 60,
-      "skin_record_count": 0,
+      "skin_record_count": 60,
       "bind_pose_count": 11,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Doctor.prefab",
@@ -10585,14 +10585,14 @@
       "source": "Assets/Mesh/Avatar_Doctress_L_Neck.asset",
       "guid": "a9c787e80bb05a741aede4c929614e8b",
       "vertex_count": 10,
-      "skin_record_count": 0,
+      "skin_record_count": 10,
       "bind_pose_count": 10,
-      "max_bone_index": null,
+      "max_bone_index": 9,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/NPCDoctor.prefab",
@@ -10766,14 +10766,14 @@
       "source": "Assets/Mesh/Avatar_Doctress_L_Neck_0.asset",
       "guid": "9a8b7ed397585ec4191433e3b90e5121",
       "vertex_count": 10,
-      "skin_record_count": 0,
+      "skin_record_count": 10,
       "bind_pose_count": 10,
-      "max_bone_index": null,
+      "max_bone_index": 9,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/Scene/Projects/UINew/Scenes/UIShop.unity",
@@ -10864,14 +10864,14 @@
       "source": "Assets/Mesh/Avatar_Doctress_L_Neck_1.asset",
       "guid": "6dfa4293610f1c0459c257910258c65a",
       "vertex_count": 10,
-      "skin_record_count": 0,
+      "skin_record_count": 10,
       "bind_pose_count": 10,
-      "max_bone_index": null,
+      "max_bone_index": 9,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Doctor_1.prefab",
@@ -11045,14 +11045,14 @@
       "source": "Assets/Mesh/Avatar_Doctress_L_Neck_2.asset",
       "guid": "69988b624790364408b562c18522139b",
       "vertex_count": 10,
-      "skin_record_count": 0,
+      "skin_record_count": 10,
       "bind_pose_count": 10,
-      "max_bone_index": null,
+      "max_bone_index": 9,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Doctor_2.prefab",
@@ -11226,14 +11226,14 @@
       "source": "Assets/Mesh/Avatar_Doctress_L_Neck_3.asset",
       "guid": "9351549dfd9aa5244aec457ca1b03fd8",
       "vertex_count": 10,
-      "skin_record_count": 0,
+      "skin_record_count": 10,
       "bind_pose_count": 10,
-      "max_bone_index": null,
+      "max_bone_index": 9,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Doctor.prefab",
@@ -11324,14 +11324,14 @@
       "source": "Assets/Mesh/Avatar_Hostagel01_H_01.asset",
       "guid": "292c0f7cc26187146956c86891bfab0b",
       "vertex_count": 16,
-      "skin_record_count": 0,
+      "skin_record_count": 16,
       "bind_pose_count": 5,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/NPC.prefab",
@@ -11387,14 +11387,14 @@
       "source": "Assets/Mesh/Avatar_Hostagel01_H_Body.asset",
       "guid": "9c0f102cf4e856f4893bffde12545443",
       "vertex_count": 256,
-      "skin_record_count": 0,
+      "skin_record_count": 256,
       "bind_pose_count": 19,
-      "max_bone_index": null,
+      "max_bone_index": 18,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/NPC.prefab",
@@ -11548,14 +11548,14 @@
       "source": "Assets/Mesh/Avatar_Hostagel01_H_Head.asset",
       "guid": "212f77b60396d6a4092bc2df0e5930d0",
       "vertex_count": 106,
-      "skin_record_count": 0,
+      "skin_record_count": 106,
       "bind_pose_count": 11,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/NPC.prefab",
@@ -11653,14 +11653,14 @@
       "source": "Assets/Mesh/Avatar_Hostagel01_H_Neck.asset",
       "guid": "402dd6d68cce5154e9e58820f2691590",
       "vertex_count": 16,
-      "skin_record_count": 0,
+      "skin_record_count": 16,
       "bind_pose_count": 9,
-      "max_bone_index": null,
+      "max_bone_index": 8,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/NPC.prefab",
@@ -11744,14 +11744,14 @@
       "source": "Assets/Mesh/Avatar_Joe_H_B_02.asset",
       "guid": "05d3a22a62574b14cae539cbd2c58965",
       "vertex_count": 218,
-      "skin_record_count": 0,
+      "skin_record_count": 218,
       "bind_pose_count": 16,
-      "max_bone_index": null,
+      "max_bone_index": 4,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/Scene/Projects/UINew/Scenes/UIShop.unity",
@@ -11884,14 +11884,14 @@
       "source": "Assets/Mesh/Avatar_Joe_H_B_02_0.asset",
       "guid": "91674d019ae03714980baf892621288b",
       "vertex_count": 218,
-      "skin_record_count": 0,
+      "skin_record_count": 218,
       "bind_pose_count": 16,
-      "max_bone_index": null,
+      "max_bone_index": 4,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Human_2.prefab",
@@ -12149,14 +12149,14 @@
       "source": "Assets/Mesh/Avatar_Joe_H_Body.asset",
       "guid": "5e5e40adb87eae8489249996a11f8f81",
       "vertex_count": 256,
-      "skin_record_count": 0,
+      "skin_record_count": 256,
       "bind_pose_count": 19,
-      "max_bone_index": null,
+      "max_bone_index": 18,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/Scene/Projects/UINew/Scenes/UIShop.unity",
@@ -12310,14 +12310,14 @@
       "source": "Assets/Mesh/Avatar_Joe_H_Body_0.asset",
       "guid": "6f702b15e46e30548b747d8fcf0980e3",
       "vertex_count": 256,
-      "skin_record_count": 0,
+      "skin_record_count": 256,
       "bind_pose_count": 19,
-      "max_bone_index": null,
+      "max_bone_index": 18,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/Scene/Projects/UINew/Scenes/UIShop.unity",
@@ -12471,14 +12471,14 @@
       "source": "Assets/Mesh/Avatar_Joe_H_Body_1.asset",
       "guid": "b05cfe4fe8b619f49a763e21eb5fdf2c",
       "vertex_count": 256,
-      "skin_record_count": 0,
+      "skin_record_count": 256,
       "bind_pose_count": 19,
-      "max_bone_index": null,
+      "max_bone_index": 18,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Human_1.prefab",
@@ -12924,14 +12924,14 @@
       "source": "Assets/Mesh/Avatar_Joe_H_Body_2.asset",
       "guid": "8e32dbd161b1342478a47ee358e54162",
       "vertex_count": 256,
-      "skin_record_count": 0,
+      "skin_record_count": 256,
       "bind_pose_count": 19,
-      "max_bone_index": null,
+      "max_bone_index": 18,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Human_2.prefab",
@@ -13231,14 +13231,14 @@
       "source": "Assets/Mesh/Avatar_Joe_H_Body_3.asset",
       "guid": "867e1d93402d2dc4a97c1143e69da9f1",
       "vertex_count": 256,
-      "skin_record_count": 0,
+      "skin_record_count": 256,
       "bind_pose_count": 19,
-      "max_bone_index": null,
+      "max_bone_index": 18,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Human_3.prefab",
@@ -13538,14 +13538,14 @@
       "source": "Assets/Mesh/Avatar_Joe_H_C_01.asset",
       "guid": "f65cb285373f71444b12ead093aa329f",
       "vertex_count": 165,
-      "skin_record_count": 0,
+      "skin_record_count": 165,
       "bind_pose_count": 15,
-      "max_bone_index": null,
+      "max_bone_index": 6,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/Scene/Projects/UINew/Scenes/UIShop.unity",
@@ -13671,14 +13671,14 @@
       "source": "Assets/Mesh/Avatar_Joe_H_C_01_0.asset",
       "guid": "5ccc1398fad777747a415b07090433e1",
       "vertex_count": 165,
-      "skin_record_count": 0,
+      "skin_record_count": 165,
       "bind_pose_count": 15,
-      "max_bone_index": null,
+      "max_bone_index": 6,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Human_3.prefab",
@@ -13922,14 +13922,14 @@
       "source": "Assets/Mesh/Avatar_Joe_H_Head.asset",
       "guid": "9e616697578821843a16e18b03a1e02d",
       "vertex_count": 106,
-      "skin_record_count": 0,
+      "skin_record_count": 106,
       "bind_pose_count": 11,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/Scene/Projects/UINew/Scenes/UIShop.unity",
@@ -14027,14 +14027,14 @@
       "source": "Assets/Mesh/Avatar_Joe_H_Head_0.asset",
       "guid": "f694ce057271c984cbd25a779f4cbeb1",
       "vertex_count": 106,
-      "skin_record_count": 0,
+      "skin_record_count": 106,
       "bind_pose_count": 11,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/Scene/Projects/UINew/Scenes/UIShop.unity",
@@ -14132,14 +14132,14 @@
       "source": "Assets/Mesh/Avatar_Joe_H_Head_1.asset",
       "guid": "938fa950372f35f4aaed1cc4d1bba464",
       "vertex_count": 106,
-      "skin_record_count": 0,
+      "skin_record_count": 106,
       "bind_pose_count": 11,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Human_1.prefab",
@@ -14417,14 +14417,14 @@
       "source": "Assets/Mesh/Avatar_Joe_H_Head_2.asset",
       "guid": "bde8a886a6c95a643a9a70818e5a7a72",
       "vertex_count": 106,
-      "skin_record_count": 0,
+      "skin_record_count": 106,
       "bind_pose_count": 11,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Human_2.prefab",
@@ -14612,14 +14612,14 @@
       "source": "Assets/Mesh/Avatar_Joe_H_Head_3.asset",
       "guid": "0c6218bc6d48f144bb6b8a54c7636520",
       "vertex_count": 106,
-      "skin_record_count": 0,
+      "skin_record_count": 106,
       "bind_pose_count": 11,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Human_3.prefab",
@@ -14807,14 +14807,14 @@
       "source": "Assets/Mesh/Avatar_Joe_H_Neck.asset",
       "guid": "101cf330c97afca449ca6b086808304c",
       "vertex_count": 16,
-      "skin_record_count": 0,
+      "skin_record_count": 16,
       "bind_pose_count": 9,
-      "max_bone_index": null,
+      "max_bone_index": 8,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/Scene/Projects/UINew/Scenes/UIShop.unity",
@@ -14898,14 +14898,14 @@
       "source": "Assets/Mesh/Avatar_Joe_H_Neck_0.asset",
       "guid": "d2c21aa4e7e87da4ea03745a36b3e4dd",
       "vertex_count": 16,
-      "skin_record_count": 0,
+      "skin_record_count": 16,
       "bind_pose_count": 9,
-      "max_bone_index": null,
+      "max_bone_index": 8,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/Scene/Projects/UINew/Scenes/UIShop.unity",
@@ -14989,14 +14989,14 @@
       "source": "Assets/Mesh/Avatar_Joe_H_Neck_1.asset",
       "guid": "f7f1ef091f54fb64092bc1be2cc0f172",
       "vertex_count": 16,
-      "skin_record_count": 0,
+      "skin_record_count": 16,
       "bind_pose_count": 9,
-      "max_bone_index": null,
+      "max_bone_index": 8,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Human_1.prefab",
@@ -15232,14 +15232,14 @@
       "source": "Assets/Mesh/Avatar_Joe_H_Neck_2.asset",
       "guid": "e409a839f4a2fca4b9f918ee83a500bc",
       "vertex_count": 16,
-      "skin_record_count": 0,
+      "skin_record_count": 16,
       "bind_pose_count": 9,
-      "max_bone_index": null,
+      "max_bone_index": 8,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Human_2.prefab",
@@ -15399,14 +15399,14 @@
       "source": "Assets/Mesh/Avatar_Joe_H_Neck_3.asset",
       "guid": "c5ae665f8762b2d42911ca7f163673d9",
       "vertex_count": 16,
-      "skin_record_count": 0,
+      "skin_record_count": 16,
       "bind_pose_count": 9,
-      "max_bone_index": null,
+      "max_bone_index": 8,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Human_3.prefab",
@@ -15566,14 +15566,14 @@
       "source": "Assets/Mesh/Avatar_Mike_H_01.asset",
       "guid": "4a7a2fb0450b88b4d8425f273e51cbdb",
       "vertex_count": 182,
-      "skin_record_count": 0,
+      "skin_record_count": 182,
       "bind_pose_count": 11,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/Scene/Projects/UINew/Scenes/UIShop.unity",
@@ -15671,14 +15671,14 @@
       "source": "Assets/Mesh/Avatar_Mike_H_01_0.asset",
       "guid": "e62953bf93e8a274490a3a01cf7130a9",
       "vertex_count": 102,
-      "skin_record_count": 0,
+      "skin_record_count": 102,
       "bind_pose_count": 4,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Mike.prefab",
@@ -15768,14 +15768,14 @@
       "source": "Assets/Mesh/Avatar_Mike_H_01_1.asset",
       "guid": "8be525c4f754c3a49a56785d84432bd4",
       "vertex_count": 102,
-      "skin_record_count": 0,
+      "skin_record_count": 102,
       "bind_pose_count": 4,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/Scene/Projects/UINew/Scenes/UIShop.unity",
@@ -15824,14 +15824,14 @@
       "source": "Assets/Mesh/Avatar_Mike_H_01_2.asset",
       "guid": "f2e774f8e134a26408e39a939790fd5c",
       "vertex_count": 102,
-      "skin_record_count": 0,
+      "skin_record_count": 102,
       "bind_pose_count": 4,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Mike_1.prefab",
@@ -15921,14 +15921,14 @@
       "source": "Assets/Mesh/Avatar_Mike_H_01_3.asset",
       "guid": "f75fa57c882fc4a4586ee03408854485",
       "vertex_count": 102,
-      "skin_record_count": 0,
+      "skin_record_count": 102,
       "bind_pose_count": 4,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Mike_2.prefab",
@@ -16018,14 +16018,14 @@
       "source": "Assets/Mesh/Avatar_Mike_H_01_4.asset",
       "guid": "85d1800c42d19784da28500fc10709d1",
       "vertex_count": 182,
-      "skin_record_count": 0,
+      "skin_record_count": 182,
       "bind_pose_count": 11,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Mike_3.prefab",
@@ -16213,14 +16213,14 @@
       "source": "Assets/Mesh/Avatar_Mike_H_01_5.asset",
       "guid": "b662051901a0685469aaaf1e7a3437cd",
       "vertex_count": 102,
-      "skin_record_count": 0,
+      "skin_record_count": 102,
       "bind_pose_count": 4,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/NPCMike.prefab",
@@ -16269,14 +16269,14 @@
       "source": "Assets/Mesh/Avatar_Mike_H_Body.asset",
       "guid": "21ecfbc9888d3254cac009d0de5f1fd4",
       "vertex_count": 256,
-      "skin_record_count": 0,
+      "skin_record_count": 256,
       "bind_pose_count": 19,
-      "max_bone_index": null,
+      "max_bone_index": 18,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/Scene/Projects/UINew/Scenes/UIShop.unity",
@@ -16430,14 +16430,14 @@
       "source": "Assets/Mesh/Avatar_Mike_H_Body_0.asset",
       "guid": "7b117647323fb5943af71f9a70980bd2",
       "vertex_count": 256,
-      "skin_record_count": 0,
+      "skin_record_count": 256,
       "bind_pose_count": 19,
-      "max_bone_index": null,
+      "max_bone_index": 18,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Mike.prefab",
@@ -16737,14 +16737,14 @@
       "source": "Assets/Mesh/Avatar_Mike_H_Body_1.asset",
       "guid": "081bb6586e4bb0743a9c808e3fc0e5c1",
       "vertex_count": 256,
-      "skin_record_count": 0,
+      "skin_record_count": 256,
       "bind_pose_count": 19,
-      "max_bone_index": null,
+      "max_bone_index": 18,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/Scene/Projects/UINew/Scenes/UIShop.unity",
@@ -16898,14 +16898,14 @@
       "source": "Assets/Mesh/Avatar_Mike_H_Body_2.asset",
       "guid": "968421d8c76996b4ebbab847fc510b17",
       "vertex_count": 256,
-      "skin_record_count": 0,
+      "skin_record_count": 256,
       "bind_pose_count": 19,
-      "max_bone_index": null,
+      "max_bone_index": 18,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Mike_1.prefab",
@@ -17205,14 +17205,14 @@
       "source": "Assets/Mesh/Avatar_Mike_H_Body_3.asset",
       "guid": "ceddcc5f4312d4845b537e2a52c91a2b",
       "vertex_count": 256,
-      "skin_record_count": 0,
+      "skin_record_count": 256,
       "bind_pose_count": 19,
-      "max_bone_index": null,
+      "max_bone_index": 18,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Mike_2.prefab",
@@ -17512,14 +17512,14 @@
       "source": "Assets/Mesh/Avatar_Mike_H_Body_4.asset",
       "guid": "7f98e0bf42bfb5b43aa2d42e3d6cadc8",
       "vertex_count": 256,
-      "skin_record_count": 0,
+      "skin_record_count": 256,
       "bind_pose_count": 19,
-      "max_bone_index": null,
+      "max_bone_index": 18,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Mike_3.prefab",
@@ -17819,14 +17819,14 @@
       "source": "Assets/Mesh/Avatar_Mike_H_Body_5.asset",
       "guid": "cb2936960ca822843b1365149c2961bb",
       "vertex_count": 256,
-      "skin_record_count": 0,
+      "skin_record_count": 256,
       "bind_pose_count": 19,
-      "max_bone_index": null,
+      "max_bone_index": 18,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/NPCMike.prefab",
@@ -17980,14 +17980,14 @@
       "source": "Assets/Mesh/Avatar_Mike_H_Head.asset",
       "guid": "ec4d8ebe8473d624ca97e26b45263fef",
       "vertex_count": 106,
-      "skin_record_count": 0,
+      "skin_record_count": 106,
       "bind_pose_count": 11,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/Scene/Projects/UINew/Scenes/UIShop.unity",
@@ -18085,14 +18085,14 @@
       "source": "Assets/Mesh/Avatar_Mike_H_Head_0.asset",
       "guid": "7cd0da4a2dee9f7468e6a88bdb12c9a1",
       "vertex_count": 106,
-      "skin_record_count": 0,
+      "skin_record_count": 106,
       "bind_pose_count": 11,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Mike.prefab",
@@ -18280,14 +18280,14 @@
       "source": "Assets/Mesh/Avatar_Mike_H_Head_1.asset",
       "guid": "4e91c6c9a5247074aa9d17700fa1cc15",
       "vertex_count": 106,
-      "skin_record_count": 0,
+      "skin_record_count": 106,
       "bind_pose_count": 11,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/Scene/Projects/UINew/Scenes/UIShop.unity",
@@ -18385,14 +18385,14 @@
       "source": "Assets/Mesh/Avatar_Mike_H_Head_2.asset",
       "guid": "191ac5e3a3d59404e886707229088dfb",
       "vertex_count": 106,
-      "skin_record_count": 0,
+      "skin_record_count": 106,
       "bind_pose_count": 11,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Mike_1.prefab",
@@ -18580,14 +18580,14 @@
       "source": "Assets/Mesh/Avatar_Mike_H_Head_3.asset",
       "guid": "1024fe033fbe94f4da2b054c8a7b954e",
       "vertex_count": 106,
-      "skin_record_count": 0,
+      "skin_record_count": 106,
       "bind_pose_count": 11,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Mike_2.prefab",
@@ -18775,14 +18775,14 @@
       "source": "Assets/Mesh/Avatar_Mike_H_Head_4.asset",
       "guid": "1cffcb5de112ba14e8b5d69510b1eb62",
       "vertex_count": 106,
-      "skin_record_count": 0,
+      "skin_record_count": 106,
       "bind_pose_count": 11,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Mike_3.prefab",
@@ -18970,14 +18970,14 @@
       "source": "Assets/Mesh/Avatar_Mike_H_Head_5.asset",
       "guid": "46f4b8bc44f412f46b8ab2038de4c023",
       "vertex_count": 106,
-      "skin_record_count": 0,
+      "skin_record_count": 106,
       "bind_pose_count": 11,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/NPCMike.prefab",
@@ -19075,14 +19075,14 @@
       "source": "Assets/Mesh/Avatar_Mike_H_Neck.asset",
       "guid": "63000acc6c33ab445b25a991b267e13d",
       "vertex_count": 16,
-      "skin_record_count": 0,
+      "skin_record_count": 16,
       "bind_pose_count": 9,
-      "max_bone_index": null,
+      "max_bone_index": 8,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/Scene/Projects/UINew/Scenes/UIShop.unity",
@@ -19166,14 +19166,14 @@
       "source": "Assets/Mesh/Avatar_Mike_H_Neck_0.asset",
       "guid": "d7137038e716c764c803a42c4da1b14b",
       "vertex_count": 16,
-      "skin_record_count": 0,
+      "skin_record_count": 16,
       "bind_pose_count": 9,
-      "max_bone_index": null,
+      "max_bone_index": 8,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Mike.prefab",
@@ -19333,14 +19333,14 @@
       "source": "Assets/Mesh/Avatar_Mike_H_Neck_1.asset",
       "guid": "928bed84a71902946a658cd51a460f6f",
       "vertex_count": 16,
-      "skin_record_count": 0,
+      "skin_record_count": 16,
       "bind_pose_count": 9,
-      "max_bone_index": null,
+      "max_bone_index": 8,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/Scene/Projects/UINew/Scenes/UIShop.unity",
@@ -19424,14 +19424,14 @@
       "source": "Assets/Mesh/Avatar_Mike_H_Neck_2.asset",
       "guid": "3008eea3ef1826948b16177326c3deb1",
       "vertex_count": 16,
-      "skin_record_count": 0,
+      "skin_record_count": 16,
       "bind_pose_count": 9,
-      "max_bone_index": null,
+      "max_bone_index": 8,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Mike_1.prefab",
@@ -19591,14 +19591,14 @@
       "source": "Assets/Mesh/Avatar_Mike_H_Neck_3.asset",
       "guid": "507a3f35ec198e94cada5580aa60243d",
       "vertex_count": 16,
-      "skin_record_count": 0,
+      "skin_record_count": 16,
       "bind_pose_count": 9,
-      "max_bone_index": null,
+      "max_bone_index": 8,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Mike_2.prefab",
@@ -19758,14 +19758,14 @@
       "source": "Assets/Mesh/Avatar_Mike_H_Neck_4.asset",
       "guid": "bf90ac4488bb7524392fc8ba55ec031c",
       "vertex_count": 16,
-      "skin_record_count": 0,
+      "skin_record_count": 16,
       "bind_pose_count": 9,
-      "max_bone_index": null,
+      "max_bone_index": 8,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Mike_3.prefab",
@@ -19925,14 +19925,14 @@
       "source": "Assets/Mesh/Avatar_Mike_H_Neck_5.asset",
       "guid": "a3bc7ea6bae4d6a4193150bea0b823ea",
       "vertex_count": 16,
-      "skin_record_count": 0,
+      "skin_record_count": 16,
       "bind_pose_count": 9,
-      "max_bone_index": null,
+      "max_bone_index": 8,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/NPCMike.prefab",
@@ -20016,14 +20016,14 @@
       "source": "Assets/Mesh/Avatar_Swat_H_01.asset",
       "guid": "549d2dbc1d962234c8b163c248f2f070",
       "vertex_count": 114,
-      "skin_record_count": 0,
+      "skin_record_count": 114,
       "bind_pose_count": 15,
-      "max_bone_index": null,
+      "max_bone_index": 9,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Swat.prefab",
@@ -20267,14 +20267,14 @@
       "source": "Assets/Mesh/Avatar_Swat_H_01_0.asset",
       "guid": "d70c6f846fcd96d48808629c60bc78ea",
       "vertex_count": 182,
-      "skin_record_count": 0,
+      "skin_record_count": 182,
       "bind_pose_count": 15,
-      "max_bone_index": null,
+      "max_bone_index": 9,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/Scene/Projects/UINew/Scenes/UIShop.unity",
@@ -20400,14 +20400,14 @@
       "source": "Assets/Mesh/Avatar_Swat_H_01_1.asset",
       "guid": "0793098a9d7ba2e40a6fb3dd6599b4af",
       "vertex_count": 197,
-      "skin_record_count": 0,
+      "skin_record_count": 197,
       "bind_pose_count": 16,
-      "max_bone_index": null,
+      "max_bone_index": 9,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/Scene/Projects/UINew/Scenes/UIShop.unity",
@@ -20540,14 +20540,14 @@
       "source": "Assets/Mesh/Avatar_Swat_H_01_2.asset",
       "guid": "a2d24aa7888418249b0f3b695af84ad9",
       "vertex_count": 114,
-      "skin_record_count": 0,
+      "skin_record_count": 114,
       "bind_pose_count": 15,
-      "max_bone_index": null,
+      "max_bone_index": 9,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Swat_1.prefab",
@@ -20791,14 +20791,14 @@
       "source": "Assets/Mesh/Avatar_Swat_H_01_3.asset",
       "guid": "5ea93a5dadeea854b98219771459b967",
       "vertex_count": 182,
-      "skin_record_count": 0,
+      "skin_record_count": 182,
       "bind_pose_count": 15,
-      "max_bone_index": null,
+      "max_bone_index": 9,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Swat_2.prefab",
@@ -21042,14 +21042,14 @@
       "source": "Assets/Mesh/Avatar_Swat_H_01_4.asset",
       "guid": "ad8676ad73a50e541a0f1eb192b62979",
       "vertex_count": 197,
-      "skin_record_count": 0,
+      "skin_record_count": 197,
       "bind_pose_count": 16,
-      "max_bone_index": null,
+      "max_bone_index": 9,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Swat_3.prefab",
@@ -21307,14 +21307,14 @@
       "source": "Assets/Mesh/Avatar_Swat_H_01_5.asset",
       "guid": "d6c76e29fcbdb7442bfa8e0702a19eca",
       "vertex_count": 114,
-      "skin_record_count": 0,
+      "skin_record_count": 114,
       "bind_pose_count": 15,
-      "max_bone_index": null,
+      "max_bone_index": 9,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/NPCSwat.prefab",
@@ -21440,14 +21440,14 @@
       "source": "Assets/Mesh/Avatar_Swat_H_01_Body.asset",
       "guid": "4cd947a1a5456e445a744627f4764653",
       "vertex_count": 256,
-      "skin_record_count": 0,
+      "skin_record_count": 256,
       "bind_pose_count": 19,
-      "max_bone_index": null,
+      "max_bone_index": 18,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Swat.prefab",
@@ -21747,14 +21747,14 @@
       "source": "Assets/Mesh/Avatar_Swat_H_01_Body_0.asset",
       "guid": "f78502bca00b1bf49b925daba6d83608",
       "vertex_count": 256,
-      "skin_record_count": 0,
+      "skin_record_count": 256,
       "bind_pose_count": 19,
-      "max_bone_index": null,
+      "max_bone_index": 18,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/Scene/Projects/UINew/Scenes/UIShop.unity",
@@ -21908,14 +21908,14 @@
       "source": "Assets/Mesh/Avatar_Swat_H_01_Body_1.asset",
       "guid": "2f2d5e025b2513a4daea033c6b1417fe",
       "vertex_count": 256,
-      "skin_record_count": 0,
+      "skin_record_count": 256,
       "bind_pose_count": 19,
-      "max_bone_index": null,
+      "max_bone_index": 18,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/Scene/Projects/UINew/Scenes/UIShop.unity",
@@ -22069,14 +22069,14 @@
       "source": "Assets/Mesh/Avatar_Swat_H_01_Body_2.asset",
       "guid": "7e51dede23bed914999d1d4f37109185",
       "vertex_count": 256,
-      "skin_record_count": 0,
+      "skin_record_count": 256,
       "bind_pose_count": 19,
-      "max_bone_index": null,
+      "max_bone_index": 18,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Swat_1.prefab",
@@ -22376,14 +22376,14 @@
       "source": "Assets/Mesh/Avatar_Swat_H_01_Body_3.asset",
       "guid": "2a4bd8edc1c62d2499f7d26dbbb1f396",
       "vertex_count": 256,
-      "skin_record_count": 0,
+      "skin_record_count": 256,
       "bind_pose_count": 19,
-      "max_bone_index": null,
+      "max_bone_index": 18,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Swat_2.prefab",
@@ -22683,14 +22683,14 @@
       "source": "Assets/Mesh/Avatar_Swat_H_01_Body_4.asset",
       "guid": "15e517199511041499b6365fe72b5c6b",
       "vertex_count": 256,
-      "skin_record_count": 0,
+      "skin_record_count": 256,
       "bind_pose_count": 19,
-      "max_bone_index": null,
+      "max_bone_index": 18,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Swat_3.prefab",
@@ -22990,14 +22990,14 @@
       "source": "Assets/Mesh/Avatar_Swat_H_01_Body_5.asset",
       "guid": "ab58f7618b0fdb746a5ca5d438229dd0",
       "vertex_count": 256,
-      "skin_record_count": 0,
+      "skin_record_count": 256,
       "bind_pose_count": 19,
-      "max_bone_index": null,
+      "max_bone_index": 18,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/NPCSwat.prefab",
@@ -23151,14 +23151,14 @@
       "source": "Assets/Mesh/Avatar_Swat_H_01_Head.asset",
       "guid": "20d708703a9e56440968139e26455495",
       "vertex_count": 106,
-      "skin_record_count": 0,
+      "skin_record_count": 106,
       "bind_pose_count": 11,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Swat.prefab",
@@ -23346,14 +23346,14 @@
       "source": "Assets/Mesh/Avatar_Swat_H_01_Head_0.asset",
       "guid": "68a65a3aee63a2147a60cff385c06edf",
       "vertex_count": 106,
-      "skin_record_count": 0,
+      "skin_record_count": 106,
       "bind_pose_count": 11,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/Scene/Projects/UINew/Scenes/UIShop.unity",
@@ -23451,14 +23451,14 @@
       "source": "Assets/Mesh/Avatar_Swat_H_01_Head_1.asset",
       "guid": "7de7eecc999fd2240857572f67b9f6a2",
       "vertex_count": 106,
-      "skin_record_count": 0,
+      "skin_record_count": 106,
       "bind_pose_count": 11,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/Scene/Projects/UINew/Scenes/UIShop.unity",
@@ -23556,14 +23556,14 @@
       "source": "Assets/Mesh/Avatar_Swat_H_01_Head_2.asset",
       "guid": "07340f82930122847984dfd11407fb10",
       "vertex_count": 106,
-      "skin_record_count": 0,
+      "skin_record_count": 106,
       "bind_pose_count": 11,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Swat_1.prefab",
@@ -23751,14 +23751,14 @@
       "source": "Assets/Mesh/Avatar_Swat_H_01_Head_3.asset",
       "guid": "3967be60c2f527d47a96d7db10cbf76d",
       "vertex_count": 106,
-      "skin_record_count": 0,
+      "skin_record_count": 106,
       "bind_pose_count": 11,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Swat_2.prefab",
@@ -23946,14 +23946,14 @@
       "source": "Assets/Mesh/Avatar_Swat_H_01_Head_4.asset",
       "guid": "c7070b94f9d344647adbafcec4c2bcc3",
       "vertex_count": 106,
-      "skin_record_count": 0,
+      "skin_record_count": 106,
       "bind_pose_count": 11,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Swat_3.prefab",
@@ -24141,14 +24141,14 @@
       "source": "Assets/Mesh/Avatar_Swat_H_01_Head_5.asset",
       "guid": "53456daaad85a314c92f66c66c279884",
       "vertex_count": 106,
-      "skin_record_count": 0,
+      "skin_record_count": 106,
       "bind_pose_count": 11,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/NPCSwat.prefab",
@@ -24246,14 +24246,14 @@
       "source": "Assets/Mesh/Avatar_Swat_H_01_Neck.asset",
       "guid": "64fb07b796555f547bb97a9f09f3de6c",
       "vertex_count": 16,
-      "skin_record_count": 0,
+      "skin_record_count": 16,
       "bind_pose_count": 9,
-      "max_bone_index": null,
+      "max_bone_index": 8,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Swat.prefab",
@@ -24413,14 +24413,14 @@
       "source": "Assets/Mesh/Avatar_Swat_H_01_Neck_0.asset",
       "guid": "fddfcde36fdf4e041a5044cf92a50907",
       "vertex_count": 16,
-      "skin_record_count": 0,
+      "skin_record_count": 16,
       "bind_pose_count": 9,
-      "max_bone_index": null,
+      "max_bone_index": 8,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/Scene/Projects/UINew/Scenes/UIShop.unity",
@@ -24504,14 +24504,14 @@
       "source": "Assets/Mesh/Avatar_Swat_H_01_Neck_1.asset",
       "guid": "1247170f076091949800a7719a086d8c",
       "vertex_count": 16,
-      "skin_record_count": 0,
+      "skin_record_count": 16,
       "bind_pose_count": 9,
-      "max_bone_index": null,
+      "max_bone_index": 8,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/Scene/Projects/UINew/Scenes/UIShop.unity",
@@ -24595,14 +24595,14 @@
       "source": "Assets/Mesh/Avatar_Swat_H_01_Neck_2.asset",
       "guid": "4ee6186da19a40c489f6b942aef80935",
       "vertex_count": 16,
-      "skin_record_count": 0,
+      "skin_record_count": 16,
       "bind_pose_count": 9,
-      "max_bone_index": null,
+      "max_bone_index": 8,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Swat_1.prefab",
@@ -24762,14 +24762,14 @@
       "source": "Assets/Mesh/Avatar_Swat_H_01_Neck_3.asset",
       "guid": "ad85c4f53f2b72c4eb32f13100df8797",
       "vertex_count": 16,
-      "skin_record_count": 0,
+      "skin_record_count": 16,
       "bind_pose_count": 9,
-      "max_bone_index": null,
+      "max_bone_index": 8,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Swat_2.prefab",
@@ -24929,14 +24929,14 @@
       "source": "Assets/Mesh/Avatar_Swat_H_01_Neck_4.asset",
       "guid": "30fcfdad9e5d9724193d58db3cab6485",
       "vertex_count": 16,
-      "skin_record_count": 0,
+      "skin_record_count": 16,
       "bind_pose_count": 9,
-      "max_bone_index": null,
+      "max_bone_index": 8,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Swat_3.prefab",
@@ -25096,14 +25096,14 @@
       "source": "Assets/Mesh/Avatar_Swat_H_01_Neck_5.asset",
       "guid": "82f10aa0d67568d468a2d99a4af5beb0",
       "vertex_count": 16,
-      "skin_record_count": 0,
+      "skin_record_count": 16,
       "bind_pose_count": 9,
-      "max_bone_index": null,
+      "max_bone_index": 8,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/NPCSwat.prefab",
@@ -25187,14 +25187,14 @@
       "source": "Assets/Mesh/Avatar_Swat_H_02.asset",
       "guid": "75f0d74a10e3fac4ab3e6328b5e87f97",
       "vertex_count": 153,
-      "skin_record_count": 0,
+      "skin_record_count": 153,
       "bind_pose_count": 1,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Swat_3.prefab",
@@ -25262,14 +25262,14 @@
       "source": "Assets/Mesh/Avatar_Swat_H_02_0.asset",
       "guid": "218c11d0768ac874299e7b399154f702",
       "vertex_count": 23,
-      "skin_record_count": 0,
+      "skin_record_count": 23,
       "bind_pose_count": 1,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/NPCSwat.prefab",
@@ -25297,14 +25297,14 @@
       "source": "Assets/Mesh/Box004.asset",
       "guid": "2d5b20fcfdec8054d88a2be3f5a1b201",
       "vertex_count": 174,
-      "skin_record_count": 0,
+      "skin_record_count": 174,
       "bind_pose_count": 3,
-      "max_bone_index": null,
+      "max_bone_index": 2,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Projectile_Miantuan.prefab",
@@ -25346,14 +25346,14 @@
       "source": "Assets/Mesh/Box01_17.asset",
       "guid": "db7539d174af15e44a55db751921c0fc",
       "vertex_count": 24,
-      "skin_record_count": 0,
+      "skin_record_count": 24,
       "bind_pose_count": 2,
-      "max_bone_index": null,
+      "max_bone_index": 1,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/Resources/prefabs/npc/Res_Home.prefab",
@@ -25415,14 +25415,14 @@
       "source": "Assets/Mesh/Box01_18.asset",
       "guid": "3cb1022160688bf44a103ddbc3524ab0",
       "vertex_count": 24,
-      "skin_record_count": 0,
+      "skin_record_count": 24,
       "bind_pose_count": 1,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Cowboy_2.prefab",
@@ -25490,14 +25490,14 @@
       "source": "Assets/Mesh/Box01_19.asset",
       "guid": "bd2c2b38c14396f48871fe96aff44664",
       "vertex_count": 24,
-      "skin_record_count": 0,
+      "skin_record_count": 24,
       "bind_pose_count": 1,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Cowboy_3.prefab",
@@ -25565,14 +25565,14 @@
       "source": "Assets/Mesh/Box01_20.asset",
       "guid": "de26ca5b21908734aac2d0c873be7a90",
       "vertex_count": 24,
-      "skin_record_count": 0,
+      "skin_record_count": 24,
       "bind_pose_count": 1,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Cowboy.prefab",
@@ -25680,14 +25680,14 @@
       "source": "Assets/Mesh/Box01_21.asset",
       "guid": "9a20871b600ab564280d014462adf55c",
       "vertex_count": 24,
-      "skin_record_count": 0,
+      "skin_record_count": 24,
       "bind_pose_count": 2,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Swat_3.prefab",
@@ -25776,14 +25776,14 @@
       "source": "Assets/Mesh/Box01_22.asset",
       "guid": "29483c6f97431d845b518a8296ccb202",
       "vertex_count": 24,
-      "skin_record_count": 0,
+      "skin_record_count": 24,
       "bind_pose_count": 2,
-      "max_bone_index": null,
+      "max_bone_index": 1,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Boss_FatCook.prefab",
@@ -25845,14 +25845,14 @@
       "source": "Assets/Mesh/Box01_24.asset",
       "guid": "14b2cff352c34744da4a43d55974d4c2",
       "vertex_count": 24,
-      "skin_record_count": 0,
+      "skin_record_count": 24,
       "bind_pose_count": 2,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/NPCSwat.prefab",
@@ -25887,14 +25887,14 @@
       "source": "Assets/Mesh/Cartridge _case01.asset",
       "guid": "82d592d3c3134d740a8ed72049e17303",
       "vertex_count": 32,
-      "skin_record_count": 0,
+      "skin_record_count": 32,
       "bind_pose_count": 3,
-      "max_bone_index": null,
+      "max_bone_index": 2,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/ShotgunCartridge.prefab",
@@ -25936,14 +25936,14 @@
       "source": "Assets/Mesh/Cartridge _case02.asset",
       "guid": "0b04fc6ca84c6e245a782e67bba66b40",
       "vertex_count": 28,
-      "skin_record_count": 0,
+      "skin_record_count": 28,
       "bind_pose_count": 3,
-      "max_bone_index": null,
+      "max_bone_index": 2,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/AssaultCartridge.prefab",
@@ -25985,14 +25985,14 @@
       "source": "Assets/Mesh/Cone02.asset",
       "guid": "2fac4440fe5a66f49b58db86b24730c5",
       "vertex_count": 42,
-      "skin_record_count": 0,
+      "skin_record_count": 42,
       "bind_pose_count": 2,
-      "max_bone_index": null,
+      "max_bone_index": 1,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/miantuan_buff.prefab",
@@ -26027,14 +26027,14 @@
       "source": "Assets/Mesh/Cranny.asset",
       "guid": "03c4bd788a8408d49ad4d212450c5d8b",
       "vertex_count": 334,
-      "skin_record_count": 0,
+      "skin_record_count": 334,
       "bind_pose_count": 8,
-      "max_bone_index": null,
+      "max_bone_index": 7,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Groud_Stone.prefab",
@@ -26111,14 +26111,14 @@
       "source": "Assets/Mesh/Cranny_0.asset",
       "guid": "b4b26530fa7a856479236ddf4ae00cd4",
       "vertex_count": 334,
-      "skin_record_count": 0,
+      "skin_record_count": 334,
       "bind_pose_count": 8,
-      "max_bone_index": null,
+      "max_bone_index": 7,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Groud_Cranny_Boss.prefab",
@@ -26195,14 +26195,14 @@
       "source": "Assets/Mesh/Electric_saw_Large.asset",
       "guid": "6d7bd78b89358f14cbecaacd21a0392c",
       "vertex_count": 499,
-      "skin_record_count": 0,
+      "skin_record_count": 499,
       "bind_pose_count": 23,
-      "max_bone_index": null,
+      "max_bone_index": 22,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Chainsaw.prefab",
@@ -26384,14 +26384,14 @@
       "source": "Assets/Mesh/HaoKe_B_01_High.asset",
       "guid": "bcad40e907e3e56438e59a5e63ac0e9d",
       "vertex_count": 210,
-      "skin_record_count": 0,
+      "skin_record_count": 210,
       "bind_pose_count": 12,
-      "max_bone_index": null,
+      "max_bone_index": 8,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Haoke_B.prefab",
@@ -26496,14 +26496,14 @@
       "source": "Assets/Mesh/HaoKe_B_02_High.asset",
       "guid": "a20e466e1901fc24aace6fdbc0668be8",
       "vertex_count": 375,
-      "skin_record_count": 0,
+      "skin_record_count": 375,
       "bind_pose_count": 22,
-      "max_bone_index": null,
+      "max_bone_index": 20,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Haoke_B.prefab",
@@ -26678,14 +26678,14 @@
       "source": "Assets/Mesh/HaoKe_B_03_High.asset",
       "guid": "dfd2e71a1837eea4d968fd8c533e05fa",
       "vertex_count": 315,
-      "skin_record_count": 0,
+      "skin_record_count": 315,
       "bind_pose_count": 11,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Haoke_A.prefab",
@@ -26950,14 +26950,14 @@
       "source": "Assets/Mesh/HaoKe_G_01_High.asset",
       "guid": "dcd39c665b1db924790f875118c6dfad",
       "vertex_count": 286,
-      "skin_record_count": 0,
+      "skin_record_count": 286,
       "bind_pose_count": 11,
-      "max_bone_index": null,
+      "max_bone_index": 5,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Haoke_A.prefab",
@@ -27055,14 +27055,14 @@
       "source": "Assets/Mesh/HaoKe_G_02_High.asset",
       "guid": "97d8f0049f807bf43ab80ed534f5e8ba",
       "vertex_count": 375,
-      "skin_record_count": 0,
+      "skin_record_count": 375,
       "bind_pose_count": 22,
-      "max_bone_index": null,
+      "max_bone_index": 20,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Haoke_A.prefab",
@@ -27237,14 +27237,14 @@
       "source": "Assets/Mesh/Ice_Weapon_Broken.asset",
       "guid": "b214dabb560586a42b6a591066317cb9",
       "vertex_count": 130,
-      "skin_record_count": 0,
+      "skin_record_count": 130,
       "bind_pose_count": 7,
-      "max_bone_index": null,
+      "max_bone_index": 6,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Zombie.prefab",
@@ -28120,14 +28120,14 @@
       "source": "Assets/Mesh/Ice_Weapon_Broken_0.asset",
       "guid": "4ec60eb6de2d3394292b7a1d83ecbe38",
       "vertex_count": 130,
-      "skin_record_count": 0,
+      "skin_record_count": 130,
       "bind_pose_count": 7,
-      "max_bone_index": null,
+      "max_bone_index": 6,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Zombie.prefab",
@@ -29003,14 +29003,14 @@
       "source": "Assets/Mesh/Laboratory_Plant_01.asset",
       "guid": "d9901ef612fe1be4693eab2a8d76037f",
       "vertex_count": 220,
-      "skin_record_count": 0,
+      "skin_record_count": 220,
       "bind_pose_count": 8,
-      "max_bone_index": null,
+      "max_bone_index": 7,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/Scene/Scenes/Lab_Boss_01.unity",
@@ -31088,14 +31088,14 @@
       "source": "Assets/Mesh/Object01_1.asset",
       "guid": "f787f64a271cda64c8386460f343dc19",
       "vertex_count": 80,
-      "skin_record_count": 0,
+      "skin_record_count": 80,
       "bind_pose_count": 1,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Halloween.prefab",
@@ -31143,14 +31143,14 @@
       "source": "Assets/Mesh/Object01_E_1.asset",
       "guid": "e278480a9cf573245a00edf1d119adae",
       "vertex_count": 80,
-      "skin_record_count": 0,
+      "skin_record_count": 80,
       "bind_pose_count": 1,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/HalloweenSub_E.prefab",
@@ -31198,14 +31198,14 @@
       "source": "Assets/Mesh/Rifle_Gatlin.asset",
       "guid": "fca05a4f479f37941a0b1fe3cec03d30",
       "vertex_count": 317,
-      "skin_record_count": 0,
+      "skin_record_count": 317,
       "bind_pose_count": 2,
-      "max_bone_index": null,
+      "max_bone_index": 1,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Rifle_Gatlin.prefab",
@@ -31267,14 +31267,14 @@
       "source": "Assets/Mesh/Serving_platter.asset",
       "guid": "04394f51a354ed245be84644330c2b9a",
       "vertex_count": 142,
-      "skin_record_count": 0,
+      "skin_record_count": 142,
       "bind_pose_count": 14,
-      "max_bone_index": null,
+      "max_bone_index": 2,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Zombie_Little_Cook.prefab",
@@ -31504,14 +31504,14 @@
       "source": "Assets/Mesh/Skill_Cowboy_01_Broken_01.asset",
       "guid": "c31fbb93b62c25e46a3be0c1d1a9de69",
       "vertex_count": 34,
-      "skin_record_count": 0,
+      "skin_record_count": 34,
       "bind_pose_count": 1,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/CowboyTrapBroken.prefab",
@@ -31539,14 +31539,14 @@
       "source": "Assets/Mesh/Skill_Cowboy_01_Broken_02.asset",
       "guid": "bcd5f2b01baada74fb6754b53b8b737e",
       "vertex_count": 36,
-      "skin_record_count": 0,
+      "skin_record_count": 36,
       "bind_pose_count": 1,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/CowboyTrapBroken.prefab",
@@ -31574,14 +31574,14 @@
       "source": "Assets/Mesh/Skill_Cowboy_01_Broken_03.asset",
       "guid": "88e188ce305a2db4494b627c01f2540c",
       "vertex_count": 63,
-      "skin_record_count": 0,
+      "skin_record_count": 63,
       "bind_pose_count": 1,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/CowboyTrapBroken.prefab",
@@ -31609,14 +31609,14 @@
       "source": "Assets/Mesh/Skill_Cowboy_01_Broken_04.asset",
       "guid": "e52ba39440d81204ea2c7a98aea78633",
       "vertex_count": 32,
-      "skin_record_count": 0,
+      "skin_record_count": 32,
       "bind_pose_count": 1,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/CowboyTrapBroken.prefab",
@@ -31644,14 +31644,14 @@
       "source": "Assets/Mesh/Skill_Cowboy_01_Broken_05.asset",
       "guid": "bb91ba4ecf02c2d4cb1cbf27c0f03892",
       "vertex_count": 40,
-      "skin_record_count": 0,
+      "skin_record_count": 40,
       "bind_pose_count": 1,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/CowboyTrapBroken.prefab",
@@ -31679,14 +31679,14 @@
       "source": "Assets/Mesh/Skill_Cowboy_01_Broken_06.asset",
       "guid": "e3148ddca004c0b4f871449d70151ee3",
       "vertex_count": 38,
-      "skin_record_count": 0,
+      "skin_record_count": 38,
       "bind_pose_count": 1,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/CowboyTrapBroken.prefab",
@@ -31714,14 +31714,14 @@
       "source": "Assets/Mesh/Skill_Cowboy_01_Broken_07.asset",
       "guid": "a9dca84784d814e4abfa154101655472",
       "vertex_count": 83,
-      "skin_record_count": 0,
+      "skin_record_count": 83,
       "bind_pose_count": 1,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/CowboyTrapBroken.prefab",
@@ -31749,14 +31749,14 @@
       "source": "Assets/Mesh/Skill_Cowboy_Trap_01.asset",
       "guid": "da3fbc47cec69ed42b39a3e737a5c98d",
       "vertex_count": 264,
-      "skin_record_count": 0,
+      "skin_record_count": 264,
       "bind_pose_count": 16,
-      "max_bone_index": null,
+      "max_bone_index": 15,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/CowboyTrap.prefab",
@@ -32014,14 +32014,14 @@
       "source": "Assets/Mesh/Skill_Cowboy_Trap_02.asset",
       "guid": "dfdb47163efa6e14e94011c6c054c674",
       "vertex_count": 446,
-      "skin_record_count": 0,
+      "skin_record_count": 446,
       "bind_pose_count": 3,
-      "max_bone_index": null,
+      "max_bone_index": 2,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/CowboyTrap.prefab",
@@ -32097,14 +32097,14 @@
       "source": "Assets/Mesh/Skill_Mike_01_01.asset",
       "guid": "37279b8a718c3674198513dc981f48b7",
       "vertex_count": 299,
-      "skin_record_count": 0,
+      "skin_record_count": 299,
       "bind_pose_count": 10,
-      "max_bone_index": null,
+      "max_bone_index": 9,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/BaseballRobot.prefab",
@@ -32278,14 +32278,14 @@
       "source": "Assets/Mesh/Stone.asset",
       "guid": "7a0c2bd27e9740b40a49004613e4be61",
       "vertex_count": 170,
-      "skin_record_count": 0,
+      "skin_record_count": 170,
       "bind_pose_count": 8,
-      "max_bone_index": null,
+      "max_bone_index": 7,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Groud_Stone.prefab",
@@ -32362,14 +32362,14 @@
       "source": "Assets/Mesh/Stone_0.asset",
       "guid": "44c35e11590696f44b31d9a0c12c25a2",
       "vertex_count": 170,
-      "skin_record_count": 0,
+      "skin_record_count": 170,
       "bind_pose_count": 8,
-      "max_bone_index": null,
+      "max_bone_index": 7,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Groud_Stone_Boss.prefab",
@@ -32446,14 +32446,14 @@
       "source": "Assets/Mesh/Swat02_High.asset",
       "guid": "dc7adfe8d1805474e89601cf595ff8b2",
       "vertex_count": 23,
-      "skin_record_count": 0,
+      "skin_record_count": 23,
       "bind_pose_count": 1,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Swat.prefab",
@@ -32621,14 +32621,14 @@
       "source": "Assets/Mesh/Weapon_CryoGun_01.asset",
       "guid": "40bf18606cc69c949beaafe198f63dd9",
       "vertex_count": 324,
-      "skin_record_count": 0,
+      "skin_record_count": 324,
       "bind_pose_count": 4,
-      "max_bone_index": null,
+      "max_bone_index": 3,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/IceGun.prefab",
@@ -32718,14 +32718,14 @@
       "source": "Assets/Mesh/Weapon_CryoGun_02.asset",
       "guid": "7e0a89f16fb717b45bef7f744680aeba",
       "vertex_count": 140,
-      "skin_record_count": 0,
+      "skin_record_count": 140,
       "bind_pose_count": 4,
-      "max_bone_index": null,
+      "max_bone_index": 3,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/IceGun.prefab",
@@ -32815,14 +32815,14 @@
       "source": "Assets/Mesh/Weapon_CryoGun_Ice.asset",
       "guid": "a6e73657720097349a0614c44bcef465",
       "vertex_count": 181,
-      "skin_record_count": 0,
+      "skin_record_count": 181,
       "bind_pose_count": 6,
-      "max_bone_index": null,
+      "max_bone_index": 4,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Zombie.prefab",
@@ -33600,14 +33600,14 @@
       "source": "Assets/Mesh/Weapon_IonCannon_01.asset",
       "guid": "d1ff860a0cbe48c40881ae88dc118c8d",
       "vertex_count": 142,
-      "skin_record_count": 0,
+      "skin_record_count": 142,
       "bind_pose_count": 2,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/IonCannon.prefab",
@@ -33669,14 +33669,14 @@
       "source": "Assets/Mesh/Weapon_IonCannon_02.asset",
       "guid": "5b2fe5c84fdf1db47b5a4e646deb0448",
       "vertex_count": 201,
-      "skin_record_count": 0,
+      "skin_record_count": 201,
       "bind_pose_count": 3,
-      "max_bone_index": null,
+      "max_bone_index": 1,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/IonCannon.prefab",
@@ -33752,14 +33752,14 @@
       "source": "Assets/Mesh/Weapon_IonCannon_03.asset",
       "guid": "c27d71ad274acec43983c67ee76f8477",
       "vertex_count": 131,
-      "skin_record_count": 0,
+      "skin_record_count": 131,
       "bind_pose_count": 3,
-      "max_bone_index": null,
+      "max_bone_index": 2,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/IonCannon.prefab",
@@ -33835,14 +33835,14 @@
       "source": "Assets/Mesh/Weapon_Winchester1200.asset",
       "guid": "5769f704f27d4414c90eb69046d16aed",
       "vertex_count": 268,
-      "skin_record_count": 0,
+      "skin_record_count": 268,
       "bind_pose_count": 2,
-      "max_bone_index": null,
+      "max_bone_index": 1,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Winchester1200.prefab",
@@ -33904,14 +33904,14 @@
       "source": "Assets/Mesh/Zombie_Broken_Clown_Body.asset",
       "guid": "db919f82e0884af4eab9aafb311f1a6e",
       "vertex_count": 439,
-      "skin_record_count": 0,
+      "skin_record_count": 439,
       "bind_pose_count": 7,
-      "max_bone_index": null,
+      "max_bone_index": 6,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Zombie_Clown_Broken.prefab",
@@ -34043,28 +34043,28 @@
       "source": "Assets/Mesh/Zombie_Broken_Clown_Head01.asset",
       "guid": "965f41d75b953eb40b1ac7f9c6685b2d",
       "vertex_count": 301,
-      "skin_record_count": 0,
+      "skin_record_count": 301,
       "bind_pose_count": 11,
-      "max_bone_index": null,
+      "max_bone_index": 2,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": []
     },
     {
       "source": "Assets/Mesh/Zombie_Broken_Clown_Head02.asset",
       "guid": "bfe638ec50f101b4abc7d6ec83351aa8",
       "vertex_count": 321,
-      "skin_record_count": 0,
+      "skin_record_count": 321,
       "bind_pose_count": 6,
-      "max_bone_index": null,
+      "max_bone_index": 5,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Zombie_Broken_Clown_Head02_Skin.prefab",
@@ -34182,14 +34182,14 @@
       "source": "Assets/Mesh/Zombie_Broken_Normal_Body.asset",
       "guid": "1b1d890b162aa5f4081b152c86db6f30",
       "vertex_count": 387,
-      "skin_record_count": 0,
+      "skin_record_count": 387,
       "bind_pose_count": 7,
-      "max_bone_index": null,
+      "max_bone_index": 6,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Zombie_New_Broken.prefab",
@@ -34445,28 +34445,28 @@
       "source": "Assets/Mesh/Zombie_Broken_Normal_Head01.asset",
       "guid": "a49447efd2805844181a40cf5f48c11b",
       "vertex_count": 209,
-      "skin_record_count": 0,
+      "skin_record_count": 209,
       "bind_pose_count": 14,
-      "max_bone_index": null,
+      "max_bone_index": 12,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": []
     },
     {
       "source": "Assets/Mesh/Zombie_Broken_Normal_Head02.asset",
       "guid": "af4d5a9307bca53419b055c5a596ebc2",
       "vertex_count": 272,
-      "skin_record_count": 0,
+      "skin_record_count": 272,
       "bind_pose_count": 6,
-      "max_bone_index": null,
+      "max_bone_index": 5,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Zombie_Broken_Normal_Head02_Skin.prefab",
@@ -34694,14 +34694,14 @@
       "source": "Assets/Mesh/Zombie_Broken_Nurse_Body.asset",
       "guid": "170c757daee775d4f8873bb480c5c97f",
       "vertex_count": 411,
-      "skin_record_count": 0,
+      "skin_record_count": 411,
       "bind_pose_count": 8,
-      "max_bone_index": null,
+      "max_bone_index": 7,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Zombie_Nurse_Broken.prefab",
@@ -34847,28 +34847,28 @@
       "source": "Assets/Mesh/Zombie_Broken_Nurse_Head01.asset",
       "guid": "55d5140bcb90bc743856cc4eed483c09",
       "vertex_count": 197,
-      "skin_record_count": 0,
+      "skin_record_count": 197,
       "bind_pose_count": 12,
-      "max_bone_index": null,
+      "max_bone_index": 6,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": []
     },
     {
       "source": "Assets/Mesh/Zombie_Broken_Nurse_Head02.asset",
       "guid": "d6e56e5df834f8649abda3978dbebe1e",
       "vertex_count": 255,
-      "skin_record_count": 0,
+      "skin_record_count": 255,
       "bind_pose_count": 6,
-      "max_bone_index": null,
+      "max_bone_index": 5,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Zombie_Broken_Nurse_Head02_Skin.prefab",
@@ -34986,14 +34986,14 @@
       "source": "Assets/Mesh/Zombie_Broken_Self_Body.asset",
       "guid": "d746f6a4b2c2a694c8f62a561ffa7d91",
       "vertex_count": 397,
-      "skin_record_count": 0,
+      "skin_record_count": 397,
       "bind_pose_count": 8,
-      "max_bone_index": null,
+      "max_bone_index": 7,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Zombie_Self_Destruchtion_Broken.prefab",
@@ -35139,28 +35139,28 @@
       "source": "Assets/Mesh/Zombie_Broken_Self_Head01.asset",
       "guid": "a41dfad1ecdcb7049ae3013cb0dd6a27",
       "vertex_count": 205,
-      "skin_record_count": 0,
+      "skin_record_count": 205,
       "bind_pose_count": 7,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": []
     },
     {
       "source": "Assets/Mesh/Zombie_Broken_Self_Head02.asset",
       "guid": "644b5735a5e252a45ba1a7675ef7f19d",
       "vertex_count": 249,
-      "skin_record_count": 0,
+      "skin_record_count": 249,
       "bind_pose_count": 6,
-      "max_bone_index": null,
+      "max_bone_index": 5,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Zombie_Broken_Self_Head02_Skin.prefab",
@@ -35278,14 +35278,14 @@
       "source": "Assets/Mesh/Zombie_Clown_H_Body.asset",
       "guid": "1ebf9209d832b5f45b5b49e2588fd0da",
       "vertex_count": 346,
-      "skin_record_count": 0,
+      "skin_record_count": 346,
       "bind_pose_count": 20,
-      "max_bone_index": null,
+      "max_bone_index": 19,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Zombie_Clown.prefab",
@@ -35599,14 +35599,14 @@
       "source": "Assets/Mesh/Zombie_Clown_H_Head.asset",
       "guid": "dd12c0237ef649844a8b792a202ce8ac",
       "vertex_count": 319,
-      "skin_record_count": 0,
+      "skin_record_count": 319,
       "bind_pose_count": 10,
-      "max_bone_index": null,
+      "max_bone_index": 5,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Zombie_Clown.prefab",
@@ -35780,28 +35780,28 @@
       "source": "Assets/Mesh/Zombie_Clown_H_Neck.asset",
       "guid": "d1fcbb05212667447aeea363f8ee0151",
       "vertex_count": 24,
-      "skin_record_count": 0,
+      "skin_record_count": 24,
       "bind_pose_count": 10,
-      "max_bone_index": null,
+      "max_bone_index": 8,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": []
     },
     {
       "source": "Assets/Mesh/Zombie_Cowboy_Green_Purple_L_Cap.asset",
       "guid": "6a3988cf19cbd7142b13688d90b06a30",
       "vertex_count": 322,
-      "skin_record_count": 0,
+      "skin_record_count": 322,
       "bind_pose_count": 6,
-      "max_bone_index": null,
+      "max_bone_index": 5,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Zombie_Cowboy.prefab",
@@ -35831,14 +35831,14 @@
       "source": "Assets/Mesh/Zombie_EliteFatCook_H_Apron.asset",
       "guid": "539a14a91875c40418feefb2c09e36a9",
       "vertex_count": 36,
-      "skin_record_count": 0,
+      "skin_record_count": 36,
       "bind_pose_count": 18,
-      "max_bone_index": null,
+      "max_bone_index": 1,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Boss_FatCook_E.prefab",
@@ -35985,28 +35985,28 @@
       "source": "Assets/Mesh/Zombie_EliteFatCook_H_Body 1.asset",
       "guid": "3aa8db1a8ab7abb448cb8f58a9f5d11d",
       "vertex_count": 317,
-      "skin_record_count": 0,
+      "skin_record_count": 317,
       "bind_pose_count": 25,
-      "max_bone_index": null,
+      "max_bone_index": 24,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": []
     },
     {
       "source": "Assets/Mesh/Zombie_EliteFatCook_H_Cap.asset",
       "guid": "4ec47493484ba684288892ee0c2dfd90",
       "vertex_count": 115,
-      "skin_record_count": 0,
+      "skin_record_count": 115,
       "bind_pose_count": 14,
-      "max_bone_index": null,
+      "max_bone_index": 1,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Boss_FatCook_E.prefab",
@@ -36125,14 +36125,14 @@
       "source": "Assets/Mesh/Zombie_EliteFatCook_H_Head.asset",
       "guid": "f2edf0348d7aebb44b0216b1d1c2fea9",
       "vertex_count": 253,
-      "skin_record_count": 0,
+      "skin_record_count": 253,
       "bind_pose_count": 18,
-      "max_bone_index": null,
+      "max_bone_index": 17,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Boss_FatCook_E.prefab",
@@ -36279,56 +36279,56 @@
       "source": "Assets/Mesh/Zombie_EliteFatCook_H_Scart.asset",
       "guid": "b9a4e820d8a64fe4db6049de1570974c",
       "vertex_count": 31,
-      "skin_record_count": 0,
+      "skin_record_count": 31,
       "bind_pose_count": 6,
-      "max_bone_index": null,
+      "max_bone_index": 5,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": []
     },
     {
       "source": "Assets/Mesh/Zombie_EliteFatCook_H_Weapon01.asset",
       "guid": "f8c075f822ca0614da0bcd3eba035fcf",
       "vertex_count": 56,
-      "skin_record_count": 0,
+      "skin_record_count": 56,
       "bind_pose_count": 14,
-      "max_bone_index": null,
+      "max_bone_index": 5,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": []
     },
     {
       "source": "Assets/Mesh/Zombie_EliteFatCook_H_Weapon02.asset",
       "guid": "e32c7678f5e37e441a7cc73875e6365b",
       "vertex_count": 85,
-      "skin_record_count": 0,
+      "skin_record_count": 85,
       "bind_pose_count": 8,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": []
     },
     {
       "source": "Assets/Mesh/Zombie_FatCook_H_Apron.asset",
       "guid": "273ea59c8915fee4c80eba93a6aafb96",
       "vertex_count": 36,
-      "skin_record_count": 0,
+      "skin_record_count": 36,
       "bind_pose_count": 18,
-      "max_bone_index": null,
+      "max_bone_index": 1,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Boss_FatCook.prefab",
@@ -36475,14 +36475,14 @@
       "source": "Assets/Mesh/Zombie_FatCook_H_Body.asset",
       "guid": "56099414fbec5dd439580a5501361f0c",
       "vertex_count": 317,
-      "skin_record_count": 0,
+      "skin_record_count": 317,
       "bind_pose_count": 25,
-      "max_bone_index": null,
+      "max_bone_index": 24,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Boss_FatCook.prefab",
@@ -36866,14 +36866,14 @@
       "source": "Assets/Mesh/Zombie_FatCook_H_Cap.asset",
       "guid": "54d66a62973490446ac58c29a2af1a74",
       "vertex_count": 115,
-      "skin_record_count": 0,
+      "skin_record_count": 115,
       "bind_pose_count": 14,
-      "max_bone_index": null,
+      "max_bone_index": 1,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Boss_FatCook.prefab",
@@ -36992,14 +36992,14 @@
       "source": "Assets/Mesh/Zombie_FatCook_H_Head.asset",
       "guid": "4acea19431e40ff48956a332f078d0df",
       "vertex_count": 253,
-      "skin_record_count": 0,
+      "skin_record_count": 253,
       "bind_pose_count": 18,
-      "max_bone_index": null,
+      "max_bone_index": 17,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Boss_FatCook.prefab",
@@ -37146,14 +37146,14 @@
       "source": "Assets/Mesh/Zombie_FatCook_H_Scart.asset",
       "guid": "0c1aa8ae555bb6149983f5cb89b8de76",
       "vertex_count": 31,
-      "skin_record_count": 0,
+      "skin_record_count": 31,
       "bind_pose_count": 6,
-      "max_bone_index": null,
+      "max_bone_index": 5,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Boss_FatCook.prefab",
@@ -37271,14 +37271,14 @@
       "source": "Assets/Mesh/Zombie_FatCook_H_Weapon01.asset",
       "guid": "9b0608fe639cd93488ac7ebe908cbd44",
       "vertex_count": 85,
-      "skin_record_count": 0,
+      "skin_record_count": 85,
       "bind_pose_count": 8,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Boss_FatCook.prefab",
@@ -37424,14 +37424,14 @@
       "source": "Assets/Mesh/Zombie_FatCook_H_Weapon02.asset",
       "guid": "e52e239d9e76caf44a82e75cf6dc3a7a",
       "vertex_count": 56,
-      "skin_record_count": 0,
+      "skin_record_count": 56,
       "bind_pose_count": 14,
-      "max_bone_index": null,
+      "max_bone_index": 5,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Boss_FatCook.prefab",
@@ -37661,14 +37661,14 @@
       "source": "Assets/Mesh/Zombie_Guter_Trennung_01.asset",
       "guid": "ab274814a03be5d408d460a5aef3fdb9",
       "vertex_count": 259,
-      "skin_record_count": 0,
+      "skin_record_count": 259,
       "bind_pose_count": 2,
-      "max_bone_index": null,
+      "max_bone_index": 1,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Shark.prefab",
@@ -37703,14 +37703,14 @@
       "source": "Assets/Mesh/Zombie_Guter_Trennung_02.asset",
       "guid": "0d9d704572f0d5a42a0d9b5a5d1d7af3",
       "vertex_count": 223,
-      "skin_record_count": 0,
+      "skin_record_count": 223,
       "bind_pose_count": 9,
-      "max_bone_index": null,
+      "max_bone_index": 8,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Shark.prefab",
@@ -37870,14 +37870,14 @@
       "source": "Assets/Mesh/Zombie_Guter_Trennung_03.asset",
       "guid": "78c944cfb75b70141babc91e742812aa",
       "vertex_count": 232,
-      "skin_record_count": 0,
+      "skin_record_count": 232,
       "bind_pose_count": 17,
-      "max_bone_index": null,
+      "max_bone_index": 16,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Shark.prefab",
@@ -38017,14 +38017,14 @@
       "source": "Assets/Mesh/Zombie_Guter_Trennung_E_01.asset",
       "guid": "91af76d10dd7d0a4b8bab2acddac8057",
       "vertex_count": 259,
-      "skin_record_count": 0,
+      "skin_record_count": 259,
       "bind_pose_count": 2,
-      "max_bone_index": null,
+      "max_bone_index": 1,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Shark_E.prefab",
@@ -38059,28 +38059,28 @@
       "source": "Assets/Mesh/Zombie_Guter_Trennung_E_02.asset",
       "guid": "fb31fe2fa0d415f428e06835103310a3",
       "vertex_count": 223,
-      "skin_record_count": 0,
+      "skin_record_count": 223,
       "bind_pose_count": 9,
-      "max_bone_index": null,
+      "max_bone_index": 8,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": []
     },
     {
       "source": "Assets/Mesh/Zombie_Guter_Trennung_E_03.asset",
       "guid": "00adc237ea59494479d45828175161d4",
       "vertex_count": 232,
-      "skin_record_count": 0,
+      "skin_record_count": 232,
       "bind_pose_count": 17,
-      "max_bone_index": null,
+      "max_bone_index": 16,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Shark_E.prefab",
@@ -38220,14 +38220,14 @@
       "source": "Assets/Mesh/Zombie_Guter_Trennung_Weapon.asset",
       "guid": "b6ce50fd129dcb5409ba0cdf70534080",
       "vertex_count": 180,
-      "skin_record_count": 0,
+      "skin_record_count": 180,
       "bind_pose_count": 7,
-      "max_bone_index": null,
+      "max_bone_index": 6,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Projectile_Shark.prefab",
@@ -38421,14 +38421,14 @@
       "source": "Assets/Mesh/Zombie_Guter_Trennung_Weapon_E.asset",
       "guid": "ac0726fb2c6c81248a1f3b7e51704da3",
       "vertex_count": 180,
-      "skin_record_count": 0,
+      "skin_record_count": 180,
       "bind_pose_count": 7,
-      "max_bone_index": null,
+      "max_bone_index": 6,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Shark_E.prefab",
@@ -38498,14 +38498,14 @@
       "source": "Assets/Mesh/Zombie_Hook_Demon_01.asset",
       "guid": "fe284832616b0ff4fa431afd5677ad9f",
       "vertex_count": 191,
-      "skin_record_count": 0,
+      "skin_record_count": 191,
       "bind_pose_count": 3,
-      "max_bone_index": null,
+      "max_bone_index": 2,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Halloween.prefab",
@@ -38581,14 +38581,14 @@
       "source": "Assets/Mesh/Zombie_Hook_Demon_02.asset",
       "guid": "c4e18d3c3af096a46952523197e3ff25",
       "vertex_count": 197,
-      "skin_record_count": 0,
+      "skin_record_count": 197,
       "bind_pose_count": 15,
-      "max_bone_index": null,
+      "max_bone_index": 14,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Halloween.prefab",
@@ -38832,14 +38832,14 @@
       "source": "Assets/Mesh/Zombie_Hook_Demon_03_broken.asset",
       "guid": "372cfc751ff6a8e479511f118ca6da88",
       "vertex_count": 48,
-      "skin_record_count": 0,
+      "skin_record_count": 48,
       "bind_pose_count": 1,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Halloween.prefab",
@@ -38887,14 +38887,14 @@
       "source": "Assets/Mesh/Zombie_Hook_Demon_E_01.asset",
       "guid": "47f92eb92b8f891448ddaed11f3c5479",
       "vertex_count": 191,
-      "skin_record_count": 0,
+      "skin_record_count": 191,
       "bind_pose_count": 3,
-      "max_bone_index": null,
+      "max_bone_index": 2,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/HalloweenSub_E.prefab",
@@ -38970,14 +38970,14 @@
       "source": "Assets/Mesh/Zombie_Hook_Demon_E_02_broken.asset",
       "guid": "2a0d582c1948c2c439cb9733e76de949",
       "vertex_count": 48,
-      "skin_record_count": 0,
+      "skin_record_count": 48,
       "bind_pose_count": 1,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/HalloweenSub_E.prefab",
@@ -39025,14 +39025,14 @@
       "source": "Assets/Mesh/Zombie_Hook_Demon_E_03.asset",
       "guid": "67226d43c2716aa428094523860ee2d1",
       "vertex_count": 197,
-      "skin_record_count": 0,
+      "skin_record_count": 197,
       "bind_pose_count": 15,
-      "max_bone_index": null,
+      "max_bone_index": 14,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/HalloweenSub_E.prefab",
@@ -39276,14 +39276,14 @@
       "source": "Assets/Mesh/Zombie_Little_Cook_Body.asset",
       "guid": "cec90793118dbdc4ebbfe236a08de730",
       "vertex_count": 265,
-      "skin_record_count": 0,
+      "skin_record_count": 265,
       "bind_pose_count": 19,
-      "max_bone_index": null,
+      "max_bone_index": 18,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Zombie_Little_Cook.prefab",
@@ -39437,14 +39437,14 @@
       "source": "Assets/Mesh/Zombie_Little_Cook_Cap.asset",
       "guid": "ed3aa4a2a54321a4b9e04b91b1ec667d",
       "vertex_count": 42,
-      "skin_record_count": 0,
+      "skin_record_count": 42,
       "bind_pose_count": 2,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Zombie_Little_Cook.prefab",
@@ -39479,14 +39479,14 @@
       "source": "Assets/Mesh/Zombie_Little_Cook_Cap_E.asset",
       "guid": "a78d2ed016540cf4ea4b626e768f8b0e",
       "vertex_count": 42,
-      "skin_record_count": 0,
+      "skin_record_count": 42,
       "bind_pose_count": 2,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Zombie_Little_Cook_E.prefab",
@@ -39521,14 +39521,14 @@
       "source": "Assets/Mesh/Zombie_Little_Cook_E_Body.asset",
       "guid": "a6fbcc16f2ca4944aae525860f0bc1fe",
       "vertex_count": 265,
-      "skin_record_count": 0,
+      "skin_record_count": 265,
       "bind_pose_count": 19,
-      "max_bone_index": null,
+      "max_bone_index": 18,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Zombie_Little_Cook_E.prefab",
@@ -39682,56 +39682,56 @@
       "source": "Assets/Mesh/Zombie_Little_Cook_E_Cap.asset",
       "guid": "8f9be3f70e16cb94aae08f610ea23e42",
       "vertex_count": 42,
-      "skin_record_count": 0,
+      "skin_record_count": 42,
       "bind_pose_count": 2,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": []
     },
     {
       "source": "Assets/Mesh/Zombie_Little_Cook_E_Head.asset",
       "guid": "b5b828505e0e68b4eb785081098b8ece",
       "vertex_count": 210,
-      "skin_record_count": 0,
+      "skin_record_count": 210,
       "bind_pose_count": 4,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": []
     },
     {
       "source": "Assets/Mesh/Zombie_Little_Cook_E_Neck.asset",
       "guid": "1ed72cfb6ee3da944915cd493b65fa96",
       "vertex_count": 16,
-      "skin_record_count": 0,
+      "skin_record_count": 16,
       "bind_pose_count": 8,
-      "max_bone_index": null,
+      "max_bone_index": 5,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": []
     },
     {
       "source": "Assets/Mesh/Zombie_Little_Cook_Head.asset",
       "guid": "7cf28cc178c440745a8c033bbe93822f",
       "vertex_count": 210,
-      "skin_record_count": 0,
+      "skin_record_count": 210,
       "bind_pose_count": 4,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Zombie_Little_Cook.prefab",
@@ -39780,28 +39780,28 @@
       "source": "Assets/Mesh/Zombie_Little_Cook_Head_Break.asset",
       "guid": "46831a05b80b4124da3dc202dcf67873",
       "vertex_count": 243,
-      "skin_record_count": 0,
+      "skin_record_count": 243,
       "bind_pose_count": 4,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": []
     },
     {
       "source": "Assets/Mesh/Zombie_Little_Cook_Head_E.asset",
       "guid": "e949a36b1cbfb114ebd893820bda6a15",
       "vertex_count": 210,
-      "skin_record_count": 0,
+      "skin_record_count": 210,
       "bind_pose_count": 4,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Zombie_Little_Cook_E.prefab",
@@ -39850,28 +39850,28 @@
       "source": "Assets/Mesh/Zombie_Little_Cook_Head_E_Break.asset",
       "guid": "d3136942c4d49fc47b1778b5d9900008",
       "vertex_count": 243,
-      "skin_record_count": 0,
+      "skin_record_count": 243,
       "bind_pose_count": 4,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": []
     },
     {
       "source": "Assets/Mesh/Zombie_Little_Cook_Neck.asset",
       "guid": "4f84f699bcf551f4ca1a3aa8356c87da",
       "vertex_count": 16,
-      "skin_record_count": 0,
+      "skin_record_count": 16,
       "bind_pose_count": 8,
-      "max_bone_index": null,
+      "max_bone_index": 5,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Zombie_Little_Cook.prefab",
@@ -39948,14 +39948,14 @@
       "source": "Assets/Mesh/Zombie_Little_Cook_Neck_E.asset",
       "guid": "5aae39b9f683536458d297c5cc5d34c9",
       "vertex_count": 16,
-      "skin_record_count": 0,
+      "skin_record_count": 16,
       "bind_pose_count": 8,
-      "max_bone_index": null,
+      "max_bone_index": 5,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Zombie_Little_Cook_E.prefab",
@@ -40032,14 +40032,14 @@
       "source": "Assets/Mesh/Zombie_Normal_H_Body.asset",
       "guid": "74b1fa8b49c5ee6478a500832949b724",
       "vertex_count": 256,
-      "skin_record_count": 0,
+      "skin_record_count": 256,
       "bind_pose_count": 23,
-      "max_bone_index": null,
+      "max_bone_index": 22,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Zombie.prefab",
@@ -41091,14 +41091,14 @@
       "source": "Assets/Mesh/Zombie_Normal_H_Head.asset",
       "guid": "ddb652ee9f5ad4f4bb6a75a8fd7c8c17",
       "vertex_count": 298,
-      "skin_record_count": 0,
+      "skin_record_count": 298,
       "bind_pose_count": 15,
-      "max_bone_index": null,
+      "max_bone_index": 13,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Zombie.prefab",
@@ -41814,28 +41814,28 @@
       "source": "Assets/Mesh/Zombie_Normal_H_Neck.asset",
       "guid": "3a2060b58ba0fbc478754edf796a0404",
       "vertex_count": 28,
-      "skin_record_count": 0,
+      "skin_record_count": 28,
       "bind_pose_count": 13,
-      "max_bone_index": null,
+      "max_bone_index": 9,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": []
     },
     {
       "source": "Assets/Mesh/Zombie_Nurse_H_01.asset",
       "guid": "026c6134bf79ff043a5fa08a459b6187",
       "vertex_count": 50,
-      "skin_record_count": 0,
+      "skin_record_count": 50,
       "bind_pose_count": 3,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Zombie_Nurse.prefab",
@@ -41911,14 +41911,14 @@
       "source": "Assets/Mesh/Zombie_Nurse_H_Body.asset",
       "guid": "0314d67c121ea124fa85714ec64c7320",
       "vertex_count": 263,
-      "skin_record_count": 0,
+      "skin_record_count": 263,
       "bind_pose_count": 21,
-      "max_bone_index": null,
+      "max_bone_index": 20,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Zombie_Nurse.prefab",
@@ -42246,14 +42246,14 @@
       "source": "Assets/Mesh/Zombie_Nurse_H_Head.asset",
       "guid": "ea3b728f686120344826b7e006766a51",
       "vertex_count": 266,
-      "skin_record_count": 0,
+      "skin_record_count": 266,
       "bind_pose_count": 12,
-      "max_bone_index": null,
+      "max_bone_index": 6,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Zombie_Nurse.prefab",
@@ -42455,42 +42455,42 @@
       "source": "Assets/Mesh/Zombie_Nurse_H_Neck.asset",
       "guid": "5f9c80cf818b8534fa2dd00c8bacca7c",
       "vertex_count": 28,
-      "skin_record_count": 0,
+      "skin_record_count": 28,
       "bind_pose_count": 11,
-      "max_bone_index": null,
+      "max_bone_index": 9,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": []
     },
     {
       "source": "Assets/Mesh/Zombie_Policeman.asset",
       "guid": "d2bd761345882694faedb3348c78411c",
       "vertex_count": 395,
-      "skin_record_count": 0,
+      "skin_record_count": 395,
       "bind_pose_count": 17,
-      "max_bone_index": null,
+      "max_bone_index": 16,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": []
     },
     {
       "source": "Assets/Mesh/Zombie_Self_H_Body.asset",
       "guid": "82297b49388e49543847aabe35c49d28",
       "vertex_count": 264,
-      "skin_record_count": 0,
+      "skin_record_count": 264,
       "bind_pose_count": 14,
-      "max_bone_index": null,
+      "max_bone_index": 13,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Zombie_Self_Destruchtion.prefab",
@@ -42720,14 +42720,14 @@
       "source": "Assets/Mesh/Zombie_Self_H_Head.asset",
       "guid": "50ca00e5ded05cc46a3759d87a40c004",
       "vertex_count": 268,
-      "skin_record_count": 0,
+      "skin_record_count": 268,
       "bind_pose_count": 4,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Zombie_Self_Destruchtion.prefab",
@@ -42817,28 +42817,28 @@
       "source": "Assets/Mesh/Zombie_Self_H_Neck.asset",
       "guid": "4984987152b32d342bed37844e9ccb99",
       "vertex_count": 28,
-      "skin_record_count": 0,
+      "skin_record_count": 28,
       "bind_pose_count": 9,
-      "max_bone_index": null,
+      "max_bone_index": 6,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": []
     },
     {
       "source": "Assets/Mesh/Zombie_Weapon_Broken.asset",
       "guid": "569cbe121030f0646964bd1e84cf8988",
       "vertex_count": 306,
-      "skin_record_count": 0,
+      "skin_record_count": 306,
       "bind_pose_count": 7,
-      "max_bone_index": null,
+      "max_bone_index": 6,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Zombie.prefab",
@@ -43714,14 +43714,14 @@
       "source": "Assets/Mesh/Zombie_Wrestler_H_Body.asset",
       "guid": "5158beb6feeb8be4eb6318362d7b79cd",
       "vertex_count": 309,
-      "skin_record_count": 0,
+      "skin_record_count": 309,
       "bind_pose_count": 17,
-      "max_bone_index": null,
+      "max_bone_index": 16,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Wrestler.prefab",
@@ -43861,14 +43861,14 @@
       "source": "Assets/Mesh/Zombie_Wrestler_H_Body_E.asset",
       "guid": "ca82b8aa7f6a90f4ca103ec8a6cc519a",
       "vertex_count": 309,
-      "skin_record_count": 0,
+      "skin_record_count": 309,
       "bind_pose_count": 17,
-      "max_bone_index": null,
+      "max_bone_index": 16,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Wrestler_E.prefab",
@@ -44008,14 +44008,14 @@
       "source": "Assets/Mesh/Zombie_Wrestler_H_Head.asset",
       "guid": "707a48e04a75b0f409e7bef1492f62f0",
       "vertex_count": 291,
-      "skin_record_count": 0,
+      "skin_record_count": 291,
       "bind_pose_count": 4,
-      "max_bone_index": null,
+      "max_bone_index": 3,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Wrestler.prefab",
@@ -44064,14 +44064,14 @@
       "source": "Assets/Mesh/Zombie_Wrestler_H_Head_E.asset",
       "guid": "24efb42d8478b964b87daa75880eef54",
       "vertex_count": 291,
-      "skin_record_count": 0,
+      "skin_record_count": 291,
       "bind_pose_count": 4,
-      "max_bone_index": null,
+      "max_bone_index": 3,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/PrefabInstance/Wrestler_E.prefab",
@@ -44120,14 +44120,14 @@
       "source": "Assets/Mesh/water_pipe_06.asset",
       "guid": "8fd48dcb841d9ba44814c350a1c9b8c6",
       "vertex_count": 59,
-      "skin_record_count": 0,
+      "skin_record_count": 59,
       "bind_pose_count": 7,
-      "max_bone_index": null,
+      "max_bone_index": 6,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/Scene/Scenes/COM2_EASY_1.unity",
@@ -45189,14 +45189,14 @@
       "source": "Assets/Mesh/water_pipe_09.asset",
       "guid": "0f9710db3585d6e439a69f2354827727",
       "vertex_count": 81,
-      "skin_record_count": 0,
+      "skin_record_count": 81,
       "bind_pose_count": 1,
-      "max_bone_index": null,
+      "max_bone_index": 0,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/Scene/Scenes/COM2_EASY_1.unity",
@@ -45544,14 +45544,14 @@
       "source": "Assets/Mesh/water_pipe_26.asset",
       "guid": "8dd43ee617d6ad14f8a34d82618e98e7",
       "vertex_count": 70,
-      "skin_record_count": 0,
+      "skin_record_count": 70,
       "bind_pose_count": 4,
-      "max_bone_index": null,
+      "max_bone_index": 3,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/Scene/Scenes/COM2_HARD_1.unity",
@@ -46174,14 +46174,14 @@
       "source": "Assets/Mesh/water_pipe_27.asset",
       "guid": "af417204dfd136a438134f58c256bb99",
       "vertex_count": 35,
-      "skin_record_count": 0,
+      "skin_record_count": 35,
       "bind_pose_count": 5,
-      "max_bone_index": null,
+      "max_bone_index": 4,
       "vertex_streams": [
         0,
         1
       ],
-      "skin_record_count_matches_vertices": false,
+      "skin_record_count_matches_vertices": true,
       "renderer_references": [
         {
           "scene_or_prefab": "Assets/Scene/Scenes/COM2_HARD_1.unity",
