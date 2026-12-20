@@ -274,3 +274,8 @@ The source `BaseballRobotController` fires a real projectile at the nearest unch
 ## Scarecrow guardian lifecycle and taunt parity (2026-12-20)
 
 The source Scarecrow guardian has no timed lifetime. It taunts nearby non-enchanted enemies on birth and every `frequency_val` seconds, remains attackable until its imported HP is depleted, then removes its hate targets and explodes for the skill's configured damage within a fixed 5-unit radius with line-of-sight checks. The Godot decoy no longer expires after five seconds or uses a temporary taunt. It now persists until destroyed, applies persistent guardian taunts, and deals the configured death burst. Zombie target handling restores its previous target when the decoy is destroyed. A headless test checks taunt acquisition, persistent guardian state, and death-burst damage.
+
+
+## Swat skill grenade ballistic flight and blast (2026-12-20)
+
+The source `SwatController.SpawnGrenade` launches the skill grenade with 12 units/second horizontal speed and a calculated upward velocity so its nominal flight covers 10 horizontal units under Unity gravity. The source grenade is a ballistic projectile and detonates on collision; its blast applies the full skill damage to each living, non-enchanted enemy inside the configured radius when line of sight is clear. The Godot skill no longer tweens a marker to a fixed point and applies an immediate radius hit. It now launches a gravity-driven projectile, ray-tests collision, and performs a full-damage line-of-sight blast. A dedicated headless test checks the actual enemy collision and splash damage.
