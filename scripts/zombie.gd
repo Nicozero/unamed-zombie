@@ -45,6 +45,7 @@ var _boss_rushing := false
 var _boss_rush_direction := Vector3.ZERO
 var _boss_rush_speed_ratio := 3.2
 var _boss_rush_damage_ratio := 1.8
+var _boss_rush_hit_radius := 3.5
 var _haoke_summon_cooldown := 0.0
 var _haoke_summon_active := false
 var _haoke_summon_elapsed := 0.0
@@ -232,7 +233,7 @@ func _physics_process(delta: float) -> void:
 			if _boss_rush_timer <= 0.0:
 				_boss_rushing = false
 				attack_timer = attack_interval
-				if is_instance_valid(target) and global_position.distance_to(target.global_position) <= 3.5 and target.has_method("take_damage"):
+				if is_instance_valid(target) and global_position.distance_to(target.global_position) <= _boss_rush_hit_radius and target.has_method("take_damage"):
 					_damage_target(attack_damage * _boss_rush_damage_ratio)
 			move_and_slide()
 			return
@@ -261,7 +262,7 @@ func _physics_process(delta: float) -> void:
 			var shark_rush_range := float(_boss_config_extra.get("rushRange", 10.0))
 			var shark_rush_min := float(_boss_config_extra.get("rushRangeMin", 0.0))
 			if shark_distance <= shark_rush_range and shark_distance >= shark_rush_min and shark_distance > attack_range and _has_clear_target_line():
-				_start_boss_rush(target.global_position - global_position, float(_boss_config_extra.get("rushSpeedRatio", 2.5)), 2.0, float(_boss_config_extra.get("rushCDTime", 8.0)), float(_boss_config_extra.get("rushDmgRatio", 1.0)))
+				_start_boss_rush(target.global_position - global_position, float(_boss_config_extra.get("rushSpeedRatio", 2.5)), 2.0, float(_boss_config_extra.get("rushCDTime", 8.0)), float(_boss_config_extra.get("rushDmgRatio", 1.0)), 3.0)
 				move_and_slide()
 				return
 		if _boss_skill_timer <= 0.0 and enemy_type in ["Wrestler", "Wrestler_E"] and global_position.distance_to(target.global_position) > 4.0 and global_position.distance_to(target.global_position) < 15.0:
@@ -638,7 +639,9 @@ func _damage_shark_dive_targets() -> void:
 	for target_node in get_tree().get_nodes_in_group("player") + get_tree().get_nodes_in_group("npcs"):
 		if is_instance_valid(target_node) and target_node.has_method("take_damage"):
 			var target_point: Vector3 = target_node.global_position + Vector3.UP * 0.8
-			if global_position.distance_to(target_point) <= radius:
+			var offset: Vector3 = target_node.global_position - global_position
+			offset.y = 0.0
+			if offset.length() <= radius:
 				target_node.call("take_damage", damage)
 
 func _has_clear_target_line() -> bool:
@@ -707,11 +710,12 @@ func _update_haoke_tank(delta: float) -> bool:
 		attack_timer = attack_interval
 	return true
 
-func _start_boss_rush(direction: Vector3, speed_ratio: float = 3.2, duration: float = 1.25, cooldown: float = 8.0, damage_ratio: float = 1.8) -> void:
+func _start_boss_rush(direction: Vector3, speed_ratio: float = 3.2, duration: float = 1.25, cooldown: float = 8.0, damage_ratio: float = 1.8, hit_radius: float = 3.5) -> void:
 	_boss_rushing = true
 	_boss_rush_direction = direction.normalized()
 	_boss_rush_speed_ratio = speed_ratio
 	_boss_rush_damage_ratio = damage_ratio
+	_boss_rush_hit_radius = hit_radius
 	_boss_rush_timer = duration
 	_boss_skill_timer = cooldown
 
