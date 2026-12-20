@@ -418,13 +418,13 @@ def build_pilot_report(
         bind_pose_tolerance,
     )
     globals_by_id, _names_by_id, game_object_to_transform = _transform_matrices(prefab_text)
-    renderer_documents = re.split(r"(?=^--- !u!\\d+ &)", prefab_text, flags=re.MULTILINE)
+    renderer_documents = re.split(r"(?=^--- !u!\d+ &)", prefab_text, flags=re.MULTILINE)
     renderer_block = next((block for block in renderer_documents if re.search(
-        rf"^--- !u!\\d+ &{re.escape(renderer['component_file_id'])}$", block, re.MULTILINE
+        rf"^--- !u!\d+ &{re.escape(renderer['component_file_id'])}$", block, re.MULTILINE
     )), None)
     if renderer_block is None:
         raise ValueError("renderer component block missing during rest-pose audit")
-    renderer_game_object = re.search(r"m_GameObject:\\s*\\{fileID:\\s*(-?\\d+)", renderer_block)
+    renderer_game_object = re.search(r"m_GameObject:\s*\{fileID:\s*(-?\d+)", renderer_block)
     if not renderer_game_object:
         raise ValueError("renderer component has no GameObject during rest-pose audit")
     renderer_transform_id = game_object_to_transform.get(renderer_game_object.group(1))
