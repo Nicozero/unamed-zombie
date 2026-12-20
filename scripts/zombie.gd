@@ -442,7 +442,7 @@ func _update_fatcook_combo(delta: float, target_distance: float) -> bool:
 		if not _fatcook_miantuan_fired and _fatcook_miantuan_elapsed >= 1.4:
 			_fatcook_miantuan_fired = true
 			_emit_fatcook_miantuan_projectiles()
-		if _fatcook_miantuan_elapsed >= 3.1667:
+		if _fatcook_miantuan_elapsed + 0.0001 >= 3.1667:
 			_fatcook_miantuan_active = false
 			_fatcook_miantuan_elapsed = 0.0
 			attack_timer = 0.0
