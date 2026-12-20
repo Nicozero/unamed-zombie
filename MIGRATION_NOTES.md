@@ -218,3 +218,6 @@ The port now creates a Godot NavigationRegion3D on maps that spawn a rescue foll
 This is a Godot-side navigation bake from the converted collision blockout, not a direct conversion of Unity's binary NavMesh.asset data. Exact Unity navmesh topology, custom off-mesh jump traversal (source jump height 2), and complete route parity on all map elevations remain outstanding. The Depot resource drop-off is elevated, so its route must be validated against the final navmesh/geometry rather than assumed complete.
 
 The full Godot 4.7.2 CI suite passes on commit 5030c6ee116ca3b41c0e71e7c6dbfc2286e50e97. Workflow: https://github.com/Nicozero/unamed-zombie/actions/runs/50567923696.
+
+
+Enemy movement on NPC-enabled maps now uses the same NavigationAgent3D route when a baked region is available, refreshing its destination at the source 0.25-second cadence and retaining the obstacle-ray steering fallback when no path is available. The runtime test also verifies that an enemy obtains a path on the baked Church map. This does not yet enable baked navigation on every scene; current runtime baking is requested when rescue/resource NPC missions are spawned.
