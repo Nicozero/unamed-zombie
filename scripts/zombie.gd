@@ -3,6 +3,7 @@ class_name ZombieEnemy
 
 signal died(reward: int, counts_as_player_kill: bool)
 signal summon_minions_requested(minion_type: String, count: int, origin: Vector3)
+signal miantuan_projectiles_requested(source_boss: Node3D, origin: Vector3, directions: Array, speed: float, lifetime: float, freeze_duration: float)
 
 const BASE_HP := 55.0
 const BASE_DAMAGE := 9.0
@@ -32,6 +33,8 @@ var _boss_summon_cooldown := 0.0
 var _boss_summon_animation_active := false
 var _boss_summon_animation_elapsed := 0.0
 var _boss_summon_event_fired := false
+var _boss_miantuan_throw_pending := false
+var _boss_miantuan_throw_timer := 0.0
 var _configured := false
 var _boss_phase_triggered := false
 var _boss_skill_timer := 0.0
@@ -274,6 +277,12 @@ func _update_boss_animation_events(delta: float, target_distance: float) -> bool
 		return true
 	if enemy_type in ["FatCook", "FatCook_E"]:
 		_boss_summon_cooldown = maxf(0.0, _boss_summon_cooldown - delta)
+		if _boss_miantuan_throw_pending:
+			_boss_miantuan_throw_timer -= delta
+			if _boss_miantuan_throw_timer <= 0.0:
+				_boss_miantuan_throw_pending = false
+				_emit_fatcook_miantuan_projectiles()
+			return true
 		if not _boss_phase_triggered:
 			return false
 		if not _boss_summon_animation_active and _boss_summon_cooldown <= 0.0 and target_distance > 5.0 and target_distance <= 7.0:
@@ -288,9 +297,28 @@ func _update_boss_animation_events(delta: float, target_distance: float) -> bool
 			trigger_boss_summon()
 		if _boss_summon_animation_elapsed >= 1.0:
 			_boss_summon_animation_active = false
-			_boss_summon_cooldown = 1.0
+			_boss_summon_cooldown = 1.5
+			_boss_miantuan_throw_pending = true
+			_boss_miantuan_throw_timer = 1.4
 		return true
 	return false
+
+func _emit_fatcook_miantuan_projectiles() -> void:
+	if not is_instance_valid(target):
+		return
+	var boss_origin := global_position if is_inside_tree() else position
+	boss_origin += Vector3.UP * 1.6
+	var target_origin := target.global_position if target.is_inside_tree() else target.position
+	target_origin += Vector3.UP * 1.6
+	var center_direction := (target_origin - boss_origin).normalized()
+	var distance := boss_origin.distance_to(target_origin)
+	var spread_angle := atan2(1.5, maxf(0.01, distance))
+	var directions: Array = [
+		center_direction.rotated(Vector3.UP, spread_angle),
+		center_direction,
+		center_direction.rotated(Vector3.UP, -spread_angle)
+	]
+	miantuan_projectiles_requested.emit(self, boss_origin, directions, 10.0, 4.0, 180.0)
 
 func _select_target() -> void:
 	var preferred_group := "npcs" if attack_priority == "Hostage" else "player"
