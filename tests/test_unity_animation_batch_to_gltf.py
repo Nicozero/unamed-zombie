@@ -100,6 +100,16 @@ class UnityAnimationBatchTests(unittest.TestCase):
         self.assertEqual(BATCH._slug("damage_OT01"), "damage_OT01")
         self.assertEqual(BATCH._slug("walk / attack"), "walk_attack")
 
+    def test_output_filenames_follow_selected_game_object(self):
+        self.assertEqual(
+            BATCH._output_filenames("Zombie_Clown", "Walk01"),
+            ("Zombie_Clown_Walk01.glb", "zombie_clown_walk01_pilot.json"),
+        )
+        self.assertEqual(
+            BATCH._output_filenames("NPCSwat", "Take_Damage01"),
+            ("NPCSwat_Take_Damage01.glb", "npcswat_take_damage01_pilot.json"),
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
