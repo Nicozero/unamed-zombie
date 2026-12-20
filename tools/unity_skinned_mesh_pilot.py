@@ -409,12 +409,37 @@ def build_pilot_report(
         raise ValueError(
             f"bind pose count {len(bind_poses)} != renderer joint count {renderer['bone_reference_count']}"
         )
+    prefab_text = renderer_path.read_text(encoding="utf-8")
     matrix_audit = _audit_bind_pose_matrices(
-        renderer_path.read_text(encoding="utf-8"),
+        prefab_text,
         renderer["component_file_id"],
         [item["transform_file_id"] for item in renderer["bone_hierarchy"]],
         bind_poses,
         bind_pose_tolerance,
+    )
+    globals_by_id, _names_by_id, game_object_to_transform = _transform_matrices(prefab_text)
+    renderer_documents = re.split(r"(?=^--- !u!\\d+ &)", prefab_text, flags=re.MULTILINE)
+    renderer_block = next((block for block in renderer_documents if re.search(
+        rf"^--- !u!\\d+ &{re.escape(renderer['component_file_id'])}$", block, re.MULTILINE
+    )), None)
+    if renderer_block is None:
+        raise ValueError("renderer component block missing during rest-pose audit")
+    renderer_game_object = re.search(r"m_GameObject:\\s*\\{fileID:\\s*(-?\\d+)", renderer_block)
+    if not renderer_game_object:
+        raise ValueError("renderer component has no GameObject during rest-pose audit")
+    renderer_transform_id = game_object_to_transform.get(renderer_game_object.group(1))
+    if renderer_transform_id not in globals_by_id:
+        raise ValueError("renderer Transform missing during rest-pose audit")
+    joint_globals = [
+        globals_by_id[item["transform_file_id"]]
+        for item in renderer["bone_hierarchy"]
+    ]
+    rest_pose_audit = _audit_rest_pose_deformation(
+        vertex["decoded_channels"]["0"],
+        skin,
+        bind_poses,
+        joint_globals,
+        globals_by_id[renderer_transform_id],
     )
     return {
         "source_mesh": mesh_relative,
@@ -430,6 +455,7 @@ def build_pilot_report(
         "bind_pose_count": len(bind_poses),
         "bind_poses_row_major": bind_poses,
         "bind_pose_matrix_audit": matrix_audit,
+        "rest_pose_deformation_audit": rest_pose_audit,
         "validation": {
             "vertex_streams_contiguous": True,
             "skin_records_match_vertices": True,
