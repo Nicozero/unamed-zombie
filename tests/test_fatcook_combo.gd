@@ -90,5 +90,34 @@ func _run() -> void:
 		quit(1)
 		return
 
-	print("FatCook checks passed: combo focus, two hit events, end/rest, cooldown, and half-health summon priority.")
+	var miantuan_boss = ZombieScript.new()
+	miantuan_boss.setup("FatCook", EnemyCatalog.get_enemy_config("FatCook"), 100.0, 10.0, 1.0, true)
+	root.add_child(miantuan_boss)
+	miantuan_boss.target = target
+	target.global_position = Vector3(11.0, 0.0, 0.0)
+	miantuan_boss.set("_fatcook_miantuan_cooldown", 0.0)
+	var miantuan_events: Array = []
+	miantuan_boss.miantuan_projectiles_requested.connect(func(_source: Node3D, _origin: Vector3, directions: Array, speed: float, lifetime: float, freeze_duration: float):
+		miantuan_events.append([directions, speed, lifetime, freeze_duration]))
+	if not miantuan_boss.call("_update_fatcook_combo", 0.01, 11.0) or not bool(miantuan_boss.get("_fatcook_miantuan_active")):
+		push_error("FatCook must enter Miantuan state in its 10-12 unit pre-half-health range.")
+		quit(1)
+		return
+	miantuan_boss.call("_update_fatcook_combo", 1.4, 11.0)
+	if miantuan_events.size() != 1 or miantuan_events[0][0].size() != 1 or not is_equal_approx(float(miantuan_events[0][1]), 35.0) or not is_equal_approx(float(miantuan_events[0][3]), 3.0):
+		push_error("FatCook normal Miantuan must throw one configured projectile with its three-second freeze.")
+		quit(1)
+		return
+	miantuan_boss.call("_update_fatcook_combo", 1.7667, 11.0)
+	if bool(miantuan_boss.get("_fatcook_miantuan_active")):
+		push_error("FatCook Miantuan animation did not complete at the source clip duration.")
+		quit(1)
+		return
+	miantuan_boss.set("_boss_phase_triggered", true)
+	miantuan_boss.call("_emit_fatcook_miantuan_projectiles")
+	if miantuan_events.size() != 2 or miantuan_events[1][0].size() != 3:
+		push_error("FatCook must throw three Miantuan projectiles after its half-health phase.")
+		quit(1)
+		return
+	print("FatCook checks passed: combo focus/hits/recovery, Miantuan cooldown/spread, and half-health summon priority.")
 	quit(0)
