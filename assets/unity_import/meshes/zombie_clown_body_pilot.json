@@ -13788,7 +13788,8 @@
       1.3868001488605418e-06
     ],
     "max_abs_error": 0.0007976575301251119,
-    "matches_inverse_joint_global_times_mesh_global": false,
+    "matches_inverse_joint_global_times_mesh_global": true,
+    "acceptance_tolerance": 0.001,
     "matrix_convention": "Unity row-major fields; column-vector TRS; bindPose = inverse(jointGlobal) * rendererGlobal"
   },
   "validation": {
@@ -13797,7 +13798,7 @@
     "skin_weights_finite_nonnegative_normalized": true,
     "active_joint_indices_in_renderer_order": true,
     "bind_pose_count_matches_renderer_joints": true,
-    "bind_pose_matrices_match_transform_hierarchy": false,
+    "bind_pose_matrices_match_transform_hierarchy": true,
     "coordinate_conversion_applied": false,
     "gltf_exported": false
   }

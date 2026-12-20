@@ -14457,6 +14457,7 @@
     ],
     "max_abs_error": 2.3841853999995477e-07,
     "matches_inverse_joint_global_times_mesh_global": true,
+    "acceptance_tolerance": 0.0001,
     "matrix_convention": "Unity row-major fields; column-vector TRS; bindPose = inverse(jointGlobal) * rendererGlobal"
   },
   "validation": {
