@@ -279,6 +279,9 @@ The source Doctor skill is not a nearest-target radius charm. `DoctorController.
 The source `BaseballRobotController` fires a real projectile at the nearest uncharmed enemy with line of sight, checks/reacquires its target at 0.1-second intervals, and uses projectile speed 35 and lifetime 5 seconds. Its per-baseball damage is `skill_damage / skill_lifetime * skill_frequency`, not the full skill damage on every firing interval. The Godot turret now emits ray-tested baseball projectiles with those source speed/lifetime values, source per-shot damage, a 0.1-second target refresh, nearest-visible-enemy selection, and the configured firing interval. A dedicated headless test validates the source damage calculation and actual projectile collision against an enemy body.
 
 
+
+Follow-up: the source `BaseballProjectile` calls enemy `OnHit` with the owning `PlayerController` as the attacker. Godot now passes the player owner separately from the turret collision-exclusion reference, so the victim's hate table and player-kill accounting identify the actual owner rather than the temporary turret node. The Baseball Robot projectile regression test checks this attribution.
+
 ## Scarecrow guardian lifecycle and taunt parity (2026-12-20)
 
 The source Scarecrow guardian has no timed lifetime. It taunts nearby non-enchanted enemies on birth and every `frequency_val` seconds, remains attackable until its imported HP is depleted, then removes its hate targets and explodes for the skill's configured damage within a fixed 5-unit radius with line-of-sight checks. The Godot decoy no longer expires after five seconds or uses a temporary taunt. It now persists until destroyed, applies persistent guardian taunts, and deals the configured death burst. Zombie target handling restores its previous target when the decoy is destroyed. A headless test checks taunt acquisition, persistent guardian state, and death-burst damage.
