@@ -1172,7 +1172,7 @@ func _update_wrestler_rush(delta: float) -> bool:
 			_wrestler_rush_hit_targets.clear()
 		return true
 	if _wrestler_rush_stage == 2:
-		# WrestlerController.rush_time defaults to one second; the XML rushTime field is not read by Unity.
+		# Unity loads WrestlerController.rush_time from the configured rushTime field (6 seconds here).
 		_wrestler_rush_elapsed += delta
 		var offset := target.global_position - global_position
 		offset.y = 0.0
@@ -1185,7 +1185,7 @@ func _update_wrestler_rush(delta: float) -> bool:
 			_wrestler_rush_elapsed = 0.0
 			velocity = Vector3.ZERO
 			return true
-		if (distance < jump_min and _has_clear_target_line()) or _wrestler_rush_elapsed >= 1.0:
+		if (distance < jump_min and _has_clear_target_line()) or _wrestler_rush_elapsed >= float(_boss_config_extra.get("rushTime", 6.0)):
 			_wrestler_rush_stage = 0
 			_wrestler_rush_elapsed = 0.0
 			velocity = Vector3.ZERO
