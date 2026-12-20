@@ -26,7 +26,7 @@ class UnityAssetImporterTests(unittest.TestCase):
             guid = "0123456789abcdef0123456789abcdef"
             Path(str(texture) + ".meta").write_text(f"fileFormatVersion: 2\nguid: {guid}\n", encoding="utf-8")
             mislabeled = assets / "Textures" / "box.png"
-            mislabeled.write_bytes(b"\\xff\\xd8\\xfffake-jpeg")
+            mislabeled.write_bytes(b"\xff\xd8\xfffake-jpeg")
 
             material = assets / "Materials" / "zombie.mat"
             material.parent.mkdir(parents=True)
