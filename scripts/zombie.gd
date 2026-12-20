@@ -110,6 +110,7 @@ var _clown_special_range := 10.0
 var _clown_special_mode := false
 var _clown_visual
 var _clown_attack_animation_locked := false
+var _clown_attack_animation: StringName = &""
 var _clown_is_firing := false
 var _nurse_skill_stage := 0
 var _nurse_skill_elapsed := 0.0
@@ -1047,6 +1048,7 @@ func _start_clown_attack(animation_name: StringName) -> void:
 	if not is_instance_valid(_clown_visual) or _clown_attack_animation_locked:
 		return
 	_clown_attack_animation_locked = true
+	_clown_attack_animation = animation_name
 	_clown_is_firing = animation_name == "Attack01"
 	attack_timer = attack_interval
 	_face_target()
@@ -1077,10 +1079,11 @@ func _on_clown_animation_event(function_name: String, data: String) -> void:
 			# Route the hit from the attack state captured when the animation
 			# started. AnimationPlayer can report a blended/current clip that
 			# differs from the event-owning clip during cross-fades.
-			if _clown_is_firing:
-				_ranged_attack()
-			elif _clown_visual.get_current_animation() == "Attack02":
-				_melee_attack(false, false)
+			match _clown_attack_animation:
+				&"Attack01":
+					_ranged_attack()
+				&"Attack02":
+					_melee_attack(false, false)
 		"OnAttackAfter":
 			_clown_is_firing = false
 
@@ -1088,6 +1091,8 @@ func _on_clown_animation_event(function_name: String, data: String) -> void:
 func _on_clown_animation_finished(animation_name: StringName) -> void:
 	if animation_name in ["Attack01", "Attack02", "damage01", "damage02", "damage03", "damage_OT01"]:
 		_clown_attack_animation_locked = false
+		_clown_attack_animation = &""
+		_clown_is_firing = false
 		if not is_dead:
 			_set_clown_locomotion_animation(false)
 
