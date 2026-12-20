@@ -129,12 +129,12 @@ func _run_checks() -> void:
     root.add_child(nearby_melee_charmed_target)
     nearby_melee_charmed_target.global_position = Vector3(1.5, 0.0, 0.0)
     var nearby_charmed_health_before: float = nearby_melee_charmed_target.health
-    var melee_charmed_attacker = load("res://scripts/zombie.gd").new()
-    melee_charmed_attacker.setup("Boomer", EnemyCatalog.get_enemy_config("Boomer"), 55.0, 9.0, 17.0, false)
-    melee_charmed_attacker.is_charmed = true
-    root.add_child(melee_charmed_attacker)
-    melee_charmed_attacker.global_position = Vector3.ZERO
-    melee_charmed_attacker._explode()
+    var charmed_boomer_attacker = load("res://scripts/zombie.gd").new()
+    charmed_boomer_attacker.setup("Boomer", EnemyCatalog.get_enemy_config("Boomer"), 55.0, 9.0, 17.0, false)
+    charmed_boomer_attacker.is_charmed = true
+    root.add_child(charmed_boomer_attacker)
+    charmed_boomer_attacker.global_position = Vector3.ZERO
+    charmed_boomer_attacker._explode()
     if not is_equal_approx(nearby_melee_charmed_target.health, nearby_charmed_health_before):
         failures.append("A charmed Boomer must not damage enchanted zombies because the source targets Enemy_Set only.")
     nearby_melee_charmed_target.queue_free()
