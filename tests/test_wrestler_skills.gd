@@ -110,6 +110,9 @@ func _run() -> void:
 		push_error("Wrestler Wind must ratio-scale players but apply unscaled base damage to GuardianForce and enchanted enemies.")
 		quit(1)
 		return
+	# Reset the NPC after the earlier Bellow/Wind area-damage checks; it must only take the Rush hit below.
+	rush_npc.health = 100.0
+	rush_npc.global_position = Vector3(1.0, 0.0, 0.0)
 	boss.set("_wrestler_rush_stage", 1)
 	boss.set("_wrestler_rush_elapsed", 0.0)
 	boss.call("_update_wrestler_special", 1.0)
