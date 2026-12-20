@@ -146,11 +146,21 @@ def _read_glb(path: Path) -> tuple[dict[str, Any], bytearray]:
 
 def _node_path_map(gltf: dict[str, Any]) -> dict[str, int]:
     skins = gltf.get("skins", [])
-    if len(skins) != 1:
-        raise ValueError("animation pilot requires exactly one glTF skin")
-    root = skins[0].get("skeleton")
-    if root is None:
-        raise ValueError("glTF skin does not identify a skeleton root")
+    if skins:
+        if len(skins) != 1:
+            raise ValueError("animation pilot supports exactly one glTF skin")
+        root = skins[0].get("skeleton")
+        if root is None:
+            raise ValueError("glTF skin does not identify a skeleton root")
+    else:
+        extras = gltf.get("asset", {}).get("extras", {})
+        root = extras.get("unityAnimationRootNode")
+        if root is None:
+            scene_index = gltf.get("scene", 0)
+            scenes = gltf.get("scenes", [])
+            if scene_index >= len(scenes) or len(scenes[scene_index].get("nodes", [])) != 1:
+                raise ValueError("skeleton-only GLB must identify one animation root node")
+            root = scenes[scene_index]["nodes"][0]
     nodes = gltf.get("nodes", [])
     paths: dict[str, int] = {}
     visiting: set[int] = set()
@@ -205,6 +215,44 @@ def _append_accessor(
         accessor["max"] = [max(values)]
     gltf["accessors"].append(accessor)
     return accessor_index
+
+
+def _validate_skeleton_animation_glb(data: bytes, expected_track_count: int) -> dict[str, Any]:
+    if len(data) < 20:
+        raise ValueError("animated skeleton GLB is shorter than its header")
+    magic, version, declared_length = struct.unpack_from("<4sII", data, 0)
+    if magic != b"glTF" or version != 2 or declared_length != len(data):
+        raise ValueError("invalid animated skeleton GLB header")
+    json_length, json_type = struct.unpack_from("<I4s", data, 12)
+    if json_type != b"JSON":
+        raise ValueError("animated skeleton GLB has no JSON chunk")
+    gltf = json.loads(data[20:20 + json_length].decode("utf-8"))
+    animations = gltf.get("animations", [])
+    if len(animations) != 1:
+        raise ValueError("animated skeleton GLB must contain exactly one animation")
+    channels = animations[0].get("channels", [])
+    if len(channels) != expected_track_count:
+        raise ValueError("animated skeleton GLB channel count does not match source curves")
+    nodes = gltf.get("nodes", [])
+    for channel in channels:
+        target = channel.get("target", {})
+        node_index = target.get("node", -1)
+        if node_index < 0 or node_index >= len(nodes):
+            raise ValueError("animation channel targets an invalid skeleton node")
+        if "matrix" in nodes[node_index]:
+            raise ValueError("animated skeleton node must use TRS properties, not matrix")
+    root = gltf.get("asset", {}).get("extras", {}).get("unityAnimationRootNode")
+    if root is None or root < 0 or root >= len(nodes):
+        raise ValueError("animated skeleton GLB has no valid Unity animation root node")
+    return {
+        "glb_bytes": len(data),
+        "animation_count": len(animations),
+        "track_count": len(channels),
+        "node_count": len(nodes),
+        "animation_root_node": root,
+        "has_skin": False,
+        "animation_channels_valid": True,
+    }
 
 
 def convert_animation(
@@ -327,9 +375,12 @@ def convert_animation(
         raise ValueError("input GLB has no buffer")
     gltf["buffers"][0]["byteLength"] = len(binary)
     output = _glb_document(gltf, bytes(binary))
-    position_accessor = gltf["accessors"][gltf["meshes"][0]["primitives"][0]["attributes"]["POSITION"]]
-    joint_count = len(gltf["skins"][0]["joints"])
-    validation = _validate_glb(output, position_accessor["count"], joint_count)
+    if gltf.get("skins"):
+        position_accessor = gltf["accessors"][gltf["meshes"][0]["primitives"][0]["attributes"]["POSITION"]]
+        joint_count = len(gltf["skins"][0]["joints"])
+        validation = _validate_glb(output, position_accessor["count"], joint_count)
+    else:
+        validation = _validate_skeleton_animation_glb(output, len(channels))
     output_glb.parent.mkdir(parents=True, exist_ok=True)
     output_glb.write_bytes(output)
     report = {
