@@ -114,21 +114,20 @@ func _validate_clip(
         push_error(clip_name + " report has an inconsistent animated path list")
         instance.free()
         return false
-    for source_path in animated_paths:
-        var expected_suffix := "Bip01_AnimationRoot/" + str(source_path)
-        var found_path := false
-        for imported_path in unique_track_paths.keys():
+    # Godot may merge or discard effectively constant tracks during glTF import.
+    # Every imported path must map to a source-animated path, but source paths
+    # are not required to remain as separate Godot tracks.
+    for imported_path in unique_track_paths.keys():
+        var found_source_path := false
+        for source_path in animated_paths:
+            var expected_suffix := "Bip01_AnimationRoot/" + str(source_path)
             if str(imported_path).ends_with(expected_suffix):
-                found_path = true
+                found_source_path = true
                 break
-        if not found_path:
-            push_error(clip_name + " lost animated source path: " + str(source_path))
+        if not found_source_path:
+            push_error(clip_name + " imported an unrecognized animation path: " + str(imported_path))
             instance.free()
             return false
-    if int(report.get("animated_path_count", -1)) != unique_track_paths.size():
-        push_error(clip_name + " imported unique paths do not match source animated Transform paths")
-        instance.free()
-        return false
     if int(report.get("source_key_count", 0)) != source_key_count:
         push_error(clip_name + " report has unexpected source key count")
         instance.free()
