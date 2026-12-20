@@ -233,7 +233,6 @@ def _batch_exit_code(result: dict[str, Any]) -> int:
     """Return nonzero when the batch is empty, partial, or failed."""
     return _batch_exit_code(result)
 
-
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-root", type=Path, required=True)
