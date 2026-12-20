@@ -317,6 +317,13 @@ static func get_campaign_wave(level: int, boss_mission: bool = false) -> Array:
 			return boss_wave
 	return get_wave(level)
 
+static func get_endless_spawn_parameters(day_level: int) -> Dictionary:
+	var level_index := maxi(0, int((day_level - 30) / 5))
+	return {
+		"max_enemies": 12 + 4 * level_index,
+		"spawn_rate": maxf(0.02, 0.75 * pow(0.9, float(level_index)))
+	}
+
 static func get_endless_wave(level: int) -> Array:
 	var selected_level := -1
 	for key in endless_wave_sets.keys():
