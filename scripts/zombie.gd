@@ -631,11 +631,11 @@ func _update_wrestler_special(delta: float) -> bool:
 
 	_wrestler_skill_elapsed += delta
 	_wrestler_skill_tick += delta
-	var startup := 0.3
+	var startup := 0.9
 	var active_time := float(_boss_config_extra.get("windTime", 3.0)) if _wrestler_skill == "wind" else float(_boss_config_extra.get("bellowTime", 2.5))
 	var damage_range := float(_boss_config_extra.get("windDmgRange", 5.0)) if _wrestler_skill == "wind" else float(_boss_config_extra.get("bellowDmgRange", 9.0))
 	var damage_ratio := float(_boss_config_extra.get("windDmgRatio", 0.4)) if _wrestler_skill == "wind" else float(_boss_config_extra.get("bellowDmgRatio", 0.3))
-	if _wrestler_skill == "wind":
+	if _wrestler_skill == "wind" and _wrestler_skill_elapsed >= startup and _wrestler_skill_elapsed < startup + active_time:
 		var toward := target.global_position - global_position
 		toward.y = 0.0
 		if toward.length_squared() > 0.01:
@@ -650,7 +650,7 @@ func _update_wrestler_special(delta: float) -> bool:
 	if _wrestler_skill_elapsed >= startup and _wrestler_skill_elapsed < startup + active_time and _wrestler_skill_tick >= 0.3:
 		_wrestler_skill_tick = 0.0
 		_damage_wrestler_skill_targets(damage_range, attack_damage * damage_ratio)
-	if _wrestler_skill_elapsed >= startup + active_time + 0.4:
+	if _wrestler_skill_elapsed >= startup + active_time + 1.0:
 		_wrestler_skill = ""
 		_wrestler_skill_elapsed = 0.0
 		_wrestler_skill_tick = 0.0
@@ -680,18 +680,15 @@ func _update_wrestler_rush(delta: float) -> bool:
 		var jump_max := float(_boss_config_extra.get("rushJumpRange", 8.0))
 		if distance >= jump_min and distance <= jump_max and _has_clear_target_line():
 			_wrestler_rush_jump_target = target.global_position
-			var jump_vector := _wrestler_rush_jump_target - global_position
-			var jump_distance := maxf(0.1, jump_vector.length() - 1.0)
-			_wrestler_rush_jump_duration = jump_distance / 10.0
-			_wrestler_rush_jump_velocity = jump_vector.normalized() * 10.0 + Vector3.UP * (4.905 * _wrestler_rush_jump_duration)
 			_wrestler_rush_stage = 3
 			_wrestler_rush_elapsed = 0.0
+			velocity = Vector3.ZERO
 			return true
 		if (distance < jump_min and _has_clear_target_line()) or _wrestler_rush_elapsed >= float(_boss_config_extra.get("rushTime", 6.0)):
-			_wrestler_rush_stage = 5
+			_wrestler_rush_stage = 0
 			_wrestler_rush_elapsed = 0.0
-			velocity.x = 0.0
-			velocity.z = 0.0
+			velocity = Vector3.ZERO
+			attack_timer = attack_interval
 			return true
 		if distance > 0.05:
 			var direction := offset.normalized()
@@ -702,21 +699,33 @@ func _update_wrestler_rush(delta: float) -> bool:
 				_wrestler_rush_hit = true
 		return true
 	if _wrestler_rush_stage == 3:
+		# Unity plays Rush_03 to completion before starting the ballistic jump.
+		_wrestler_rush_elapsed += delta
+		velocity = Vector3.ZERO
+		if _wrestler_rush_elapsed >= 1.0:
+			var jump_vector := _wrestler_rush_jump_target - global_position
+			var jump_distance := maxf(0.1, jump_vector.length() - 1.0)
+			_wrestler_rush_jump_duration = jump_distance / 10.0
+			_wrestler_rush_jump_velocity = jump_vector.normalized() * 10.0 + Vector3.UP * (4.905 * _wrestler_rush_jump_duration)
+			_wrestler_rush_stage = 4
+			_wrestler_rush_elapsed = 0.0
+		return true
+	if _wrestler_rush_stage == 4:
 		_wrestler_rush_elapsed += delta
 		_wrestler_rush_jump_velocity += Vector3.DOWN * gravity * delta
 		velocity = _wrestler_rush_jump_velocity
 		if _wrestler_rush_elapsed >= _wrestler_rush_jump_duration or global_position.distance_to(_wrestler_rush_jump_target) <= 1.0:
-			_wrestler_rush_stage = 4
+			_wrestler_rush_stage = 5
 			_wrestler_rush_elapsed = 0.0
 			velocity = Vector3.ZERO
 			# Unity applies Rush damage through its enabled rush trigger, not a
 			# second synthetic landing hit.
 		return true
-	if _wrestler_rush_stage == 4 or _wrestler_rush_stage == 5:
+	if _wrestler_rush_stage == 5:
+		# Rush_05 is the one-second landing/recovery animation.
 		_wrestler_rush_elapsed += delta
-		velocity.x = move_toward(velocity.x, 0.0, move_speed * 8.0 * delta)
-		velocity.z = move_toward(velocity.z, 0.0, move_speed * 8.0 * delta)
-		if _wrestler_rush_elapsed >= 0.8:
+		velocity = Vector3.ZERO
+		if _wrestler_rush_elapsed >= 1.0:
 			_wrestler_rush_stage = 0
 			_wrestler_rush_elapsed = 0.0
 			attack_timer = attack_interval
