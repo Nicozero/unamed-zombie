@@ -115,7 +115,9 @@ func _initialize() -> void:
             return
     else:
         print("SKIP: Arrows02 animated GLB has not been generated yet.")
-    _test_swat_h02_attachment()
+    if not _test_swat_h02_attachment():
+        quit(1)
+        return
     assert(tested > 0, "No skinned GLB pilot assets were available to import.")
     print("PASS: Imported and checked " + str(tested) + " skinned GLB asset(s).")
     quit(0)
@@ -240,40 +242,67 @@ func _collect_nodes(node: Node, skeletons: Array[Skeleton3D],
         _collect_nodes(child, skeletons, meshes)
 
 
-func _test_swat_h02_attachment() -> void:
+func _test_swat_h02_attachment() -> bool:
     const path := "res://assets/unity_import/meshes/skinned/Swat_H02_NPC_Accessory.tscn"
     var packed := load(path) as PackedScene
-    assert(packed != null, "Swat H02 accessory attachment scene must load")
+    if packed == null:
+        push_error("Swat H02 accessory attachment scene must load")
+        return false
     var instance := packed.instantiate()
     root.add_child(instance)
 
-    assert(instance.name == "Avatar_Swat_02_H_A_Skin")
-    assert(instance.position.is_equal_approx(Vector3(0.89126015, 0.0061035, -0.0002860589)),
-        "Swat H02 attachment offset must match the source NPCSwat prefab")
+    if instance.name != "Avatar_Swat_02_H_A_Skin" or not instance.position.is_equal_approx(
+            Vector3(0.89126015, 0.0061035, -0.0002860589)):
+        push_error("Swat H02 attachment root must match the source NPCSwat prefab")
+        instance.free()
+        return false
 
-    var all_node := instance.get_node("Dummy_Swat02_All") as Node3D
-    var root_node := instance.get_node("Dummy_Swat02_All/Dummy_Swat02_Root") as Node3D
-    var glb_node := instance.get_node(
+    var all_node := instance.get_node_or_null("Dummy_Swat02_All") as Node3D
+    var root_node := instance.get_node_or_null("Dummy_Swat02_All/Dummy_Swat02_Root") as Node3D
+    var glb_node := instance.get_node_or_null(
         "Dummy_Swat02_All/Dummy_Swat02_Root/Swat_H02_NPC")
-    assert(all_node != null and root_node != null and glb_node != null,
-        "Swat H02 source transform chain must be preserved")
-    assert(all_node.scale.is_equal_approx(Vector3(0.7159862, 0.7159862, 0.7159862)),
-        "Dummy_Swat02_All scale must match the Unity source")
-    assert(root_node.scale.is_equal_approx(Vector3(1.396675, 1.396675, 1.396675)),
-        "Dummy_Swat02_Root scale must match the Unity source")
+    if all_node == null or root_node == null or glb_node == null:
+        push_error("Swat H02 source transform chain must be preserved")
+        instance.free()
+        return false
+    if not all_node.scale.is_equal_approx(Vector3(0.7159862, 0.7159862, 0.7159862)):
+        push_error("Dummy_Swat02_All scale must match the Unity source")
+        instance.free()
+        return false
+    if not root_node.scale.is_equal_approx(Vector3(1.396675, 1.396675, 1.396675)):
+        push_error("Dummy_Swat02_Root scale must match the Unity source")
+        instance.free()
+        return false
 
     var skeletons: Array[Skeleton3D] = []
     var meshes: Array[MeshInstance3D] = []
     _collect_nodes(glb_node, skeletons, meshes)
-    assert(skeletons.size() == 1, "Swat H02 attachment must contain one Skeleton3D")
-    assert(skeletons[0].get_bone_count() == 1)
-    assert(skeletons[0].get_bone_name(0) == "Bone_Swat02_C")
-    assert(meshes.size() == 1 and meshes[0].mesh != null)
-    assert(meshes[0].mesh.get_surface_count() > 0 and meshes[0].skin != null)
+    if skeletons.size() != 1 or skeletons[0].get_bone_count() != 1:
+        push_error("Swat H02 attachment must contain its one-bone Skeleton3D")
+        instance.free()
+        return false
+    if skeletons[0].get_bone_name(0) != "Bone_Swat02_C":
+        push_error("Swat H02 skeleton joint name must match Unity")
+        instance.free()
+        return false
+    if meshes.size() != 1 or meshes[0].mesh == null:
+        push_error("Swat H02 attachment must contain one MeshInstance3D")
+        instance.free()
+        return false
+    if meshes[0].mesh.get_surface_count() == 0 or meshes[0].skin == null:
+        push_error("Swat H02 mesh must have a surface and Skin resource")
+        instance.free()
+        return false
     var swat_material := meshes[0].material_override as StandardMaterial3D
-    assert(swat_material != null, "Swat H02 source material must be assigned")
-    assert(swat_material.albedo_texture != null, "Swat H02 original albedo texture must be loaded")
-    assert(swat_material.albedo_color.is_equal_approx(Color(0.41176468, 0.41176468, 0.41176468, 1.0)))
+    if swat_material == null or swat_material.albedo_texture == null:
+        push_error("Swat H02 original material and albedo texture must be assigned")
+        instance.free()
+        return false
+    if not swat_material.albedo_color.is_equal_approx(Color(0.41176468, 0.41176468, 0.41176468, 1.0)):
+        push_error("Swat H02 material tint must match Unity")
+        instance.free()
+        return false
 
     print("PASS: Swat H02 accessory preserves its head attachment transforms, one-bone skin, and original material texture.")
     instance.free()
+    return true
