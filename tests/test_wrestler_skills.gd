@@ -237,7 +237,7 @@ func _run() -> void:
 	target.global_position = Vector3(16.0, 0.0, 0.0)
 	boss.call("_update_wrestler_special", 5.99)
 	if int(boss.get("_wrestler_rush_stage")) != 2:
-		push_error("Wrestler Rush charge must remain active until its source one-second timeout.")
+		push_error("Wrestler Rush charge must remain active until its configured six-second timeout.")
 		quit(1)
 		return
 	boss.call("_update_wrestler_special", 0.02)
