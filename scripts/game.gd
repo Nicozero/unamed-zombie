@@ -8,6 +8,7 @@ const NpcCatalog = preload("res://scripts/npc_catalog.gd")
 const NpcResourceWaveCatalog = preload("res://scripts/npc_resource_wave_catalog.gd")
 const ResourceWorkerScript = preload("res://scripts/resource_worker.gd")
 const NpcResourcesMissionScript = preload("res://scripts/npc_resources_mission.gd")
+const RuntimeNavigationBuilder = preload("res://scripts/runtime_navigation_builder.gd")
 const RescueFollowerScript = preload("res://scripts/rescue_follower.gd")
 const WeaponCatalog = preload("res://scripts/weapon_catalog.gd")
 const SideQuestCatalogScript = preload("res://scripts/side_quest_catalog.gd")
@@ -974,6 +975,7 @@ func _create_extraction_marker() -> void:
 	add_child(extraction_marker)
 
 func _create_rescue_npc(avatar_name: String) -> void:
+	_ensure_runtime_navigation()
 	if is_instance_valid(rescue_npc):
 		rescue_npc.queue_free()
 	rescue_npc = RescueFollowerScript.new()
@@ -1028,7 +1030,14 @@ func _get_resource_mission_spawn_plan() -> Array:
 		})
 	return plan
 
+
+func _ensure_runtime_navigation() -> void:
+	if not is_instance_valid(map_root):
+		return
+	RuntimeNavigationBuilder.build_for_map(map_root)
+
 func _create_resource_worker() -> void:
+	_ensure_runtime_navigation()
 	if is_instance_valid(resource_worker):
 		resource_worker.queue_free()
 	if is_instance_valid(resource_pickup_marker):
