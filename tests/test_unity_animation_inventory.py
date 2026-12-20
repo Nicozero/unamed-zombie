@@ -45,6 +45,7 @@ AnimationClip:
     classID: 1
   m_PPtrCurves: []
   m_SampleRate: 30
+  m_WrapMode: 2
   m_AnimationClipSettings:
     m_StartTime: 0
     m_StopTime: 1
@@ -71,6 +72,7 @@ AnimationClip:
             self.assertEqual(result["name"], "Attack")
             self.assertEqual(result["guid"], "0123456789abcdef0123456789abcdef")
             self.assertEqual(result["sample_rate"], 30.0)
+            self.assertEqual(result["clip_wrap_mode"], 2)
             self.assertEqual(result["duration"], 1.5)
             self.assertEqual(result["settings_duration"], 1.0)
             self.assertEqual(result["last_event_time"], 1.5)
