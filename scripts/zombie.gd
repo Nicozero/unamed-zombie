@@ -97,6 +97,12 @@ var _clown_special_range := 10.0
 var _clown_special_mode := false
 var _nurse_skill_stage := 0
 var _nurse_skill_elapsed := 0.0
+var _fatcook_combo_cooldown := 0.0
+var _fatcook_combo_stage := 0
+var _fatcook_combo_elapsed := 0.0
+var _fatcook_combo_total := 0.0
+var _fatcook_half_hp_elapsed := 0.0
+var _fatcook_half_hp_completed := false
 var _boss_config_extra: Dictionary = {}
 var _freeze_timer := 0.0
 var _pre_freeze_speed := 0.0
@@ -277,6 +283,9 @@ func _physics_process(delta: float) -> void:
 			_update_crow_rush(delta)
 			move_and_slide()
 			return
+	if enemy_type in ["FatCook", "FatCook_E"] and _update_fatcook_combo(delta, global_position.distance_to(target.global_position)):
+		move_and_slide()
+		return
 	if enemy_type.begins_with("Nurse") and _nurse_skill_stage > 0 and _update_nurse_skill(delta):
 		move_and_slide()
 		return
@@ -412,6 +421,64 @@ func _start_crow_rush() -> void:
 	_crow_rush_elapsed = 0.0
 	_crow_rush_active = true
 	_crow_rush_hit_targets.clear()
+
+func _update_fatcook_combo(delta: float, target_distance: float) -> bool:
+	_fatcook_combo_cooldown = maxf(0.0, _fatcook_combo_cooldown - delta)
+	if _fatcook_combo_stage > 0:
+		_face_target()
+		if _fatcook_combo_stage == 1:
+			_fatcook_combo_elapsed += delta
+			_fatcook_combo_total += delta
+			var previous := _fatcook_combo_elapsed - delta
+			var current := _fatcook_combo_elapsed
+			var cycle_length := 1.4
+			var first_cycle := int(floor(previous / cycle_length))
+			var last_cycle := int(floor(current / cycle_length))
+			for cycle in range(first_cycle, last_cycle + 1):
+				for event_time in [float(cycle) * cycle_length + 0.2, float(cycle) * cycle_length + 0.8333333]:
+					if previous < event_time and current >= event_time and is_instance_valid(target) and global_position.distance_to(target.global_position) <= 3.5:
+						_damage_target(attack_damage * float(_boss_config_extra.get("damageRatioCombo", 0.6)))
+			var combo_time := float(_boss_config_extra.get("comboAttackTime", 4.0))
+			if _fatcook_combo_total >= combo_time:
+				_fatcook_combo_stage = 2
+				_fatcook_combo_elapsed = 0.0
+				velocity = Vector3.ZERO
+			else:
+				var toward := target.global_position - global_position
+				toward.y = 0.0
+				if toward.length_squared() > 0.01:
+					velocity.x = toward.normalized().x * move_speed
+					velocity.z = toward.normalized().z * move_speed
+		elif _fatcook_combo_stage == 2:
+			_fatcook_combo_elapsed += delta
+			velocity = Vector3.ZERO
+			if _fatcook_combo_elapsed >= 2.13:
+				_fatcook_combo_stage = 3
+				_fatcook_combo_elapsed = 0.0
+		elif _fatcook_combo_stage == 3:
+			_fatcook_combo_elapsed += delta
+			velocity = Vector3.ZERO
+			if _fatcook_combo_elapsed >= float(_boss_config_extra.get("comboRestTime", 3.0)):
+				_fatcook_combo_stage = 0
+				_fatcook_combo_elapsed = 0.0
+				_fatcook_combo_total = 0.0
+				attack_timer = 0.0
+		return true
+	if _boss_phase_triggered and not _fatcook_half_hp_completed:
+		_fatcook_half_hp_elapsed += delta
+		velocity = Vector3.ZERO
+		if _fatcook_half_hp_elapsed >= 1.0:
+			_fatcook_half_hp_completed = true
+		return true
+	var combo_range := float(_boss_config_extra.get("comboViewRange", 10.0))
+	if _fatcook_combo_cooldown <= 0.0 and target_distance > attack_range and target_distance <= combo_range:
+		_fatcook_combo_stage = 1
+		_fatcook_combo_elapsed = 0.0
+		_fatcook_combo_total = 0.0
+		_fatcook_combo_cooldown = float(_boss_config_extra.get("CDComboAttack", 8.0))
+		velocity = Vector3.ZERO
+		return true
+	return false
 
 func _update_crow_rush(delta: float) -> bool:
 	if not _crow_rush_active:
@@ -549,7 +616,9 @@ func _update_boss_animation_events(delta: float, target_distance: float) -> bool
 			return true
 		if not _boss_phase_triggered:
 			return false
-		if not _boss_summon_animation_active and _boss_summon_cooldown <= 0.0 and target_distance > 5.0 and target_distance <= 7.0:
+		var combo_range := float(_boss_config_extra.get("comboViewRange", 10.0))
+		var miantuan_range := float(_boss_config_extra.get("miantuanViewRange", 12.0))
+		if not _boss_summon_animation_active and _boss_summon_cooldown <= 0.0 and target_distance > combo_range and target_distance <= miantuan_range:
 			_boss_summon_animation_active = true
 			_boss_summon_animation_elapsed = 0.0
 			_boss_summon_event_fired = false
