@@ -16,6 +16,10 @@ static var endless_boss_waves: Dictionary = {}
 static var campaign_boss_waves: Dictionary = {}
 static var daily_waves: Dictionary = {}
 static var crazy_daily_waves: Dictionary = {}
+static var daily_wave_interval := 6.0
+static var daily_line_interval := 1.0
+static var crazy_daily_wave_interval := 1.0
+static var crazy_daily_line_interval := 3.0
 static var standard_reward_parameters: Dictionary = {"para_a": -13875.70021, "para_b": -48.37001713, "para_c": 50.0, "para_k": -1.5}
 static var mission_reward_ratios: Dictionary = {"main": 0.0, "side": 1.0, "daily_a": 0.7, "daily_b": 2.0}
 static var mission_finish_reward_ratios: Dictionary = {"side": 3.5, "daily_a": 2.0, "daily_b": 10.0}
@@ -30,6 +34,10 @@ static func load_all() -> void:
 	campaign_boss_waves.clear()
 	daily_waves.clear()
 	crazy_daily_waves.clear()
+	daily_wave_interval = 6.0
+	daily_line_interval = 1.0
+	crazy_daily_wave_interval = 1.0
+	crazy_daily_line_interval = 3.0
 	standard_reward_parameters = {"para_a": -13875.70021, "para_b": -48.37001713, "para_c": 50.0, "para_k": -1.5}
 	mission_reward_ratios = {"main": 0.0, "side": 1.0, "daily_a": 0.7, "daily_b": 2.0}
 	mission_finish_reward_ratios = {"side": 3.5, "daily_a": 2.0, "daily_b": 10.0}
@@ -192,7 +200,10 @@ static func _load_daily_waves() -> void:
 	while parser.read() == OK:
 		if parser.get_node_type() == XMLParser.NODE_ELEMENT:
 			var node_name := parser.get_node_name()
-			if node_name == "DailyWave":
+			if node_name == "IntervalCfg":
+				daily_wave_interval = _number(parser, "wave", 6.0)
+				daily_line_interval = _number(parser, "line", 1.0)
+			elif node_name == "DailyWave":
 				current_level = int(parser.get_named_attribute_value_safe("level"))
 				current_groups = []
 			elif node_name == "enemy" and current_level > 0:
@@ -217,7 +228,10 @@ static func _load_crazy_daily_waves() -> void:
 	while parser.read() == OK:
 		if parser.get_node_type() == XMLParser.NODE_ELEMENT:
 			var node_name := parser.get_node_name()
-			if node_name == "DailyWave":
+			if node_name == "IntervalCfg":
+				crazy_daily_wave_interval = _number(parser, "wave", 1.0)
+				crazy_daily_line_interval = _number(parser, "line", 3.0)
+			elif node_name == "DailyWave":
 				current_level = int(parser.get_named_attribute_value_safe("level"))
 				current_groups = []
 			elif node_name == "enemy" and current_level > 0:
