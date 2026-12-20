@@ -718,12 +718,14 @@ func _is_boss_mission_active() -> bool:
 	return bosses_remaining > 0 and ((campaign != null and campaign.is_boss_mission()) or (side_quest_mode and int(active_side_quest.get("mode", 0)) == 5))
 
 func _on_boss_died(_reward: int, enemy_type: String = "") -> void:
+	var was_boss_mission := _is_boss_mission_active()
 	bosses_remaining = maxi(0, bosses_remaining - 1)
-	boss_minion_spawn_plan.clear()
-	boss_wave_loop_timer = 0.0
-	spawn_plan.clear()
-	spawn_group_index = 0
-	spawn_group_remaining = 0
+	if was_boss_mission:
+		boss_minion_spawn_plan.clear()
+		boss_wave_loop_timer = 0.0
+		spawn_plan.clear()
+		spawn_group_index = 0
+		spawn_group_remaining = 0
 	if side_quest_mode and int(active_side_quest.get("mode", 0)) == 5 and str(active_side_quest.get("boss", "")) == enemy_type:
 		_complete_side_quest()
 	elif not enemy_type.is_empty():
