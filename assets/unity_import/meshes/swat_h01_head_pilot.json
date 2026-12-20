@@ -3807,6 +3807,7 @@
     "rest_pose_deformation_within_export_tolerance": true,
     "max_rest_pose_displacement_tolerance_units": 0.0015,
     "source_pose_mismatch_preserved": false,
+    "animation_root_hierarchy_preserved": false,
     "animation_compatible_root_frame": true,
     "animation_root_parent_transform_id": "4652612765084336"
   },
