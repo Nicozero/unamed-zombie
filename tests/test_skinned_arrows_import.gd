@@ -123,7 +123,8 @@ func _initialize() -> void:
             return
     else:
         print("SKIP: Arrows02 animated GLB has not been generated yet.")
-    if not await _test_swat_h02_attachment():
+    var h02_attachment_ok: bool = await _test_swat_h02_attachment()
+    if not h02_attachment_ok:
         quit(1)
         return
     assert(tested > 0, "No skinned GLB pilot assets were available to import.")
