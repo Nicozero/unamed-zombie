@@ -64,32 +64,81 @@ def inspect_mesh(path: Path, source_root: Path) -> dict[str, Any]:
 
 def _renderer_records(path: Path, source_root: Path) -> list[dict[str, Any]]:
     text = path.read_text(encoding="utf-8", errors="replace")
+    documents = re.split(r"(?=^--- !u!\d+ &)", text, flags=re.MULTILINE)
+    game_object_names: dict[str, str] = {}
+    transforms: dict[str, dict[str, str | None]] = {}
+
+    # SkinnedMeshRenderer.m_Bones contains ordered Transform fileIDs. Resolve
+    # them through each Transform's GameObject reference, not by guessed names.
+    for block in documents:
+        header = re.search(r"^--- !u!(\d+) &(\d+)", block, re.MULTILINE)
+        if not header:
+            continue
+        class_id, file_id = int(header.group(1)), header.group(2)
+        if class_id == 1:
+            name = re.search(r"^\s+m_Name:\s*(.*)$", block, re.MULTILINE)
+            if name:
+                game_object_names[file_id] = name.group(1).strip()
+        elif class_id == 4:
+            game_object = re.search(
+                r"^\s+m_GameObject:\s*\{fileID:\s*(-?\d+)", block, re.MULTILINE
+            )
+            father = re.search(
+                r"^\s+m_Father:\s*\{fileID:\s*(-?\d+)", block, re.MULTILINE
+            )
+            transforms[file_id] = {
+                "game_object_file_id": game_object.group(1) if game_object else None,
+                "parent_transform_file_id": (
+                    father.group(1) if father and father.group(1) != "0" else None
+                ),
+            }
+
+    def transform_name(transform_id: str | None) -> str | None:
+        if transform_id is None:
+            return None
+        transform = transforms.get(transform_id)
+        if transform is None:
+            return None
+        game_object_id = transform["game_object_file_id"]
+        return game_object_names.get(game_object_id) if game_object_id else None
+
     records: list[dict[str, Any]] = []
-    for block in re.split(r"(?=^--- !u!\d+ &)", text, flags=re.MULTILINE):
+    for block in documents:
         if "SkinnedMeshRenderer:" not in block:
             continue
         component = re.search(r"^--- !u!\d+ &(\d+)", block, re.MULTILINE)
         mesh = re.search(
-            r"m_Mesh:\s*\{fileID:\s*(-?\d+),\s*guid:\s*([0-9a-f]{32})",
-            block,
+            r"m_Mesh:\s*\{fileID:\s*(-?\d+),\s*guid:\s*([0-9a-f]{32})", block
         )
         bones_block = re.search(
-            r"m_Bones:\s*\n(.*?)(?=\n\s{2}m_RootBone:)",
-            block,
-            re.DOTALL,
+            r"m_Bones:\s*\n(.*?)(?=\n\s{2}m_RootBone:)", block, re.DOTALL
         )
         bones = (
             re.findall(r"fileID:\s*(-?\d+)", bones_block.group(1))
             if bones_block else []
         )
         root = re.search(r"m_RootBone:\s*\{fileID:\s*(-?\d+)", block)
+        root_id = root.group(1) if root else None
+        hierarchy = []
+        for bone_id in bones:
+            transform = transforms.get(bone_id, {})
+            parent_id = transform.get("parent_transform_file_id")
+            hierarchy.append({
+                "transform_file_id": bone_id,
+                "name": transform_name(bone_id),
+                "parent_transform_file_id": parent_id,
+                "parent_name": transform_name(parent_id),
+            })
         records.append({
             "scene_or_prefab": path.relative_to(source_root).as_posix(),
             "component_file_id": component.group(1) if component else None,
             "mesh_guid": mesh.group(2) if mesh else None,
             "mesh_file_id": mesh.group(1) if mesh else None,
             "bone_reference_count": len(bones),
-            "root_bone_file_id": root.group(1) if root else None,
+            "bone_names": [item["name"] for item in hierarchy],
+            "bone_hierarchy": hierarchy,
+            "root_bone_file_id": root_id,
+            "root_bone_name": transform_name(root_id),
         })
     return records
 
