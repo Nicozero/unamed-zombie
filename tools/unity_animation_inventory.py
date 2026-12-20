@@ -28,7 +28,7 @@ GUID_RE = re.compile(r"(?m)^guid:\s*([0-9a-fA-F]{32})\s*$")
 
 def _top_level_section(text: str, name: str) -> str:
     match = re.search(
-        rf"(?ms)^  {re.escape(name)}:\s*(.*?)(?=^  [A-Za-z0-9_]+:|\Z)",
+        rf"(?ms)^  {re.escape(name)}:[ \t]*(.*?)(?=^  [A-Za-z0-9_]+:|\Z)",
         text,
     )
     return match.group(1) if match else ""
@@ -46,7 +46,7 @@ def _parse_curve_section(text: str, name: str) -> list[dict[str, Any]]:
         class_match = re.search(r"(?m)^    classID:\s*(\d+)\s*$", record)
         times = [
             float(value)
-            for value in re.findall(r"(?m)^\s+time:\s*([-+0-9.eE]+)\s*$", record)
+            for value in re.findall(r"(?m)^[ \t]*(?:-\s*)?time:\s*([-+0-9.eE]+)\s*$", record)
         ]
         if any(value != value or abs(value) == float("inf") for value in times):
             raise ValueError(f"{name} curve {index} contains a non-finite key time")
@@ -99,7 +99,7 @@ def parse_animation_clip(path: Path, source_root: Path) -> dict[str, Any]:
     event_block = _top_level_section(text, "m_Events")
     event_times = [
         float(value) for value in re.findall(
-            r"(?m)^\s+- time:\s*([-+0-9.eE]+)\s*$", event_block
+            r"(?m)^[ \t]*-\s*time:\s*([-+0-9.eE]+)\s*$", event_block
         )
     ]
     event_names = re.findall(r"(?m)^\s+functionName:\s*(.*)$", event_block)
