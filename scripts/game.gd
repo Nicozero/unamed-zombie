@@ -51,6 +51,7 @@ var alive_zombies := 0
 var spawn_plan: Array = []
 var spawn_group_index := 0
 var spawn_group_remaining := 0
+var spawn_group_waiting := false
 var spawn_timer := 0.0
 var intermission := 3.0
 var game_over := false
@@ -222,15 +223,24 @@ func _process(delta: float) -> void:
 		_save_progress()
 	if spawn_group_remaining > 0:
 		spawn_timer -= delta
-		if spawn_timer <= 0.0:
+		if spawn_timer <= 0.0 and not (side_quest_mode and int(active_side_quest.get("mode", 0)) == 3 and alive_zombies >= 8):
 			var group: Dictionary = spawn_plan[spawn_group_index]
 			var is_boss := bool(group.get("boss", false))
 			_spawn_zombie(str(group.get("type", "Zombie")), str(group.get("spawn", "grave")), is_boss)
 			spawn_group_remaining -= 1
-			spawn_timer = 0.55
+			spawn_timer = 0.3 if side_quest_mode and int(active_side_quest.get("mode", 0)) == 3 else 0.55
 			if spawn_group_remaining <= 0:
 				spawn_group_index += 1
-				_advance_spawn_plan()
+				if side_quest_mode and int(active_side_quest.get("mode", 0)) == 3 and spawn_group_index < spawn_plan.size():
+					spawn_group_waiting = true
+					spawn_timer = NpcResourceWaveCatalog.line_interval
+				else:
+					_advance_spawn_plan()
+	elif spawn_group_waiting:
+		spawn_timer -= delta
+		if spawn_timer <= 0.0:
+			spawn_group_waiting = false
+			_advance_spawn_plan()
 	elif spawn_group_index < spawn_plan.size():
 		_advance_spawn_plan()
 	elif alive_zombies == 0:
@@ -520,6 +530,7 @@ func _start_next_wave() -> void:
 			bosses_remaining += 1
 	spawn_group_index = 0
 	spawn_group_remaining = 0
+	spawn_group_waiting = false
 	spawn_timer = 0.25
 	intermission = 4.0
 	_advance_spawn_plan()
@@ -538,11 +549,11 @@ func _advance_spawn_plan() -> void:
 		var group: Dictionary = spawn_plan[spawn_group_index]
 		spawn_group_remaining = int(group.get("count", 1))
 		if spawn_group_remaining > 0:
-			spawn_timer = 0.35
+			spawn_timer = 0.3 if side_quest_mode and int(active_side_quest.get("mode", 0)) == 3 else 0.35
 			return
 		spawn_group_index += 1
 	if spawn_group_index >= spawn_plan.size() and alive_zombies == 0:
-		intermission = 3.0
+		intermission = NpcResourceWaveCatalog.wave_interval if side_quest_mode and int(active_side_quest.get("mode", 0)) == 3 else 3.0
 
 func _get_standard_enemy_reward() -> int:
 	if daily_challenge_mode:
