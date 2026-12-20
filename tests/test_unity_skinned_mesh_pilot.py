@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
 from unity_skinned_mesh_pilot import (
-    _decode_streams, _matrix_inverse, _matrix_multiply, _parse_bind_poses, _parse_skin, _trs_matrix,
+    _audit_bind_pose_matrices, _decode_streams, _matrix_inverse, _matrix_multiply, _parse_bind_poses, _parse_skin, _trs_matrix,
 )
 
 
@@ -60,6 +60,40 @@ class SkinnedMeshPilotTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "not 1"):
             _parse_skin(record, 1, 1)
 
+
+
+    def test_audits_bind_pose_against_renderer_and_joint_globals(self):
+        prefab = """--- !u!1 &1
+GameObject:
+  m_Name: Mesh
+--- !u!4 &2
+Transform:
+  m_GameObject: {fileID: 1}
+  m_LocalPosition: {x: 2, y: 0, z: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Father: {fileID: 0}
+--- !u!1 &3
+GameObject:
+  m_Name: Bone
+--- !u!4 &4
+Transform:
+  m_GameObject: {fileID: 3}
+  m_LocalPosition: {x: 1, y: 0, z: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Father: {fileID: 0}
+--- !u!137 &5
+SkinnedMeshRenderer:
+  m_GameObject: {fileID: 1}
+"""
+        bind_pose = [[1.0, 0.0, 0.0, 1.0],
+                     [0.0, 1.0, 0.0, 0.0],
+                     [0.0, 0.0, 1.0, 0.0],
+                     [0.0, 0.0, 0.0, 1.0]]
+        result = _audit_bind_pose_matrices(prefab, "5", ["4"], [sum(bind_pose, [])])
+        self.assertTrue(result["matches_inverse_joint_global_times_mesh_global"])
+        self.assertAlmostEqual(result["max_abs_error"], 0.0, places=7)
 
     def test_transform_trs_and_matrix_inverse_round_trip(self):
         matrix = _trs_matrix([3.0, -2.0, 5.0], [0.0, 0.0, 0.0, 1.0], [2.0, 3.0, 4.0])
