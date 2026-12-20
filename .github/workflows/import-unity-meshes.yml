@@ -21,9 +21,11 @@ on:
       - tools/unity_animation_component_inventory.py
       - tests/test_unity_animation_component_inventory.py
       - tools/unity_animation_to_gltf.py
+      - tools/unity_animation_batch_to_gltf.py
       - tools/unity_skeleton_to_gltf.py
       - tests/test_unity_skeleton_to_gltf.py
       - tests/test_unity_animation_to_gltf.py
+      - tests/test_unity_animation_batch_to_gltf.py
       - .github/workflows/import-unity-meshes.yml
   workflow_dispatch:
 
@@ -87,14 +89,8 @@ jobs:
       - name: Export full Clown Transform hierarchy for animation
         run: python3 tools/unity_skeleton_to_gltf.py --source-root unity-source --renderer Assets/PrefabInstance/Zombie_Clown.prefab --renderer-component-id 137170958013572637 --output assets/unity_import/animations/Zombie_Clown_Rig.glb --report assets/unity_import/animations/zombie_clown_rig_pilot.json
 
-      - name: Convert Clown Walk01 animation to glTF
-        run: python3 tools/unity_animation_to_gltf.py --source-root unity-source --mesh-glb assets/unity_import/animations/Zombie_Clown_Rig.glb --clip Assets/AnimationClip/Walk01.anim --output assets/unity_import/animations/Zombie_Clown_Walk01.glb --report assets/unity_import/animations/zombie_clown_walk01_pilot.json
-
-      - name: Convert Clown Attack02 animation to glTF
-        run: python3 tools/unity_animation_to_gltf.py --source-root unity-source --mesh-glb assets/unity_import/animations/Zombie_Clown_Rig.glb --clip Assets/AnimationClip/Attack02.anim --output assets/unity_import/animations/Zombie_Clown_Attack02.glb --report assets/unity_import/animations/zombie_clown_attack02_pilot.json
-
-      - name: Convert Clown Attack01 animation to glTF
-        run: python3 tools/unity_animation_to_gltf.py --source-root unity-source --mesh-glb assets/unity_import/animations/Zombie_Clown_Rig.glb --clip Assets/AnimationClip/0/Attack01.anim --output assets/unity_import/animations/Zombie_Clown_Attack01.glb --report assets/unity_import/animations/zombie_clown_attack01_pilot.json --allow-unbound-curves
+      - name: Convert all Clown legacy Animation clips to glTF
+        run: python3 tools/unity_animation_batch_to_gltf.py --source-root unity-source --inventory assets/unity_import/animations/animation_component_inventory.json --source-asset Assets/PrefabInstance/Zombie_Clown.prefab --game-object Zombie_Clown --skeleton-glb assets/unity_import/animations/Zombie_Clown_Rig.glb --output-dir assets/unity_import/animations --manifest assets/unity_import/animations/zombie_clown_animation_batch_manifest.json
 
       - name: Audit Cowboy avatar skinned mesh pilot
         run: python3 tools/unity_skinned_mesh_pilot.py --source-root unity-source --mesh Assets/Mesh/Avatar_Cowboy_H_01.asset --renderer Assets/PrefabInstance/Cowboy_2.prefab --output assets/unity_import/meshes/cowboy_h01_skinned_pilot.json
