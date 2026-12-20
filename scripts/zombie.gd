@@ -27,6 +27,7 @@ var target: Node3D
 var attack_timer := 0.0
 var gravity := 18.0
 var is_dead := false
+var _death_cleanup_timer := 0.0
 var is_boss := false
 var attack_priority := "Hostage"
 var _target_refresh_timer := 0.0
@@ -347,6 +348,9 @@ func _update_freeze(delta: float) -> bool:
 func _physics_process(delta: float) -> void:
 	_enemy_voice_cooldown = maxf(0.0, _enemy_voice_cooldown - delta)
 	if is_dead:
+		_death_cleanup_timer = maxf(0.0, _death_cleanup_timer - delta)
+		if _death_cleanup_timer <= 0.0:
+			queue_free()
 		return
 	if _halloween_minion_lifetime > 0.0:
 		_halloween_minion_lifetime = maxf(0.0, _halloween_minion_lifetime - delta)
@@ -993,6 +997,8 @@ func _ranged_attack() -> void:
 	attack_timer = attack_interval
 
 func _explode() -> void:
+	if is_dead:
+		return
 	is_dead = true
 	var explosion_targets: Array = []
 	if is_charmed:
@@ -1017,8 +1023,7 @@ func _explode() -> void:
 			victim.take_damage(attack_damage, false)
 		else:
 			victim.take_damage(attack_damage)
-	died.emit(0, false)
-	queue_free()
+	_complete_death(0, false)
 
 func _has_clear_explosion_path(victim: Node3D) -> bool:
 	var world := get_world_3d()
@@ -1151,6 +1156,19 @@ func take_weapon_damage(amount: float, weapon_kind: String, freeze_duration: flo
 		_injured_timer = 0.9
 		velocity = Vector3.ZERO
 
+func _complete_death(reward: int, counts_as_player_kill: bool) -> void:
+	if _death_cleanup_timer > 0.0:
+		return
+	is_dead = true
+	_death_cleanup_timer = 3.0
+	velocity = Vector3.ZERO
+	collision_layer = 0
+	collision_mask = 0
+	remove_from_group("zombies")
+	remove_from_group("bosses")
+	remove_from_group("enemies")
+	died.emit(reward, counts_as_player_kill)
+
 func take_damage(amount: float, caused_by_player: bool = true) -> void:
 	if is_dead or amount <= 0.0:
 		return
@@ -1165,9 +1183,7 @@ func take_damage(amount: float, caused_by_player: bool = true) -> void:
 		_boss_phase_triggered = true
 		_trigger_boss_phase()
 	if health <= 0.0:
-		is_dead = true
-		died.emit(reward_value, caused_by_player)
-		queue_free()
+		_complete_death(reward_value, caused_by_player)
 
 func _tick_boss_cooldowns(delta: float) -> void:
 	_boss_skill_timer = maxf(0.0, _boss_skill_timer - delta)
