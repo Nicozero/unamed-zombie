@@ -22,10 +22,30 @@ func _ready() -> void:
 	collision.shape = sphere
 	add_child(collision)
 	var visual := MeshInstance3D.new()
-	var mesh := SphereMesh.new()
-	mesh.radius = 0.22
-	mesh.height = 0.44
-	visual.mesh = mesh
+	var source_mesh_path := ""
+	var target_mesh_size := 0.45
+	match item_type:
+		"hp":
+			source_mesh_path = "res://assets/unity_import/Assets/Mesh/weapon_medicine.obj"
+			target_mesh_size = 0.5
+		"bullet":
+			source_mesh_path = "res://assets/unity_import/Assets/Mesh/Ammo_Large.obj"
+		"gold":
+			source_mesh_path = "res://assets/unity_import/Assets/Mesh/money.obj"
+		"crystal":
+			source_mesh_path = "res://assets/unity_import/Assets/Mesh/crystal.obj"
+	var source_mesh := load(source_mesh_path) as Mesh if not source_mesh_path.is_empty() else null
+	if source_mesh != null:
+		visual.mesh = source_mesh
+		var bounds := source_mesh.get_aabb().size
+		var largest_extent := maxf(bounds.x, maxf(bounds.y, bounds.z))
+		if largest_extent > 0.0001:
+			visual.scale = Vector3.ONE * (target_mesh_size / largest_extent)
+	else:
+		var fallback_mesh := SphereMesh.new()
+		fallback_mesh.radius = 0.22
+		fallback_mesh.height = 0.44
+		visual.mesh = fallback_mesh
 	var material := StandardMaterial3D.new()
 	match item_type:
 		"hp":
