@@ -6,11 +6,27 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
 from unity_skinned_mesh_export import (
-    _basis_convert, _column_major, _glb_document, _validate_glb,
+    _basis_convert, _column_major, _glb_document, _is_ancestor_or_self, _transform_parent_map, _validate_glb,
 )
 
 
 class SkinnedMeshExportTests(unittest.TestCase):
+    def test_resolves_skeleton_root_parented_above_renderer(self):
+        prefab = """--- !u!4 &10
+Transform:
+  m_Father: {fileID: 0}
+--- !u!4 &11
+Transform:
+  m_Father: {fileID: 10}
+--- !u!4 &12
+Transform:
+  m_Father: {fileID: 11}
+"""
+        parents = _transform_parent_map(prefab)
+        self.assertTrue(_is_ancestor_or_self("10", "12", parents))
+        self.assertTrue(_is_ancestor_or_self("11", "12", parents))
+        self.assertFalse(_is_ancestor_or_self("12", "10", parents))
+
     def test_reflects_z_in_transform_basis(self):
         source = [
             [1.0, 0.0, 0.0, 2.0],
