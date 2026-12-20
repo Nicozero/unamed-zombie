@@ -25,6 +25,9 @@ var is_dead := false
 var is_boss := false
 var attack_priority := "Hostage"
 var _target_refresh_timer := 0.0
+var _navigation_agent: NavigationAgent3D
+var _navigation_target: Node3D
+var _navigation_refresh_timer := 0.0
 var _configured := false
 var _boss_phase_triggered := false
 var _boss_skill_timer := 0.0
@@ -65,6 +68,15 @@ func setup(type_name: String, config: Dictionary, standard_hp: float, standard_d
 func _ready() -> void:
 	if not _configured:
 		health = max_health
+	_navigation_agent = NavigationAgent3D.new()
+	_navigation_agent.name = "NavigationAgent"
+	_navigation_agent.radius = 0.42
+	_navigation_agent.height = 1.75
+	_navigation_agent.path_desired_distance = 0.35
+	_navigation_agent.target_desired_distance = 0.5
+	_navigation_agent.path_max_distance = 1.5
+	_navigation_agent.avoidance_enabled = false
+	add_child(_navigation_agent)
 	_build_body()
 
 func _build_body() -> void:
@@ -205,7 +217,8 @@ func _physics_process(delta: float) -> void:
 			_ranged_attack()
 	else:
 		if distance > attack_range:
-			var direction := _avoid_obstacles(offset.normalized())
+			var navigation_direction := _get_navigation_direction(delta)
+			var direction := navigation_direction if navigation_direction.length_squared() > 0.01 else _avoid_obstacles(offset.normalized())
 			velocity.x = direction.x * move_speed
 			velocity.z = direction.z * move_speed
 			if distance > 0.05:
@@ -216,6 +229,26 @@ func _physics_process(delta: float) -> void:
 			if attack_timer <= 0.0:
 				_melee_attack()
 	move_and_slide()
+
+func _get_navigation_direction(delta: float) -> Vector3:
+	if not is_instance_valid(_navigation_agent) or not is_instance_valid(target):
+		return Vector3.ZERO
+	if _navigation_target != target:
+		_navigation_target = target
+		_navigation_refresh_timer = 0.0
+	_navigation_refresh_timer -= delta
+	if _navigation_refresh_timer <= 0.0:
+		_navigation_agent.target_position = target.global_position
+		_navigation_refresh_timer = 0.25
+	var next_path_position := _navigation_agent.get_next_path_position()
+	var path := _navigation_agent.get_current_navigation_path()
+	if path.size() < 2:
+		return Vector3.ZERO
+	var direction := next_path_position - global_position
+	direction.y = 0.0
+	if direction.length_squared() < 0.02:
+		return Vector3.ZERO
+	return direction.normalized()
 
 func _select_target() -> void:
 	var preferred_group := "npcs" if attack_priority == "Hostage" else "player"
