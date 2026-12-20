@@ -538,3 +538,8 @@ Unity `PlayerController.OnHit` rejects incoming hits while `EnableControll()` is
 Audited Unity `NPCController`, `NPCInjuredState`, `WorkerController.OnHit`, and the source `Damage01` / `Take_Damage01` clips. The default NPC damage clip is one second; `NPCInjuredState` exits at 95% playback and disables path catching while it plays. Godot's rescue followers and resource workers now stop steering for 0.95 seconds after a surviving hit, then resume their route. Worker pickup/carry transitions are also held during this reaction so a hit cannot silently trigger a resource pickup through the interrupted state. Lethal damage clears the injury timer and keeps the NPC stationary in its dead state.
 
 Regression coverage verifies the exact injury duration, paused movement, resumed navigation, and blocked/resumed resource pickup. Original NPC hit/death animation playback remains part of the outstanding rig/animation conversion.
+
+
+## Follower fear-state parity follow-up (2026-12-20)
+
+The Unity `FollowerController.OnHit` path has a 50/50 choice between the NPC injured state and `NPCFearState`; the latter stops navigation for five seconds. This differs from `WorkerController.OnHit`, which uses the injured state and does not enter fear. Godot rescue followers now choose between a 0.95-second injury reaction and a five-second fear pause, while resource workers explicitly disable fear. Repeated hits during an active injury/fear state do not restart that state's timer, matching the source state guards. Tests force both follower branches and verify the worker-only injury behavior.
