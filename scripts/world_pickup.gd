@@ -34,7 +34,9 @@ func _ready() -> void:
 			source_mesh_path = "res://assets/unity_import/Assets/Mesh/money.obj"
 		"crystal":
 			source_mesh_path = "res://assets/unity_import/Assets/Mesh/crystal.obj"
-	var source_mesh := load(source_mesh_path) as Mesh if not source_mesh_path.is_empty() else null
+	var source_mesh: Mesh = null
+	if not source_mesh_path.is_empty():
+		source_mesh = load(source_mesh_path) as Mesh
 	if source_mesh != null:
 		visual.mesh = source_mesh
 		var bounds := source_mesh.get_aabb().size
