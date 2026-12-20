@@ -22,7 +22,7 @@ IMPORT_GROUPS = {
 }
 IMPORT_EXTENSIONS = set().union(*IMPORT_GROUPS.values())
 REFERENCE_EXTENSIONS = {".mat", ".prefab", ".anim", ".controller", ".overridecontroller", ".asset", ".unity", ".mask"}
-GUID_PATTERN = re.compile(r"\\bguid:\\s*([0-9a-fA-F]{32})")
+GUID_PATTERN = re.compile(r"\bguid:\s*([0-9a-fA-F]{32})")
 
 
 def category_for(path: Path) -> str:
