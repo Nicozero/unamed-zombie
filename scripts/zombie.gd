@@ -24,6 +24,7 @@ const BASE_DAMAGE := 9.0
 
 var health := BASE_HP
 var target: Node3D
+var _hatred_set: Dictionary = {}
 var attack_timer := 0.0
 var gravity := 18.0
 var is_dead := false
@@ -839,14 +840,18 @@ func _refresh_target_if_needed(delta: float) -> void:
 	_target_refresh_timer = maxf(0.0, _target_refresh_timer - delta)
 	if _target_refresh_timer > 0.0:
 		return
+	for candidate in _hatred_set.keys():
+		if _target_is_unavailable(candidate):
+			_hatred_set.erase(candidate)
 	if is_charmed:
 		if _target_is_unavailable(target):
 			target = _find_nearest_other_zombie()
-	elif _target_is_unavailable(target):
+			_remember_hate_target(target)
+	elif _target_is_unavailable(target) or _hatred_set.is_empty():
 		_select_target()
-	# EnemyController.check_target_rate is two seconds. Keep a live target
-	# between checks; the source does not continually switch to the nearest
-	# player/NPC while its current target remains valid.
+	else:
+		_select_highest_hate_target()
+	# Unity CheckTargetPlayer evaluates threat at the configured two-second cadence.
 	_target_refresh_timer = 2.0
 
 func _target_is_unavailable(candidate: Variant) -> bool:
@@ -863,6 +868,32 @@ func _select_target() -> void:
 		selected = _nearest_live_target(fallback_group)
 	if is_instance_valid(selected):
 		target = selected
+		_remember_hate_target(selected)
+
+func _remember_hate_target(candidate: Node3D) -> void:
+	if is_instance_valid(candidate) and not _hatred_set.has(candidate):
+		_hatred_set[candidate] = 1.0
+
+func _record_hate_damage(attacker: Node3D, amount: float) -> void:
+	if not is_instance_valid(attacker) or amount <= 0.0:
+		return
+	if not _hatred_set.has(attacker):
+		_hatred_set[attacker] = 1.0
+	_hatred_set[attacker] = float(_hatred_set[attacker]) + amount
+
+func _select_highest_hate_target() -> void:
+	var selected: Node3D = target if not _target_is_unavailable(target) else null
+	var selected_hate := float(_hatred_set.get(selected, -INF))
+	for candidate in _hatred_set.keys():
+		if _target_is_unavailable(candidate) or not candidate is Node3D:
+			continue
+		var candidate_hate := float(_hatred_set[candidate])
+		if selected == null or candidate_hate > selected_hate:
+			selected = candidate
+			selected_hate = candidate_hate
+	if is_instance_valid(selected):
+		target = selected
+		_remember_hate_target(selected)
 
 func _nearest_live_target(group_name: String) -> Node3D:
 	var nearest: Node3D
@@ -1042,8 +1073,10 @@ func charm_permanently() -> void:
 		return
 	is_charmed = true
 	charm_timer = 0.0
+	_hatred_set.clear()
 	_original_target = get_tree().get_first_node_in_group("player")
 	target = _find_nearest_other_zombie()
+	_remember_hate_target(target)
 	if is_instance_valid(_body_material):
 		_body_material.albedo_color = Color(0.25, 0.85, 0.55)
 
@@ -1141,9 +1174,13 @@ func _play_enemy_voice(event_name: String) -> void:
 	_enemy_voice_player.play()
 	_enemy_voice_cooldown = 1.4 if event_name == "attack" else 2.2
 
-func take_weapon_damage(amount: float, weapon_kind: String, freeze_duration: float = 0.0, caused_by_player: bool = true) -> void:
+func take_weapon_damage(amount: float, weapon_kind: String, freeze_duration: float = 0.0, caused_by_player: bool = true, attacker: Node3D = null) -> void:
 	if is_dead or amount <= 0.0:
 		return
+	if (enemy_type in ["Haoke_A", "Haoke_B"] and _haoke_tank_active) or (enemy_type in ["Shark", "Shark_E"] and _shark_dive_active):
+		return
+	if caused_by_player:
+		_record_hate_damage(attacker, amount)
 	if weapon_kind.to_lower() == "icegun":
 		take_damage(amount, caused_by_player)
 		if is_dead:

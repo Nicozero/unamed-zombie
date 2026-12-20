@@ -459,3 +459,14 @@ Audited Unity `EnemyController.OnHit`, `EnemyInjuredState`, `EnemyFrozenState`, 
 Regression checks cover non-positive damage, the default hit-reaction interval, targetless freeze expiry, freeze-hit audio, lethal/non-lethal Ice Gun behavior, frozen death exit, ice-break presentation, one-shot death events, collision/group removal, and three-second corpse cleanup.
 
 Still outstanding in this subsystem: actual Unity injury/death animation playback, Clown/Nurse randomized injury clip selection, original ice-skin/body-break meshes, chainsaw-specific injured state, blood/head/body breakup effects, and co-op attacker/hatred bookkeeping. The procedural effects and timing locks are gameplay approximations, not replacements for the original rig animation system.
+
+
+## Enemy threat and hate-target parity (2026-12-20)
+
+Audited Unity `EnemyController.FindTargetPlayer`, `CheckTargetPlayer`, `SetTargetPlayer`, `UpdataHateSet`, `OnHit`, and `GameConfig.monster_hatred_ratio`.
+
+The source seeds a newly selected target with hate 1, adds incoming weapon damage to the attacker's hate, and checks the highest-hate target every two seconds. The source config sets `monster_hatred_ratio=0`, so the per-frame player-hate decay formula has no effect in this configuration. Godot now tracks the selected target's initial hate, records the attacking player on weapon hits, cleans invalid targets, and switches to the highest-hate valid attacker at the source check cadence. Permanent charm clears the previous hate set before selecting another zombie, matching `EnemyController.EnchantMonster`.
+
+Direct hitscan, Ice Gun, laser, and player explosive-projectile paths now pass the player identity through the weapon-hit API. Regression coverage verifies initial NPC hate, target retention while that hate remains highest, and switching to the attacking player once their accumulated hate exceeds the NPC target.
+
+This brings the single-player attacker/target bookkeeping closer to Unity. Full network co-op PlayerID accounting, remote-hit replication, and all non-weapon skill/guardian `AddHateTarget` call paths remain separate work.

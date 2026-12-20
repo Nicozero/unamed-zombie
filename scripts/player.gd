@@ -554,7 +554,7 @@ func fire() -> void:
 				_play_weapon_sound(_get_weapon_impact_sound(collider))
 				impact_sound_played = true
 			if collider and collider.has_method("take_weapon_damage"):
-				collider.take_weapon_damage(damage_per_pellet, weapon_type_lower)
+				collider.take_weapon_damage(damage_per_pellet, weapon_type_lower, 0.0, true, self)
 				hit_any = true
 			elif collider and collider.has_method("take_damage"):
 				collider.take_damage(damage_per_pellet)
@@ -607,7 +607,7 @@ func _fire_ice_beam(direction: Vector3) -> void:
 		var hit := get_world_3d().direct_space_state.intersect_ray(query)
 		if hit.is_empty() or hit.get("collider") == enemy:
 			if enemy.has_method("take_weapon_damage"):
-				enemy.take_weapon_damage(weapon_damage, "icegun", freeze_duration, true)
+				enemy.take_weapon_damage(weapon_damage, "icegun", freeze_duration, true, self)
 			else:
 				enemy.take_damage(weapon_damage)
 				if enemy.has_method("apply_freeze"):
@@ -640,7 +640,7 @@ func _fire_piercing_beam(direction: Vector3) -> void:
 		if not hit.is_empty() and hit.get("collider") != enemy:
 			continue
 		if enemy.has_method("take_weapon_damage"):
-			enemy.take_weapon_damage(weapon_damage, weapon_type.to_lower())
+			enemy.take_weapon_damage(weapon_damage, weapon_type.to_lower(), 0.0, true, self)
 		else:
 			enemy.take_damage(weapon_damage)
 		add_combo_value(float(weapon_config.get("combo_base", 0.0)))

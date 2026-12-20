@@ -100,8 +100,18 @@ func _run_checks() -> void:
     target_probe._refresh_target_if_needed(1.0)
     if target_probe.target != second_hostage:
         failures.append("EnemyController should reacquire a replacement target after its current target is lost.")
+    var threat_player = TargetDummy.new()
+    threat_player.add_to_group("player")
+    root.add_child(threat_player)
+    target_probe.take_weapon_damage(5.0, "rifle", 0.0, true, threat_player)
+    target_probe._target_refresh_timer = 0.0
+    target_probe._refresh_target_if_needed(0.0)
+    if target_probe.target != threat_player or not is_equal_approx(float(target_probe._hatred_set.get(threat_player, 0.0)), 6.0):
+        failures.append("EnemyController must switch to the highest-hatred attacker at its two-second check, using initial hate 1 plus hit damage.")
+    threat_player.remove_from_group("player")
     target_probe.free()
     second_hostage.free()
+    threat_player.free()
 
     # Charmed enemies reacquire another uncharmed zombie after their target dies.
     var charmed_probe = ZombieScript.new()
