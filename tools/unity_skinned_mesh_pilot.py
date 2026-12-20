@@ -124,7 +124,7 @@ def _parse_skin(text: str, vertex_count: int, joint_count: int) -> dict[str, Any
             raise ValueError(f"vertex {vertex} has invalid skin weights")
         if abs(sum(weights) - 1.0) > 1e-4:
             raise ValueError(f"vertex {vertex} weights sum to {sum(weights)}, not 1")
-        if any(j < 0 or j >= joint_count for j, w in zip(joints, weights) if w > 0):
+        if any(j < 0 or j >= joint_count for j in joints):
             raise ValueError(f"vertex {vertex} references a joint outside renderer bone order")
         weights_out.append(weights)
         joints_out.append(joints)
