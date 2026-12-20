@@ -40,6 +40,35 @@ func _run() -> void:
         quit(1)
         return
 
+    var manual_materials := {
+        "8229e1c3c937f77409cb0a96078ef685": {
+            "source": "Assets/Material/Avatar_Swat_A_1.mat",
+            "path": "res://assets/unity_import/materials/Swat_H01_NPC.tres",
+        },
+        "73241d970b3f73e4ca1afc7e01cac9a2": {
+            "source": "Assets/Material/Avatar_Swat_A_02.mat",
+            "path": "res://assets/unity_import/materials/Swat_H02_NPC.tres",
+        },
+        "11f4d2fcf001119498ffa09acdd4dc70": {
+            "source": "Assets/Material/Box_02.mat",
+            "path": "res://assets/unity_import/materials/Box_02.tres",
+        },
+    }
+    for guid in manual_materials:
+        var entry: Dictionary = manual_materials[guid]
+        if registry.get_source_path(guid) != str(entry.source):
+            push_error("Manual material GUID did not resolve to its original Unity source path: " + guid)
+            quit(1)
+            return
+        if registry.get_path_for_guid(guid) != str(entry.path):
+            push_error("Manual material GUID did not resolve to its converted Godot resource: " + guid)
+            quit(1)
+            return
+        if not registry.load_asset(guid) is Material:
+            push_error("Manual converted material could not be loaded: " + guid)
+            quit(1)
+            return
+
     if registry.get_unresolved_guids().is_empty():
         push_error("Unity GUID registry must expose unresolved references for conversion follow-up.")
         quit(1)
