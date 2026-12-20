@@ -48,6 +48,10 @@ func _run() -> void:
 	var projectile = ProjectileScript.new()
 	root.add_child(projectile)
 	projectile.setup(Vector3.ZERO, player_target, 20.0, 10.0, 25.0, null)
+	if not is_equal_approx(projectile.life_remaining, 5.0):
+		push_error("Shark missile must retain the source five-second maxLifetime even though the controller assigns life=10.")
+		quit(1)
+		return
 	for frame in range(30):
 		await physics_frame
 		if player_target.health < 100.0:
