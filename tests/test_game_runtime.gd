@@ -611,11 +611,16 @@ func _run_runtime_check() -> void:
     await physics_frame
     await physics_frame
     var church_nav_map: RID = resource_navigation.get_navigation_map()
+    var initial_navigation_iteration := NavigationServer3D.map_get_iteration_id(church_nav_map)
+    var navigation_sync_wait := 0
+    while NavigationServer3D.map_get_iteration_id(church_nav_map) < initial_navigation_iteration + 2 and navigation_sync_wait < 120:
+        await process_frame
+        navigation_sync_wait += 1
     var closest_worker_start := NavigationServer3D.map_get_closest_point(church_nav_map, game.resource_worker.global_position)
     var closest_worker_target := NavigationServer3D.map_get_closest_point(church_nav_map, game.resource_pickup_marker.global_position)
     var church_worker_path: PackedVector3Array = NavigationServer3D.map_get_path(church_nav_map, closest_worker_start, closest_worker_target, true)
     if church_worker_path.size() < 2:
-        push_error("Church worker path query failed. polygons=%d start_error=%s target_error=%s start=%s target=%s" % [resource_navigation.navigation_mesh.get_polygon_count(), closest_worker_start.distance_to(game.resource_worker.global_position), closest_worker_target.distance_to(game.resource_pickup_marker.global_position), closest_worker_start, closest_worker_target])
+        push_error("Church worker path query failed. polygons=%d map_iteration=%d waited_frames=%d start_error=%s target_error=%s start=%s target=%s" % [resource_navigation.navigation_mesh.get_polygon_count(), NavigationServer3D.map_get_iteration_id(church_nav_map), navigation_sync_wait, closest_worker_start.distance_to(game.resource_worker.global_position), closest_worker_target.distance_to(game.resource_pickup_marker.global_position), closest_worker_start, closest_worker_target])
         quit(1)
         return
     if game.resource_pickup_marker.global_position.distance_to(Vector3(-26.68949, 0.15625, -6.6668034)) > 0.01 or game.resource_home_marker.global_position.distance_to(Vector3(29.786257, 0.10644531, 14.589769)) > 0.01:
