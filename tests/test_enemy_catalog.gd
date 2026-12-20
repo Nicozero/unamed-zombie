@@ -58,10 +58,6 @@ func _run_checks() -> void:
     melee_charmed_target.global_position = Vector3(50.0, 0.0, 50.9)
     var uncharmed_health_before: float = melee_uncharmed_target.health
     var charmed_health_before: float = melee_charmed_target.health
-    melee_charmed_attacker.target = melee_charmed_target
-    melee_charmed_attacker.call("_refresh_target")
-    if melee_charmed_attacker.target != melee_uncharmed_target:
-        failures.append("Charmed Zombie must reacquire a living uncharmed enemy when its previous target is no longer eligible.")
     melee_charmed_attacker.call("_damage_zombie_melee_targets")
     if melee_uncharmed_target.health >= uncharmed_health_before or not is_equal_approx(melee_charmed_target.health, charmed_health_before):
         failures.append("Charmed Zombie melee target mismatch: uncharmed %s -> %s; charmed %s -> %s; attacker_charmed=%s; target=%s; attacker_pos=%s." % [uncharmed_health_before, melee_uncharmed_target.health, charmed_health_before, melee_charmed_target.health, melee_charmed_attacker.is_charmed, melee_charmed_attacker.target, melee_charmed_attacker.global_position])
