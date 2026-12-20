@@ -653,11 +653,14 @@ func _run_runtime_check() -> void:
         quit(1)
         return
     nav_zombie.queue_free()
+    print("Church worker and enemy navigation checks passed; validating remaining resource maps.")
     for resource_scene in ["Depot", "Junkyard", "COM2_KILL_3"]:
+        print("Baking resource navigation for %s." % resource_scene)
         var previous_iteration := NavigationServer3D.map_get_iteration_id(church_nav_map)
         game.standalone_map_name = ""
         game._ensure_map_for_quest({"scene": resource_scene})
         game._ensure_runtime_navigation()
+        print("Baked resource navigation for %s." % resource_scene)
         var route_region = game.map_root.get_node_or_null("RuntimeNavigationRegion")
         if route_region == null or route_region.navigation_mesh == null or route_region.navigation_mesh.get_polygon_count() <= 0:
             push_error("%s did not produce a usable runtime navigation mesh for its resource mission." % resource_scene)
@@ -683,6 +686,7 @@ func _run_runtime_check() -> void:
             push_error("%s resource route is not connected to its actual anchors. pickup=%d home=%d start_delta=%s pickup_delta=%s home_delta=%s" % [resource_scene, pickup_path.size(), home_path.size(), start_snap_error, pickup_snap_error, home_snap_error])
             quit(1)
             return
+        print("%s worker routes validated." % resource_scene)
     if game.resource_pickup_marker.global_position.distance_to(Vector3(-26.68949, 0.15625, -6.6668034)) > 0.01 or game.resource_home_marker.global_position.distance_to(Vector3(29.786257, 0.10644531, 14.589769)) > 0.01:
         push_error("Resource worker pickup or delivery marker did not preserve source scene transforms.")
         quit(1)
