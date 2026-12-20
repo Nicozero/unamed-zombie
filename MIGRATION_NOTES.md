@@ -254,3 +254,8 @@ The gameplay smoke test validates the imported Church, Depot, Junkyard, and COM2
 
 
 The Miantuan projectile now has a dedicated headless collision test: it travels toward a player body, ray-detects the hit, applies the 180-second movement lock, and despawns. The full Godot 4.7.2 CI suite passes on commit 19d867cf9957690d541eea5931f539a8e147cdea. Workflow: https://github.com/Nicozero/unamed-zombie/actions/runs/50570948500.
+
+
+## Avatar skill damage parity correction (2026-12-20)
+
+A source audit of `SkillData.ResetData` and the five `SkillController` implementations found two combat discrepancies in the first Godot skill pass. Unity computes skill damage as `baseDamage * damagePara^(level - 1)`, rather than linearly interpolating the displayed base/max values. It also computes Whirlwind's damage per pulse as `damage_val / life_time * frequency_val`; at level 1 this is 11.25 damage per pulse (90 / 4 * 0.5), not 90. The Godot skill stat resolver now applies the source exponential curve to damage and linear level interpolation to the other skill stats. Whirlwind uses the source per-pulse formula. Skill damage is no longer multiplied by the avatar's weapon-damage multiplier, because the source skill controllers pass the configured SkillData damage directly to enemy hit handling. Tests cover level-1 and level-20 Whirlwind/Grenade damage and the level-1 Whirlwind pulse amount.
