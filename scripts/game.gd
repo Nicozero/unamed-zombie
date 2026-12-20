@@ -491,8 +491,8 @@ func _start_next_wave() -> void:
 				resource_mission = NpcResourcesMissionScript.new()
 				resource_mission.name = "NPCResourceMission"
 				add_child(resource_mission)
-				resource_mission.mission_completed.connect(_complete_side_quest)
-				resource_mission.progress_changed.connect(_on_resource_mission_progress)
+				resource_mission.connect("mission_completed", _complete_side_quest)
+				resource_mission.connect("progress_changed", _on_resource_mission_progress)
 				if not resource_mission.call("start_mission", side_quest_level):
 					game_over = true
 					if is_instance_valid(hud):
