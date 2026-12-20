@@ -228,7 +228,7 @@ func _physics_process(delta: float) -> void:
 		if enemy_type in ["Haoke_A", "Haoke_B"]:
 			var haoke_distance := global_position.distance_to(target.global_position)
 			var rush_range := float(_boss_config_extra.get("rushRange", 10.0))
-			if _boss_skill_timer <= 0.0 and health <= max_health * 0.5 and haoke_distance <= rush_range and haoke_distance > attack_range and _has_clear_target_line():
+			if not _haoke_summon_active and not _haoke_tank_active and _boss_skill_timer <= 0.0 and health <= max_health * 0.5 and haoke_distance <= rush_range and haoke_distance > attack_range and _has_clear_target_line():
 				_start_boss_rush(target.global_position - global_position, float(_boss_config_extra.get("rushSpeedRatio", 5.0)), 2.0, float(_boss_config_extra.get("rushCDTime", 8.0)), float(_boss_config_extra.get("rushDmgRatio", 1.0)))
 				move_and_slide()
 				return
