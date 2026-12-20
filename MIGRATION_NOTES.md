@@ -304,3 +304,8 @@ Source `BossMissionController` creates the boss first, then spawns its configure
 ## Time Alive side-quest objective and wave loop (2026-12-20)
 
 Source `TimeAliveMissionController` sets mission time to 60 seconds plus 10 seconds per 15 levels, requires `20 + floor(level / 2)` player kills, and reduces per-enemy spawn delay from 1.0 seconds to a 0.3-second floor as level rises. It continuously chooses the normal wave composition, waits the configured line/wave intervals, and caps live enemies at 16. Side-quest mode 2 now uses those parameters, waits the source 4.5-second objective intro, repeats the normal wave while the timer is active, tracks player-attributed kills, and fails if the kill target is missed when time expires. Tests cover level 1, 15, and 50 parameter boundaries.
+
+
+## Endless enemy wave tiers (2026-12-20)
+
+The source `EndlessMissionController` uses a separate `EnemyWaveEndlessCfg`, not the normal-wave 9999 fallback. The Godot data set now imports all 15 configured Endless tiers (day 30 through 100), their grave spawn types, and the 6-second wave / 1-second line intervals. `EnemyCatalog.get_endless_wave(day)` selects the nearest configured tier at or above the requested day, falling back to the highest lower tier beyond the final entry. Tests cover the day-30 composition and day-31 next-tier selection.
