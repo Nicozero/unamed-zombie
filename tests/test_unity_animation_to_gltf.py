@@ -152,6 +152,42 @@ AnimationClip:
             )
             self.assertEqual(first_position, (1.0, 2.0, -3.0))
 
+    def test_skips_explicitly_empty_transform_curves(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            mesh_glb = root / "base.glb"
+            self._make_base_glb(mesh_glb)
+            clip = root / "EmptyCurve.anim"
+            clip.write_text("""--- !u!74 &7400000
+AnimationClip:
+  m_Name: EmptyCurve
+  m_RotationCurves:
+  - curve:
+      m_Curve: []
+    path: Dummy_Root
+  m_PositionCurves:
+  - curve:
+      m_Curve: []
+    path: Dummy_Root/Bone_Move01
+  m_ScaleCurves: []
+  m_CompressedRotationCurves: []
+  m_EulerCurves: []
+  m_FloatCurves: []
+  m_PPtrCurves: []
+  m_SampleRate: 30
+  m_AnimationClipSettings:
+    m_StartTime: 0
+    m_StopTime: 1
+  m_Events: []
+""", encoding="utf-8")
+            report = CONVERTER.convert_animation(
+                mesh_glb, clip, root, root / "out.glb", root / "report.json"
+            )
+            self.assertEqual(report["track_count"], 0)
+            self.assertEqual(report["source_key_count"], 0)
+            gltf, _ = CONVERTER._read_glb(root / "out.glb")
+            self.assertEqual(gltf["animations"][0]["channels"], [])
+
     def test_rejects_animation_curve_without_matching_skeleton_path(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
