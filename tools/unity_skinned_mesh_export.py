@@ -141,8 +141,8 @@ def _validate_glb(data: bytes, expected_vertices: int, expected_joints: int) -> 
     }
 
 
-def export_mesh(source_root: Path, mesh_relative: str, renderer_relative: str, glb_path: Path, report_path: Path) -> dict[str, Any]:
-    report = build_pilot_report(source_root, mesh_relative, renderer_relative)
+def export_mesh(source_root: Path, mesh_relative: str, renderer_relative: str, glb_path: Path, report_path: Path, renderer_component_file_id: str | None = None) -> dict[str, Any]:
+    report = build_pilot_report(source_root, mesh_relative, renderer_relative, renderer_component_file_id)
     if not report["bind_pose_matrix_audit"]["matches_inverse_joint_global_times_mesh_global"]:
         maximum_error = report["bind_pose_matrix_audit"]["max_abs_error"]
         raise ValueError(
@@ -356,10 +356,11 @@ def main() -> int:
     parser.add_argument("--source-root", type=Path, required=True)
     parser.add_argument("--mesh", default="Assets/Mesh/Arrows.asset", help="Unity Mesh YAML path relative to source root")
     parser.add_argument("--renderer", default="Assets/Resources/prefabs/npc/Res_Home.prefab", help="Prefab or scene containing the matching SkinnedMeshRenderer")
+    parser.add_argument("--renderer-component-id", help="Select an exact SkinnedMeshRenderer component when a prefab contains duplicate mesh references")
     parser.add_argument("--output", type=Path, required=True, help="Output GLB file")
     parser.add_argument("--report", type=Path, required=True, help="Output pilot audit JSON")
     args = parser.parse_args()
-    result = export_mesh(args.source_root, args.mesh, args.renderer, args.output, args.report)
+    result = export_mesh(args.source_root, args.mesh, args.renderer, args.output, args.report, args.renderer_component_id)
     print(
         f"Exported skinned GLB: {result['vertex_count']} vertices, "
         f"{result['joint_count']} joints, {result['primitive_count']} primitives."
