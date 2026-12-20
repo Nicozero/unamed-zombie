@@ -68,6 +68,14 @@ var wave_cleared := false
 var saved_progress: Dictionary = {}
 var save_timer := 0.0
 var daily_challenge_mode := false
+var endless_mode := false
+var endless_day_level := 30
+var endless_day_timer := 0.0
+var endless_mission_time := 0.0
+var endless_spawn_timer := 0.75
+var endless_spawn_rate := 0.75
+var endless_max_enemy_count := 12
+var endless_boss_spawned_day := -1
 var daily_challenge_level := 1
 var daily_challenge_crazy := false
 var daily_challenge_loops_remaining := 1
@@ -231,7 +239,9 @@ func _process(delta: float) -> void:
 	if game_over:
 		return
 	save_timer += delta
-	if side_quest_mode and not active_side_quest.is_empty() and int(active_side_quest.get("mode", 0)) == 2:
+	if endless_mode:
+		_process_endless_mode(delta)
+	elif side_quest_mode and not active_side_quest.is_empty() and int(active_side_quest.get("mode", 0)) == 2:
 		if not side_quest_started:
 			side_quest_start_delay = maxf(0.0, side_quest_start_delay - delta)
 			if side_quest_start_delay <= 0.0:
@@ -518,7 +528,84 @@ func _build_world() -> void:
 	world_env.environment = env
 	add_child(world_env)
 
+func _start_endless_mode() -> void:
+	wave = 30
+	endless_day_level = 30
+	endless_day_timer = 0.0
+	endless_mission_time = 0.0
+	endless_spawn_rate = 0.75
+	endless_spawn_timer = 0.75
+	endless_max_enemy_count = 12
+	endless_boss_spawned_day = -1
+	bosses_remaining = 0
+	spawn_plan.clear()
+	spawn_group_index = 0
+	spawn_group_remaining = 0
+	_ensure_runtime_navigation()
+	if is_instance_valid(hud):
+		hud.update_objective("ENDLESS DAY 30")
+
+func _process_endless_mode(delta: float) -> void:
+	endless_mission_time += delta
+	endless_day_timer += delta
+	if endless_day_timer >= 45.0:
+		endless_day_timer -= 45.0
+		endless_day_level += 5
+		wave = endless_day_level
+		var parameters := EnemyCatalog.get_endless_spawn_parameters(endless_day_level)
+		endless_max_enemy_count = int(parameters.get("max_enemies", 12))
+		endless_spawn_rate = float(parameters.get("spawn_rate", 0.75))
+		if is_instance_valid(hud):
+			hud.update_objective("ENDLESS DAY %d" % endless_day_level)
+		_spawn_endless_boss_wave(endless_day_level)
+	endless_spawn_timer -= delta
+	if endless_spawn_timer > 0.0:
+		return
+	var capped_enemy_count := _get_endless_normal_enemy_count()
+	if capped_enemy_count >= endless_max_enemy_count:
+		endless_spawn_timer = 1.0
+		return
+	var wave_entries := EnemyCatalog.get_endless_wave(endless_day_level)
+	if wave_entries.is_empty():
+		endless_spawn_timer = 1.0
+		return
+	var selected_entry: Dictionary = wave_entries[randi_range(0, wave_entries.size() - 1)]
+	_spawn_zombie(str(selected_entry.get("type", "Zombie")), str(selected_entry.get("spawn", "grave")), false)
+	endless_spawn_timer = endless_spawn_rate
+
+func _get_endless_normal_enemy_count() -> int:
+	var count := 0
+	for enemy in get_tree().get_nodes_in_group("zombies"):
+		if is_instance_valid(enemy) and not bool(enemy.get("is_dead")) and not bool(enemy.get("is_boss")):
+			count += 1
+	return count
+
+func _spawn_endless_boss_wave(day_level: int) -> void:
+	if endless_boss_spawned_day == day_level:
+		return
+	var boss_groups := EnemyCatalog.get_endless_boss_wave(day_level)
+	if boss_groups.is_empty():
+		return
+	endless_boss_spawned_day = day_level
+	var boss_types: Array[String] = []
+	for group in boss_groups:
+		var enemy_type := str(group.get("type", ""))
+		if not enemy_type.is_empty() and not boss_types.has(enemy_type):
+			boss_types.append(enemy_type)
+	_spawn_endless_bosses(boss_types)
+
+func _spawn_endless_bosses(boss_types: Array[String]) -> void:
+	for index in range(boss_types.size()):
+		if game_over:
+			return
+		_spawn_zombie(boss_types[index], "grave", true)
+		if index < boss_types.size() - 1:
+			await get_tree().create_timer(3.0).timeout
+
 func _start_next_wave() -> void:
+	if endless_mode:
+		_start_endless_mode()
+		return
 	wave += 1
 	boss_minion_spawn_plan.clear()
 	boss_wave_loop_timer = 0.0
