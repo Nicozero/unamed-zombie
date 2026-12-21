@@ -2,6 +2,12 @@ name: Bulk-convert Unity legacy Animation components
 
 on:
   workflow_dispatch:
+    inputs:
+      retry_failed_components:
+        description: 'Retry only failed/partial entries from the committed batch manifest'
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -28,28 +34,38 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
 
-      - name: Preflight all selected Unity source files
+      - name: Preflight selected Unity source files
         env:
           PYTHONPATH: tools
+          RETRY_FAILED: ${{ inputs.retry_failed_components }}
         run: |
+          retry_args=()
+          if [ "$RETRY_FAILED" = "true" ]; then
+            retry_args+=(--retry-failed-from assets/unity_import/animations/animation_component_batch_manifest.json)
+          fi
           python3 tools/unity_animation_component_batch.py \
             --source-root unity-source \
             --inventory assets/unity_import/animations/animation_component_inventory.json \
             --output-dir build/legacy-animation-batch \
             --manifest build/legacy-animation-batch-manifest.json \
-            --preflight-only
+            --preflight-only "${retry_args[@]}"
 
-      - name: Run full legacy Animation component batch
+      - name: Run selected legacy Animation component batch
         id: convert
         env:
           PYTHONPATH: tools
+          RETRY_FAILED: ${{ inputs.retry_failed_components }}
         run: |
           set -o pipefail
+          retry_args=()
+          if [ "$RETRY_FAILED" = "true" ]; then
+            retry_args+=(--retry-failed-from assets/unity_import/animations/animation_component_batch_manifest.json)
+          fi
           python3 tools/unity_animation_component_batch.py \
             --source-root unity-source \
             --inventory assets/unity_import/animations/animation_component_inventory.json \
             --output-dir build/legacy-animation-batch \
-            --manifest build/legacy-animation-batch-manifest.json
+            --manifest build/legacy-animation-batch-manifest.json "${retry_args[@]}"
 
       - name: Upload conversion output and manifest for review
         if: always()
