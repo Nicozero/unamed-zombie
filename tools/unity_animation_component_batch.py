@@ -40,17 +40,40 @@ def component_keys_from_manifest(manifest_path: Path) -> set[str]:
     }
 
 
-def validate_batch_inputs(source_root: Path, inventory_path: Path) -> dict[str, Any]:
+def validate_batch_inputs(
+    source_root: Path, inventory_path: Path,
+    component_keys: set[str] | None = None,
+) -> dict[str, Any]:
     """Check every selected prefab and unique clip path before an expensive batch run."""
     source_root = source_root.expanduser().resolve()
     inventory = json.loads(inventory_path.read_text(encoding="utf-8"))
-    selected = [
-        component for component in inventory.get("components", [])
-        if any(
+    selected = []
+    for component in inventory.get("components", []):
+        if not any(
             item.get("role") == "available_clip" and item.get("source")
             for item in component.get("clip_references", [])
+        ):
+            continue
+        key = (
+            f"{_slug(Path(str(component['source_asset'])).stem)}_"
+            f"{_slug(component.get('game_object_name') or 'unnamed')}_"
+            f"{component.get('component_file_id') or 'unknown'}"
         )
-    ]
+        if component_keys is None or key in component_keys:
+            selected.append(component)
+    if component_keys is not None:
+        available = {
+            f"{_slug(Path(str(component['source_asset'])).stem)}_"
+            f"{_slug(component.get('game_object_name') or 'unnamed')}_"
+            f"{component.get('component_file_id') or 'unknown'}"
+            for component in inventory.get("components", [])
+            if any(
+                item.get("role") == "available_clip" and item.get("source")
+                for item in component.get("clip_references", [])
+            )
+        }
+        for missing in sorted(component_keys - available):
+            errors.append(f"unknown component key: {missing}")
     errors: list[str] = []
     checked_prefabs: set[str] = set()
     checked_clips: set[str] = set()
@@ -335,8 +358,11 @@ def main() -> int:
     args = parser.parse_args()
     if args.component_keys and args.retry_failed_from:
         parser.error("--component-key and --retry-failed-from cannot be combined")
+    component_keys = set(args.component_keys) if args.component_keys else None
+    if args.retry_failed_from:
+        component_keys = component_keys_from_manifest(args.retry_failed_from)
     if args.preflight_only:
-        report = validate_batch_inputs(args.source_root, args.inventory)
+        report = validate_batch_inputs(args.source_root, args.inventory, component_keys)
         print(
             f"Preflight: {report['components_selected']} components, "
             f"{report['source_assets_checked']} source assets, "
@@ -345,9 +371,6 @@ def main() -> int:
         for error in report["errors"]:
             print(f"PRECHECK FAILED: {error}")
         return 0 if report["valid"] else 1
-    component_keys = set(args.component_keys) if args.component_keys else None
-    if args.retry_failed_from:
-        component_keys = component_keys_from_manifest(args.retry_failed_from)
     result = convert_all_components(
         args.source_root, args.inventory, args.output_dir, args.manifest,
         component_keys,
