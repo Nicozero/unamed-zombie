@@ -175,6 +175,7 @@ def convert_all_components(
     inventory_path: Path,
     output_dir: Path,
     manifest_path: Path,
+    component_keys: set[str] | None = None,
 ) -> dict[str, Any]:
     source_root = source_root.expanduser().resolve()
     inventory = json.loads(inventory_path.read_text(encoding="utf-8"))
@@ -185,6 +186,7 @@ def convert_all_components(
     totals = {"components_attempted": 0, "components_converted": 0,
               "components_partial": 0, "components_failed": 0,
               "clips_attempted": 0, "clips_converted": 0, "clips_failed": 0}
+    eligible = []
     for component in inventory.get("components", []):
         clips = {
             item["source"]: item for item in component.get("clip_references", [])
@@ -192,12 +194,26 @@ def convert_all_components(
         }
         if not clips:
             continue
+        source_asset = str(component["source_asset"])
+        game_object = str(component.get("game_object_name") or "unnamed")
+        component_id = str(component.get("component_file_id") or "unknown")
+        component_key = f"{_slug(Path(source_asset).stem)}_{_slug(game_object)}_{component_id}"
+        eligible.append((component_key, component))
+    available_keys = {key for key, _ in eligible}
+    requested_keys = component_keys or available_keys
+    unknown_keys = requested_keys - available_keys
+    if unknown_keys:
+        raise ValueError("Unknown component keys: " + ", ".join(sorted(unknown_keys)))
+    selected = [(key, component) for key, component in eligible if key in requested_keys]
+    for component_key, component in selected:
+        clips = {
+            item["source"]: item for item in component.get("clip_references", [])
+            if item.get("role") == "available_clip" and item.get("source")
+        }
         totals["components_attempted"] += 1
         source_asset = str(component["source_asset"])
         game_object = str(component.get("game_object_name") or "unnamed")
         component_id = str(component.get("component_file_id") or "unknown")
-        asset_slug = _slug(Path(source_asset).stem)
-        component_key = f"{asset_slug}_{_slug(game_object)}_{component_id}"
         component_dir = output_dir / component_key
         skeleton_path = skeleton_dir / f"{component_key}.glb"
         component_manifest = component_dir / "manifest.json"
@@ -265,7 +281,7 @@ def convert_all_components(
     manifest = {
         "format": 1,
         "source": "Unity legacy Animation component inventory",
-        "selection": "all components with at least one resolvable available clip",
+        "selection": "all components with at least one resolvable available clip" if component_keys is None else sorted(requested_keys),
         **totals,
         "components": component_results,
     }
@@ -297,6 +313,10 @@ def main() -> int:
         "--preflight-only", action="store_true",
         help="Validate all selected source prefabs and unique clip files without exporting",
     )
+    parser.add_argument(
+        "--component-key", action="append", dest="component_keys",
+        help="Convert only this exact inventory component key (repeatable; key format: sourceStem_gameObject_componentFileID)",
+    )
     args = parser.parse_args()
     if args.preflight_only:
         report = validate_batch_inputs(args.source_root, args.inventory)
@@ -308,7 +328,10 @@ def main() -> int:
         for error in report["errors"]:
             print(f"PRECHECK FAILED: {error}")
         return 0 if report["valid"] else 1
-    result = convert_all_components(args.source_root, args.inventory, args.output_dir, args.manifest)
+    result = convert_all_components(
+        args.source_root, args.inventory, args.output_dir, args.manifest,
+        set(args.component_keys) if args.component_keys else None,
+    )
     return _batch_exit_code(result)
 
 
