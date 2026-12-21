@@ -64,6 +64,37 @@ class UnityAnimationComponentBatchTests(unittest.TestCase):
             self.assertEqual(report["unique_clips_checked"], 1)
             self.assertEqual(report["errors"], [])
 
+    def test_preflight_scopes_validation_to_retry_component_keys(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "Assets").mkdir()
+            (root / "Assets" / "Good.prefab").write_text("prefab", encoding="utf-8")
+            (root / "Assets" / "Good.anim").write_text("clip", encoding="utf-8")
+            inventory = root / "inventory.json"
+            inventory.write_text(json.dumps({"components": [
+                {
+                    "source_asset": "Assets/Good.prefab",
+                    "game_object_name": "Good",
+                    "game_object_file_id": "10",
+                    "component_file_id": "100",
+                    "clip_references": [{"role": "available_clip", "source": "Assets/Good.anim"}],
+                },
+                {
+                    "source_asset": "Assets/Missing.prefab",
+                    "game_object_name": "Bad",
+                    "game_object_file_id": "20",
+                    "component_file_id": "200",
+                    "clip_references": [{"role": "available_clip", "source": "Assets/Missing.anim"}],
+                },
+            ]}), encoding="utf-8")
+            report = BATCH.validate_batch_inputs(
+                root, inventory, {"Good_Good_100"}
+            )
+            self.assertTrue(report["valid"])
+            self.assertEqual(report["components_selected"], 1)
+            self.assertEqual(report["source_assets_checked"], 1)
+            self.assertEqual(report["unique_clips_checked"], 1)
+
     def test_preflight_reports_missing_and_escaping_source_paths(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
