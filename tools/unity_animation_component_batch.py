@@ -47,6 +47,7 @@ def validate_batch_inputs(
     """Check every selected prefab and unique clip path before an expensive batch run."""
     source_root = source_root.expanduser().resolve()
     inventory = json.loads(inventory_path.read_text(encoding="utf-8"))
+    errors: list[str] = []
     selected = []
     for component in inventory.get("components", []):
         if not any(
@@ -74,7 +75,6 @@ def validate_batch_inputs(
         }
         for missing in sorted(component_keys - available):
             errors.append(f"unknown component key: {missing}")
-    errors: list[str] = []
     checked_prefabs: set[str] = set()
     checked_clips: set[str] = set()
 
