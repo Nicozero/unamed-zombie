@@ -29,6 +29,17 @@ def _slug(value: str) -> str:
     return slug or "unnamed"
 
 
+def component_keys_from_manifest(manifest_path: Path) -> set[str]:
+    """Select failed and partial components for a targeted retry."""
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    return {
+        f"{_slug(Path(item['source_asset']).stem)}_{_slug(item.get('game_object') or 'unnamed')}_{item.get('component_file_id') or 'unknown'}"
+        for item in manifest.get("components", [])
+        if item.get("status") in ("failed", "partial")
+        and item.get("source_asset")
+    }
+
+
 def validate_batch_inputs(source_root: Path, inventory_path: Path) -> dict[str, Any]:
     """Check every selected prefab and unique clip path before an expensive batch run."""
     source_root = source_root.expanduser().resolve()
@@ -336,12 +347,7 @@ def main() -> int:
         return 0 if report["valid"] else 1
     component_keys = set(args.component_keys) if args.component_keys else None
     if args.retry_failed_from:
-        previous = json.loads(args.retry_failed_from.read_text(encoding="utf-8"))
-        component_keys = {
-            f"{_slug(Path(item['source_asset']).stem)}_{_slug(item.get('game_object') or 'unnamed')}_{item.get('component_file_id') or 'unknown'}"
-            for item in previous.get("components", [])
-            if item.get("status") in ("failed", "partial")
-        }
+        component_keys = component_keys_from_manifest(args.retry_failed_from)
     result = convert_all_components(
         args.source_root, args.inventory, args.output_dir, args.manifest,
         component_keys,
