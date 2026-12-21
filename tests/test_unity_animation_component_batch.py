@@ -107,6 +107,51 @@ class UnityAnimationComponentBatchTests(unittest.TestCase):
                 BATCH.build_component_skeleton("ignored", "999")
 
 
+    def test_component_key_filter_retries_only_requested_component(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            prefab = root / "Assets" / "Enemy.prefab"
+            prefab.parent.mkdir(parents=True)
+            prefab.write_text("prefab", encoding="utf-8")
+            inventory = root / "inventory.json"
+            components = []
+            for name, file_id in (("EnemyA", "101"), ("EnemyB", "202")):
+                components.append({
+                    "source_asset": "Assets/Enemy.prefab",
+                    "game_object_name": name,
+                    "game_object_file_id": file_id,
+                    "component_file_id": file_id,
+                    "clip_references": [
+                        {"role": "available_clip", "source": "Assets/Idle.anim"}
+                    ],
+                })
+            inventory.write_text(json.dumps({"components": components}), encoding="utf-8")
+            with patch.object(BATCH, "build_component_skeleton", return_value={"nodes": []}), \
+                 patch.object(BATCH, "_json_only_glb", return_value=b"glb"), \
+                 patch.object(BATCH, "convert_component_animations", return_value={
+                     "clip_count": 1, "converted_count": 1, "failure_count": 0,
+                     "failures": [],
+                 }):
+                result = BATCH.convert_all_components(
+                    root, inventory, root / "out", root / "manifest.json",
+                    {"Enemy_EnemyB_202"},
+                )
+            self.assertEqual(result["components_attempted"], 1)
+            self.assertEqual(result["components_converted"], 1)
+            self.assertEqual(result["components"][0]["game_object"], "EnemyB")
+            self.assertEqual(result["selection"], ["Enemy_EnemyB_202"])
+
+    def test_component_key_filter_rejects_unknown_key(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            inventory = root / "inventory.json"
+            inventory.write_text(json.dumps({"components": []}), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Unknown component keys"):
+                BATCH.convert_all_components(
+                    root, inventory, root / "out", root / "manifest.json",
+                    {"missing_component"},
+                )
+
     def test_partial_clip_failure_is_not_reported_as_fully_converted(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
