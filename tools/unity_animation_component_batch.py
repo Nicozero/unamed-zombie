@@ -200,7 +200,7 @@ def convert_all_components(
         component_key = f"{_slug(Path(source_asset).stem)}_{_slug(game_object)}_{component_id}"
         eligible.append((component_key, component))
     available_keys = {key for key, _ in eligible}
-    requested_keys = component_keys or available_keys
+    requested_keys = component_keys if component_keys is not None else available_keys
     unknown_keys = requested_keys - available_keys
     if unknown_keys:
         raise ValueError("Unknown component keys: " + ", ".join(sorted(unknown_keys)))
@@ -317,7 +317,13 @@ def main() -> int:
         "--component-key", action="append", dest="component_keys",
         help="Convert only this exact inventory component key (repeatable; key format: sourceStem_gameObject_componentFileID)",
     )
+    parser.add_argument(
+        "--retry-failed-from", type=Path,
+        help="Select only failed/partial components from a previous batch manifest",
+    )
     args = parser.parse_args()
+    if args.component_keys and args.retry_failed_from:
+        parser.error("--component-key and --retry-failed-from cannot be combined")
     if args.preflight_only:
         report = validate_batch_inputs(args.source_root, args.inventory)
         print(
@@ -328,9 +334,17 @@ def main() -> int:
         for error in report["errors"]:
             print(f"PRECHECK FAILED: {error}")
         return 0 if report["valid"] else 1
+    component_keys = set(args.component_keys) if args.component_keys else None
+    if args.retry_failed_from:
+        previous = json.loads(args.retry_failed_from.read_text(encoding="utf-8"))
+        component_keys = {
+            f"{_slug(Path(item['source_asset']).stem)}_{_slug(item.get('game_object') or 'unnamed')}_{item.get('component_file_id') or 'unknown'}"
+            for item in previous.get("components", [])
+            if item.get("status") in ("failed", "partial")
+        }
     result = convert_all_components(
         args.source_root, args.inventory, args.output_dir, args.manifest,
-        set(args.component_keys) if args.component_keys else None,
+        component_keys,
     )
     return _batch_exit_code(result)
 
