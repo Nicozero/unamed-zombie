@@ -107,6 +107,22 @@ class UnityAnimationComponentBatchTests(unittest.TestCase):
                 BATCH.build_component_skeleton("ignored", "999")
 
 
+    def test_retry_manifest_selects_only_failed_and_partial_components(self):
+        with tempfile.TemporaryDirectory() as temp:
+            manifest = Path(temp) / "previous.json"
+            manifest.write_text(json.dumps({"components": [
+                {"source_asset": "Assets/Scenes/Map.unity", "game_object": "cg_view",
+                 "component_file_id": "123", "status": "failed"},
+                {"source_asset": "Assets/Enemy.prefab", "game_object": "Zombie",
+                 "component_file_id": "456", "status": "partial"},
+                {"source_asset": "Assets/Enemy.prefab", "game_object": "Boss",
+                 "component_file_id": "789", "status": "converted"},
+            ]}), encoding="utf-8")
+            self.assertEqual(
+                BATCH.component_keys_from_manifest(manifest),
+                {"Map_cg_view_123", "Enemy_Zombie_456"},
+            )
+
     def test_component_key_filter_retries_only_requested_component(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
